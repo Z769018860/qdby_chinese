@@ -51,6 +51,26 @@
     ['图鲁','深海','伤害型','神王的颂歌']
   ];
 
+  // 头像：从 tier-pool 取唤醒体的本地立绘（webp，6~8KB/张），中英文名都能对上。
+  // 拿不到就只画文字，日程与 .ics 不受影响。
+  const AV=new Map();let avTried=false;
+  const nk=n=>String(n||'').replace(/[「」『』\s"'·]/g,'').toLowerCase();
+  const avOf=n=>AV.get(nk(n))||'';
+  async function loadAvatars(){
+    if(avTried)return;avTried=true;
+    try{
+      const r=await fetch('data/morimens/game/tier-pool.json');
+      const j=await r.json();
+      for(const it of (j&&j.kinds&&j.kinds.awakener)||[]){
+        if(!it.img)continue;
+        if(it.zh)AV.set(nk(it.zh),it.img);
+        if(it.en)AV.set(nk(it.en),it.img);
+      }
+    }catch{/* 头像拿不到就算了，不影响日历本身 */}
+    const slot=document.getElementById('awakenCalSlot');
+    if(slot&&slot.querySelector('#awakenCard')){slot.dataset.awakenReady='0';mount()}
+  }
+
   function slots(){
     const now=Date.now(),out=[];
     for(let i=0;i<N;i++){
@@ -87,6 +107,8 @@
       .awCell.last{border-color:rgba(199,94,104,.5)}.awCell.last b{color:#f0b7a0}
       .awCell.now{background:#3a2f17;border-color:#f1d69f}.awCell.now b,.awCell.now small{color:#f1d69f}
       .awCell.past{opacity:.55}
+      .awCell img{width:26px;height:26px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 3px;background:#0b0f16;border:1px solid rgba(148,163,184,.28)}
+      .awCell.now img{border-color:#f1d69f;box-shadow:0 0 0 1px rgba(241,214,159,.35)}
       .awTable{width:100%;border-collapse:collapse;margin-top:10px;font-size:11.5px}
       .awTable th{position:sticky;top:0;background:#131c2a;color:#8fa0b4;font-weight:600;text-align:left;padding:5px 6px;border-bottom:1px solid rgba(148,163,184,.18);white-space:nowrap}
       .awTable td{padding:5px 6px;border-bottom:1px solid rgba(148,163,184,.08);color:#cfd8e6;vertical-align:top}
@@ -96,6 +118,8 @@
       .awTable .n{font-weight:700;color:#e9eef7;white-space:nowrap}
       .awTable .r{white-space:nowrap;color:#93a1b4}
       .awTable .w{color:#d9b985}
+      .awTable .n{display:flex;align-items:center;gap:6px}
+      .awTable .n img{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;background:#0b0f16;border:1px solid rgba(148,163,184,.28)}
       .awFoot{display:flex;gap:10px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
       .awFoot img{width:118px;border-radius:8px;border:1px solid rgba(217,164,65,.3);display:block;background:#0b0f16}
       .awFoot div{flex:1 1 220px;min-width:180px;font-size:11px;color:#8290a2;line-height:1.7}
@@ -121,13 +145,15 @@
     const list=slots();
     const cells=list.map((s,i)=>{
       const g=GAL[i]||['','','',''];
+      const av=avOf(g[0]);
       const cls=['awCell',s.n===1?'first':'',s.n===N?'last':'',s.state==='now'?'now':s.state==='past'?'past':''].filter(Boolean).join(' ');
-      return `<a class="${cls}" href="#awaken-${s.n}" data-n="${s.n}" title="${esc(s.m+'/'+s.d+' '+g[0]+'「'+g[3]+'」')}"><b>${s.m}/${s.d}</b><small>${esc(g[0])}</small></a>`;
+      return `<a class="${cls}" href="#awaken-${s.n}" data-n="${s.n}" title="${esc(s.m+'/'+s.d+' '+g[0]+'「'+g[3]+'」')}">${av?`<img src="${esc(av)}" alt="${esc(g[0])}" loading="lazy" decoding="async">`:''}<b>${s.m}/${s.d}</b><small>${esc(g[0])}</small></a>`;
     }).join('');
     const trs=list.map((s,i)=>{
       const g=GAL[i]||['','','',''];
+      const av=avOf(g[0]);
       const cls=s.state==='now'?'now':s.state==='past'?'past':'';
-      return `<tr class="${cls}" id="awaken-${s.n}"><td class="d">${s.m}/${s.d}</td><td class="n">${esc(g[0])}</td><td class="r">${esc(g[1])} · ${esc(g[2])}</td><td class="w">命轮「${esc(g[3])}」</td></tr>`;
+      return `<tr class="${cls}" id="awaken-${s.n}"><td class="d">${s.m}/${s.d}</td><td class="n">${av?`<img src="${esc(av)}" alt="" loading="lazy" decoding="async">`:''}<span>${esc(g[0])}</span></td><td class="r">${esc(g[1])} · ${esc(g[2])}</td><td class="w">命轮「${esc(g[3])}」</td></tr>`;
     }).join('');
     return `<div class="awCard" id="awakenCard">
       <div class="awHead">
@@ -192,11 +218,12 @@
   function mount(){
     const slot=document.getElementById('awakenCalSlot');
     if(!slot)return false;
-    if(slot.dataset.awakenReady==='1'&&slot.querySelector('#awakenCard')){bind(slot);return true}
+    if(slot.dataset.awakenReady==='1'&&slot.querySelector('#awakenCard')){bind(slot);loadAvatars();return true}
     ensureStyle();
     slot.innerHTML=cardHtml();
     slot.dataset.awakenReady='1';
     bind(slot);
+    loadAvatars();   // 头像表是异步的，到位后自己重绘一次
     return true;
   }
 
