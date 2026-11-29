@@ -6,7 +6,7 @@
     "syncedAt": "2026-10-19T06:49:55.141Z",
     "license": "CC-BY-NC-SA-4.0 unless otherwise noted; game-owned assets/text remain with their rights holders"
   },
-  "count": 62,
+  "count": 63,
   "mapped": 62,
   "enriched": 4,
   "jinaRecords": 62,
@@ -3874,6 +3874,24 @@
         "endpoint": "https://r.jina.ai/https://morimens.huijiwiki.com/wiki/%E8%96%87%E8%96%87%E5%AE%89"
       },
       "syncStatus": "no-voice"
+    },
+    {
+      "skeydbId": "awakener-0063",
+      "ingameId": "O63",
+      "slug": "tulu-godking",
+      "name": "神王·图鲁",
+      "englishName": "Tulu: Godking",
+      "profile": {
+        "name": "神王·图鲁",
+        "englishName": "Tulu: Godking"
+      },
+      "voiceLines": [],
+      "skillTables": [],
+      "source": {
+        "url": "https://morimens.huijiwiki.com/wiki/%E7%A5%9E%E7%8E%8B%C2%B7%E5%9B%BE%E9%B2%81",
+        "mode": "static-identity"
+      },
+      "syncStatus": "pending"
     }
   ],
   "bySkeydbId": {
@@ -7387,6 +7405,24 @@
         "endpoint": "https://r.jina.ai/https://morimens.huijiwiki.com/wiki/%E8%96%87%E8%96%87%E5%AE%89"
       },
       "syncStatus": "no-voice"
+    },
+    "awakener-0063": {
+      "skeydbId": "awakener-0063",
+      "ingameId": "O63",
+      "slug": "tulu-godking",
+      "name": "神王·图鲁",
+      "englishName": "Tulu: Godking",
+      "profile": {
+        "name": "神王·图鲁",
+        "englishName": "Tulu: Godking"
+      },
+      "voiceLines": [],
+      "skillTables": [],
+      "source": {
+        "url": "https://morimens.huijiwiki.com/wiki/%E7%A5%9E%E7%8E%8B%C2%B7%E5%9B%BE%E9%B2%81",
+        "mode": "static-identity"
+      },
+      "syncStatus": "pending"
     }
   }
 }

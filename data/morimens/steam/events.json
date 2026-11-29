@@ -1,7 +1,12 @@
 {
  "source": "Steam community announcements (ISteamNews GetNewsForApp, app 3052450); times are UTC+8 as stated in the announcements",
- "fetchedAt": "2026-11-27T12:47:33.052Z",
+ "fetchedAt": "2026-11-28T12:00:53.313Z",
  "posts": [
+  {
+   "title": "⌛ Astral Reign Finale Countdown: 2 DAYS",
+   "date": "2026-11-28",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852992423"
+  },
   {
    "title": "⌛ Astral Reign Finale Countdown: 3 DAYS",
    "date": "2026-11-27",

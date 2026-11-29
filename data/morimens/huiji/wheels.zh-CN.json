@@ -4,7 +4,7 @@
     "skeydb": "dansa/SKeyDB public-v3",
     "syncedAt": "2026-09-17T09:08:34.121Z"
   },
-  "count": 150,
+  "count": 151,
   "records": [
     {
       "skeydbId": "wheel-0001",
@@ -1055,6 +1055,13 @@
       "name": "下一个雨天",
       "ownerAwakenerId": null,
       "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E4%B8%8B%E4%B8%80%E4%B8%AA%E9%9B%A8%E5%A4%A9"
+    },
+    {
+      "skeydbId": "wheel-0185",
+      "englishName": "A Sleepless Wish",
+      "name": "不眠的夙愿",
+      "ownerAwakenerId": "awakener-0063",
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E4%B8%8D%E7%9C%A0%E7%9A%84%E5%87%A4%E6%84%BF"
     }
   ],
   "bySkeydbId": {
@@ -2107,6 +2114,13 @@
       "name": "下一个雨天",
       "ownerAwakenerId": null,
       "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E4%B8%8B%E4%B8%80%E4%B8%AA%E9%9B%A8%E5%A4%A9"
+    },
+    "wheel-0185": {
+      "skeydbId": "wheel-0185",
+      "englishName": "A Sleepless Wish",
+      "name": "不眠的夙愿",
+      "ownerAwakenerId": "awakener-0063",
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E4%B8%8D%E7%9C%A0%E7%9A%84%E5%87%A4%E6%84%BF"
     }
   },
   "byEnglishName": {
@@ -3159,6 +3173,13 @@
       "name": "下一个雨天",
       "ownerAwakenerId": null,
       "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E4%B8%8B%E4%B8%80%E4%B8%AA%E9%9B%A8%E5%A4%A9"
+    },
+    "A Sleepless Wish": {
+      "skeydbId": "wheel-0185",
+      "englishName": "A Sleepless Wish",
+      "name": "不眠的夙愿",
+      "ownerAwakenerId": "awakener-0063",
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E4%B8%8D%E7%9C%A0%E7%9A%84%E5%87%A4%E6%84%BF"
     }
   },
   "supplement": "Wheels released after the 2026-09-17 snapshot were appended by hand (names: official V2.6.2.0 announcement / the HuijiWiki wheel list); scripts/sync_morimens_wheel_localization.mjs carries the same names in its override table."
