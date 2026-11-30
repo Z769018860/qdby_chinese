@@ -1,7 +1,12 @@
 {
  "source": "Steam community announcements (ISteamNews GetNewsForApp, app 3052450); times are UTC+8 as stated in the announcements",
- "fetchedAt": "2026-11-30T06:35:20.924Z",
+ "fetchedAt": "2026-11-30T14:00:58.240Z",
  "posts": [
+  {
+   "title": "🎬 PV - Echoes of Astral Reign",
+   "date": "2026-11-30",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852998596"
+  },
   {
    "title": "V2.7.0.0 Maintenance Announcement",
    "date": "2026-11-29",
