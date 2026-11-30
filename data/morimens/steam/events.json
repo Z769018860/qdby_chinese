@@ -1,7 +1,22 @@
 {
  "source": "Steam community announcements (ISteamNews GetNewsForApp, app 3052450); times are UTC+8 as stated in the announcements",
- "fetchedAt": "2026-11-28T12:00:53.313Z",
+ "fetchedAt": "2026-11-29T12:13:48.631Z",
  "posts": [
+  {
+   "title": "V2.7.0.0 Maintenance Announcement",
+   "date": "2026-11-29",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852995184"
+  },
+  {
+   "title": "🎧 V2.7.0 Radio Drama - His Own Star",
+   "date": "2026-11-29",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852995090"
+  },
+  {
+   "title": "⌛ Astral Reign Finale Countdown: 1 DAY",
+   "date": "2026-11-29",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852994940"
+  },
   {
    "title": "⌛ Astral Reign Finale Countdown: 2 DAYS",
    "date": "2026-11-28",
