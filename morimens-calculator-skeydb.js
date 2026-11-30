@@ -22,7 +22,7 @@
     'skill.wanda.spine-needle-chains':'脊刺锁链',
     // 2.7.0 神王·图鲁（灰机 wiki 官方中文）
     'skill.tulu-godking.world-drowning-tide':'覆世狂澜','skill.tulu-godking.axis-mundi':'御座君临',
-    'skill.tulu-godking.undying-epitaph':'不朽碑铭','skill.tulu-godking.great-old-decree':'旧日救令',
+    'skill.tulu-godking.undying-epitaph':'不朽碑铭','skill.tulu-godking.great-old-decree':'旧日敕令',
     'skill.tulu-godking.lex-divina':'神王谕旨'
   };
   const SKEYDB_ICON_BASE='assets/morimens/skeydb-icons/';
