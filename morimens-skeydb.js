@@ -16,6 +16,8 @@
   const realmIcons={CHAOS:'Hundun',AEQUOR:'Shenhai',CARO:'Xuerou',ULTRA:'Chaowei'};
   const realmMarks={CHAOS:'混',AEQUOR:'海',CARO:'血',ULTRA:'维'};
   const types={ASSAULT:'伤害型',WARDEN:'防御型',CHORUS:'辅助型'};
+  // 2.7.0 起新增「本源」稀有度（SKeyDB 写作 Genesis），中文服叫本源
+  const rarities={GENESIS:'本源'};
   const ART_SLUG_GUARD={'awakener-0014':'doresain','awakener-0053':'winkle'};
 
   function identityFor(rec){return identityDb?.bySkeydbId?.[rec?.id]||null}
@@ -73,7 +75,7 @@
   }
   function localizedProfile(rec){
     const zh=zhFor(rec);
-    if(isZh())return {name:zh?.name||rec.name,rarity:zh?.profile?.rarity||rec.rarity,realm:zh?.profile?.realm||realms[rec.realm]||rec.realm,type:zh?.profile?.type||types[rec.type]||rec.type,faction:zh?.profile?.faction||rec.faction,birthday:zh?.profile?.birthday||rec.profile?.birthday,voiceActor:zh?.profile?.voiceActor||rec.profile?.voiceActor};
+    if(isZh())return {name:zh?.name||rec.name,rarity:zh?.profile?.rarity||rarities[rec.rarity]||rec.rarity,realm:zh?.profile?.realm||realms[rec.realm]||rec.realm,type:zh?.profile?.type||types[rec.type]||rec.type,faction:zh?.profile?.faction||rec.faction,birthday:zh?.profile?.birthday||rec.profile?.birthday,voiceActor:zh?.profile?.voiceActor||rec.profile?.voiceActor};
     return {name:rec.name,rarity:rec.rarity,realm:rec.realm,type:rec.type,faction:rec.faction,birthday:rec.profile?.birthday,voiceActor:rec.profile?.voiceActor};
   }
   function localizedEntity(kind,item){

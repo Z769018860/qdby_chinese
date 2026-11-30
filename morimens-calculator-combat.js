@@ -658,17 +658,20 @@
     }
     function scaledEvent(source,repeatIndex,eventIndex){
       const type=source.type==='pierce'?'pierce':'active';
+      // 2.7.0 起有「造成等同于 X% 触腕伤害的伤害」的技能（神王·图鲁狂气爆发、涡流·深渊涡旋炮）：
+      // 这类事件的基数直接是触腕伤害（已含 50% 净力量），不再乘角色攻击力、也不再叠加触腕加成系数。
+      const tentacleBasis=source.basis==='tentacle';
       const coeff=Math.max(0,Number(source.coefficient)||0)/100;
-      const strengthMultiplier=Number.isFinite(Number(source.strengthMultiplier))
+      const strengthMultiplier=tentacleBasis?0:(Number.isFinite(Number(source.strengthMultiplier))
         ?Math.max(0,Number(source.strengthMultiplier))
-        :(type==='active'?1:(source.usesStrength===true?1:0));
+        :(type==='active'?1:(source.usesStrength===true?1:0)));
       const strengthFlatAdd=Math.max(0,Number(source.strengthFlatAdd)||0);
       const strengthPart=netStrength*strengthMultiplier+strengthFlatAdd;
-      const sourceTentacleCoef=Number.isFinite(Number(source.tentacleBonusCoefficient))
+      const sourceTentacleCoef=tentacleBasis?0:(Number.isFinite(Number(source.tentacleBonusCoefficient))
         ?Math.max(0,Number(source.tentacleBonusCoefficient))/100
-        :skillTentacleCoef;
+        :skillTentacleCoef);
       const sourceCounterCoef=Math.max(0,Number(source.counterBonusCoefficient)||0)/100;
-      const baseRaw=statValue(source.stat)*coeff;
+      const baseRaw=(tentacleBasis?tentacleWithStrength:statValue(source.stat))*coeff;
       const skillBasePct=Number(source.skillBaseDamageBonusPct)||0;
       const skillFinalPct=Number(source.skillFinalDamageBonusPct)||0;
       const customBaseLayers=Array.isArray(source.baseDamageMultipliers)?source.baseDamageMultipliers:[];
@@ -744,7 +747,7 @@
         source:'skill',
         groupId:source.groupId||null,
         repeatIndex,
-        label:(type==='pierce'?(isEnglish()?`Pierce DMG ${eventIndex+1}`:`穿透伤害 ${eventIndex+1}`):(isEnglish()?`Active DMG ${eventIndex+1}`:`主动伤害 ${eventIndex+1}`))+(forceCrit?ui(' · 必定暴击',' · Guaranteed Crit'):'')+(source.critRateBonus?(isEnglish()?` · Crit Rate +${Number(source.critRateBonus).toFixed(1)}%`:` · 暴击率+${Number(source.critRateBonus).toFixed(1)}%`):'')+(source.critDamageBonus?(isEnglish()?` · Crit DMG +${Number(source.critDamageBonus).toFixed(1)}%`:` · 暴伤+${Number(source.critDamageBonus).toFixed(1)}%`):'')+(source.doubleCritDamageBonus?ui(' · 残骸效果已启用',' · Corpse effect active'):'')+(source.counterBonusCoefficient?(isEnglish()?` · Counter bonus ${Number(source.counterBonusCoefficient).toFixed(1)}%`:` · 反击加成 ${Number(source.counterBonusCoefficient).toFixed(1)}%`):'')+(resourceFlatAtkPercent?(isEnglish()?` · Wheel extra ATK ×${resourceFlatAtkPercent.toFixed(1)}%`:` · 命轮额外攻击力×${resourceFlatAtkPercent.toFixed(1)}%`):'') ,
+        label:(type==='pierce'?(isEnglish()?`Pierce DMG ${eventIndex+1}`:`穿透伤害 ${eventIndex+1}`):(isEnglish()?`Active DMG ${eventIndex+1}`:`主动伤害 ${eventIndex+1}`))+(tentacleBasis?ui(' · 触腕基数',' · Tentacle-based'):'')+(forceCrit?ui(' · 必定暴击',' · Guaranteed Crit'):'')+(source.critRateBonus?(isEnglish()?` · Crit Rate +${Number(source.critRateBonus).toFixed(1)}%`:` · 暴击率+${Number(source.critRateBonus).toFixed(1)}%`):'')+(source.critDamageBonus?(isEnglish()?` · Crit DMG +${Number(source.critDamageBonus).toFixed(1)}%`:` · 暴伤+${Number(source.critDamageBonus).toFixed(1)}%`):'')+(source.doubleCritDamageBonus?ui(' · 残骸效果已启用',' · Corpse effect active'):'')+(source.counterBonusCoefficient?(isEnglish()?` · Counter bonus ${Number(source.counterBonusCoefficient).toFixed(1)}%`:` · 反击加成 ${Number(source.counterBonusCoefficient).toFixed(1)}%`):'')+(resourceFlatAtkPercent?(isEnglish()?` · Wheel extra ATK ×${resourceFlatAtkPercent.toFixed(1)}%`:` · 命轮额外攻击力×${resourceFlatAtkPercent.toFixed(1)}%`):'') ,
         coefficient:Number(source.coefficient)||0,
         stat:source.stat||'ATK',
         strengthMultiplier,
@@ -938,6 +941,17 @@
       for(const source of sourceSkillEvents){
         if(source.turnUnique===true&&repeat>0)continue;
         if(source.turnEndOnly===true&&!includeTurnEndSettlement)continue;
+        if(source.type==='tentacle'&&source.basis==='tentacle'&&Number(source.attacksPerTentacle)){
+          if(tentacle.available===false)continue;
+          const perTentacle=Math.max(1,Math.floor(Number(source.attacksPerTentacle)||1));
+          const count=Math.max(0,Math.floor(n('tentacleCount',1)))*perTentacle;
+          for(let i=0;i<count;i++){
+            const event=tentacleEvent(source.percent,isEnglish()?`Tentacle Command DMG ${i+1}`:`指令触腕伤害 ${i+1}`,`tentacle-command-${++tentacleIndex}`);
+            event.repeatIndex=repeat;
+            pushDamageEvent(event);
+          }
+          continue;
+        }
         if(source.type==='pierce'&&source.basis==='tentacle'){
           if(tentacle.available===false)continue;
           const count=Math.max(0,Math.floor(n('tentacleCount',1)))*Math.max(1,Math.floor(Number(source.attacksPerTentacle)||1));

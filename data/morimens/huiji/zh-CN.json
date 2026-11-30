@@ -3883,7 +3883,12 @@
       "englishName": "Tulu: Godking",
       "profile": {
         "name": "神王·图鲁",
-        "englishName": "Tulu: Godking"
+        "englishName": "Tulu: Godking",
+        "rarity": "本源",
+        "realm": "深海",
+        "type": "伤害型",
+        "birthday": "8月20日",
+        "voiceActor": "关智一 & 宫园美海"
       },
       "voiceLines": [],
       "skillTables": [],
@@ -3891,7 +3896,7 @@
         "url": "https://morimens.huijiwiki.com/wiki/%E7%A5%9E%E7%8E%8B%C2%B7%E5%9B%BE%E9%B2%81",
         "mode": "static-identity"
       },
-      "syncStatus": "pending"
+      "syncStatus": "profile-only"
     }
   ],
   "bySkeydbId": {

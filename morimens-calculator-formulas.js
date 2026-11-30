@@ -248,11 +248,16 @@
       const text=String(skill?.descriptionTemplate||'');
       const marker='{Over-Exalt}:';
       const markerIndex=text.indexOf(marker);
-      const out={baseDamagePct:0,finalDamagePct:0,critRatePct:0,critDamagePct:0,hitMultiplier:1,hitAdd:0,hitSet:null,fixedDamageMultiplier:1};
+      const out={baseDamagePct:0,finalDamagePct:0,critRatePct:0,critDamagePct:0,hitMultiplier:1,hitAdd:0,hitSet:null,fixedDamageMultiplier:1,temporaryCritMultiplier:1,extraTemporaryCritPct:0};
       if(markerIndex<0)return out;
       const effect=text.slice(markerIndex+marker.length);
       const normalizedEffect=effect.replace(/Crit\./gi,'Crit');
       const value=(token,literal)=>token!==undefined?Math.max(0,num(resolveTemplateArg(skill,token,rank,ctx),0)):Math.max(0,num(literal,0));
+
+      // 2.7.0 超限爆发「神圣律法」：使本技能的临时暴击率/暴击伤害变成三倍，并额外 +25%。
+      if(/Triple\s+Temporary\s+Crit\.?\s*Rate\s+and\s+Crit\.?\s*DMG\s+gained/i.test(effect))out.temporaryCritMultiplier=3;
+      let extra=effect.match(/Also\s+gain\s*\+\s*(?:\[([^\]]+)\]|(\d+(?:\.\d+)?))%\s+Crit\.?\s*Rate\s+and\s+Crit\.?\s*DMG/i);
+      if(extra)out.extraTemporaryCritPct=Math.max(out.extraTemporaryCritPct,extra[1]!==undefined?value(extra[1]):num(extra[2],0));
 
       const inThis=(normalizedEffect.match(/In\s+this\s+Exalt\s*:\s*([^!?\n]*)/i)||[])[1]||'';
       let m=inThis.match(/Base DMG\s*\+(?:\[([^\]]+)\]|(\d+(?:\.\d+)?))%/i);
@@ -299,6 +304,13 @@
       if(match)critRateBonus=Math.max(critRateBonus,match[1]!==undefined?resolveToken(match[1]):num(match[2],0));
 
       match=local.match(/which\s+enjoys?\s+an?\s+additional\s+(?:\[([^\]]+)\]|(\d+(?:\.\d+)?))%\s+Crit\.\s*Rate\s+and\s+Crit\.\s*DMG\s+bonus/i);
+      if(match){
+        const value=match[1]!==undefined?resolveToken(match[1]):num(match[2],0);
+        critRateBonus=Math.max(critRateBonus,value);
+        critDamageBonus=Math.max(critDamageBonus,value);
+      }
+      // 2.7.0 句式："Temporary Crit. Rate and Crit. DMG +[Arg4]%"（神王·图鲁狂气爆发）
+      match=text.match(/Temporary\s+Crit\.?\s*Rate\s+and\s+Crit\.?\s*DMG\s*\+\s*(?:\[([^\]]+)\]|(\d+(?:\.\d+)?))%/i);
       if(match){
         const value=match[1]!==undefined?resolveToken(match[1]):num(match[2],0);
         critRateBonus=Math.max(critRateBonus,value);
@@ -552,6 +564,73 @@
         }
       }
 
+      // 2.7.0 起出现「以触腕伤害为基数的技能伤害」，模板里没有 [Damage:x] token，需要单独抽取。
+      // 例：Deal DMG equal to [Arg2]% {Tentacle DMG} bonus to the Highest HP Enemy 3 times.
+      //     The {ordinal:3rd} hit deals [Arg6]× DMG.
+      for(const match of template.matchAll(/(?:Deal|deals?)\s+(?:DMG|damage)\s+equal\s+to\s+\[([^\]]+)\]%?\s+\{Tentacle DMG\}\s*(?:bonus|Bonus)?/gi)){
+        const percent=num(resolveTemplateArg(skill,match[1],rank,ctx),0);
+        const matchEnd=(match.index||0)+match[0].length;
+        const tail=String(template.slice(matchEnd,matchEnd+300));
+        const sentence=tail.split(/[.!?]/)[0]||'';
+        const words={once:1,twice:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+        let count=1;
+        const pluralHit=sentence.match(/\[([^\]]+)\]\s*\{plural:\[[^\]]+\]\|time\|times\}/i);
+        const wordHit=sentence.match(/(\d+|once|twice|three|four|five|six|seven|eight|nine|ten)\s*(?:times?|hits?)\b/i);
+        if(pluralHit)count=Math.max(1,Math.floor(num(resolveTemplateArg(skill,pluralHit[1],rank,ctx),1)));
+        else if(wordHit){
+          const raw=String(wordHit[1]).toLowerCase();
+          count=Math.max(1,Math.floor(words[raw]??num(raw,1)));
+        }
+        // 单体模型里「目标＝生命值最高的敌人」；若技能先打全体、再点名最高生命 ×N，
+        // 单体目标实际吃到的就是那一段 ×N。
+        let highestHpMultiplier=1;
+        const highestHp=sentence.match(/(\d+(?:\.\d+)?)\s*[×x]\s*DMG\s+to\s+the\s+enemy\s+with\s+the\s+highest\s+HP/i);
+        if(highestHp&&/to\s+all\s+enemies/i.test(sentence))highestHpMultiplier=Math.max(1,num(highestHp[1],1));
+        // 「第 N 段造成 ×M 伤害」（2.7.0 新增 {ordinal:Nth} 语法）
+        let ordinalHit=0,ordinalMultiplier=1;
+        const ordinal=String(template.slice(matchEnd)).match(/\{ordinal:(\d+)(?:st|nd|rd|th)\}\s*hit\s+deals?\s+\[([^\]]+)\][×x]\s*DMG/i);
+        if(ordinal){
+          ordinalHit=Math.max(1,Math.floor(num(ordinal[1],0)));
+          ordinalMultiplier=Math.max(1,num(resolveTemplateArg(skill,ordinal[2],rank,ctx),1));
+        }
+        const critBonuses=damageCritBonuses(skill,template,matchEnd,rank,ctx);
+        const tempCritMult=Math.max(1,Number(overExalt.temporaryCritMultiplier)||1);
+        const tempCritExtra=Math.max(0,Number(overExalt.extraTemporaryCritPct)||0);
+        const eventCritRate=critBonuses.critRateBonus*tempCritMult+tempCritExtra+overExalt.critRatePct;
+        const eventCritDamage=critBonuses.critDamageBonus*tempCritMult+tempCritExtra+overExalt.critDamagePct;
+        const groupId=`damage-group-${++groupIndex}`;
+        const tokenStart=match.index||0;
+        primaryGroups.push({groupId,position:tokenStart});
+        for(let hit=0;hit<count;hit++){
+          const hitMultiplier=highestHpMultiplier*(ordinalHit===hit+1?ordinalMultiplier:1);
+          events.push({
+            id:`tentacle-${index+1}`,
+            index:index++,
+            position:tokenStart+(hit*0.0001),
+            groupId,
+            indirectDefinition:false,
+            type:'active',
+            source:'skill',
+            basis:'tentacle',
+            argName:String(match[1]).includes(':')?String(match[1]).split(':').pop():match[1],
+            coefficient:percent*hitMultiplier,
+            hit:hit+1,
+            hitCount:count,
+            hitMultiplier,
+            strengthMultiplier:0,
+            tentacleBonusCoefficient:0,
+            counterBonusCoefficient:0,
+            critRateBonus:eventCritRate,
+            critDamageBonus:eventCritDamage,
+            skillBaseDamageBonusPct:overExalt.baseDamagePct,
+            skillFinalDamageBonusPct:overExalt.finalDamagePct,
+            usesStrength:false,
+            guaranteedCrit:false,
+            activeSource:true
+          });
+        }
+      }
+
       for(const match of template.matchAll(/(?:Deal|deals?)\s+\[([^\]]+)\]\s+\{Fixed DMG\}/gi)){
         const argName=String(match[1]).includes(':')?String(match[1]).split(':').pop():match[1];
         const arg=skill?.descriptionArgs?.[argName],value=num(resolveArg(arg,rank,ctx),0);
@@ -622,6 +701,19 @@
       events.push({
         id:`pierce-tentacle-${index+1}`,index:index++,position:(match.index||0)+0.15,
         type:'pierce',source:'skill',basis:'tentacle',percent,attacksPerTentacle:attacks,
+        activeSource:false
+      });
+    }
+
+    // 2.7.0：「Command all Tentacles to attack … N times, dealing X% DMG」不带 {Pierce DMG}
+    // 时按普通触腕伤害结算（神王·图鲁「上古敕令」）。触腕暴击口径与其它触腕攻击一致。
+    const tentacleCommandPattern=/Command all Tentacles to attack(?: all enemies)?\s+\[([^\]]+)\]\s+\{plural:[^}]+\},?\s+dealing\s+\[([^\]]+)\]%\s+DMG\b/gi;
+    for(const match of template.matchAll(tentacleCommandPattern)){
+      const attacks=Math.max(1,Math.floor(num(resolveTemplateArg(skill,match[1],rank,ctx),1)));
+      const percent=num(resolveTemplateArg(skill,match[2],rank,ctx),0);
+      events.push({
+        id:`tentacle-command-${index+1}`,index:index++,position:(match.index||0)+0.15,
+        type:'tentacle',source:'skill',basis:'tentacle',percent,attacksPerTentacle:attacks,
         activeSource:false
       });
     }
