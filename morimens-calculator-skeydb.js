@@ -80,7 +80,7 @@
   function zhFor(rec){return data()?.zhFor?.(rec)||data()?.zhDb?.bySkeydbId?.[rec?.id]||data()?.identityDb?.bySkeydbId?.[rec?.id]||null}
   function labelForAwakener(rec){return isEnglish()?rec.name:(zhFor(rec)?.name||rec.name)}
   function labelForWheel(rec){return data()?.localizedEntity?.('wheel',rec)?.name||rec?.name||''}
-  const realmZh={CHAOS:'混沌',CARO:'血肉',AEQUOR:'深海',ULTRA:'超维'};
+  const realmZh={CHAOS:'混沌',CARO:'血肉',AEQUOR:'深海',ULTRA:'超维',NEUTRAL:'中立'};
   function realmLabel(value){const raw=String(value||'');return isEnglish()?raw:(realmZh[raw.toUpperCase()]||raw)}
   function wheelOptionLabel(wheel){return [labelForWheel(wheel),isEnglish()?wheel?.rarity:'',realmLabel(wheel?.realm)].filter(Boolean).join(' · ')}
   function escape(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
