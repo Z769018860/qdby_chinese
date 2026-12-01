@@ -71,11 +71,34 @@ def main():
         wheels.setdefault(k, v)
     for k, v in (old.get("covenants") or {}).items():
         covenants.setdefault(k, v)
+
+    # 2.7.0 新增：赛季数据（eremora）里还没有这几件（新赛季榜单未跑或未被使用），
+    # 走 data/morimens/version-270.json（由 build_version_270.py 生成，数字 id 来自 dzone id-names）。
+    # 标 "v":"2.7.0" 供回放复盘标注版本。
+    ver_path = os.path.join(ROOT, "data", "morimens", "version-270.json")
+    added = {"wheels": 0, "covenants": 0}
+    if os.path.exists(ver_path):
+        ver = json.load(open(ver_path, encoding="utf-8"))
+        for wid, w in (ver.get("wheels") or {}).items():
+            if wid in wheels:
+                continue
+            wheels[wid] = {"en": norm(w.get("en")), "zh": w.get("zh", ""), "icon": w.get("icon", ""),
+                           "rarity": w.get("rarity", ""), "v": ver.get("version", "2.7.0")}
+            if w.get("desc"):
+                wheels[wid]["desc"] = w["desc"]
+            added["wheels"] += 1
+        for cid, c in (ver.get("covenants") or {}).items():
+            if cid in covenants:
+                continue
+            covenants[cid] = {"en": norm(c.get("en")), "zh": c.get("zh", ""), "icon": c.get("icon", ""),
+                              "effects": c.get("effects") or [], "v": ver.get("version", "2.7.0")}
+            added["covenants"] += 1
     # version 2：与产物实际版本对齐（此前脚本写 1、产物是 2，重建会静默降版本）
     out = {"version": 2, "wheels": wheels, "covenants": covenants}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-    print("wheels", len(wheels), "covenants", len(covenants), "bytes", os.path.getsize(OUT))
+    print("wheels", len(wheels), "covenants", len(covenants), "bytes", os.path.getsize(OUT),
+          "| +2.7.0 wheels", added["wheels"], "covenants", added["covenants"])
 
 
 if __name__ == "__main__":
