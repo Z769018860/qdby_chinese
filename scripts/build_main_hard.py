@@ -77,7 +77,14 @@ for f in sorted(glob.glob(str(src / '*.json'))):
                 aw_idx[key] = len(aw); aw.append([info['ingameId'] if info else '', key, p.get('zh') or key, p.get('img', ''), str(a['tid'])])
             m = dmap.get(str(a['tid']))
             team.append([aw_idx[key], a.get('level') or 0, m[2] if m else None, m[3] if m else None])
-        ks = r.get('teamData', {}).get('keeperSkill')
+        td = r.get('teamData')
+        # 采集器新版本把 teamData 输出成数组（多套配装）；旧版是 {keeperSkill: ...}。两种都要认。
+        if isinstance(td, dict):
+            ks = td.get('keeperSkill')
+        elif isinstance(td, list):
+            ks = next((t.get('keeperSkill') for t in td if isinstance(t, dict) and t.get('keeperSkill')), None)
+        else:
+            ks = None
         tn = tok_names.get(str(ks)) if ks else None
         tkey = tn or (f'#{ks}' if ks else '')
         if tkey and tkey not in tk_idx:
@@ -85,6 +92,10 @@ for f in sorted(glob.glob(str(src / '*.json'))):
             tk_idx[tkey] = len(tk); tk.append([tkey, posse_wiki.get(tkey) or p.get('zh') or tkey, p.get('img', '')])
         keeper = det.get('k') if det and det.get('k') else (x['facades'].get(uid) or {}).get('level')
         rows.append([pl_idx[uid], r.get('totalBout') or 0, r.get('timestamp') or 0, r['battleUuid'], tk_idx.get(tkey, -1), team, keeper])
+    # 新开但还没有公开通关记录的关卡（采集器先订阅了关卡目录）不出页签：页签点进去空表更糟。
+    if not rows:
+        print(f'skip empty stage {st["stageTid"]} {st.get("displayName")}')
+        continue
     stages.append({'tid': st['stageTid'], 'cfg': st.get('configName'), 'name': st.get('displayName'), 'campaign': st.get('campaign'), 'chapter': st.get('chapter'),
                    'stage': st.get('stage'), 'level': st.get('recommendedLevel'), 'server': x.get('serverCount'), 'saved': x.get('savedCount'),
                    'checked': x.get('lastChecked'), 'reviews': rows})
