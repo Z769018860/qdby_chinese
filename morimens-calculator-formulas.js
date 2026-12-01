@@ -163,16 +163,21 @@
     }
 
     function inferDamageRepeatCount(template,tokenStart,tokenEnd,skill,rank,ctx){
+      // 2.7.0 术语：段数表述从「次攻击」改成「次主动伤害」，英文模板也从
+      // "3 times" 扩到 "3 instances of (Active) DMG"。这里两种都认。
+      const INSTANCE='(?:times?|hits?|instances?)';
       const text=String(template||'');
       const rawTail=text.slice(tokenEnd,tokenEnd+180);
       const tail=rawTail.replace(/^\s*\{(?:Pierce DMG|Pure DMG|Fixed DMG)\}\s*/i,'');
       const after=tail.match(/^\s*(?:DMG|damage)?\s*\[([^\]]+)\]\s*\{plural:\[[^\]]+\]\|time\|times\}/i)
-        ||tail.match(/^\s*(?:DMG|damage)?\s*\[([^\]]+)\]\s*(?:times?|hits?)/i);
+        ||tail.match(new RegExp('^\\s*(?:DMG|damage)?\\s*\\[([^\\]]+)\\]\\s*'+INSTANCE,'i'))
+        ||tail.match(new RegExp('^\\s*\\[([^\\]]+)\\]\\s*(?:次|段)\\s*(?:主动伤害|伤害)','i'));
       if(after){
         const value=resolveTemplateArg(skill,after[1],rank,ctx);
         return Math.max(1,Math.floor(num(value,1)));
       }
-      const wordMatch=tail.match(/^\s*(?:DMG|damage)?\s*(once|twice|one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s*(?:times?|hits?)/i);
+      const wordMatch=tail.match(new RegExp('^\\s*(?:DMG|damage)?\\s*(once|twice|one|two|three|four|five|six|seven|eight|nine|ten|\\d+)\\s*'+INSTANCE,'i'))
+        ||tail.match(new RegExp('^\\s*(?:DMG|damage|伤害|点伤害)?\\s*(once|twice|one|two|three|four|five|six|seven|eight|nine|ten|\\d+)\\s*(?:次|段)\\s*(?:主动伤害|伤害)','i'));
       if(wordMatch){
         const words={once:1,twice:2,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
         const raw=String(wordMatch[1]).toLowerCase();
@@ -430,6 +435,10 @@
         [/\bafter\s+(?:playing|being played|releasing|unleashing|using|taking|dealing|receiving|gaining|losing|removing|the\s+(?:turn|battle)|this\s+(?:turn|card)|each|every|next|an?\s+enemy|\w+['’]s\s+turn)\b/i,'After trigger'],
         [/\bbefore\b/i,'Before'],
         [/\beach time\b/i,'Each time'],
+        // 2.7.0 术语「次攻击 → 次主动伤害」：按段数/受击次数触发的条件
+        [/\binstances? of (?:Active )?DMG\b/i,'按主动伤害段数'],
+        [/\b(?:take|takes|taking|taken)\s+(?:an?\s+)?Active DMG\b/i,'受到主动伤害'],
+        [/\bdeal(?:s|t|ing)?\b[^.\n]{0,40}\bActive DMG\b/i,'造成主动伤害'],
         [/\beach\s+(?:stack|point|charge|mark|sigil|tentacle|card)\b[^,.!?;]{0,80}\b(?:removed|consumed|spent|lost|gained|played|used|triggered)?/i,'按资源数量'],
         [/\bfor (?:each|every)\b/i,'For each/every'],
         [/\bat (?:the )?(?:turn|battle) (?:start|end)\b/i,'回合/战斗时点'],
@@ -462,7 +471,10 @@
         /If [^.]+?,\s*deal\s+(\d+)\s+additional\s+(?:hit|instance)s?\s+of\s+DMG/i,
         /If [^.]+?,\s*deal(?:s)?\s+(?:DMG\s+)?(\d+)\s+more\s+times/i,
         /Deals?\s+(\d+)\s+extra\s+instance(?:s)?\s+of\s+DMG\s+in\s+Boss Battles/i,
-        /If [^.]+?,\s*deal\s+(\d+)\s+additional\s+hit/i
+        /If [^.]+?,\s*deal\s+(\d+)\s+additional\s+hit/i,
+        // 2.7.0 新表述：additional instance(s) of (Active) DMG
+        /deal(?:s)?\s+(\d+)\s+additional\s+instances?\s+of\s+(?:Active\s+)?DMG/i,
+        /deal(?:s)?\s+an?\s+additional\s+instance\s+of\s+(?:Active\s+)?DMG/i
       ];
       if(conditionalHitPatterns.some(re=>re.test(text))){
         needsHitOverride=true;
@@ -500,7 +512,9 @@
         msg('检测到“生成/洗入另一张卡牌时描述其伤害”的间接伤害公式：该倍率与段数属于生成卡，不计入当前卡本次伤害；请直接选择对应派生卡计算。','An indirect damage formula describes a generated/shuffled card. Its coefficient and hit count belong to that generated card and are not counted on the current card; select the corresponding derived card directly.');
       }
 
-      const conditionalStatusPattern=/(?:\{Devour\}|\{Leap\}|\{Aftershock\}|\{Resonance[^}]*\}|\bsubsequent\b|\bwhenever\b|\bwhen\b|\bif\b|\bupon\b|\bafter\s+(?:playing|being played|releasing|unleashing|using|taking|dealing|receiving|gaining|losing|removing|the\s+(?:turn|battle)|this\s+(?:turn|card)|each|every|next|an?\s+enemy)\b|\bbefore\b|\beach time\b|\beach\s+(?:stack|point|charge|mark|sigil|tentacle|card)\b|\bfor (?:each|every)\b|\bat (?:the )?(?:turn|battle) (?:start|end)\b)[^.\n]*(?:\{Poison\}|\{Counter\}|\{Bleed\}|\{Corrosion\})/i;
+      // 2.7.0 术语：判定口径从「次攻击」改成「次主动伤害」，条件式里的
+      // "each time you take/deal Active DMG" 与旧表述一起认。
+      const conditionalStatusPattern=/(?:\{Devour\}|\{Leap\}|\{Aftershock\}|\{Resonance[^}]*\}|\bsubsequent\b|\bwhenever\b|\bwhen\b|\bif\b|\bupon\b|\bafter\s+(?:playing|being played|releasing|unleashing|using|taking|dealing|receiving|gaining|losing|removing|the\s+(?:turn|battle)|this\s+(?:turn|card)|each|every|next|an?\s+enemy)\b|\bbefore\b|\beach time\b|\beach\s+(?:stack|point|charge|mark|sigil|tentacle|card)\b|\bfor (?:each|every)\b|\bat (?:the )?(?:turn|battle) (?:start|end)\b|\binstances? of (?:Active )?DMG\b|\b(?:take|takes|taken|taking|deal|deals|dealt|dealing)\b[^.\n]{0,40}\bActive DMG\b)[^.\n]*(?:\{Poison\}|\{Counter\}|\{Bleed\}|\{Corrosion\})/i;
       if(conditionalStatusPattern.test(text)){
         msg('检测到条件式中毒 / 反击 / 流血 / 侵蚀：默认不把条件事件直接计入本次技能；请按实际战斗状态手动补充当前层数或等待专用条件输入。','Conditional Poison / Counter / Bleed / Corrosion was detected. It is not added to the current skill by default; use the available battle-state input when applicable.');
       }

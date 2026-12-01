@@ -80,7 +80,7 @@ function setupMorimensReplayShell(){
 
 (async()=>{
   try{
-  const assetVersion="20261202.3";
+  const assetVersion="20261202.4";
   /* 页签系统初始化时会把 hash 改写成 #<当前页签>，所以深链（#awaken 之类）必须在这里先记下来，
      否则晚加载的模块读到的 location.hash 早就被冲掉了。 */
   window.MorimensInitialHash=location.hash;
@@ -155,6 +155,7 @@ function setupMorimensReplayShell(){
     await import(`./morimens-skeydb.js?v=${assetVersion}`);
     await import(`./morimens-love-ranking.js?v=${assetVersion}`);
     await import(`./morimens-i18n.js?v=${assetVersion}`);
+    await import(`./morimens-term-270.js?v=${assetVersion}`);
     await import(`./morimens-calculator-formulas.js?v=${assetVersion}`);
     await import(`./morimens-calculator-skeydb.js?v=${assetVersion}`);
     await import(`./morimens-calculator-stats.js?v=${assetVersion}`);

@@ -156,7 +156,9 @@
     'skill.24.symbiotic-aberration':'对全体敌人造成 [Damage:Arg1] 伤害。「24」获得 [Energy:Arg2] 狂气。抑郁人格：其他唤醒体额外获得 [DescArg1] 倍狂气。躁狂人格：额外获得 [DescArg2] 倍狂气。',
     'skill.24.mediating-personalities':'「24」获得 [Energy:Arg1] 狂气。{Rouse}：根据当前队伍界域获得不同效果。{Chaos}：暴击率与暴击伤害 +[StateArg4]%。每使用 1 次钥令，「24」的狂气爆发最终伤害 +[StateArg1]%。{Aequor}：「24」造成的伤害享受 [StateArg2]% {Tentacle DMG} 加成，并施加等同于所造成伤害 10% 的 {Poison}；「24」的狂气爆发可触发敌人身上 50% 的 {Poison}。{Caro}：「24」每消耗 1 点算力，{Embryo Fusion} +[Blood:DescArg1]，「24」获得 [StateArg3] {STR}；其狂气爆发享受额外 300% {STR} 加成。{Ultra}：「24」造成的伤害享受 [StateArg5]% {Counter} 伤害加成。回合结束时将 1 张 {derived:Insight} 洗入弃牌堆，手牌上限 +2。',
     'skill.24.aberrant-vivisection':'获得 24 点界域精通。「24」的下一张指令卡生效 3 次。',
-    'overlay.24.realm-and-persona':'探索开始时，「24」进入抑郁人格状态。{Chaos}·抑郁：获得 [StateArg1] 银钥能量；下一次钥令生效 2 次。{Chaos}·躁狂：造成 3 段伤害，并使「24」造成的所有伤害提高 [StateArg2]。{Aequor}·抑郁：对目标施加 {Weakness} 和 {Vulnerable}，持续 2 回合，并生成 1 只触腕，其 {Tentacle DMG} +[StateArg3]。{Aequor}·躁狂：本段伤害享受 [StateArg4]% {Tentacle DMG} 加成，并对全体敌人施加等同于伤害 30% 的 {Poison}。{Caro}·抑郁：{Embryo Fusion} +[Blood:StateArg5]，积累 [StateArg6] {Crimson Furnace}。{Caro}·躁狂：伤害享受 6 倍 {STR▼} 加成，并对目标施加等同于伤害 200% 的 {Bleed}，同时获得 [StateArg7] {STR▼}。{Ultra}·抑郁：将 2 张 {derived:Insight} 加入手牌，临时使目标的 {STR▼} 降低 [StateArg8]。{Ultra}·躁狂：获得等同于所造成伤害 15% 的 {Counter}，随后对其他敌人造成等量 {Pure DMG}。本回合每打出 1 张 {derived:Insight}，该伤害提高 [StateArg9]，最多 [StateArg10]。'
+    'overlay.24.realm-and-persona':'探索开始时，「24」进入抑郁人格状态。{Chaos}·抑郁：获得 [StateArg1] 银钥能量；下一次钥令生效 2 次。{Chaos}·躁狂：造成 3 段伤害，并使「24」造成的所有伤害提高 [StateArg2]。{Aequor}·抑郁：对目标施加 {Weakness} 和 {Vulnerable}，持续 2 回合，并生成 1 只触腕，其 {Tentacle DMG} +[StateArg3]。{Aequor}·躁狂：本段伤害享受 [StateArg4]% {Tentacle DMG} 加成，并对全体敌人施加等同于伤害 30% 的 {Poison}。{Caro}·抑郁：{Embryo Fusion} +[Blood:StateArg5]，积累 [StateArg6] {Crimson Furnace}。{Caro}·躁狂：伤害享受 6 倍 {STR▼} 加成，并对目标施加等同于伤害 200% 的 {Bleed}，同时获得 [StateArg7] {STR▼}。{Ultra}·抑郁：将 2 张 {derived:Insight} 加入手牌，临时使目标的 {STR▼} 降低 [StateArg8]。{Ultra}·躁狂：获得等同于所造成伤害 15% 的 {Counter}，随后对其他敌人造成等量 {Pure DMG}。本回合每打出 1 张 {derived:Insight}，该伤害提高 [StateArg9]，最多 [StateArg10]。',
+    // 2.7.0 改过文本的技能：按客户端新版中文直接落字，避免机翻腔调（「次攻击」已改「次主动伤害」）
+    'skill.caecus.bloodline-of-heresy':'回复 [Arg3] 点生命并驱散自身虚弱状态，对所有敌人施加 [Arg4] 层易伤。触腕伤害 +[Arg1]。反击 +[Arg2]。下回合开始前，每受到 1 次主动伤害，使 1 条触腕反击攻击者。'
   };
   const sentenceZh=[
     // 2.7.0 神王·图鲁句式（按官方中文文本校准）
@@ -169,9 +171,20 @@
     [/Command 1 Tentacle to attack all enemies/gi,'命令 1 只触腕攻击全体敌人'],
     [/Command 1 Tentacle to attack/gi,'命令 1 只触腕攻击'],
     [/,?\s*dealing\s+/gi,'，造成 '],
-    [/to the enemy with the highest HP/gi,'对生命值最高的敌人'],
+    [/to the enemy with the highest HP/gi,'对生命最高的敌人'],
     [/Increase the Tentacle Limit and Tentacle count by/gi,'触腕上限、触腕数量 +'],
     [/,?\s*the first time each other Awakener uses Exalt this battle/gi,'，本场战斗中每名其他唤醒体首次释放狂气爆发后'],
+    // 2.7.0 术语「次攻击 → 次主动伤害」：按主动伤害段数判定，别直译成「攻击」「例」。
+    [/each time you (?:take|takes|took|taking) (?:an? )?Active DMG/gi,'每受到 1 次主动伤害'],
+    [/each time you (?:deal|deals|dealt|dealing) (\d+) instances? of Active DMG/gi,'每造成 $1 次主动伤害'],
+    [/each time you (?:deal|deals|dealt|dealing) an?\s+instances? of Active DMG/gi,'每造成 1 次主动伤害'],
+    [/(\d+) instances? of Active DMG/gi,'$1 次主动伤害'],
+    [/an? instance of Active DMG/gi,'1 次主动伤害'],
+    [/instances? of Active DMG/gi,'次主动伤害'],
+    [/instances? of DMG/gi,'段伤害'],
+    [/Active DMG (?:taken|received)/gi,'受到的主动伤害'],
+    [/(?:take|takes|took|taking) (?:an? )?Active DMG/gi,'受到主动伤害'],
+    [/(?:deal|deals|dealt|dealing) (?:an? )?Active DMG/gi,'造成主动伤害'],
     [/Each time ([^,]+?) triggers/gi,'每当 $1 触发'],
     [/Command multiplier/gi,'号令倍率'],
     [/increases by (\d+(?:\.\d+)?) percentage points/gi,'提高 $1 个百分点'],
@@ -181,13 +194,13 @@
     [/第(\d+)段 hit deals (\d+(?:\.\d+)?)× DMG\.?/gi,'第 $1 段攻击造成 $2 倍伤害。'],
     // 2.7.0 新增句式（神王·图鲁等）：Deal DMG equal to … bonus to the Highest HP Enemy N times / The Nth hit deals …
     [/Deal DMG equal to/gi,'造成等同于'],
-    [/bonus to the Highest HP Enemy/gi,'的伤害，对生命值最高的敌人结算'],
-    [/bonus to the (\d+) Highest HP Enem(?:y|ies)/gi,'的伤害，对生命值最高的 $1 名敌人结算'],
+    [/bonus to the Highest HP Enemy/gi,'的伤害，对生命最高的敌人结算'],
+    [/bonus to the (\d+) Highest HP Enem(?:y|ies)/gi,'的伤害，对生命最高的 $1 名敌人结算'],
     [/The\s*第(\d+)段\s*hit\s*deals?/gi,'第 $1 段造成'],
     [/第(\d+)段\s*hit\s*deals?/gi,'第 $1 段造成'],
     [/(\d+) times\b/gi,'$1 次'],
     [/\bdeals?\b/gi,'造成'],
-    [/\bHighest HP\b/gi,'最高生命值'],
+    [/\bHighest HP\b/gi,'生命最高'],
     [/Gain 1 Arithmetica in the first turn of each battle, and gain an additional 1 Arithmetica every 4 turns during boss battles\./gi,'每场战斗首回合获得 1 点算力；首领战中每 4 回合额外获得 1 点算力。'],
     [/At turn start, obtain a Shield equal to ([^,]+?) DEF and (.+?) equal to ([^,]+?) ATK, generating ([^,]+?) temporary Tentacles that last for ([^.!?]+?) turns?\./gi,'回合开始时，获得等同于 $1 防御力的护盾，以及等同于 $3 攻击力的 $2；并生成 $4 只临时触腕，持续 $5 回合。'],
     [/After ([^,.]+?) plays a card/gi,'$1 打出卡牌后'],
@@ -246,7 +259,7 @@
     [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) to all enemies ([^.!?,;]+?) (?:times?|hits?)/gi,'对全体敌人造成 $1 $2 $3 次'],
     [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) to all enemies/gi,'对全体敌人造成 $1 $2'],
     [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) to (?:the )?enemy with lowest HP/gi,'对生命值最低的敌人造成 $1 $2'],
-    [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) to (?:the )?enemy with highest HP/gi,'对生命值最高的敌人造成 $1 $2'],
+    [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) to (?:the )?enemy with highest HP/gi,'对生命最高的敌人造成 $1 $2'],
     [/Deal ([^.!?,;]+?) guaranteed Critical Hit DMG/gi,'造成必定暴击的 $1 伤害'],
     [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) (\d+|twice) (?:times?|hits?)/gi,'造成 $1 $2 $3 次'],
     [/Deal ([^.!?,;]+?) (Pierce DMG|DMG)/gi,'造成 $1 $2'],
@@ -426,6 +439,9 @@
       .replace(/\bthis\b/gi,'本次');
     out=translateResidualEnglish(out);
     out=restoreKnownSkillNames(out,protectedResult.protectedTerms);
+    // 2.7.0 术语归一：激发→号令、次攻击/次伤害→次主动伤害、造成的伤害提高→造成的最终伤害提高、
+    // 生命值最高的敌人→生命最高的敌人。只在最终显示层做，解析层的 token 偏移不受影响。
+    out=window.MorimensTerm270?.normalize?.(out)||out;
     return out
       .replace(/\s*,\s*/g,'，')
       .replace(/\.(?=\s|$)/g,'。')
@@ -2120,7 +2136,9 @@
     currentWheels[slot]=id?await fetchRecord('wheels',id):null;const levelSel=$(`fateLevel${slot+1}`);if(levelSel)levelSel.value='0';fillLevelSelect(slot,currentWheels[slot]);syncWheelDuplicates();renderWheelsAndBonuses();updateSkillLevel();$('calcBtn')?.click();
   }
   function isConditional(sentence){
-    return /\b(if|when|whenever|after|before|next|per |for each|for every|every time|each time|at the start|at turn|upon|once|during|while|until|first|chance|stacks?|current realm|realm includes|boss battle)\b/i.test(sentence);
+    // 2.7.0 术语：条件触发词从「attack」扩到「Active DMG / instance of DMG」，两种都按条件处理。
+    return /\b(if|when|whenever|after|before|next|per |for each|for every|every time|each time|at the start|at turn|upon|once|during|while|until|first|chance|stacks?|current realm|realm includes|boss battle)\b/i.test(sentence)
+      ||/\binstances? of (?:Active )?DMG\b|\bActive DMG\b|\bDamage taken\b/i.test(sentence);
   }
   function effectiveCardClassifications(skill){
     const values=new Set((skill?.countsAs||[]).map(x=>String(x).toLowerCase()));
