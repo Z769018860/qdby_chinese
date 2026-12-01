@@ -7,6 +7,11 @@
   let wheelCatalog=[],covenantCatalog=[],relicCatalog=[],gameplayMathMeta=null,currentWheels=[null,null],currentCovenant=null,currentSignatureRelic=null;
   let applyingAuto=false,gearRealmMasteryAuto=0,wheelMainstatSummary=[];
   const auto={base:0,power:0,critRate:0,critDamage:0,vulnerability:0,final:0,realmMastery:0,aliemusRegen:0,keyflareRegen:0,sigilYield:0,deathResistance:0,poisonInfliction:0,fixedPoisonInfliction:0,poisonTrigger:0,counterGeneration:0};
+  // 客户端 2.7.0 官方中文技能文本（scripts/build_skill_zh_270.py 生成）：中文界面一律以它为准，
+  // 缺条目（超限爆发在客户端没有独立文本）才回退到机翻。
+  const SKILL_ZH_270_URL='data/morimens/calculator/skill-zh-270.json?v=20261202.6';
+  const RELIC_ZH_270_URL='data/morimens/calculator/relic-zh-270.json?v=20261202.6';
+  let skillZh270=null,relicZh270=null,skillZh270Loading=null;
   const trackedFields={power:'powerBonus',critRate:'critRate',critDamage:'critDamage',vulnerability:'vulnerability',final:'finalBonus'};
   const zhSkillNames={
     'derived.doresain.evernights-revel':'永夜','derived.pollux.sacred-heart':'圣心','derived.xu.betroth':'相许','derived.xu.enthrall':'夺魄',
@@ -411,7 +416,7 @@
   function translateResidualEnglish(text){
     return String(text||'').replace(/\b[A-Za-z][A-Za-z'’-]*\b/g,word=>commonWordZh.get(word.toLowerCase())??word);
   }
-  function zhText(value){
+  function zhText(value,options){
     let out=String(value||'');
     if(isEnglish())return out.replace(/\n/g,' ').replace(/\{([^}]+)\}/g,'$1').replace(/\s+/g,' ').trim();
     const protectedResult=protectKnownSkillNames(out);out=protectedResult.text;
@@ -443,7 +448,8 @@
     out=restoreKnownSkillNames(out,protectedResult.protectedTerms);
     // 2.7.0 术语归一：激发→号令、次攻击/次伤害→次主动伤害、造成的伤害提高→造成的最终伤害提高、
     // 生命值最高的敌人→生命最高的敌人。只在最终显示层做，解析层的 token 偏移不受影响。
-    out=window.MorimensTerm270?.normalize?.(out)||out;
+    // 官方中文文本本身就是 2.7.0 口径，再跑一遍反而会把官方写法改回去，所以按需跳过。
+    if(options?.normalizeTerms!==false)out=window.MorimensTerm270?.normalize?.(out)||out;
     return out
       .replace(/\s*,\s*/g,'，')
       .replace(/\.(?=\s|$)/g,'。')
@@ -458,6 +464,8 @@
   }
   function localizedSkillName(skill){
     if(isEnglish())return skill?.name||'Skill';
+    const official=officialZhSkill(skill);
+    if(official?.n)return official.n;
     if(zhSkillNames[skill?.id])return zhSkillNames[skill.id];
     return skill?.name||'技能';
   }
@@ -503,9 +511,15 @@
   function renderTemplatePreserveTerms(record,level=1,ctxExtra={}){
     let text=record?.descriptionTemplate||record?.description||'';
     const formatted=(match,name,offset,source)=>{
-      const arg=record?.descriptionArgs?.[name],v=argValue(arg,level,ctxExtra);if(v===null)return name;
+      const arg=record?.descriptionArgs?.[name],v=argValue(arg,level,ctxExtra);
+      // 官方中文会把「灵知觉醒强化后」的整段一起写出来，个别 ArgN 在 SKeyDB 里没有对应数值，
+      // 与其显示 "Arg5" 这种原始 token，不如留一个占位符。
+      if(v===null)return record?.__officialZh?'—':name;
       const suffix=String(arg?.suffix||''),tail=String(source||'').slice(offset+match.length);
-      const shownSuffix=suffix&&tail.startsWith(suffix)?'':suffix;
+      // 官方中文常用全角「％」，SKeyDB 的 suffix 是半角，直接比较会拼出「20%％」
+      const head=tail.charAt(0);
+      const dup=!!suffix&&(tail.startsWith(suffix)||(suffix.startsWith('%')&&/[%％]/.test(head)));
+      const shownSuffix=dup?'':suffix;
       return `${arg?.stat?`${arg.stat} × `:''}${v}${shownSuffix}`;
     };
     text=text.replace(/\[\{([^}]+)\}:([^\]]+)\]/g,(match,kind,name,offset,source)=>formatted(match,name,offset,source));
@@ -548,11 +562,35 @@
       :(meta.glyph?'<span class="skeyTermGlyph" aria-hidden="true">'+escape(meta.glyph)+'</span>':'');
     return '<span class="skeyTerm skeyTerm-'+escape(meta.color||'misc')+'" title="'+escape(String(token||''))+'">'+visual+'<span>'+escape(label)+'</span></span>';
   }
+  function officialZhSkill(record){
+    if(!skillZh270||!record?.id)return null;
+    return skillZh270[record.id]||null;
+  }
+  function officialZhRelic(record){
+    if(!relicZh270||!record?.id)return null;
+    return relicZh270[record.id]||null;
+  }
+  function ensureSkillZh270(){
+    if(skillZh270&&relicZh270)return Promise.resolve(skillZh270);
+    if(skillZh270Loading)return skillZh270Loading;
+    const load=(url)=>fetch(url,{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=> ({}));
+    skillZh270Loading=Promise.all([load(SKILL_ZH_270_URL),load(RELIC_ZH_270_URL)])
+      .then(([skills,relics])=>{
+        skillZh270=skills&&typeof skills==='object'?skills:{};
+        relicZh270=relics&&typeof relics==='object'?relics:{};
+        return skillZh270;
+      })
+      .catch(error=>{console.warn('Official Chinese skill text unavailable',error);skillZh270={};relicZh270={};return skillZh270});
+    return skillZh270Loading;
+  }
   function renderRichRecord(record,level=1,ctxExtra={}){
-    const displayRecord=!isEnglish()&&zhDescriptionOverrides[record?.id]?{...record,descriptionTemplate:zhDescriptionOverrides[record.id]}:record;
+    const official=!isEnglish()?(officialZhSkill(record)||officialZhRelic(record)):null;
+    const displayRecord=official
+      ?{...record,descriptionTemplate:official.t,descriptionArgs:{...(record?.descriptionArgs||{}),...(official.a||{})},__officialZh:1}
+      :(!isEnglish()&&zhDescriptionOverrides[record?.id]?{...record,descriptionTemplate:zhDescriptionOverrides[record.id]}:record);
     let text=renderTemplatePreserveTerms(displayRecord,level,ctxExtra),terms=[];
     text=text.replace(/\{([^{}]+)\}/g,(m,token)=>{const i=terms.push(token)-1;return '@@MTERM'+i+'@@'});
-    let html=escape(zhText(text));
+    let html=escape(zhText(text,{normalizeTerms:!official}));
     return html.replace(/@@MTERM(\d+)@@/g,(m,n)=>termHtml(terms[Number(n)]||''));
   }
   function ensureTermIconStyle(){
@@ -2497,8 +2535,9 @@
       return;
     }
     const enabled=signatureRelicEnabled(),skillMods=signatureRelicSkillMods(),relicRawName=currentSignatureRelic.name||'Dimensional Image';
-    const relicDisplayName=isEnglish()?relicRawName:'当前角色维度影像';
-    if(status)status.textContent=(enabled?ui('已启用 · ','Enabled · '):ui('已匹配 · ','Matched · '))+relicRawName;
+    const officialRelicName=officialZhRelic(currentSignatureRelic)?.n;
+    const relicDisplayName=isEnglish()?relicRawName:(officialRelicName||'当前角色维度影像');
+    if(status)status.textContent=(enabled?ui('已启用 · ','Enabled · '):ui('已匹配 · ','Matched · '))+(isEnglish()?relicRawName:relicDisplayName);
     if(box)box.innerHTML=`<strong>${enabled?ui('已装备','Equipped'):ui('未装备','Not equipped')} · ${escape(relicDisplayName)}</strong>${isEnglish()?': ':'：'}${renderRichRecord(currentSignatureRelic,1)}<br><small>${ui('无条件且可可靠解析的伤害/属性修正会自动计入；第 N 次使用、目标状态、累计触发等条件型效果仅展示，不会因为勾选“启用”就常驻生效。','Unconditional, reliably parsed damage/stat modifiers are applied automatically. Conditional effects such as Nth use, target state, or accumulated triggers are displayed from the source but are not made permanent merely by enabling the item.')}</small>`;
     if(applied){
       applied.classList.toggle('isActive',enabled);
@@ -2693,7 +2732,7 @@
   async function boot(){
     ensureTermIconStyle();ensureCharacterLevel();ensureSecondWheelUi();ensureSyncBadge();ensureSignatureRelicUi();initManualTracking();bindCapture();renderCharacters();
     window.addEventListener('morimens-realm-change',()=>{if(currentSkill)queueMicrotask(updateSkillLevel)});
-    try{await loadCatalogs();if($('targetVulnerableStacks'))$('targetVulnerableStacks').disabled=!$('targetVulnerable')?.checked;await loadAwakener();for(const delay of [500,1800,5000])setTimeout(normalizeProgressionControls,delay);window.addEventListener('morimens-language-change',applyLanguage);window.MorimensBuildData={get wheels(){return wheelCatalog},get covenants(){return covenantCatalog},get relics(){return relicCatalog},get currentWheels(){return currentWheels},get currentCovenant(){return currentCovenant},get currentSignatureRelic(){return currentSignatureRelic}}}catch(error){console.error('Morimens SKeyDB calculator bootstrap failed',error);setText('skeydbBuildText',isEnglish()?'Failed to load SKeyDB character/skill data. Refresh and try again.':'SKeyDB 角色/技能数据加载失败，请刷新后重试');$('skeydbBuildDot')?.classList.add('bad')}
+    try{await ensureSkillZh270();await loadCatalogs();if($('targetVulnerableStacks'))$('targetVulnerableStacks').disabled=!$('targetVulnerable')?.checked;await loadAwakener();for(const delay of [500,1800,5000])setTimeout(normalizeProgressionControls,delay);window.addEventListener('morimens-language-change',applyLanguage);window.MorimensBuildData={get wheels(){return wheelCatalog},get covenants(){return covenantCatalog},get relics(){return relicCatalog},get currentWheels(){return currentWheels},get currentCovenant(){return currentCovenant},get currentSignatureRelic(){return currentSignatureRelic}}}catch(error){console.error('Morimens SKeyDB calculator bootstrap failed',error);setText('skeydbBuildText',isEnglish()?'Failed to load SKeyDB character/skill data. Refresh and try again.':'SKeyDB 角色/技能数据加载失败，请刷新后重试');$('skeydbBuildDot')?.classList.add('bad')}
   }
   if(window.MorimensData?.db&&window.MorimensRepository)boot();else window.addEventListener('morimens-data-ready',boot,{once:true});
 })();
