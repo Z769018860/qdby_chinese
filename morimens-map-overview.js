@@ -335,7 +335,7 @@
     const host=state.root;if(!host)return;
     const sub=subs();
     host.innerHTML=`<section class="moSection">
-      <p class="moNote">${ui('数据读取自游戏客户端配置表（2026-10-12/13）：关卡 → 地图格位 → 节点 → 战斗 → 怪物 → 技能。未上线的内容不会显示，到上线时间会自动解锁。','Read from the game client config tables (2026-10-12/13): stage → map cells → nodes → battles → monsters → skills. Unreleased content stays hidden and unlocks automatically at its release time.')} ${ui('共','Total')} ${visible().length} ${ui('个关卡','stages')}。</p>
+      <p class="moNote">${ui('数据读取自游戏客户端配置表（2026-12-02，客户端 2.7.0）：关卡 → 地图格位 → 节点 → 战斗 → 怪物 → 技能。未上线的内容不会显示，到上线时间会自动解锁。','Read from the game client config tables (2026-12-02, client 2.7.0): stage → map cells → nodes → battles → monsters → skills. Unreleased content stays hidden and unlocks automatically at its release time.')} ${ui('共','Total')} ${visible().length} ${ui('个关卡','stages')}。</p>
       <div class="moBar"><select id="moCat">${CATS.map(c=>`<option value="${esc(c)}"${c===state.cat?' selected':''}>${esc(catLabel(c))}（${visible().filter(s=>s.c===c).length}）</option>`).join('')}</select>
         <select id="moSub"><option value="">${ui('全部子类','All sub-groups')}</option>${sub.map(x=>`<option value="${esc(x)}"${x===state.sub?' selected':''}>${esc(x)}</option>`).join('')}</select>
         <input id="moQ" type="search" value="${esc(state.q)}" placeholder="${esc(ui('搜索关卡名 / ID','Search stage name / ID'))}"><span class="moNote" id="moCount"></span></div>
