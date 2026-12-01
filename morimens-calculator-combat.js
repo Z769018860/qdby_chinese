@@ -367,7 +367,7 @@
       .combatReadout{margin-top:10px;color:#aeb8c7;font-size:11px;line-height:1.75}.combatReadout b{color:#f1e0bf}.realmFeatureLocked input:disabled,.realmFeatureLocked select:disabled{opacity:.48;cursor:not-allowed}.realmFeatureLocked .combatReadout{border-color:rgba(148,163,184,.24);background:rgba(2,6,23,.36)}
       .formulaSource{margin-top:10px;color:#98a5b7;font-size:11px;line-height:1.75}.formulaSource summary{cursor:pointer;color:#d9c09a;font-weight:700}.formulaSource code{color:#f1e0bf;white-space:normal}
       .formulaSource .formulaRow{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(148,163,184,.14)}
-      .breakdownLabel{display:inline-flex;align-items:center;gap:7px;min-width:0}.breakdownIcon{width:18px;height:18px;object-fit:contain;flex:0 0 18px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.38))}.breakdownGlyph{display:inline-grid;place-items:center;width:18px;height:18px;flex:0 0 18px;border:1px solid rgba(229,196,142,.5);border-radius:50%;color:#f0d7a7;font-size:11px;line-height:1}.damageComposition{margin:0 0 12px;padding:12px;border:1px solid rgba(229,196,142,.2);border-radius:12px;background:rgba(14,20,31,.42)}.damageCompositionTitle{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.damageCompositionTitle strong{color:#f2dfbb;font-size:13px}.damageCompositionTitle small{color:#8492a6;font-size:10px}.damageCompositionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.damageCompositionItem{min-width:0}.damageCompositionHead{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:6px;font-size:11px;color:#bac5d4}.damageCompositionHead strong{color:#f1e0bf;font-variant-numeric:tabular-nums}.damageCompositionTrack{height:4px;margin:5px 0 2px 24px;border-radius:999px;background:rgba(148,163,184,.12);overflow:hidden}.damageCompositionTrack i{display:block;height:100%;border-radius:inherit;background:currentColor;color:#d9b776}.damageCompositionItem>small{display:block;margin-left:24px;color:#7f8da1;font-size:9px}
+      .breakdownLabel{display:inline-flex;align-items:center;gap:7px;min-width:0}.breakdownIcon{width:18px;height:18px;object-fit:contain;flex:0 0 18px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.38))}.breakdownGlyph{display:inline-grid;place-items:center;width:18px;height:18px;flex:0 0 18px;border:1px solid rgba(229,196,142,.5);border-radius:50%;color:#f0d7a7;font-size:11px;line-height:1}.damageComposition{margin:0 0 12px;padding:12px;border:1px solid rgba(229,196,142,.2);border-radius:12px;background:rgba(14,20,31,.42)}.damageCompositionTitle{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.damageCompositionTitle strong{color:#f2dfbb;font-size:13px}.damageCompositionTitle small{color:#8492a6;font-size:10px}.damageCompositionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.damageCompositionItem{min-width:0}.damageCompositionHead{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:6px;font-size:11px;color:#bac5d4}.damageCompositionHead strong{color:#f1e0bf;font-variant-numeric:tabular-nums}.damageCompositionTrack{height:4px;margin:5px 0 2px 24px;border-radius:999px;background:rgba(148,163,184,.12);overflow:hidden}.damageCompositionTrack i{display:block;height:100%;border-radius:inherit;background:currentColor;color:#d9b776}.damageCompositionItem>small{display:block;margin-left:24px;color:#7f8da1;font-size:9px}.tuluZone{margin-top:14px;padding:12px 13px;border:1px solid rgba(213,177,118,.28);border-radius:12px;background:linear-gradient(135deg,rgba(143,52,65,.1),rgba(111,179,174,.06))}.tuluZoneHead{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin-bottom:8px}.tuluZoneHead b{color:#f1d69f;font-size:13px}.tuluZoneHead small{color:#8b99ac;font-size:10px}.tuluZone .step{background:rgba(255,255,255,.03)}.tuluZone .step small{color:#7f8da1;font-size:9px;margin-left:4px}.tuluWarn{margin:0 0 8px;padding:8px 10px;border-radius:9px;border:1px solid rgba(199,94,104,.4);background:rgba(199,94,104,.1);color:#f0c9cd;font-size:11px;line-height:1.6}.tuluWarn b{color:#ffd7db}.tuluNote{margin-top:8px;color:#93a2b6;font-size:10px;line-height:1.6}
       @media(max-width:580px){.combatStats{grid-template-columns:1fr 1fr 1fr}.damageCompositionGrid{grid-template-columns:1fr}}
     `;
     document.head.appendChild(style);
@@ -747,7 +747,7 @@
         source:'skill',
         groupId:source.groupId||null,
         repeatIndex,
-        label:(type==='pierce'?(isEnglish()?`Pierce DMG ${eventIndex+1}`:`穿透伤害 ${eventIndex+1}`):(isEnglish()?`Active DMG ${eventIndex+1}`:`主动伤害 ${eventIndex+1}`))+(tentacleBasis?ui(' · 触腕基数',' · Tentacle-based'):'')+(forceCrit?ui(' · 必定暴击',' · Guaranteed Crit'):'')+(source.critRateBonus?(isEnglish()?` · Crit Rate +${Number(source.critRateBonus).toFixed(1)}%`:` · 暴击率+${Number(source.critRateBonus).toFixed(1)}%`):'')+(source.critDamageBonus?(isEnglish()?` · Crit DMG +${Number(source.critDamageBonus).toFixed(1)}%`:` · 暴伤+${Number(source.critDamageBonus).toFixed(1)}%`):'')+(source.doubleCritDamageBonus?ui(' · 残骸效果已启用',' · Corpse effect active'):'')+(source.counterBonusCoefficient?(isEnglish()?` · Counter bonus ${Number(source.counterBonusCoefficient).toFixed(1)}%`:` · 反击加成 ${Number(source.counterBonusCoefficient).toFixed(1)}%`):'')+(resourceFlatAtkPercent?(isEnglish()?` · Wheel extra ATK ×${resourceFlatAtkPercent.toFixed(1)}%`:` · 命轮额外攻击力×${resourceFlatAtkPercent.toFixed(1)}%`):'') ,
+        label:(type==='pierce'?(isEnglish()?`Pierce DMG ${eventIndex+1}`:`穿透伤害 ${eventIndex+1}`):(isEnglish()?`Active DMG ${eventIndex+1}`:`主动伤害 ${eventIndex+1}`))+(tentacleBasis?ui(` · 触腕基数 ${fmt(tentacleWithStrength)} × ${((Number(source.coefficient)||0)/Math.max(1,Number(source.hitMultiplier)||1)).toFixed(0)}%`,` · Tentacle base ${fmt(tentacleWithStrength)} × ${((Number(source.coefficient)||0)/Math.max(1,Number(source.hitMultiplier)||1)).toFixed(0)}%`):'')+(source.hitCount>1?ui(` · 第 ${source.hit}/${source.hitCount} 段`,` · Hit ${source.hit}/${source.hitCount}`):'')+(Number(source.hitMultiplier)>1?ui(` ×${Number(source.hitMultiplier)}`,` ×${Number(source.hitMultiplier)}`):'')+(forceCrit?ui(' · 必定暴击',' · Guaranteed Crit'):'')+(source.critRateBonus?(isEnglish()?` · Crit Rate +${Number(source.critRateBonus).toFixed(1)}%`:` · 暴击率+${Number(source.critRateBonus).toFixed(1)}%`):'')+(source.critDamageBonus?(isEnglish()?` · Crit DMG +${Number(source.critDamageBonus).toFixed(1)}%`:` · 暴伤+${Number(source.critDamageBonus).toFixed(1)}%`):'')+(source.doubleCritDamageBonus?ui(' · 残骸效果已启用',' · Corpse effect active'):'')+(source.counterBonusCoefficient?(isEnglish()?` · Counter bonus ${Number(source.counterBonusCoefficient).toFixed(1)}%`:` · 反击加成 ${Number(source.counterBonusCoefficient).toFixed(1)}%`):'')+(resourceFlatAtkPercent?(isEnglish()?` · Wheel extra ATK ×${resourceFlatAtkPercent.toFixed(1)}%`:` · 命轮额外攻击力×${resourceFlatAtkPercent.toFixed(1)}%`):'') ,
         coefficient:Number(source.coefficient)||0,
         stat:source.stat||'ATK',
         strengthMultiplier,
@@ -774,6 +774,11 @@
         eventCritRate,
         eventCritMult,
         baseRaw,
+        tentacleBasisValue:tentacleBasis?tentacleWithStrength:0,
+        tentacleCoefficientPct:tentacleBasis?(Number(source.coefficient)||0)/Math.max(1,Number(source.hitMultiplier)||1):0,
+        hit:tentacleBasis?(Number(source.hit)||1):0,
+        hitCount:tentacleBasis?(Number(source.hitCount)||1):0,
+        hitMultiplier:tentacleBasis?(Number(source.hitMultiplier)||1):1,
         afterBase:core.baseAfterPools,
         strengthPart,
         tentacleContribution,
@@ -1249,7 +1254,32 @@
       {kind:'corrosion',label:'侵蚀追加生命损失',value:corrosionDamage},
       {kind:'embers',label:'旧日余烬追加生命损失',value:embersDamage}
     ];
-    $('breakdown').innerHTML=damageCompositionHtml(composition,total)+rows.map(([a,b])=>`<div class="step"><span>${breakdownLabelHtml(a)}</span><strong>${typeof b==='number'&&Math.abs(b)<10&&a.includes('系数')?b.toFixed(3):fmt(b)}</strong></div>`).join('');
+    // ---- 神王·图鲁「覆世狂澜」乘区分步：这类技能以触腕伤害为基数，通用 A0~E 阶段看不出
+    //      「触腕从哪来、第几段翻倍、共振叠了几层」，这里按实际参与计算的值逐项摊开。
+    const tuluZoneHtml=(()=>{
+      try{
+        const list=events.filter(x=>x.source==='skill'&&Number(x.hit)>0);
+        if(!list.length)return '';
+        const first=list[0],hitCount=Math.max(1,Number(first.hitCount)||1);
+        const multHit=list.find(x=>Number(x.hitMultiplier)>1);
+        const stacks=Math.min(5,Math.max(0,Math.floor(Number((window.MorimensCharacterResources||{}).tuluExaltResonanceStacks)||0)));
+        const audit=first.damageLayerAudit||{};
+        const skillName=($('skillSelect')?.selectedOptions?.[0]?.textContent||ui('当前技能','Current skill')).split(' · ').pop();
+        const row=(k,v)=>`<div class="step"><span>${k}</span><strong>${v}</strong></div>`;
+        const warn=tentacleWithStrength<=0?`<div class="tuluWarn">${ui('触腕伤害当前为 0：这个技能的基数是<b>触腕伤害</b>，请在上方「触腕」区填写当前的触腕伤害（或队伍最大生命，晦暝模式下按 5% 折算）。','Tentacle DMG is currently 0. This skill is based on <b>Tentacle DMG</b>; fill the current tentacle damage above.')}</div>`:'';
+        return `<div class="tuluZone"><div class="tuluZoneHead"><b>${ui('乘区分步','Zone breakdown')} · ${esc(skillName)}</b><small>${ui('以触腕伤害为基数的技能：先算触腕，再乘段数与倍率，最后进终伤池','Tentacle-based skill: Tentacle base → hits/coefficients → final pools')}</small></div>${warn}`
+          +row(ui('① 触腕基数（含 50% 净力量）','① Tentacle base (+50% net STR)'),`${fmt(tentacleWithStrength)} <small>${ui('机制基础','base')} ${fmt(tentacle.base)} → ${ui('姿态/精通','stance')} ${fmt(tentacle.attack)}</small>`)
+          +row(ui('② 每段倍率','② Per-hit coefficient'),`${(Number(first.tentacleCoefficientPct)||0).toFixed(1)}%`)
+          +row(ui('③ 段数','③ Hits'),`${hitCount}${multHit?ui(` · 第 ${multHit.hit} 段 ×${multHit.hitMultiplier}`,` · hit ${multHit.hit} ×${multHit.hitMultiplier}`):''}`)
+          +row(ui('④ 暴击区','④ Critical'),`${ui('暴击率','Crit rate')} ${(first.eventCritRate*100).toFixed(1)}% · ${ui('暴伤','Crit DMG')} ${(first.eventCritMult*100).toFixed(1)}%${Number(first.critRateBonus)||Number(first.critDamageBonus)?ui(`（技能自带 +${Number(first.critRateBonus).toFixed(0)}% / +${Number(first.critDamageBonus).toFixed(0)}%）`,` (skill +${Number(first.critRateBonus).toFixed(0)}% / +${Number(first.critDamageBonus).toFixed(0)}%)`):''}`)
+          +row(ui('⑤ 易伤 / 虚弱','⑤ Vulnerable / Weak'),`×${Number(audit.enemyStateMult||1).toFixed(3)} / ×${Number(audit.outgoingStateMult||1).toFixed(3)}`)
+          +row(ui('⑥ 终伤池','⑥ Final DMG pools'),`×${Number(pctFactor(audit.genericFinalPct)).toFixed(3)}${Math.abs(Number(audit.skillFinalPct))>1e-9?ui(` · 技能终伤 +${Number(audit.skillFinalPct).toFixed(0)}%（共振 ${stacks}/5 层）`,` · skill final +${Number(audit.skillFinalPct).toFixed(0)}% (Resonance ${stacks}/5)`):''}`)
+          +row(ui('⑦ 等级 / 加固 / 界域','⑦ Level / Fortify / Realm'),`×${Number(audit.levelFactor||1).toFixed(3)} · ×${Number(audit.fortifyCoef||1).toFixed(3)} · ×${Number(audit.realmDamageOutputMult||1).toFixed(3)}`)
+          +row(ui('每段（暴击前）','Per hit (pre-crit)'),fmt(audit.stages?.beforeCrit||0))
+          +`<div class="tuluNote">${ui('共振层数在上方「角色资源」里填（每层 +30% 最终伤害，最多 5 层）；超限爆发「神王谕旨」会把本次获得的临时暴击率/暴伤再放大 3 倍。','Resonance stacks are set under Character resources (+30% Final DMG each, max 5). Over-Exalt triples the Temporary Crit Rate/DMG gained.')}</div></div>`;
+      }catch(e){return ''}
+    })();
+    $('breakdown').innerHTML=damageCompositionHtml(composition,total)+rows.map(([a,b])=>`<div class="step"><span>${breakdownLabelHtml(a)}</span><strong>${typeof b==='number'&&Math.abs(b)<10&&a.includes('系数')?b.toFixed(3):fmt(b)}</strong></div>`).join('')+tuluZoneHtml;
   
     const tmode=effectiveTentacleMode();
     const stance=tmode==='benthos'
