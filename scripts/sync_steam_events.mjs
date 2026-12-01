@@ -27,13 +27,14 @@ function dates(line,postTs){
 }
 const CHAR=/character|awakener event|recurrence|reprint|reenact/i;
 const RERUN=/rerun|reprint|reenact|recurrence/i;
-const SKIP=/^rerun$|issue \d+|school activity|pre-?purchase|pre-?sale|mythag|curriculum|awakening event|awaken|compensation|pre-?order|selected gift|gift box|chronicle: holiday|dreamscape|update|adjust|fix|optimi/i;
+const SKIP=/^rerun$|issue \d+|school activity|academy events|wheel of destiny archives|ex stellis|pre-?purchase|pre-?sale|mythag|curriculum|awakening event|awaken|compensation|pre-?order|selected gift|gift box|chronicle: holiday|dreamscape|update|adjust|fix|optimi/i;
 const events=[],seen=new Set();
 for(const it of items){
   if(!/Maintenance|Notice|Announcement/i.test(it.title))continue;
   const lines=it.contents.replace(/\[\/p\]/g,'\n').replace(TAG,'\n').split('\n').map(l=>l.trim()).filter(Boolean);
   let head=null,sec=null;const sections=[];
-  for(const l of lines){const m=/^\\\[(.+?)\]/.exec(l);if(m){head=m[1].trim();sec={head,lines:[]};sections.push(sec);continue}if(sec)sec.lines.push(l)}
+  // 段落标题两种写法：老公告是 `\[Events]`，2.7.0 起英文版改成了全角 `【Events】`，都要认。
+  for(const l of lines){const m=/^(?:\\\[(.+?)\]|【(.+?)】)/.exec(l);if(m){head=(m[1]||m[2]).trim();sec={head,lines:[]};sections.push(sec);continue}if(sec)sec.lines.push(l)}
   for(const s of sections){
     if(SKIP.test(s.head)&&!CHAR.test(s.head))continue;
     const dl=s.lines.map(l=>({l,d:dates(l,it.date)})).filter(x=>x.d.length>=2);

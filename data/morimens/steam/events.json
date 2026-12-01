@@ -1,7 +1,12 @@
 {
  "source": "Steam community announcements (ISteamNews GetNewsForApp, app 3052450); times are UTC+8 as stated in the announcements",
- "fetchedAt": "2026-11-29T12:13:48.631Z",
+ "fetchedAt": "2026-11-30T14:00:58.240Z",
  "posts": [
+  {
+   "title": "🎬 PV - Echoes of Astral Reign",
+   "date": "2026-11-30",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852998596"
+  },
   {
    "title": "V2.7.0.0 Maintenance Announcement",
    "date": "2026-11-29",
@@ -666,6 +671,52 @@
  "events": [
   {
    "kind": "special",
+   "title": "End of the Astral Sea",
+   "section": "Anniversary Event: End of the Astral Sea",
+   "start": "2026-12-07T09:00+08:00",
+   "end": "2027-01-04T09:00+08:00",
+   "featured": [],
+   "post": "V2.7.0.0 Maintenance Announcement",
+   "postDate": "2026-11-29",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852995184"
+  },
+  {
+   "kind": "special",
+   "title": "Beyond the Starry Nights",
+   "section": "Anniversary Event: Beyond the Starry Nights",
+   "start": "2026-11-30T09:00+08:00",
+   "end": "2027-01-04T09:00+08:00",
+   "featured": [],
+   "post": "V2.7.0.0 Maintenance Announcement",
+   "postDate": "2026-11-29",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852995184"
+  },
+  {
+   "kind": "special",
+   "title": "The Sleepless Oath",
+   "section": "Anniversary Event: The Sleepless Oath",
+   "start": "2026-11-30T09:00+08:00",
+   "end": "2027-03-15T09:00+08:00",
+   "featured": [],
+   "post": "V2.7.0.0 Maintenance Announcement",
+   "postDate": "2026-11-29",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852995184"
+  },
+  {
+   "kind": "story",
+   "title": "Tulu: Godking event",
+   "section": "Character Event: Tulu: Godking",
+   "start": "2026-11-30T09:00+08:00",
+   "end": "2027-01-04T09:00+08:00",
+   "featured": [
+    "Tulu: Godking"
+   ],
+   "post": "V2.7.0.0 Maintenance Announcement",
+   "postDate": "2026-11-29",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852995184"
+  },
+  {
+   "kind": "special",
    "title": "Witch's Nocturnal Operation",
    "section": "Advance Order Archives: Witch's Nocturnal Operation",
    "start": "2026-10-12T09:00+08:00",
@@ -1150,6 +1201,267 @@
    "post": "V2.3.2.0 Maintenance Announcement",
    "postDate": "2025-09-05",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1809869180065192"
+  },
+  {
+   "kind": "story-rerun",
+   "title": "\"24\" event",
+   "section": "Event Reprint: \"24\"",
+   "start": "2025-04-21T09:00+08:00",
+   "end": "2025-05-19T09:00+08:00",
+   "featured": [
+    "24"
+   ],
+   "post": "2.2.0.0 Maintenance Notice",
+   "postDate": "2025-04-04",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1795917897348938"
+  },
+  {
+   "kind": "story",
+   "title": "Buried Under Memories",
+   "section": "Character Event: Clementine",
+   "start": "2025-04-07T09:00+08:00",
+   "end": "2025-05-05T09:00+08:00",
+   "featured": [
+    "Clementine"
+   ],
+   "post": "2.2.0.0 Maintenance Notice",
+   "postDate": "2025-04-04",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1795917897348938"
+  },
+  {
+   "kind": "special",
+   "title": "16th Term",
+   "section": "Academy Event: 16th Term",
+   "start": "2025-04-07T09:00+08:00",
+   "end": "2025-05-05T09:00+08:00",
+   "featured": [],
+   "post": "2.2.0.0 Maintenance Notice",
+   "postDate": "2025-04-04",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1795917897348938"
+  },
+  {
+   "kind": "story",
+   "title": "A Step Away",
+   "section": "Character Event: Meltdown Doll",
+   "start": "2025-02-10T09:00+08:00",
+   "end": "2025-03-10T09:00+08:00",
+   "featured": [
+    "Meltdown Doll"
+   ],
+   "post": "2.1.0.0 Maintenance Notice",
+   "postDate": "2025-02-07",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1790848102651283"
+  },
+  {
+   "kind": "special",
+   "title": "Fourteenth Term",
+   "section": "Academy Event: Fourteenth Term",
+   "start": "2025-02-10T09:00+08:00",
+   "end": "2025-03-10T09:00+08:00",
+   "featured": [],
+   "post": "2.1.0.0 Maintenance Notice",
+   "postDate": "2025-02-07",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1790848102651283"
+  },
+  {
+   "kind": "special",
+   "title": "Sorel",
+   "section": "Event Re-run: Sorel",
+   "start": "2025-01-27T09:00+08:00",
+   "end": "2025-02-24T09:00+08:00",
+   "featured": [],
+   "post": "V2.0.0.0 Maintenance Notice",
+   "postDate": "2025-01-10",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1788311419045791"
+  },
+  {
+   "kind": "special",
+   "title": "Usacat Rules",
+   "section": "Special Event: Usacat Rules",
+   "start": "2025-01-24T09:00+08:00",
+   "end": "2025-02-05T09:00+08:00",
+   "featured": [],
+   "post": "V2.0.0.0 Maintenance Notice",
+   "postDate": "2025-01-10",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1788311419045791"
+  },
+  {
+   "kind": "special",
+   "title": "Lily",
+   "section": "Event Re-run: Lily",
+   "start": "2025-01-13T09:00+08:00",
+   "end": "2025-02-10T09:00+08:00",
+   "featured": [],
+   "post": "V2.0.0.0 Maintenance Notice",
+   "postDate": "2025-01-10",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1788311419045791"
+  },
+  {
+   "kind": "special",
+   "title": "Waves of Desire",
+   "section": "Gameplay Event Reissue: Waves of Desire",
+   "start": "2024-12-16T09:00+08:00",
+   "end": "2024-12-30T09:00+08:00",
+   "featured": [],
+   "post": "V1.7.3.0 Maintenance Notice",
+   "postDate": "2024-12-11",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1785774543489616"
+  },
+  {
+   "kind": "special",
+   "title": "S9 Ancient Fool's Dream",
+   "section": "Traphase Event: S9 Ancient Fool's Dream",
+   "start": "2024-12-02T09:00+08:00",
+   "end": "2024-12-30T09:00+08:00",
+   "featured": [],
+   "post": "V1.7.2.0 Maintenance Notice",
+   "postDate": "2024-11-28",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506359008341"
+  },
+  {
+   "kind": "special",
+   "title": "Pure Silver Heart",
+   "section": "Anniversary: Pure Silver Heart",
+   "start": "2024-11-30T09:00+08:00",
+   "end": "2024-12-30T09:00+08:00",
+   "featured": [],
+   "post": "V1.7.2.0 Maintenance Notice",
+   "postDate": "2024-11-28",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506359008341"
+  },
+  {
+   "kind": "special",
+   "title": "Primal Shadow",
+   "section": "Final Battle: Primal Shadow",
+   "start": "2024-11-30T09:00+08:00",
+   "end": "2024-12-16T09:00+08:00",
+   "featured": [],
+   "post": "V1.7.2.0 Maintenance Notice",
+   "postDate": "2024-11-28",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506359008341"
+  },
+  {
+   "kind": "special",
+   "title": "Infinite Doors",
+   "section": "Gameplay Event: Infinite Doors",
+   "start": "2024-11-18T09:00+08:00",
+   "end": "2024-12-02T09:00+08:00",
+   "featured": [],
+   "post": "V1.7.1.0 Maintenance Notice",
+   "postDate": "2024-11-15",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783238125241773"
+  },
+  {
+   "kind": "story-rerun",
+   "title": "Daily Rotation Reprint event",
+   "section": "Awakening Event: Daily Rotation Reprint",
+   "start": "2024-11-18T09:00+08:00",
+   "end": "2024-12-16T09:00+08:00",
+   "featured": [
+    "Daily Rotation Reprint"
+   ],
+   "post": "V1.7.1.0 Maintenance Notice",
+   "postDate": "2024-11-15",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783238125241773"
+  },
+  {
+   "kind": "special",
+   "title": "Abyssal Rite",
+   "section": "Gameplay Event Re-run: Abyssal Rite",
+   "start": "2024-11-04T09:00+08:00",
+   "end": "2024-11-18T09:00+08:00",
+   "featured": [],
+   "post": "V1.6.5.0 Maintenance Notice",
+   "postDate": "2024-11-01",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6146943657173929780"
+  },
+  {
+   "kind": "special",
+   "title": "S8 End Symphony",
+   "section": "Traphase Event: S8 End Symphony",
+   "start": "2024-11-04T09:00+08:00",
+   "end": "2024-12-02T09:00+08:00",
+   "featured": [],
+   "post": "V1.6.5.0 Maintenance Notice",
+   "postDate": "2024-11-01",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6146943657173929780"
+  },
+  {
+   "kind": "special",
+   "title": "Gradual Melody·Duet",
+   "section": "Limited-Time Benefit: Gradual Melody·Duet",
+   "start": "2024-10-07T09:00+08:00",
+   "end": "2024-12-02T09:00+08:00",
+   "featured": [],
+   "post": "V1.6.3.0 Online Maintenance Notice",
+   "postDate": "2024-10-04",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6350729003497649448"
+  },
+  {
+   "kind": "special",
+   "title": "When the Snow Melts",
+   "section": "Gameplay Event: When the Snow Melts",
+   "start": "2024-10-07T09:00+08:00",
+   "end": "2024-10-21T09:00+08:00",
+   "featured": [],
+   "post": "V1.6.3.0 Online Maintenance Notice",
+   "postDate": "2024-10-04",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6350729003497649448"
+  },
+  {
+   "kind": "special",
+   "title": "S7 When the Snow Melts",
+   "section": "Traphase Event: S7 When the Snow Melts",
+   "start": "2024-10-07T09:00+08:00",
+   "end": "2024-11-04T09:00+08:00",
+   "featured": [],
+   "post": "V1.6.3.0 Online Maintenance Notice",
+   "postDate": "2024-10-04",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6350729003497649448"
+  },
+  {
+   "kind": "special",
+   "title": "Invisible Symphony",
+   "section": "Gameplay Event: Invisible Symphony",
+   "start": "2024-09-09T09:00+08:00",
+   "end": "2024-09-23T09:00+08:00",
+   "featured": [],
+   "post": "V1.6.1.0 Maintenance Notice",
+   "postDate": "2024-09-06",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6242640076600591370"
+  },
+  {
+   "kind": "special",
+   "title": "Detective Handbook",
+   "section": "Gameplay Event: Detective Handbook",
+   "start": "2024-08-12T09:00+08:00",
+   "end": "2024-08-26T09:00+08:00",
+   "featured": [],
+   "post": "V1.5.3.0 Maintenance Notice",
+   "postDate": "2024-08-09",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963414363394588793"
+  },
+  {
+   "kind": "special",
+   "title": "New Arrivals",
+   "section": "Featured Boxes: New Arrivals",
+   "start": "2024-08-12T09:00+08:00",
+   "end": "2024-08-26T09:00+08:00",
+   "featured": [],
+   "post": "V1.5.3.0 Maintenance Notice",
+   "postDate": "2024-08-09",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963414363394588793"
+  },
+  {
+   "kind": "special",
+   "title": "S5 Detective Handbook",
+   "section": "Traphase: S5 Detective Handbook",
+   "start": "2024-08-12T09:00+08:00",
+   "end": "2024-09-09T09:00+08:00",
+   "featured": [],
+   "post": "V1.5.3.0 Maintenance Notice",
+   "postDate": "2024-08-09",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963414363394588793"
   }
  ]
 }

@@ -19,11 +19,16 @@
     'skill.lily.strike-to-protect':'报偿打击',
     'skill.ramona-timeworn.entropy-undone':'熵增逆转','skill.ramona-timeworn.predetermined-strike':'命定之剑',
     'skill.vortice.abyssal-vortex-cannon':'深渊！漩涡！炮！','skill.vortice.here-it-goes':'漩涡来了！','skill.vortice.reload':'装填！','derived.vortice.vortex-shell':'涡！流！弹！',
-    'skill.wanda.spine-needle-chains':'脊刺锁链'
+    'skill.wanda.spine-needle-chains':'脊刺锁链',
+    // 2.7.0 神王·图鲁（灰机 wiki 官方中文）
+    'skill.tulu-godking.world-drowning-tide':'覆世狂澜','skill.tulu-godking.axis-mundi':'御座君临',
+    'skill.tulu-godking.undying-epitaph':'不朽碑铭','skill.tulu-godking.great-old-decree':'旧日敕令',
+    'skill.tulu-godking.lex-divina':'神王谕旨'
   };
   const SKEYDB_ICON_BASE='assets/morimens/skeydb-icons/';
   const uniqueTermZh={
     'Satiety':'饱足','Offering':'供奉','Corpse':'残骸','Sin Mark':'罪印','Symbiosis':'共生','Pack Hunt':'群猎','Negentropy':'负熵',
+    'Resonance':'共振','Gnosis Rouse':'灵知觉醒','Etched Memory':'记忆铭文','Erosion':'潮蚀','Prepare':'预备','Retain':'保留',
     'Undertow':'暗潮','Guilt':'罪责','Endure':'忍耐','Dreamlure':'梦引','Murmurs':'低语','Spellbound':'痴醉','Enthrall':'夺魄',
     'Weaver':'织命','Creativity':'创意','Fantasia':'幻想','Combust':'燃烧','Birth Ritual':'诞生仪式','Life Seal':'生命封印',
     'Finale':'终末','Finale Form':'终末形态','Fiamma':'活焰','Vortex Reload':'涡流装填','Mediating Personalities':'调停人格','Primordia Mastery Scaling':'原初界域精通缩放','Crimson Furnace':'猩红熔炉','Ultra Round':'超维回合','Realm Mastery':'界域精通','Damage Amplification':'伤害强效','DMG Amplification':'伤害强效','Team Unique':'队伍唯一','Anger':'愤怒','Fear':'恐惧','Grief':'悲伤','Happiness':'喜悦'
@@ -61,7 +66,13 @@
     'Feast from Afar':'远方的欢宴',
     'Unstained Chronicle':'无垢启示录',
     'Steppenwolf':'荒原狼',
-    'Cocoon of the Maiden':'少女之蛹'
+    'Cocoon of the Maiden':'少女之蛹',
+'Steppenwolf':'荒原狼',
+    'Cocoon of the Maiden':'少女之蛹',
+    // V2.7.0 三周年新套装（官方公告）
+    'Lunawright':'制造月亮',
+    'Doom Recurring':'厄运再现',
+    'Mare Cogitans':'活体意志'
   };
 
   function data(){return window.MorimensData}
@@ -148,6 +159,35 @@
     'overlay.24.realm-and-persona':'探索开始时，「24」进入抑郁人格状态。{Chaos}·抑郁：获得 [StateArg1] 银钥能量；下一次钥令生效 2 次。{Chaos}·躁狂：造成 3 段伤害，并使「24」造成的所有伤害提高 [StateArg2]。{Aequor}·抑郁：对目标施加 {Weakness} 和 {Vulnerable}，持续 2 回合，并生成 1 只触腕，其 {Tentacle DMG} +[StateArg3]。{Aequor}·躁狂：本段伤害享受 [StateArg4]% {Tentacle DMG} 加成，并对全体敌人施加等同于伤害 30% 的 {Poison}。{Caro}·抑郁：{Embryo Fusion} +[Blood:StateArg5]，积累 [StateArg6] {Crimson Furnace}。{Caro}·躁狂：伤害享受 6 倍 {STR▼} 加成，并对目标施加等同于伤害 200% 的 {Bleed}，同时获得 [StateArg7] {STR▼}。{Ultra}·抑郁：将 2 张 {derived:Insight} 加入手牌，临时使目标的 {STR▼} 降低 [StateArg8]。{Ultra}·躁狂：获得等同于所造成伤害 15% 的 {Counter}，随后对其他敌人造成等量 {Pure DMG}。本回合每打出 1 张 {derived:Insight}，该伤害提高 [StateArg9]，最多 [StateArg10]。'
   };
   const sentenceZh=[
+    // 2.7.0 神王·图鲁句式（按官方中文文本校准）
+    [/Triple Temporary Crit\. Rate and Crit\. DMG gained\./gi,'获得的临时暴击率与暴击伤害变为 3 倍。'],
+    [/Also gain \+(\d+(?:\.\d+)?)% Crit\. Rate and Crit\. DMG\.?/gi,'同时使暴击率与暴击伤害 +$1%。'],
+    [/Temporary Crit\. Rate and Crit\. DMG \+(\d+(?:\.\d+)?)%/gi,'临时暴击率与暴击伤害 +$1%'],
+    [/Crit\. Rate and Crit\. DMG/gi,'暴击率与暴击伤害'],
+    [/Command all Tentacles to attack all enemies/gi,'命令所有触腕攻击全体敌人'],
+    [/Command all Tentacles to attack/gi,'命令所有触腕攻击'],
+    [/Command 1 Tentacle to attack all enemies/gi,'命令 1 只触腕攻击全体敌人'],
+    [/Command 1 Tentacle to attack/gi,'命令 1 只触腕攻击'],
+    [/,?\s*dealing\s+/gi,'，造成 '],
+    [/to the enemy with the highest HP/gi,'对生命值最高的敌人'],
+    [/Increase the Tentacle Limit and Tentacle count by/gi,'触腕上限、触腕数量 +'],
+    [/,?\s*the first time each other Awakener uses Exalt this battle/gi,'，本场战斗中每名其他唤醒体首次释放狂气爆发后'],
+    [/Each time ([^,]+?) triggers/gi,'每当 $1 触发'],
+    [/Command multiplier/gi,'号令倍率'],
+    [/increases by (\d+(?:\.\d+)?) percentage points/gi,'提高 $1 个百分点'],
+    [/percentage points?/gi,'个百分点'],
+    [/,?\s*up to five stacks/gi,'，最多叠加 5 层'],
+    [/Trigger ([^ ]+) on all cards in hand\.?/gi,'使手中所有卡牌触发 $1'],
+    [/第(\d+)段 hit deals (\d+(?:\.\d+)?)× DMG\.?/gi,'第 $1 段攻击造成 $2 倍伤害。'],
+    // 2.7.0 新增句式（神王·图鲁等）：Deal DMG equal to … bonus to the Highest HP Enemy N times / The Nth hit deals …
+    [/Deal DMG equal to/gi,'造成等同于'],
+    [/bonus to the Highest HP Enemy/gi,'的伤害，对生命值最高的敌人结算'],
+    [/bonus to the (\d+) Highest HP Enem(?:y|ies)/gi,'的伤害，对生命值最高的 $1 名敌人结算'],
+    [/The\s*第(\d+)段\s*hit\s*deals?/gi,'第 $1 段造成'],
+    [/第(\d+)段\s*hit\s*deals?/gi,'第 $1 段造成'],
+    [/(\d+) times\b/gi,'$1 次'],
+    [/\bdeals?\b/gi,'造成'],
+    [/\bHighest HP\b/gi,'最高生命值'],
     [/Gain 1 Arithmetica in the first turn of each battle, and gain an additional 1 Arithmetica every 4 turns during boss battles\./gi,'每场战斗首回合获得 1 点算力；首领战中每 4 回合额外获得 1 点算力。'],
     [/At turn start, obtain a Shield equal to ([^,]+?) DEF and (.+?) equal to ([^,]+?) ATK, generating ([^,]+?) temporary Tentacles that last for ([^.!?]+?) turns?\./gi,'回合开始时，获得等同于 $1 防御力的护盾，以及等同于 $3 攻击力的 $2；并生成 $4 只临时触腕，持续 $5 回合。'],
     [/After ([^,.]+?) plays a card/gi,'$1 打出卡牌后'],
@@ -281,7 +321,7 @@
     [/\bWeaver\b/gi,'织命'],[/\bCreativity\b/gi,'创意'],[/\bFantasia\b/gi,'幻想'],[/\bCombust\b/gi,'燃烧'],[/\bLife Seal\b/gi,'生命封印'],
     [/\bSpellbound\b/gi,'痴醉'],[/\bBetroth\b/gi,'相许'],[/\bEnthrall\b/gi,'夺魄'],[/\bEmotion\b/gi,'情绪'],[/\bMetaphor\b/gi,'隐喻'],
     [/\bAnger\b/gi,'愤怒'],[/\bFear\b/gi,'恐惧'],[/\bGrief\b/gi,'悲伤'],[/\bHappiness\b/gi,'喜悦'],
-    [/\bLeap\b/gi,'跃迁'],[/\bAftershock\b/gi,'余震'],[/\bDevour\b/gi,'吞噬'],[/\bResonance\b/gi,'共鸣'],[/\bRitual\b/gi,'仪式'],[/\bStealing\b|\bSteal\b/gi,'窃取'],[/\bExhaust\b/gi,'消耗'],[/\bRetain\b/gi,'保留'],[/\bPrepare\b/gi,'预备'],
+    [/\bLeap\b/gi,'跃迁'],[/\bAftershock\b/gi,'余震'],[/\bDevour\b/gi,'吞噬'],[/\bResonance\b/gi,'共振'],[/\bRitual\b/gi,'仪式'],[/\bStealing\b|\bSteal\b/gi,'窃取'],[/\bExhaust\b/gi,'消耗'],[/\bRetain\b/gi,'保留'],[/\bPrepare\b/gi,'预备'],
     [/\bMax HP\b/gi,'最大生命'],[/\bHP Recovery\b/gi,'生命回复'],[/\bShield Generation\b/gi,'护盾生成'],[/\bCurrent HP\b/gi,'当前生命值'],[/\bHP\b/gi,'生命值'],
     [/\bHand Limit\b/gi,'手牌上限'],[/\bDraw Pile\b/gi,'抽牌堆'],[/\bDiscard Pile\b/gi,'弃牌堆'],[/\bBasic Copy\b/gi,'基础复制卡'],
     [/\ball enemies\b/gi,'全体敌人'],[/\benemies\b/gi,'敌人'],[/\benemy\b/gi,'敌人'],[/\ball teammates\b/gi,'全体队友'],[/\bteammates?\b/gi,'队友'],
@@ -361,8 +401,10 @@
     if(isEnglish())return out.replace(/\n/g,' ').replace(/\{([^}]+)\}/g,'$1').replace(/\s+/g,' ').trim();
     const protectedResult=protectKnownSkillNames(out);out=protectedResult.text;
     for(const [re,to] of sentenceZh)out=out.replace(re,to);
-    for(const rec of data()?.db?.records||[]){
-      if(!rec?.name)continue;
+    // 长名优先：否则 "Tulu" 会先把 "Tulu: Godking" 里的 "Tulu" 替换掉，导致后者永远匹配不上。
+    const nameRecords=(data()?.db?.records||[]).filter(rec=>rec?.name)
+      .slice().sort((a,b)=>String(b.name).length-String(a.name).length);
+    for(const rec of nameRecords){
       const cn=zhFor(rec)?.name||data()?.identityDb?.bySkeydbId?.[rec.id]?.name;
       if(cn&&cn!==rec.name)out=out.split(rec.name).join(cn);
     }
@@ -452,6 +494,8 @@
     text=text.replace(/\[([A-Za-z]+):([^\]]+)\]/g,(match,kind,name,offset,source)=>formatted(match,name,offset,source));
     text=text.replace(/\[([^\]]+)\]/g,(match,name,offset,source)=>formatted(match,name,offset,source));
     text=text.replace(/\{plural:([^|{}]+)\|([^|{}]+)\|([^{}]+)\}/g,(m,value,singular,plural)=>Math.abs(num(value,2)-1)<1e-9?singular:plural);
+    // 2.7.0 起技能文本用 {ordinal:3rd} 表示「第 N 段」，按段序直接落成中文，别当术语芯片渲染
+    text=text.replace(/\{ordinal:(\d+)(?:st|nd|rd|th)\}/gi,(m,n)=>isEnglish()?`#${n}`:`第${n}段`);
     return text.replace(/\n/g,' ');
   }
   function renderTemplate(record,level=1,ctxExtra={}){
@@ -460,19 +504,24 @@
   function termMeta(token){
     const raw=String(token||'').trim();
     const clean=raw.replace(/^(?:overlay|derived):/i,'').trim();
+    // 「Resonance 3」这类带等级的引用要能回落到「Resonance」的条目。
+    const base=clean.replace(/\s*\d+$/,'');
+    const suffix=clean.slice(base.length);
     const global=globalTermMeta[raw]||globalTermMeta[clean];
     if(global)return {label:isEnglish()?clean:global[0],icon:global[1],color:global[2],glyph:global[3]||null};
     const awakener=(data()?.db?.records||[]).find(x=>String(x.name||'').toLowerCase()===clean.toLowerCase());
     if(awakener)return {label:isEnglish()?clean:labelForAwakener(awakener),color:'misc',icon:null,glyph:null};
     const skill=(currentSkills||[]).find(x=>String(x.name||'').toLowerCase()===clean.toLowerCase());
     if(skill)return {label:localizedSkillName(skill),color:'misc',icon:null,glyph:null};
-    const overlay=(currentOverlays||[]).find(x=>String(x.name||'').toLowerCase()===clean.toLowerCase());
+    const overlay=(currentOverlays||[]).find(x=>{const n=String(x.name||'').toLowerCase();return n===clean.toLowerCase()||n===base.toLowerCase()});
     if(overlay){
-      const label=isEnglish()?clean:(uniqueTermZh[clean]||clean);
+      const zhName=uniqueTermZh[clean]||uniqueTermZh[base];
+      const label=isEnglish()?clean:(zhName?(zhName+(uniqueTermZh[clean]?'':suffix)):clean);
       const icon=overlay.iconId?String(overlay.iconId)+'.webp':null;
       return {label,icon,color:overlay.textColor||'misc',glyph:null};
     }
-    return {label:isEnglish()?clean:(uniqueTermZh[clean]||clean),color:'misc',icon:null,glyph:/DMG|Damage/i.test(clean)?'◇':null};
+    const tailZh=uniqueTermZh[clean]||uniqueTermZh[base];
+    return {label:isEnglish()?clean:(tailZh?(tailZh+(uniqueTermZh[clean]?'':suffix)):clean),color:'misc',icon:null,glyph:/DMG|Damage/i.test(clean)?'◇':null};
   }
   function termHtml(token,displayLabel){
     const meta=termMeta(token),label=displayLabel||meta.label;
@@ -847,6 +896,11 @@
     ],
     'awakener-0035':[
       {overlayId:'overlay.murphy-fauxborn.life-seal',key:'lifeSealStacks',label:'生命封印',min:0,max:5,calculated:true,description:'每层使下一次「妄想公主」施加的诞生仪式 +20%；灵塑启用时该增幅翻倍。5 层时该技能伤害段数翻倍。'}
+    ],
+    'awakener-0063':[
+      {key:'tuluExaltResonanceStacks',label:'「覆世狂澜」已叠加的共振层数',min:0,max:5,calculated:true,description:'篇章天赋「灵塑适性」：神王·图鲁触发「共振」时，使下次「覆世狂澜」造成的最终伤害提高 30%，可叠加 5 次。这里填写本次结算前已经叠加的层数（0–5），只作用于狂气爆发自身伤害。'},
+      {overlayId:'overlay.tulu-godking.etched-memory',key:'tuluEtchedMemoryStacks',label:'记忆铭文',min:0,max:50,calculated:false,showInCalculator:true,description:'上限 50 层。只在重生为「诞临·图鲁」时按层数提高其固定伤害倍率与触腕/护盾倍率，不直接改变本次「覆世狂澜」的伤害，因此不进入当前公式。'},
+      {overlayId:'overlay.tulu-godking.erosion',key:'tuluErosionStacks',label:'潮蚀',min:0,max:99,calculated:false,showInCalculator:true,description:'首领战每回合开始获得 1 层；每层使我方回合结束时受到自身最大生命 10% 的伤害。属于我方承伤，不是对敌伤害，不计入伤害面板。'}
     ]
   };
   const resourceSpecEnglish={
@@ -903,7 +957,10 @@
     helotHatredBelowHalfHp:{label:'Hatred Unleashed: current HP below 50%',description:'E2: when HP is below 50%, the STR gained by Hatred Unleashed is doubled for this resolution.'},
     helotOverExaltBuffActive:{label:'Over-Exalt Crit DMG +35% active',description:'Enable only while the +35% Crit DMG state from the Over-Exalt effect is currently active.'},
     helotTemporaryEnhanceStacks:{label:'Temporary enhancement stacks on current Command',description:'Enter the temporary enhancement stacks actually held by the current Command during the Absolute Axiom Rouse state (max 50).'},
-    helotSanguineTurnActive:{label:'Sanguine Fetters Bleed effect active this turn',description:'Enable for later cards in the same turn after Sanguine Fetters has activated its on-Active-DMG Bleed effect.'}
+    helotSanguineTurnActive:{label:'Sanguine Fetters Bleed effect active this turn',description:'Enable for later cards in the same turn after Sanguine Fetters has activated its on-Active-DMG Bleed effect.'},
+    tuluExaltResonanceStacks:{label:'Resonance stacks already applied to World-Drowning Tide',description:'Soulforge aptitude: each Resonance trigger grants +30% Final DMG to the next World-Drowning Tide, up to 5 stacks. Enter the stacks accumulated before this resolution.'},
+    tuluEtchedMemoryStacks:{label:'Etched Memory',description:'Caps at 50. Only affects the reborn Theophany form; it does not change this World-Drowning Tide resolution, so it is not part of the current formula.'},
+    tuluErosionStacks:{label:'Erosion',description:'Boss battles grant 1 stack per turn start; each stack makes the team lose 10% Max HP at turn end. This is incoming damage, not outgoing damage.'}
   };
   function englishResourceOption(spec,value,label){
     const common={depressed:'Depressed Persona',manic:'Manic Persona',anger:'Anger',fear:'Fear',grief:'Grief',happiness:'Happiness',betroth:'Betroth',enthrall:'Enthrall'};
@@ -1191,6 +1248,14 @@
         const bonus=20*prior;
         next.skillBaseDamageBonusPct=(Number(next.skillBaseDamageBonusPct)||0)+bonus;
         next.resourceEffectLabel=[next.resourceEffectLabel,isEnglish()?'Prior Exalt uses this battle: '+prior+'; Twisted Carrion Revel Base DMG +'+bonus.toFixed(0)+'%':'本场此前狂气爆发 '+prior+' 次：扭曲腐肉狂欢基础伤害 +'+bonus.toFixed(0)+'%'].filter(Boolean).join(isEnglish()?'; ':'；');
+      }
+      if(currentAwakener?.id==='awakener-0063'&&baseSkillId==='skill.tulu-godking.world-drowning-tide'&&(next.type==='active'||next.type==='pierce')){
+        const stacks=Math.min(5,Math.max(0,Math.floor(num(resources.tuluExaltResonanceStacks,0))));
+        if(stacks>0){
+          const bonus=30*stacks;
+          next.skillFinalDamageBonusPct=(Number(next.skillFinalDamageBonusPct)||0)+bonus;
+          next.resourceEffectLabel=[next.resourceEffectLabel,isEnglish()?`Soulforge aptitude: ${stacks} Resonance stack(s); World-Drowning Tide Final DMG +${bonus}%`:`灵塑适性：共振已叠加 ${stacks} 层；覆世狂澜最终伤害 +${bonus}%`].filter(Boolean).join(isEnglish()?'; ':'；');
+        }
       }
       if(currentAwakener?.id==='awakener-0019'&&(next.type==='active'||next.type==='pierce')){
         const baseFactors=[],finalFactors=[];

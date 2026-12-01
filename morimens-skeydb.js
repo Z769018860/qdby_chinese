@@ -3,8 +3,10 @@
   const ZH_URL='data/morimens/huiji/zh-CN.json';
   const IDENTITY_URL='data/morimens/huiji/identity.zh-CN.json?v=20261127.1';
   const WHEEL_ZH_URL='data/morimens/huiji/wheels.zh-CN.json?v=20261005.1';
+  // 客户端 2.7.0 的角色档案（AwakerConfig：生日/身高/体重/声优/画师/简介/特性/召唤语）
+  const CLIENT_URL='data/morimens/client/2.7.0/awakeners.json';
   const USAGE_MANIFEST_URL='data/morimens/eremora/manifest.json';
-  let db=null,zhDb=null,identityDb=null,wheelZhDb=null,wheelCatalog=[],wheelAssets=null,usageStats=null,current=null,quoteIndex=0;
+  let db=null,zhDb=null,identityDb=null,wheelZhDb=null,wheelCatalog=[],wheelAssets=null,usageStats=null,current=null,quoteIndex=0,clientMap=null;
   const $=id=>document.getElementById(id);
   const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
   const todayKey=()=>new Date().toLocaleDateString('sv-SE');
@@ -12,10 +14,24 @@
   const language=()=>localStorage.getItem('morimens.language')||'zh-CN';
   const isZh=()=>language()==='zh-CN';
   const normalize=s=>String(s||'').toLowerCase().replace(/[“”"'「」『』·・:：\s_\-]/g,'').replace(/[^a-z0-9\u3400-\u9fff]/g,'');
+  // 客户端身高/体重是英制（8'3'' / 70.5lbs）且 12 名角色体重是「？」；折算公制并把占位符当空值
+  function metric(v,kind){
+    if(!v)return '';
+    const raw=String(v).trim();
+    if(!raw||/[?？]/.test(raw))return '';
+    if(kind==='height'){
+      const parts=[...raw.matchAll(/(\d+)\s*'\s*([\d.]+)?\s*''?/g)].map(m=>Math.round((Number(m[1])*12+Number(m[2]||0))*2.54)).filter(x=>x>0);
+      return parts.length?`${raw}（约 ${parts.join(' / ')} cm）`:raw;
+    }
+    const kg=[...raw.matchAll(/([\d.]+)\s*lbs?/gi)].map(m=>Math.round(Number(m[1])*0.4536)).filter(x=>x>0);
+    return kg.length?`${raw}（约 ${kg.join(' / ')} kg）`:raw;
+  }
   const realms={CHAOS:'混沌',AEQUOR:'深海',CARO:'血肉',ULTRA:'超维'};
   const realmIcons={CHAOS:'Hundun',AEQUOR:'Shenhai',CARO:'Xuerou',ULTRA:'Chaowei'};
   const realmMarks={CHAOS:'混',AEQUOR:'海',CARO:'血',ULTRA:'维'};
   const types={ASSAULT:'伤害型',WARDEN:'防御型',CHORUS:'辅助型'};
+  // 2.7.0 起新增「本源」稀有度（SKeyDB 写作 Genesis），中文服叫本源
+  const rarities={GENESIS:'本源'};
   const ART_SLUG_GUARD={'awakener-0014':'doresain','awakener-0053':'winkle'};
 
   function identityFor(rec){return identityDb?.bySkeydbId?.[rec?.id]||null}
@@ -72,9 +88,25 @@
     return rec?.profile?.voiceLines?.filter(x=>x?.content).map(x=>({...x,title:x.title||'Voice line'}))||[];
   }
   function localizedProfile(rec){
-    const zh=zhFor(rec);
-    if(isZh())return {name:zh?.name||rec.name,rarity:zh?.profile?.rarity||rec.rarity,realm:zh?.profile?.realm||realms[rec.realm]||rec.realm,type:zh?.profile?.type||types[rec.type]||rec.type,faction:zh?.profile?.faction||rec.faction,birthday:zh?.profile?.birthday||rec.profile?.birthday,voiceActor:zh?.profile?.voiceActor||rec.profile?.voiceActor};
-    return {name:rec.name,rarity:rec.rarity,realm:rec.realm,type:rec.type,faction:rec.faction,birthday:rec.profile?.birthday,voiceActor:rec.profile?.voiceActor};
+    const zh=zhFor(rec),cl=clientFor(rec);
+    if(isZh())return {name:zh?.name||rec.name,rarity:zh?.profile?.rarity||rarities[rec.rarity]||rec.rarity,realm:zh?.profile?.realm||realms[rec.realm]||rec.realm,type:zh?.profile?.type||types[rec.type]||rec.type,faction:zh?.profile?.faction||rec.faction,birthday:cl?.birthday||zh?.profile?.birthday||rec.profile?.birthday,voiceActor:zh?.profile?.voiceActor||rec.profile?.voiceActor||cl?.voice,height:metric(cl?.height,'height'),weight:metric(cl?.weight,'weight'),painter:cl?.painter,gender:cl?.gender,intro:cl?.intro,archive:cl?.profile,slogan:cl?.slogan,clientName:cl?.name};
+    return {name:rec.name,rarity:rec.rarity,realm:rec.realm,type:rec.type,faction:rec.faction,birthday:rec.profile?.birthday||cl?.birthday,voiceActor:rec.profile?.voiceActor||cl?.voice,height:metric(cl?.height,'height'),weight:metric(cl?.weight,'weight'),painter:cl?.painter,gender:cl?.gender,intro:cl?.intro,archive:cl?.profile,slogan:cl?.slogan};
+  }
+  // 客户端档案按「资源编号（C06_AF → C06）/ 英文名 / 中文名」三种键对齐，避免只按列表顺序猜
+  function buildClientMap(list){
+    const m=new Map();
+    for(const a of list||[]){
+      const ing=String(a.ingameId||'').split('_')[0];
+      if(ing)m.set('i:'+ing,a);
+      if(a.en)m.set('e:'+normalize(a.en),a);
+      if(a.name)m.set('n:'+normalize(a.name),a);
+    }
+    clientMap=m;
+  }
+  function clientFor(rec){
+    if(!clientMap||!rec)return null;
+    const zh=zhFor(rec),ing=String(zh?.ingameId||rec.ingameId||'').split('_')[0];
+    return (ing&&clientMap.get('i:'+ing))||clientMap.get('e:'+normalize(rec.name))||(zh&&clientMap.get('n:'+normalize(zh.name)))||null;
   }
   function localizedEntity(kind,item){
     if(!item)return {name:''};
@@ -137,13 +169,48 @@
     const portrait=$('fortunePortrait');if(portrait){const src=assetFor(rec,'card');portrait.src=src;portrait.hidden=!src;portrait.dataset.awakenerId=rec.id;portrait.dataset.assetSlug=localSlugFor(rec);portrait.alt=`${loc.name} ${isZh()?'完整角色立绘':'full character illustration'}`;portrait.onerror=()=>{portrait.hidden=true}}
     const realmBadge=$('fortuneRealmBadge'),realmIcon=$('fortuneRealmIcon'),realmName=$('fortuneRealmName'),realmKey=Object.keys(realms).find(key=>String(rec.realm||'').toUpperCase()===key)||Object.keys(realms).find(key=>realms[key]===loc.realm);if(realmBadge&&realmIcon&&realmName&&realmKey){realmIcon.hidden=false;realmIcon.src=`assets/morimens/realms-svg/Icon_Career2_${realmIcons[realmKey]}.svg`;realmIcon.alt=isZh()?`${loc.realm}界域`:`${loc.realm} Realm`;realmName.textContent=loc.realm;realmBadge.hidden=false;realmIcon.onerror=()=>{realmIcon.hidden=true;let fallback=realmBadge.querySelector('.fortuneRealmFallback');if(!fallback){fallback=document.createElement('span');fallback.className='fortuneRealmFallback';realmBadge.insertBefore(fallback,realmName)}fallback.textContent=isZh()?(realmMarks[realmKey]||'域'):(String(realmKey||'R').slice(0,1));fallback.title=isZh()?`${loc.realm}界域`:`${loc.realm} Realm`}}else if(realmBadge)realmBadge.hidden=true;
     const wheel=canonicalWheel(wheelFor(rec,random)),wheelName=wheel?.displayName||(isZh()?'命轮数据校验失败':'Wheel data unavailable'),wheelArt=wheelArtFor(wheel);const wheelImage=$('fortuneWheelPortrait');if(wheelImage){wheelImage.src=wheelArt;wheelImage.hidden=!wheelArt;wheelImage.dataset.wheelId=wheel?.id||'';wheelImage.alt=`${wheelName} ${isZh()?'完整命轮立绘':'full wheel illustration'}`;wheelImage.onerror=()=>{wheelImage.hidden=true}}
-    if($('fortuneName')){$('fortuneName').textContent=loc.name;$('fortuneName').dataset.awakenerId=rec.id}const mascot=$('morimensMascot');if(mascot){mascot.alt=loc.name;mascot.title=loc.name}
+    // 卡片改版后标题 id 是 fortuneTitle（旧 fortuneName 已不存在），两处都写，避免「今日唤醒体」不更新
+    for(const tid of ['fortuneTitle','fortuneName']){const el=$(tid);if(el){el.textContent=loc.name;el.dataset.awakenerId=rec.id}}const mascot=$('morimensMascot');if(mascot){mascot.alt=loc.name;mascot.title=loc.name}
     if($('fortuneDate'))$('fortuneDate').textContent=`${todayKey()}${random?(isZh()?' · 随机再抽':' · Reroll'):''}`;
     renderQuote(rec);
     const seed=hash(`${todayKey()}-${rec.id}`),keywords=[loc.realm,loc.type,wheelName,quotes[quoteIndex]?.title||(isZh()?'角色语音':'Voice line')].filter(Boolean).slice(0,4);if($('fortuneStat'))$('fortuneStat').textContent=`× ${(1+(seed%36)/100).toFixed(2)}`;if($('fortuneKeyword'))$('fortuneKeyword').textContent=keywords.join(' · ');
-    const labels=isZh()?['稀有度','界域','类型','阵营','生日','声优']:['Rarity','Realm','Type','Faction','Birthday','Voice actor'];
-    const values=[loc.rarity,loc.realm,loc.type,loc.faction,loc.birthday,loc.voiceActor];
-    const p=$('skeydbProfile');if(p)p.innerHTML=labels.map((k,i)=>[k,values[i]]).filter(x=>x[1]).map(([k,v])=>`<div style="padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.035);font-size:11px;color:#8f9caf">${escape(k)}<strong style="display:block;color:#e5e7eb;margin-top:3px">${escape(v)}</strong></div>`).join('');
+    const labels=isZh()?['稀有度','界域','类型','阵营','生日','声优','身高','体重','画师']:['Rarity','Realm','Type','Faction','Birthday','Voice actor','Height','Weight','Illustrator'];
+    const values=[loc.rarity,loc.realm,loc.type,loc.faction,loc.birthday,loc.voiceActor,loc.height,loc.weight,loc.painter];
+    // 配色一律走 currentColor + 中性灰底：看报有深/浅两套主题，写死浅色字会在浅色卡片上看不见
+    const grid=labels.map((k,i)=>[k,values[i]]).filter(x=>x[1]).map(([k,v])=>`<div style="padding:9px 10px;border-radius:10px;background:rgba(127,127,127,.12);font-size:11px"><span style="opacity:.62;color:inherit">${escape(k)}</span><strong style="display:block;margin-top:3px;font-size:12.5px;color:inherit">${escape(v)}</strong></div>`).join('');
+    // 客户端档案（2.7.0）：简介 / 特性档案 / 召唤语。只在有值时出现，换角色时整块替换
+    const prose=[];
+    if(loc.intro)prose.push(`<div style="margin-top:10px"><b style="font-size:11px;opacity:.6">${escape(isZh()?'简介':'Introduction')}</b><p style="margin:5px 0 0;font-size:12.5px;line-height:1.75;opacity:.92">${escape(loc.intro)}</p></div>`);
+    if(loc.archive)prose.push(`<div style="margin-top:10px"><b style="font-size:11px;opacity:.6">${escape(isZh()?'特性档案':'Traits')}</b><p style="margin:5px 0 0;font-size:12.5px;line-height:1.75;opacity:.92;white-space:pre-wrap">${escape(loc.archive)}</p></div>`);
+    if(loc.slogan)prose.push(`<div style="margin-top:10px"><b style="font-size:11px;opacity:.6">${escape(isZh()?'召唤语':'Summon line')}</b><p style="margin:5px 0 0;font-size:12.5px;line-height:1.75;color:var(--accent,#c8a86a)">「${escape(loc.slogan)}」</p></div>`);
+    // 两套落点：每日签页模板里有 .fortuneMeta（沿用档案格），工具页卡片由 morimens-fortune.js 重建、只能在角色语录后插一块
+    let p=$('skeydbProfile');
+    if(!p){
+      const meta=document.querySelector('.fortuneCard .fortuneMeta');
+      if(meta){p=document.createElement('div');p.id='skeydbProfile';p.className='fortuneMeta';p.style.marginTop='8px';meta.insertAdjacentElement('afterend',p)}
+    }
+    if(p){
+      p.innerHTML=grid;
+      let box=p.parentElement&&p.parentElement.querySelector('#skeydbArchive');
+      if(prose.length){
+        if(!box){box=document.createElement('div');box.id='skeydbArchive';p.insertAdjacentElement('afterend',box)}
+        box.innerHTML=prose.join('');
+      }else if(box){box.innerHTML=''}
+    }else{
+      const anchor=document.querySelector('.fortuneCard .fortuneQuoteBlock');
+      if(anchor){
+        let sec=$('skeydbArchiveSec');
+        if(!sec){
+          sec=document.createElement('section');sec.id='skeydbArchiveSec';sec.className='fortuneBlock';
+          sec.innerHTML=`<h3>${escape(isZh()?'角色档案':'Character file')}</h3><div id="skeydbProfileGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"></div><div id="skeydbArchiveText"></div>`;
+          anchor.insertAdjacentElement('afterend',sec);
+        }
+        const g=$('skeydbProfileGrid'),t=$('skeydbArchiveText');
+        if(g)g.innerHTML=grid;
+        if(t)t.innerHTML=prose.join('');
+        sec.hidden=!grid&&!prose.length;
+      }
+    }
     const wiki=$('wikiBtn'),zh=zhFor(rec);if(wiki){const title=zh?.name||loc.name;wiki.href=zh?.source?.url||`https://morimens.huijiwiki.com/wiki/${encodeURIComponent(title)}`}
     const signQuote=quotes.find(x=>/闲话|守密人/.test(String(x.title||'')))||quotes[quoteIndex];
     window.dispatchEvent(new CustomEvent('morimens-fortune-render',{detail:{id:rec.id,name:loc.name,realm:loc.realm,type:loc.type,wheelId:wheel?.id||'',wheelName,wheelRealm:wheel?.realm||'',wheelRarity:wheel?.rarity||'',wheelKeywords:wheel?.keywords||[],usage:usageFor(rec),quoteTitle:quotes[quoteIndex]?.title||'',quoteContent:signQuote?.content||''}}));
@@ -157,11 +224,12 @@
   async function boot(){
     ensureUi();
     try{
-      const [enResult,zhResult,idResult,wheelZhResult,wheelResult,wheelAssetsResult,usageResult]=await Promise.allSettled([getJson(DATA_URL,'SKeyDB'),getJson(ZH_URL,'Huiji'),getJson(IDENTITY_URL,'identity'),getJson(WHEEL_ZH_URL,'wheel identity'),window.MorimensRepository?.catalog('wheels'),window.MorimensRepository?.index('assets'),getCurrentUsageStats()]);
+      const [enResult,zhResult,idResult,wheelZhResult,clientResult,wheelResult,wheelAssetsResult,usageResult]=await Promise.allSettled([getJson(DATA_URL,'SKeyDB'),getJson(ZH_URL,'Huiji'),getJson(IDENTITY_URL,'identity'),getJson(WHEEL_ZH_URL,'wheel identity'),getJson(CLIENT_URL,'client 2.7.0'),window.MorimensRepository?.catalog('wheels'),window.MorimensRepository?.index('assets'),getCurrentUsageStats()]);
       if(enResult.status!=='fulfilled')throw enResult.reason;db=enResult.value;
       if(idResult.status==='fulfilled'){identityDb=idResult.value;identityDb.bySkeydbId=Object.fromEntries((identityDb.records||[]).map(x=>[x.skeydbId,x]))}else console.warn('Chinese identity map unavailable',idResult.reason);
       if(zhResult.status==='fulfilled'&&zhResult.value&&typeof zhResult.value==='object')zhDb=zhResult.value;else console.warn('Chinese Huiji snapshot unavailable',zhResult.reason);
       if(wheelZhResult.status==='fulfilled')wheelZhDb=wheelZhResult.value;else console.warn('Chinese wheel identity map unavailable',wheelZhResult.reason);
+      if(clientResult.status==='fulfilled')buildClientMap(clientResult.value?.awakeners);else console.warn('Client 2.7.0 archive unavailable',clientResult.reason);
       if(wheelResult.status==='fulfilled')wheelCatalog=wheelResult.value?.records||[];
       if(wheelAssetsResult.status==='fulfilled')wheelAssets=wheelAssetsResult.value;
       if(usageResult.status==='fulfilled')usageStats=usageResult.value;else console.warn('Morimens usage stats unavailable',usageResult.reason);

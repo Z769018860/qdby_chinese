@@ -4,7 +4,7 @@
     "skeydb": "dansa/SKeyDB public-v3",
     "syncedAt": "2026-09-17T09:08:34.121Z"
   },
-  "count": 151,
+  "count": 153,
   "records": [
     {
       "skeydbId": "wheel-0001",
@@ -1062,6 +1062,20 @@
       "name": "不眠的夙愿",
       "ownerAwakenerId": "awakener-0063",
       "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E4%B8%8D%E7%9C%A0%E7%9A%84%E5%87%A4%E6%84%BF"
+    },
+    {
+      "skeydbId": "wheel-0186",
+      "englishName": "A Deathless Dream",
+      "name": "不朽之梦",
+      "ownerAwakenerId": "awakener-0063",
+      "sourceUrl": ""
+    },
+    {
+      "skeydbId": "wheel-0187",
+      "englishName": "A Shore Unreached",
+      "name": "未抵之地",
+      "ownerAwakenerId": null,
+      "sourceUrl": ""
     }
   ],
   "bySkeydbId": {
@@ -2121,6 +2135,20 @@
       "name": "不眠的夙愿",
       "ownerAwakenerId": "awakener-0063",
       "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E4%B8%8D%E7%9C%A0%E7%9A%84%E5%87%A4%E6%84%BF"
+    },
+    "wheel-0186": {
+      "skeydbId": "wheel-0186",
+      "englishName": "A Deathless Dream",
+      "name": "不朽之梦",
+      "ownerAwakenerId": "awakener-0063",
+      "sourceUrl": ""
+    },
+    "wheel-0187": {
+      "skeydbId": "wheel-0187",
+      "englishName": "A Shore Unreached",
+      "name": "未抵之地",
+      "ownerAwakenerId": null,
+      "sourceUrl": ""
     }
   },
   "byEnglishName": {
@@ -3180,6 +3208,20 @@
       "name": "不眠的夙愿",
       "ownerAwakenerId": "awakener-0063",
       "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E4%B8%8D%E7%9C%A0%E7%9A%84%E5%87%A4%E6%84%BF"
+    },
+    "A Deathless Dream": {
+      "skeydbId": "wheel-0186",
+      "englishName": "A Deathless Dream",
+      "name": "不朽之梦",
+      "ownerAwakenerId": "awakener-0063",
+      "sourceUrl": ""
+    },
+    "A Shore Unreached": {
+      "skeydbId": "wheel-0187",
+      "englishName": "A Shore Unreached",
+      "name": "未抵之地",
+      "ownerAwakenerId": null,
+      "sourceUrl": ""
     }
   },
   "supplement": "Wheels released after the 2026-09-17 snapshot were appended by hand (names: official V2.6.2.0 announcement / the HuijiWiki wheel list); scripts/sync_morimens_wheel_localization.mjs carries the same names in its override table."
