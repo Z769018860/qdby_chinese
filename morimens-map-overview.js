@@ -244,6 +244,7 @@
   function intentTable(it,labelOf){
     const lab=labelOf||(r=>r.type||'?');
     const rows=[...it.rotation,...it.skills.filter(r=>!it.rotation.some(x=>x.id===r.id))].map(r=>`<tr><td>${r.name?esc(r.name):`<span style="color:#8290a2">${ui('（无名称）','(unnamed)')}</span>`}${r.opening?` <small>${ui('开场','Opening')}</small>`:''}</td><td><span class="dzTypeCell">${intentIcon(r.raw,'dzIcon dzIconSm')}${esc(lab(r))}</span></td><td>${esc(targetOf(r.target))}</td><td>${r.nums||'—'}</td><td class="dzKo">${esc(r.text)}</td></tr>`).join('');
+    if(!rows)return `<div class="moNote">${ui('客户端没有为这个对象定义行动意图（多为召唤物 / 场景物）。','The client defines no action intents for this object (usually a summon or a scene prop).')}</div>`;
     return `<div class="dzScroll moScroll"><table class="dzTable dzSkill moTable"><thead><tr><th>${ui('技能','Skill')}</th><th>${ui('类型','Type')}</th><th>${ui('目标','Target')}</th><th>${ui('数值','Values')}</th><th>${ui('官方描述','Description')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   // stat context of a monster: ATK / DEF / HP from the stage's monster template (matched by battle tag and level)
@@ -302,16 +303,20 @@
 
   // ---------- main render ----------
   function currentStage(){return visible().find(s=>s.id===state.sel)||null}
+  // map ids the client actually gave us board data for; procedural modes (dream dive, memory-corridor lines) reference ids that never appear in the map table
+  const mapIds=s=>(s.m||[]).filter(id=>state.maps.maps[String(id)]);
   function stageHtml(){
     const st=currentStage();
     if(!st)return `<div class="moEmpty">${ui('在左侧选择一个关卡查看地图与怪物。','Pick a stage on the left to see its map and monsters.')}</div>`;
     let view,tabs='';
+    const mids=mapIds(st);
     if(st.t)view=trainView(st);
-    else if(st.m&&st.m.length){
-      if(state.mapPick>=st.m.length)state.mapPick=0;
-      if(st.m.length>1)tabs=`<div class="moTabs">${st.m.map((id,i)=>`<button type="button" data-mo-map="${i}" class="${i===state.mapPick?'on':''}">${ui('地图','Map')} ${i+1}</button>`).join('')}</div>`;
-      view=mapView(String(st.m[state.mapPick]));
-    }else view=chainView(st.q||[]);
+    else if(mids.length){
+      if(state.mapPick>=mids.length)state.mapPick=0;
+      if(mids.length>1)tabs=`<div class="moTabs">${mids.map((id,i)=>`<button type="button" data-mo-map="${i}" class="${i===state.mapPick?'on':''}">${ui('地图','Map')} ${i+1}</button>`).join('')}</div>`;
+      view=mapView(String(mids[state.mapPick]));
+    }else if(st.q&&st.q.length)view=chainView(st.q);
+    else view={html:`<div class="moEmpty">${ui('客户端没有提供这一关的地图格（程序化生成或特殊模式）。','The client provides no map board for this stage (procedural or special mode).')}</div>`,battles:[]};
     state.view=view;
     const side=view.battles.map(b=>{
       const bb=state.battles[b.bid];if(!bb)return '';
@@ -321,13 +326,13 @@
     const kinds=new Map();
     for(const it of view.items||[]){const tid=state.maps.nodes[it.nodes[0]]?.[0],n=typeName(tid);if(n&&!kinds.has(n))kinds.set(n,typeDesc(tid))}
     const legend=[...kinds.entries()].filter(([n])=>!['战斗','精英','最终战'].includes(n)).map(([n,d])=>`<div><b>${esc(n)}</b><span> ${esc(d)}</span></div>`).join('');
-    return `<div class="moHead"><h3>${esc(st.n)}</h3><p>${esc(catLabel(st.c))}${st.s?' · '+esc(st.s):''} · ${ui('关卡等级','Stage Lv')} ${st.lv??'—'} · ID ${st.id}${st.m?` · ${ui('地图','map')} ${st.m.join(', ')}`:''}</p></div>${tabs}
+    return `<div class="moHead"><h3>${esc(st.n)}</h3><p>${esc(catLabel(st.c))}${st.s?' · '+esc(st.s):''} · ${ui('关卡等级','Stage Lv')} ${st.lv??'—'} · ID ${st.id}${st.m&&mids.length?` · ${ui('地图','map')} ${mids.join(', ')}`:''}</p></div>${tabs}
       <div class="moMapWrap"><div class="moView">${view.html}</div><div class="moSide"><h4>${ui('战斗与怪物','Battles & monsters')}</h4>${side||`<div class="moNote">${ui('此关没有战斗节点。','No battle nodes here.')}</div>`}${legend?`<div class="moLegend">${legend}</div>`:''}</div></div>
       <div id="moMonDetail">${state.monSel?monDetail(state.monSel.mid,st):''}</div>`;
   }
   function listHtml(){
     const shown=state.filtered.slice(0,state.limit);
-    return shown.map(s=>`<button type="button" class="moItem${s.id===state.sel?' on':''}" data-mo-stage="${s.id}">${esc(s.n)}<small>${esc(s.s||catLabel(s.c))} · Lv ${s.lv??'—'} · ${s.t?ui('列车路线','train route'):s.m?ui('地图','map')+' '+s.m.length:ui('线性节点','linear')}</small></button>`).join('')
+    return shown.map(s=>`<button type="button" class="moItem${s.id===state.sel?' on':''}" data-mo-stage="${s.id}">${esc(s.n)}<small>${esc(s.s||catLabel(s.c))} · Lv ${s.lv??'—'} · ${s.t?ui('列车路线','train route'):s.m?(mapIds(s).length?ui('地图','map')+' '+mapIds(s).length:ui('无地图格','no map cells')):ui('线性节点','linear')}</small></button>`).join('')
       +(state.filtered.length>shown.length?`<button type="button" class="moMore" data-mo-more>${ui('显示更多','Show more')}（${state.filtered.length-shown.length}）</button>`:'')
       ||`<div class="moEmpty">${ui('没有符合条件的关卡','No stages match')}</div>`;
   }
