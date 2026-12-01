@@ -149,7 +149,10 @@
   "151737": "The Seer's Riddle",
   "151763": "She and Her Tree Hole",
   "152952": "Imago's Clinic",
-  "155077": "Next Time It Rains"
+  "155077": "Next Time It Rains",
+  "153745": "A Deathless Dream",
+  "153747": "A Sleepless Wish",
+  "156744": "A Shore Unreached"
  },
  "creation": {
   "98412": "Stellar Brew+",
@@ -390,7 +393,52 @@
   "13886": "☆Lady's Purse☆",
   "152481": "Dimensional Image: Vivian",
   "83510": "Caro Ring",
-  "83511": "Ultra Ring"
+  "83511": "Ultra Ring",
+  "98420": "Trigon Prism+",
+  "100400": "Blessed Blood+",
+  "100408": "Iron Lock+",
+  "100409": "Malignant Child+",
+  "100411": "Rite of Spring+",
+  "153931": "Dimensional Image: Tulu: Godking",
+  "156160": "Crossed Shears+",
+  "156161": "Thought Shuttle+",
+  "156162": "Blooming Hour",
+  "156163": "Sunken Artifact",
+  "156164": "Thought Shuttle",
+  "156165": "Effective Vision",
+  "156166": "Portable Faith",
+  "156167": "Sanguine Glory+",
+  "156168": "Crossed Shears",
+  "156169": "Chronicle of Changes",
+  "156170": "Sanguine Glory",
+  "156171": "Folded Route",
+  "156172": "Causality+",
+  "156173": "Hyperspectrum+",
+  "156174": "Spyglass",
+  "156175": "Kindly Mineral+",
+  "156176": "Hyperspectrum",
+  "156177": "Bird-Eating Spider",
+  "156178": "Sinful Smelting",
+  "156179": "Portable Faith+",
+  "156180": "Cabin Chronometer",
+  "156181": "Cabin Chronometer+",
+  "156182": "Kindly Mineral",
+  "156183": "Swelling Chorus",
+  "156184": "Old Friend",
+  "156185": "Effective Vision+",
+  "156186": "Old Friend+",
+  "156187": "Blooming Hour+",
+  "156188": "Lady Ian",
+  "156189": "Candle Tears",
+  "156190": "Chronicle of Changes+",
+  "156191": "Bird-Eating Spider+",
+  "156192": "Swelling Chorus+",
+  "156193": "Spyglass+",
+  "156194": "Folded Route+",
+  "156195": "Weathervane",
+  "156196": "Causality",
+  "156197": "Candle Tears+",
+  "156198": "Sunken Artifact+"
  },
  "token": {
   "9518": "Warded Injection",
@@ -471,7 +519,10 @@
   "18353": "Scarlet Embrace",
   "18339": "Paradox",
   "18337": "Returnal Line",
-  "18349": "Sweet Slug"
+  "18349": "Sweet Slug",
+  "156484": "Lunawright",
+  "156485": "Doom Recurring",
+  "156486": "Mare Cogitans"
  },
  "awakers": {
   "15567": {
@@ -907,6 +958,13 @@
    "ingameId": "C20",
    "realm": "Chaos",
    "role": "Chorus"
+  },
+  "153811": {
+   "name": "Tulu: Godking",
+   "canonicalName": "Tulu: Godking",
+   "ingameId": "O01EX01",
+   "realm": "Aequor",
+   "role": "Assault"
   }
  },
  "stages": {
@@ -1051,9 +1109,17 @@
    "madness": 92
   }
  },
- "_note": "Season 74 name table, started from the Season 73 table (all ids stay valid) with the Season 74 stages (A=C ... F=SSS, G=▼, from the client stage dump; madness = StageLevel). A–E stage ids are new every season; only F/G keep the 153xxx range.",
+ "_note": "Season 74 name table, started from the Season 73 table (all ids stay valid) with the Season 74 stages (A=C ... F=SSS, G=▼, from the client stage dump; madness = StageLevel). A–E stage ids are new every season; only F/G keep the 153xxx range. 2.7.0（第 74 期中段）补齐：唤醒体 153811 神王·图鲁、命轮 153745/153747/156744、密契 156484/156485/156486、造物 45 条（含 156160-156198 一批新造物与 153931 神王维度影像）。",
  "_inferred": {
   "83511": "Season 73 ring creation (Ultra Ring); SKeyDB lists relic-0293 Ultra Ring as the zones' initial ring, 83510 = Caro Ring (S72), 83512 = Chaos Ring (S71)",
-  "155077": "New Season 73 wheel (74 team rows in the final capture use it). SKeyDB main lists wheel-0184 Next Time It Rains right after wheel-0183 Imago's Clinic (=152952), and the HuijiWiki wheel list has 下一个雨天 directly after 伊玛戈的诊室, so 155077 = Next Time It Rains / 下一个雨天 (English from SKeyDB, Chinese from HuijiWiki)."
+  "155077": "New Season 73 wheel (74 team rows in the final capture use it). SKeyDB main lists wheel-0184 Next Time It Rains right after wheel-0183 Imago's Clinic (=152952), and the HuijiWiki wheel list has 下一个雨天 directly after 伊玛戈的诊室, so 155077 = Next Time It Rains / 下一个雨天 (English from SKeyDB, Chinese from HuijiWiki).",
+  "153811": "神王·图鲁：客户端 AwakerConfig ID 153811 的 CnID/Name 与 ingameId O01EX01、School 4（深海）、UR/本源、DPS 完全对应 SKeyDB awakener-0063 Tulu: Godking。",
+  "153745": "神王·图鲁 SR 命轮：客户端 WeaponConfig 153745 CnID=道具@神王·图鲁SR，Name=不朽之梦，与 SKeyDB wheel-0186 A Deathless Dream 同名同顺序。",
+  "153747": "神王·图鲁专武：客户端 WeaponConfig 153747 CnID=道具@神王·图鲁专武、RecommendedAwaker=153811，Name=不眠的夙愿 = SKeyDB wheel-0185 A Sleepless Wish。",
+  "156744": "三周年限定命轮：客户端 CnID=道具@3周年限定命轮、Name=未抵之地；2.7.0 新增命轮里只有 SKeyDB wheel-0187 A Shore Unreached（未抵之地）尚未入表。",
+  "156484": "密契套装效果表 CnID=饰品套装效果表@制造月亮 = SKeyDB covenant-0022 Lunawright。",
+  "156485": "密契套装效果表 CnID=饰品套装效果表@厄运再现 = SKeyDB covenant-0023 Doom Recurring。",
+  "156486": "密契套装效果表 CnID=饰品套装效果表@活体意志 = SKeyDB covenant-0024 Mare Cogitans。",
+  "creation-2.7.0": "造物 156160-156198 等 45 条：id 与中文名取自客户端 RelicConfig（snap270），英文名按中文名对齐 SKeyDB relic 记录（relic-0330..0352 及更早批次），强化版（中文名带 +）沿用基础名加 +。四件「创构的…+」（100400/100408/100409/100411）与普通版同英文名（SKeyDB 里也是同名 variant），仅 id 不同。"
  }
 }

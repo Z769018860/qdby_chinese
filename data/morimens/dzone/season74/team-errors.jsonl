@@ -37,3 +37,17 @@
 {"uid": 100654976, "stageGroupId": 83417, "reason": "详情与最新榜单不一致：stageTid"}
 {"uid": 101807981, "stageGroupId": 83415, "reason": "详情与最新榜单不一致：stageTid"}
 {"uid": 100775582, "stageGroupId": 83414, "reason": "详情与最新榜单不一致：stageTid"}
+{"uid": 100610824, "stageGroupId": 83415, "reason": "详情与最新榜单不一致：score"}
+{"uid": 100610824, "stageGroupId": 83416, "reason": "详情与最新榜单不一致：team.wid,team.battleUuid,teamExtra.wid"}
+{"uid": 101765623, "stageGroupId": 83414, "reason": "response did not contain expected abyssChallenge stage group"}
+{"uid": 101765623, "stageGroupId": 83415, "reason": "详情与最新榜单不一致：stageTid,score,team.wid"}
+{"uid": 101765623, "stageGroupId": 83416, "reason": "详情与最新榜单不一致：team.wid,team.battleUuid"}
+{"uid": 101765623, "stageGroupId": 83417, "reason": "详情与最新榜单不一致：stageTid,score,team.wid"}
+{"uid": 100825191, "stageGroupId": 83416, "reason": "详情与最新榜单不一致：stageTid,team.missing"}
+{"uid": 101023974, "stageGroupId": 83414, "reason": "详情与最新榜单不一致：stageTid"}
+{"uid": 101768747, "stageGroupId": 83416, "reason": "详情与最新榜单不一致：stageTid"}
+{"uid": 100971243, "stageGroupId": 83415, "reason": "详情与最新榜单不一致：stageTid,score,team.wid"}
+{"uid": 101091544, "stageGroupId": 83415, "reason": "详情与最新榜单不一致：stageTid,score,team.wid"}
+{"uid": 101091544, "stageGroupId": 83417, "reason": "详情与最新榜单不一致：stageTid,score,team.wid"}
+{"uid": 102137593, "stageGroupId": 83415, "reason": "详情与最新榜单不一致：stageTid"}
+{"uid": 100973102, "stageGroupId": 83417, "reason": "详情与最新榜单不一致：stageTid,score,team.wid"}
