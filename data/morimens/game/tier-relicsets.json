@@ -1,6 +1,6 @@
 {
-"version": 1,
-"source": "SKeyDB public-v3 indexes/relic-sets.json (en); zh = community translation, 2.7.0 wording",
+"version": 2,
+"source": "SKeyDB public-v3 indexes/relic-sets.json (en + members from records/relics setMemberships); zh = community translation, 2.7.0 wording",
 "sets": [
 {
 "id": "relic-set-origin",
@@ -17,6 +17,57 @@
 "p": 6,
 "en": "Hand Limit +3. At turn start, add 1 {derived:Insight} into hand.",
 "zh": "手牌上限 +3。回合开始时，将 1 张「洞悉」加入手牌。"
+}
+],
+"m": [
+{
+"id": "relic-0287",
+"zh": "诡术礼帽",
+"en": "Trickster's Hat",
+"img": "assets/morimens/relics/Icon_Creation_084.webp",
+"p": 2
+},
+{
+"id": "relic-0078",
+"zh": "恩赐之血",
+"en": "Blessed Blood",
+"img": "assets/morimens/relics/Icon_Creation_085.webp",
+"p": 1
+},
+{
+"id": "relic-0155",
+"zh": "彩蛋时间",
+"en": "Easter Moment",
+"img": "assets/morimens/relics/Icon_Creation_109.webp",
+"p": 1
+},
+{
+"id": "relic-0242",
+"zh": "原型电池",
+"en": "Proto Battery",
+"img": "assets/morimens/relics/Icon_Creation_145.webp",
+"p": 1
+},
+{
+"id": "relic-0283",
+"zh": "失衡的天平",
+"en": "Tilted Scales",
+"img": "assets/morimens/relics/Icon_Creation_081.webp",
+"p": 1
+},
+{
+"id": "relic-0289",
+"zh": "定向罗盘",
+"en": "True North Compass",
+"img": "assets/morimens/relics/Icon_Creation_022.webp",
+"p": 1
+},
+{
+"id": "relic-0298",
+"zh": "活性注射器",
+"en": "Vitality Injection",
+"img": "assets/morimens/relics/Icon_Creation_023.webp",
+"p": 1
 }
 ]
 },
@@ -36,6 +87,57 @@
 "en": "DMG Amplification +100%.",
 "zh": "伤害强效 +100%。"
 }
+],
+"m": [
+{
+"id": "relic-0157",
+"zh": "古怪钩爪",
+"en": "Eerie Hook",
+"img": "assets/morimens/relics/Icon_Creation_077.webp",
+"p": 2
+},
+{
+"id": "relic-0137",
+"zh": "红宝石胸针",
+"en": "Crimson Brooch",
+"img": "assets/morimens/relics/Icon_Creation_024.webp",
+"p": 1
+},
+{
+"id": "relic-0224",
+"zh": "刺荨麻背心",
+"en": "Nettle Vest",
+"img": "assets/morimens/relics/Icon_Creation_030.webp",
+"p": 1
+},
+{
+"id": "relic-0225",
+"zh": "神经毒素",
+"en": "Neurotoxin",
+"img": "assets/morimens/relics/Icon_Creation_029.webp",
+"p": 1
+},
+{
+"id": "relic-0264",
+"zh": "怪蛇残蜕",
+"en": "Serpent's Husk",
+"img": "assets/morimens/relics/Icon_Creation_083.webp",
+"p": 1
+},
+{
+"id": "relic-0278",
+"zh": "群星之酒",
+"en": "Stellar Brew",
+"img": "assets/morimens/relics/Icon_Creation_040.webp",
+"p": 1
+},
+{
+"id": "relic-0302",
+"zh": "哭泣烟斗",
+"en": "Weeping Pipe",
+"img": "assets/morimens/relics/Icon_Creation_087.webp",
+"p": 1
+}
 ]
 },
 {
@@ -53,6 +155,57 @@
 "p": 6,
 "en": "After using {Keyflare Rouse} for the first 3 times each battle, place 1 {derived:Silver Key Dawn} into your Hand.",
 "zh": "每场战斗中前 3 次使用「银钥觉醒」后，将 1 张「银钥曦光」置入手中。"
+}
+],
+"m": [
+{
+"id": "relic-0216",
+"zh": "意识铭刻",
+"en": "Mind Engraving",
+"img": "assets/morimens/relics/Icon_Creation_063.webp",
+"p": 2
+},
+{
+"id": "relic-0081",
+"zh": "崭新的钱包",
+"en": "Brand-New Wallet",
+"img": "assets/morimens/relics/Icon_Creation_043.webp",
+"p": 1
+},
+{
+"id": "relic-0166",
+"zh": "美丽瞬间",
+"en": "Fleeting Beauty",
+"img": "assets/morimens/relics/Icon_Creation_074.webp",
+"p": 1
+},
+{
+"id": "relic-0196",
+"zh": "桂叶袖扣",
+"en": "Laurel Cufflinks",
+"img": "assets/morimens/relics/Icon_Creation_058.webp",
+"p": 1
+},
+{
+"id": "relic-0222",
+"zh": "弥萨格徽章",
+"en": "Mythag Insignia",
+"img": "assets/morimens/relics/Icon_Creation_044.webp",
+"p": 1
+},
+{
+"id": "relic-0239",
+"zh": "蝴蝶标本",
+"en": "Preserved Butterfly",
+"img": "assets/morimens/relics/Icon_Creation_131.webp",
+"p": 1
+},
+{
+"id": "relic-0299",
+"zh": "旅行阳伞",
+"en": "Voyager's Parasol",
+"img": "assets/morimens/relics/Icon_Creation_107.webp",
+"p": 1
 }
 ]
 },
@@ -72,6 +225,57 @@
 "en": "The first 3 {Gnosis Rouse} uses each battle grant the corresponding Awakener's next Exalt this turn {Ascension}.",
 "zh": "每场战斗前 3 次使用「灵知觉醒」时，使对应唤醒体本回合的下一次「号令」获得「飞升」。"
 }
+],
+"m": [
+{
+"id": "relic-0190",
+"zh": "翠玉拓印",
+"en": "Jade Imprint",
+"img": "assets/morimens/relics/Icon_Creation_049.webp",
+"p": 2
+},
+{
+"id": "relic-0086",
+"zh": "秘典星象仪",
+"en": "Celestial Astrolabe",
+"img": "assets/morimens/relics/Icon_Creation_054.webp",
+"p": 1
+},
+{
+"id": "relic-0167",
+"zh": "异乡邮票夹",
+"en": "Foreign Stamp Album",
+"img": "assets/morimens/relics/Icon_Creation_108.webp",
+"p": 1
+},
+{
+"id": "relic-0169",
+"zh": "先贤断章",
+"en": "Forgotten Prelude",
+"img": "assets/morimens/relics/Icon_Creation_041.webp",
+"p": 1
+},
+{
+"id": "relic-0232",
+"zh": "我们的家",
+"en": "Our Home",
+"img": "assets/morimens/relics/Icon_Creation_104.webp",
+"p": 1
+},
+{
+"id": "relic-0253",
+"zh": "过往的贡物",
+"en": "Relic of the Past",
+"img": "assets/morimens/relics/Icon_Creation_097.webp",
+"p": 1
+},
+{
+"id": "relic-0294",
+"zh": "可疑的药膏",
+"en": "Uncanny Salve",
+"img": "assets/morimens/relics/Icon_Creation_051.webp",
+"p": 1
+}
 ]
 },
 {
@@ -89,6 +293,57 @@
 "p": 6,
 "en": "At turn start, gain [Arg1] {STR}.",
 "zh": "回合开始时，获得 [Arg1] 点力量。"
+}
+],
+"m": [
+{
+"id": "relic-0229",
+"zh": "厄运仪式鸟",
+"en": "Omen Ritual Bird",
+"img": "assets/morimens/relics/Icon_Creation_056.webp",
+"p": 2
+},
+{
+"id": "relic-0164",
+"zh": "缠丝玛瑙",
+"en": "Filigree Agate",
+"img": "assets/morimens/relics/Icon_Creation_039.webp",
+"p": 1
+},
+{
+"id": "relic-0181",
+"zh": "无上荣宠",
+"en": "Highest Honor",
+"img": "assets/morimens/relics/Icon_Creation_055.webp",
+"p": 1
+},
+{
+"id": "relic-0188",
+"zh": "重锁",
+"en": "Iron Lock",
+"img": "assets/morimens/relics/Icon_Creation_060.webp",
+"p": 1
+},
+{
+"id": "relic-0259",
+"zh": "锈蚀柳叶刀",
+"en": "Rusty Lancet",
+"img": "assets/morimens/relics/Icon_Creation_037.webp",
+"p": 1
+},
+{
+"id": "relic-0269",
+"zh": "寂静序曲",
+"en": "Silent Prelude",
+"img": "assets/morimens/relics/Icon_Creation_092.webp",
+"p": 1
+},
+{
+"id": "relic-0286",
+"zh": "小八音盒",
+"en": "Tiny Music Box",
+"img": "assets/morimens/relics/Icon_Creation_096.webp",
+"p": 1
 }
 ]
 },
@@ -108,6 +363,57 @@
 "en": "Fixed {Poison} dealt by all Awakeners and Relics is increased by 30%, and they can inflict {Poison} equal to 6% of the Active DMG and {Fixed DMG} dealt.",
 "zh": "所有唤醒体与造物造成的固定中毒提高 30%，并可施加相当于造成的主动伤害与固定伤害 6% 的中毒。"
 }
+],
+"m": [
+{
+"id": "relic-0263",
+"zh": "救济之肢",
+"en": "Salvific Limb",
+"img": "assets/morimens/relics/Icon_Creation_119.webp",
+"p": 2
+},
+{
+"id": "relic-0065",
+"zh": "阿尔卡纳遗物",
+"en": "Arcana Relic",
+"img": "assets/morimens/relics/Icon_Creation_062.webp",
+"p": 1
+},
+{
+"id": "relic-0168",
+"zh": "蒙尘缝纫机",
+"en": "Forgotten Loom",
+"img": "assets/morimens/relics/Icon_Creation_151.webp",
+"p": 1
+},
+{
+"id": "relic-0180",
+"zh": "祭司权杖",
+"en": "Hierophant's Staff",
+"img": "assets/morimens/relics/Icon_Creation_069.webp",
+"p": 1
+},
+{
+"id": "relic-0231",
+"zh": "异种喉舌",
+"en": "Other Tongue",
+"img": "assets/morimens/relics/Icon_Creation_111.webp",
+"p": 1
+},
+{
+"id": "relic-0252",
+"zh": "镭射颌骨",
+"en": "Radium Jawbone",
+"img": "assets/morimens/relics/Icon_Creation_132.webp",
+"p": 1
+},
+{
+"id": "relic-0254",
+"zh": "莱茵德纸草书",
+"en": "Rhind Papyrus",
+"img": "assets/morimens/relics/Icon_Creation_079.webp",
+"p": 1
+}
 ]
 },
 {
@@ -125,6 +431,57 @@
 "p": 6,
 "en": "Fixed {Counter} from all Awakeners and Relics is increased by 30%, and they can gain {Counter} equal to 3% of the Active DMG and {Fixed DMG} dealt.",
 "zh": "所有唤醒体与造物获得的固定反击提高 30%，并可获得相当于造成的主动伤害与固定伤害 3% 的反击。"
+}
+],
+"m": [
+{
+"id": "relic-0234",
+"zh": "行道之骸",
+"en": "Pathwalker's Remains",
+"img": "assets/morimens/relics/Icon_Creation_126.webp",
+"p": 2
+},
+{
+"id": "relic-0064",
+"zh": "阿尔卡纳记录",
+"en": "Arcana Archive",
+"img": "assets/morimens/relics/Icon_Creation_048.webp",
+"p": 1
+},
+{
+"id": "relic-0140",
+"zh": "故人的怀表",
+"en": "Deceased's Chrono",
+"img": "assets/morimens/relics/Icon_Creation_052.webp",
+"p": 1
+},
+{
+"id": "relic-0251",
+"zh": "普特尼晨报",
+"en": "Putney Morning Post",
+"img": "assets/morimens/relics/Icon_Creation_095.webp",
+"p": 1
+},
+{
+"id": "relic-0256",
+"zh": "遗落的祭祀刀",
+"en": "Ritual Dagger",
+"img": "assets/morimens/relics/Icon_Creation_032.webp",
+"p": 1
+},
+{
+"id": "relic-0261",
+"zh": "安全出口",
+"en": "Safe Passage",
+"img": "assets/morimens/relics/Icon_Creation_114.webp",
+"p": 1
+},
+{
+"id": "relic-0290",
+"zh": "知无不言",
+"en": "Truth Unbound",
+"img": "assets/morimens/relics/Icon_Creation_115.webp",
+"p": 1
 }
 ]
 },
@@ -144,6 +501,57 @@
 "en": "Final DMG dealt by all Awakeners is increased by 30%.",
 "zh": "所有唤醒体造成的最终伤害提高 30%。"
 }
+],
+"m": [
+{
+"id": "relic-0076",
+"zh": "黑烛",
+"en": "Black Candle",
+"img": "assets/morimens/relics/Icon_Creation_112.webp",
+"p": 2
+},
+{
+"id": "relic-0170",
+"zh": "被遗忘者之血",
+"en": "Forsaken Blood",
+"img": "assets/morimens/relics/Icon_Creation_117.webp",
+"p": 1
+},
+{
+"id": "relic-0192",
+"zh": "万花筒",
+"en": "Kaleidoscope",
+"img": "assets/morimens/relics/Icon_Creation_080.webp",
+"p": 1
+},
+{
+"id": "relic-0207",
+"zh": "恶童",
+"en": "Malignant Child",
+"img": "assets/morimens/relics/Icon_Creation_066.webp",
+"p": 1
+},
+{
+"id": "relic-0220",
+"zh": "失声唱机",
+"en": "Mute Jukebox",
+"img": "assets/morimens/relics/Icon_Creation_078.webp",
+"p": 1
+},
+{
+"id": "relic-0255",
+"zh": "春之祭",
+"en": "Rite of Spring",
+"img": "assets/morimens/relics/Icon_Creation_065.webp",
+"p": 1
+},
+{
+"id": "relic-0297",
+"zh": "视力矫正器",
+"en": "Vision Corrector",
+"img": "assets/morimens/relics/Icon_Creation_136.webp",
+"p": 1
+}
 ]
 },
 {
@@ -161,6 +569,57 @@
 "p": 6,
 "en": "After the turn begins, the Awakener with the lowest Aliemus gains 50 Aliemus.",
 "zh": "回合开始后，狂气最低的唤醒体获得 50 点狂气。"
+}
+],
+"m": [
+{
+"id": "relic-0300",
+"zh": "哀嚎摇铃",
+"en": "Wailing Bell",
+"img": "assets/morimens/relics/Icon_Creation_154.webp",
+"p": 2
+},
+{
+"id": "relic-0066",
+"zh": "魔术手套",
+"en": "Arcane Gloves",
+"img": "assets/morimens/relics/Icon_Creation_128.webp",
+"p": 1
+},
+{
+"id": "relic-0143",
+"zh": "银白差分机",
+"en": "Differential Engine",
+"img": "assets/morimens/relics/Icon_Creation_146.webp",
+"p": 1
+},
+{
+"id": "relic-0152",
+"zh": "医生手提箱",
+"en": "Doctor's Case",
+"img": "assets/morimens/relics/Icon_Creation_059.webp",
+"p": 1
+},
+{
+"id": "relic-0176",
+"zh": "守护之手",
+"en": "Guardian Hand",
+"img": "assets/morimens/relics/Icon_Creation_031.webp",
+"p": 1
+},
+{
+"id": "relic-0273",
+"zh": "日月轮盘",
+"en": "Solar Disc",
+"img": "assets/morimens/relics/Icon_Creation_103.webp",
+"p": 1
+},
+{
+"id": "relic-0296",
+"zh": "无名之神的面纱",
+"en": "Veil of the Nameless Deity",
+"img": "assets/morimens/relics/Icon_Creation_061.webp",
+"p": 1
 }
 ]
 },
@@ -180,6 +639,57 @@
 "en": "The first Posse each turn takes effect 1 additional time.",
 "zh": "每回合首次释放的钥令额外生效 1 次。"
 }
+],
+"m": [
+{
+"id": "relic-0226",
+"zh": "噩梦表象",
+"en": "Nightmare Manifest",
+"img": "assets/morimens/relics/Icon_Creation_028.webp",
+"p": 2
+},
+{
+"id": "relic-0133",
+"zh": "精密计时器",
+"en": "Chronometric Device",
+"img": "assets/morimens/relics/Icon_Creation_038.webp",
+"p": 1
+},
+{
+"id": "relic-0178",
+"zh": "哈福德灵药",
+"en": "Harford's Elixir",
+"img": "assets/morimens/relics/Icon_Creation_067.webp",
+"p": 1
+},
+{
+"id": "relic-0186",
+"zh": "在夕光里",
+"en": "In Twilight",
+"img": "assets/morimens/relics/Icon_Creation_110.webp",
+"p": 1
+},
+{
+"id": "relic-0204",
+"zh": "幸运兔脚",
+"en": "Lucky Rabbit's Paw",
+"img": "assets/morimens/relics/Icon_Creation_046.webp",
+"p": 1
+},
+{
+"id": "relic-0241",
+"zh": "先知的许愿灯",
+"en": "Prophet's Lamp",
+"img": "assets/morimens/relics/Icon_Creation_047.webp",
+"p": 1
+},
+{
+"id": "relic-0271",
+"zh": "伶牙俐齿",
+"en": "Silver Tongue",
+"img": "assets/morimens/relics/Icon_Creation_045.webp",
+"p": 1
+}
 ]
 },
 {
@@ -197,6 +707,57 @@
 "p": 6,
 "en": "Realm Mastery +300.",
 "zh": "界域精通 +300。"
+}
+],
+"m": [
+{
+"id": "relic-0342",
+"zh": "罪恶熔炼",
+"en": "Sinful Smelting",
+"img": "assets/morimens/relics/Icon_Creation_192.webp",
+"p": 2
+},
+{
+"id": "relic-0331",
+"zh": "沉没装置",
+"en": "Sunken Artifact",
+"img": "assets/morimens/relics/Icon_Creation_191.webp",
+"p": 1
+},
+{
+"id": "relic-0334",
+"zh": "便携式信仰",
+"en": "Portable Faith",
+"img": "assets/morimens/relics/Icon_Creation_188.webp",
+"p": 1
+},
+{
+"id": "relic-0337",
+"zh": "血腥荣耀",
+"en": "Sanguine Glory",
+"img": "assets/morimens/relics/Icon_Creation_189.webp",
+"p": 1
+},
+{
+"id": "relic-0338",
+"zh": "航线折叠",
+"en": "Folded Route",
+"img": "assets/morimens/relics/Icon_Creation_190.webp",
+"p": 1
+},
+{
+"id": "relic-0339",
+"zh": "望远设备",
+"en": "Spyglass",
+"img": "assets/morimens/relics/Icon_Creation_187.webp",
+"p": 1
+},
+{
+"id": "relic-0348",
+"zh": "烛泪",
+"en": "Candle Tears",
+"img": "assets/morimens/relics/Icon_Creation_186.webp",
+"p": 1
 }
 ]
 },
@@ -216,6 +777,57 @@
 "en": "Realm Mastery +300.",
 "zh": "界域精通 +300。"
 }
+],
+"m": [
+{
+"id": "relic-0349",
+"zh": "风向标",
+"en": "Weathervane",
+"img": "assets/morimens/relics/Icon_Creation_199.webp",
+"p": 2
+},
+{
+"id": "relic-0333",
+"zh": "有效视野",
+"en": "Effective Vision",
+"img": "assets/morimens/relics/Icon_Creation_193.webp",
+"p": 1
+},
+{
+"id": "relic-0336",
+"zh": "变迁史",
+"en": "Chronicle of Changes",
+"img": "assets/morimens/relics/Icon_Creation_194.webp",
+"p": 1
+},
+{
+"id": "relic-0340",
+"zh": "高维频谱",
+"en": "Hyperspectrum",
+"img": "assets/morimens/relics/Icon_Creation_198.webp",
+"p": 1
+},
+{
+"id": "relic-0343",
+"zh": "机舱车钟",
+"en": "Cabin Chronometer",
+"img": "assets/morimens/relics/Icon_Creation_195.webp",
+"p": 1
+},
+{
+"id": "relic-0344",
+"zh": "善良的矿物",
+"en": "Kindly Mineral",
+"img": "assets/morimens/relics/Icon_Creation_197.webp",
+"p": 1
+},
+{
+"id": "relic-0345",
+"zh": "高奏之声",
+"en": "Swelling Chorus",
+"img": "assets/morimens/relics/Icon_Creation_196.webp",
+"p": 1
+}
 ]
 },
 {
@@ -233,6 +845,57 @@
 "p": 6,
 "en": "Realm Mastery +300.",
 "zh": "界域精通 +300。"
+}
+],
+"m": [
+{
+"id": "relic-0347",
+"zh": "伊恩女士",
+"en": "Lady Ian",
+"img": "assets/morimens/relics/Icon_Creation_206.webp",
+"p": 2
+},
+{
+"id": "relic-0330",
+"zh": "绽放时间",
+"en": "Blooming Hour",
+"img": "assets/morimens/relics/Icon_Creation_201.webp",
+"p": 1
+},
+{
+"id": "relic-0332",
+"zh": "思维穿梭",
+"en": "Thought Shuttle",
+"img": "assets/morimens/relics/Icon_Creation_204.webp",
+"p": 1
+},
+{
+"id": "relic-0335",
+"zh": "交错剪",
+"en": "Crossed Shears",
+"img": "assets/morimens/relics/Icon_Creation_202.webp",
+"p": 1
+},
+{
+"id": "relic-0341",
+"zh": "捕鸟蛛",
+"en": "Bird-Eating Spider",
+"img": "assets/morimens/relics/Icon_Creation_200.webp",
+"p": 1
+},
+{
+"id": "relic-0346",
+"zh": "老朋友",
+"en": "Old Friend",
+"img": "assets/morimens/relics/Icon_Creation_205.webp",
+"p": 1
+},
+{
+"id": "relic-0350",
+"zh": "因果关系",
+"en": "Causality",
+"img": "assets/morimens/relics/Icon_Creation_203.webp",
+"p": 1
 }
 ]
 },
@@ -252,6 +915,57 @@
 "en": "After entering an {Ultra Round}, the next 3 Command Cards you play take effect twice.",
 "zh": "进入「超维回合」后，你打出的下 3 张指令卡各生效两次。"
 }
+],
+"m": [
+{
+"id": "relic-0281",
+"zh": "虫群意识",
+"en": "Swarm Mind",
+"img": "assets/morimens/relics/Icon_Creation_035.webp",
+"p": 2
+},
+{
+"id": "relic-0061",
+"zh": "阿方索之器",
+"en": "Alfonso's Artifact",
+"img": "assets/morimens/relics/Icon_Creation_019.webp",
+"p": 1
+},
+{
+"id": "relic-0185",
+"zh": "超弦怀表",
+"en": "Hyperstring Pocketwatch",
+"img": "assets/morimens/relics/Icon_Creation_018.webp",
+"p": 1
+},
+{
+"id": "relic-0206",
+"zh": "辉光沙漏",
+"en": "Luminous Hourglass",
+"img": "assets/morimens/relics/Icon_Creation_016.webp",
+"p": 1
+},
+{
+"id": "relic-0276",
+"zh": "空间偏折仪",
+"en": "Spatial Deflector",
+"img": "assets/morimens/relics/Icon_Creation_020.webp",
+"p": 1
+},
+{
+"id": "relic-0284",
+"zh": "",
+"en": "Time Scarab",
+"img": "assets/morimens/relics/Icon_Creation_015.webp",
+"p": 1
+},
+{
+"id": "relic-0288",
+"zh": "三棱镜",
+"en": "Trigon Prism",
+"img": "assets/morimens/relics/Icon_Creation_017.webp",
+"p": 1
+}
 ]
 },
 {
@@ -270,6 +984,57 @@
 "en": "The first 2 times {overlay:Devour} is triggered each turn, refund 50% of maximum {Embryo Fusion}.",
 "zh": "每回合前 2 次触发「吞噬」时，返还 50% 上限的「胚胎融合」。"
 }
+],
+"m": [
+{
+"id": "relic-0304",
+"zh": "蠕动的脐带",
+"en": "Wriggling Cord",
+"img": "assets/morimens/relics/Icon_Creation_014.webp",
+"p": 2
+},
+{
+"id": "relic-0079",
+"zh": "染血鹅卵石",
+"en": "Bloody Pebble",
+"img": "assets/morimens/relics/Icon_Creation_140.webp",
+"p": 1
+},
+{
+"id": "relic-0139",
+"zh": "亲爱的宝贝",
+"en": "Dearest Babe",
+"img": "assets/morimens/relics/Icon_Creation_153.webp",
+"p": 1
+},
+{
+"id": "relic-0174",
+"zh": "金色梦乡",
+"en": "Gilded Reverie",
+"img": "assets/morimens/relics/Icon_Creation_013.webp",
+"p": 1
+},
+{
+"id": "relic-0235",
+"zh": "妙手空空",
+"en": "Phantom Hand",
+"img": "assets/morimens/relics/Icon_Creation_012.webp",
+"p": 1
+},
+{
+"id": "relic-0236",
+"zh": "瘟疫诊断书",
+"en": "Plague Record",
+"img": "assets/morimens/relics/Icon_Creation_008.webp",
+"p": 1
+},
+{
+"id": "relic-0258",
+"zh": "锈蚀钢锯",
+"en": "Rusted Saw",
+"img": "assets/morimens/relics/Icon_Creation_009.webp",
+"p": 1
+}
 ]
 },
 {
@@ -287,6 +1052,57 @@
 "p": 6,
 "en": "Tentacle DMG dealt by all Awakeners increases by 30%. At turn start, gain 6 stacks of {Tentacle Gathering}.",
 "zh": "所有唤醒体造成的触腕伤害提高 30%。回合开始时，获得 6 层触腕。"
+}
+],
+"m": [
+{
+"id": "relic-0260",
+"zh": "苦痛圣腕",
+"en": "Sacred Agony",
+"img": "assets/morimens/relics/Icon_Creation_007.webp",
+"p": 2
+},
+{
+"id": "relic-0088",
+"zh": "海眷歌谣",
+"en": "Chant of the Tides",
+"img": "assets/morimens/relics/Icon_Creation_005.webp",
+"p": 1
+},
+{
+"id": "relic-0197",
+"zh": "螺湮的欢愉",
+"en": "Lemurian Delight",
+"img": "assets/morimens/relics/Icon_Creation_006.webp",
+"p": 1
+},
+{
+"id": "relic-0223",
+"zh": "无名附肢",
+"en": "Nameless Appendage",
+"img": "assets/morimens/relics/Icon_Creation_002.webp",
+"p": 1
+},
+{
+"id": "relic-0265",
+"zh": "",
+"en": "Sparganum",
+"img": "assets/morimens/relics/Icon_Creation_004.webp",
+"p": 1
+},
+{
+"id": "relic-0279",
+"zh": "潜水头盔",
+"en": "Submersible Helm",
+"img": "assets/morimens/relics/Icon_Creation_003.webp",
+"p": 1
+},
+{
+"id": "relic-0305",
+"zh": "小黄螺",
+"en": "Yellow Snail",
+"img": "assets/morimens/relics/Icon_Creation_001.webp",
+"p": 1
 }
 ]
 }
