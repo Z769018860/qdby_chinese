@@ -1,22 +1,22 @@
 {
 "version": 2,
-"source": "SKeyDB public-v3 indexes/relic-sets.json (en + members from records/relics setMemberships); zh = community translation, 2.7.0 wording",
+"source": "SKeyDB public-v3 indexes/relic-sets.json (2026-11-29 2.7.0 live: en + members from records/relics setMemberships); zh names follow the official CN set names (原初/主宰/统御/漫溢/汇流/交融/无明), effect text checked against 2.7.0 wording",
 "sets": [
 {
 "id": "relic-set-origin",
 "en": "Origin",
-"zh": "起源",
+"zh": "原初",
 "sort": 1,
 "b": [
 {
 "p": 3,
 "en": "Hand Limit +1. At turn start, 33% chance to add 1 {derived:Insight} into hand.",
-"zh": "手牌上限 +1。回合开始时，33% 概率将 1 张「洞悉」加入手牌。"
+"zh": "手牌上限 +1。回合开始时，33% 概率将 1 张「灵感」加入手牌。"
 },
 {
 "p": 6,
 "en": "Hand Limit +3. At turn start, add 1 {derived:Insight} into hand.",
-"zh": "手牌上限 +3。回合开始时，将 1 张「洞悉」加入手牌。"
+"zh": "手牌上限 +3。回合开始时，将 1 张「灵感」加入手牌。"
 }
 ],
 "m": [
@@ -74,7 +74,7 @@
 {
 "id": "relic-set-dominion-damage",
 "en": "Dominion",
-"zh": "主宰·伤害",
+"zh": "主宰",
 "sort": 2,
 "b": [
 {
@@ -212,18 +212,18 @@
 {
 "id": "relic-set-dominion-rouse",
 "en": "Dominion",
-"zh": "主宰·鼓舞",
+"zh": "统御",
 "sort": 4,
 "b": [
 {
 "p": 3,
 "en": "The first {Gnosis Rouse} each battle grants the corresponding Awakener's next Exalt this turn {Ascension}.",
-"zh": "每场战斗首次使用「灵知觉醒」时，使对应唤醒体本回合的下一次「号令」获得「飞升」。"
+"zh": "每场战斗首次使用「灵知觉醒」时，使对应唤醒体本回合的下一次「狂气爆发」获得「晋升」。"
 },
 {
 "p": 6,
 "en": "The first 3 {Gnosis Rouse} uses each battle grant the corresponding Awakener's next Exalt this turn {Ascension}.",
-"zh": "每场战斗前 3 次使用「灵知觉醒」时，使对应唤醒体本回合的下一次「号令」获得「飞升」。"
+"zh": "每场战斗前 3 次使用「灵知觉醒」时，使对应唤醒体本回合的下一次「狂气爆发」获得「晋升」。"
 }
 ],
 "m": [
@@ -286,13 +286,13 @@
 "b": [
 {
 "p": 3,
-"en": "At turn start, gain [Arg1] {STR}.",
-"zh": "回合开始时，获得 [Arg1] 点力量。"
+"en": "At turn start, gain 20 {STR} (keeper level 60; scales with research depth at 3.125%).",
+"zh": "回合开始时，获得 20 点力量（60 级基准；随守密人等级提升，为研究进度的 3.125%）。"
 },
 {
 "p": 6,
-"en": "At turn start, gain [Arg1] {STR}.",
-"zh": "回合开始时，获得 [Arg1] 点力量。"
+"en": "At turn start, gain 60 {STR} (keeper level 60; scales with research depth at 9.375%).",
+"zh": "回合开始时，获得 60 点力量（60 级基准；随守密人等级提升，为研究进度的 9.375%）。"
 }
 ],
 "m": [
@@ -350,7 +350,7 @@
 {
 "id": "relic-set-corrosion",
 "en": "Corrosion",
-"zh": "侵蚀",
+"zh": "腐蚀",
 "sort": 6,
 "b": [
 {
@@ -419,7 +419,7 @@
 {
 "id": "relic-set-insight",
 "en": "Insight",
-"zh": "洞见",
+"zh": "洞察",
 "sort": 7,
 "b": [
 {
@@ -626,7 +626,7 @@
 {
 "id": "relic-set-argent",
 "en": "Argent",
-"zh": "银白",
+"zh": "无明",
 "sort": 10,
 "b": [
 {
@@ -695,8 +695,10 @@
 {
 "id": "relic-set-overflow",
 "en": "Overflow",
-"zh": "溢出",
+"zh": "漫溢",
 "sort": 11,
+"note": "与「汇流」「交融」共用同一套装效果。",
+"noteEn": "Shares this set effect with Confluence and Intertwine.",
 "b": [
 {
 "p": 3,
@@ -766,6 +768,8 @@
 "en": "Confluence",
 "zh": "汇流",
 "sort": 12,
+"note": "与「漫溢」「交融」共用同一套装效果。",
+"noteEn": "Shares this set effect with Overflow and Intertwine.",
 "b": [
 {
 "p": 3,
@@ -833,8 +837,10 @@
 {
 "id": "relic-set-intertwine",
 "en": "Intertwine",
-"zh": "交织",
+"zh": "交融",
 "sort": 13,
+"note": "与「漫溢」「汇流」共用同一套装效果。",
+"noteEn": "Shares this set effect with Overflow and Confluence.",
 "b": [
 {
 "p": 3,
@@ -1046,12 +1052,12 @@
 {
 "p": 3,
 "en": "Tentacle DMG dealt by all Awakeners increases by 10%. At turn start, gain 2 stacks of {Tentacle Gathering}.",
-"zh": "所有唤醒体造成的触腕伤害提高 10%。回合开始时，获得 2 层触腕。"
+"zh": "所有唤醒体造成的触腕伤害提高 10%。回合开始时，获得 2 层触腕集结。"
 },
 {
 "p": 6,
 "en": "Tentacle DMG dealt by all Awakeners increases by 30%. At turn start, gain 6 stacks of {Tentacle Gathering}.",
-"zh": "所有唤醒体造成的触腕伤害提高 30%。回合开始时，获得 6 层触腕。"
+"zh": "所有唤醒体造成的触腕伤害提高 30%。回合开始时，获得 6 层触腕集结。"
 }
 ],
 "m": [
