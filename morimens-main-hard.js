@@ -103,19 +103,22 @@ function charDetail(ak){
     for(const w of rec[1]||[]){whBag.set(w[0],(whBag.get(w[0])||0)+1);if(w[1]>0)whStack.set(w[0],Math.max(whStack.get(w[0])||0,w[1]))}
     for(const t of rec[3]||[])rlBag.set(t,(rlBag.get(t)||0)+1);
   }
-  const whHtml=withGear?[...whBag.entries()].sort((x,y)=>y[1]-x[1]).slice(0,10).map(([i,c])=>{
+  // gear.json（融灾配装，1.3MB）是点开时才拉的：没到之前给「加载中」，别误报成「暂无数据」
+  const loading=!g?`<div class="mhNa" style="font-size:11px;padding:6px 0">${ui('正在加载融灾配装…','Loading D-Zone gear…')}</div>`:null;
+  const whHtml=loading||(withGear?[...whBag.entries()].sort((x,y)=>y[1]-x[1]).slice(0,10).map(([i,c])=>{
     const w=(g.wh&&g.wh[i])||['','',''];const st=whStack.get(i);
     return card(w[2],w[1]||'—',`${c} ${ui('位玩家','players')} · ${pct(c/withGear)}${st?' · '+ui('叠','x')+st:''}`);
-  }).join(''):empty;
-  const rlHtml=withRelic?[...rlBag.entries()].sort((x,y)=>y[1]-x[1]).slice(0,10).map(([i,c])=>{
+  }).join(''):empty);
+  const rlHtml=loading||(withRelic?[...rlBag.entries()].sort((x,y)=>y[1]-x[1]).slice(0,10).map(([i,c])=>{
     const t=(g.rl&&g.rl[i])||['','',''];
     return card(t[2],t[1]||'—',`${c} ${ui('位玩家','players')} · ${pct(c/withRelic)}`);
-  }).join(''):empty;
+  }).join(''):empty);
 
-  const note=withGear
+  const note=g?(withGear
     ?ui(`命轮 / 造物取自这些玩家在融灾第 ${season} 期（最新有记录的一期）里同一角色的配装，融灾只带 2 个命轮；主线困难回放本身不含装备，仅作养成参考。`,`Wheels / relics come from the same Awakener in these players' D-Zone record (newest recorded season ${season}); the D-Zone carries 2 Wheels and the main-story replay carries no equipment at all — reference only.`)
-    :ui('主线困难回放不含装备，而这些玩家在融灾记录里也没有这名角色的出战数据，命轮与造物无从推断。','The main-story replay carries no equipment, and these players have no D-Zone record for this Awakener, so wheels and relics are unknown.');
-  return `<div class="mhCard"><div class="mhCardHd"><b>${esc(nameOf(a))}</b><span>${ui('出战样本','Clears')} ${n}</span><span>${ui('有装备数据','With gear')} ${withGear}</span><span class="mhTok">${a[3]?`<img src="${esc(a[3])}" alt="" loading="lazy">`:''}${esc(ui('主线困难榜单','Hard main-story'))}</span></div>
+    :ui('主线困难回放不含装备，而这些玩家在融灾记录里也没有这名角色的出战数据，命轮与造物无从推断。','The main-story replay carries no equipment, and these players have no D-Zone record for this Awakener, so wheels and relics are unknown.'))
+    :ui('主线困难回放不含装备；命轮与造物取自这些玩家最近一期的融灾记录。','The main-story replay carries no equipment; wheels and relics come from these players\' newest D-Zone record.');
+  return `<div class="mhCard"><div class="mhCardHd"><b>${esc(nameOf(a))}</b><span>${ui('出战样本','Clears')} ${n}</span><span>${ui('有装备数据','With gear')} ${g?withGear:'—'}</span><span class="mhTok">${a[3]?`<img src="${esc(a[3])}" alt="" loading="lazy">`:''}${esc(ui('主线困难榜单','Hard main-story'))}</span></div>
     <div class="mhDetailGrid">
       <div>${hd(ui('Top10 配队','Top 10 teams'),ui('按该角色的通关条数','by clears'))}${teamsHtml}</div>
       <div>${hd(ui('Top10 命轮','Top 10 wheels'),ui('按玩家去重','players'))}${whHtml}</div>
