@@ -83,6 +83,13 @@ def main() -> int:
             rl_names[tid] = [it.get('zh') or it.get('en') or str(tid), img]
         return rl_names[tid]
 
+    def is_ring(tid: str) -> bool:
+        """赛季「指轮」（Aequor / Caro / Ultra / Chaos Ring）是融灾玩法每季固定的那件，
+        每支队伍都带，混进主线 Top10 只会把榜单刷成指轮排行 —— 排除掉。
+        注意别按 'ring' 字面匹配：Rite of Spring / Hyperstring Pocketwatch 也含 ring。"""
+        it = relic_cfg.get(str(tid)) or {}
+        return '指轮' in str(it.get('zh') or '') or str(it.get('en') or '').lower().endswith(' ring')
+
     seasons = sorted([p for p in (D / 'dzone').glob('season*') if (p / 'raw-teams').is_dir()],
                      key=lambda p: season_no(p.name), reverse=True)
     gear_map = {}
@@ -102,7 +109,7 @@ def main() -> int:
                     seen_relic = set()
                     for rl in ((team.get('recordStageData') or {}).get('relics') or []):
                         rt = str((rl or {}).get('tid') or '')
-                        if rt and rt not in seen_relic:
+                        if rt and rt not in seen_relic and not is_ring(rt):
                             seen_relic.add(rt)
                             relics.append(rt)
                     for aw in team.get('awakers') or []:
