@@ -105,7 +105,7 @@
       for(const s of sets){
         const k=key('relicset',s.id);
         const mem=Array.isArray(s.m)?s.m:[];
-        if(!catalog.has(k))catalog.set(k,{id:s.id,en:s.en,zh:s.zh||s.en,img:(mem[0]&&mem[0].img)||'',kind:'relicset',mem,n:mem.length});
+        if(!catalog.has(k))catalog.set(k,{id:s.id,en:s.en,zh:s.zh||s.en,img:(mem[0]&&mem[0].img)||'',kind:'relicset',mem,n:mem.length,note:s.note||'',noteEn:s.noteEn||''});
         details[k]={
           m:[`${ui('造物套装','Creation set')} · ${s.b.map(b=>b.p+' '+ui('件','pc')).join(' / ')} · ${mem.length} ${ui('件造物','creations')}`,
              `Creation set · ${s.b.map(b=>b.p+'pc').join(' / ')} · ${mem.length} creations`],
@@ -204,11 +204,13 @@
     const z=zh(),i=z?0:1,d=details[k];
     const norm=s=>window.MorimensTerm270?.normalize?.(s)??s;
     const bonus=((d&&d.x)||[]).map(x=>`<div class="tlLine"><b>${esc(x.h[i])}</b>${x.t[i]?esc(z?norm(x.t[i]):x.t[i]):''}</div>`).join('');
+    // 漫溢/汇流/交融 共用同一效果：写清楚来源，否则三套文本一样会被当成复制错误
+    const note=it.note?`<div class="tlLine" style="opacity:.72;font-size:12px">${esc(z?norm(it.note):(it.noteEn||it.note))}</div>`:'';
     const mem=(it.mem||[]).map(m=>{
       const nm=z?(m.zh||m.en):(m.en||m.zh);
       return `<div class="tlSetCell" title="${esc(m.en||'')}"><img src="${esc(m.img)}" alt="" loading="lazy"><span>${esc(nm)}</span></div>`;
     }).join('');
-    return `<div class="tlSetPanel"><div class="tlSetHead"><b>${esc(nameOf(it))}</b><span class="tlMeta">${it.n} ${ui('件造物','creations')}</span><button type="button" class="tlBtn" data-tlsetclose="1">${ui('收起','Close')}</button></div><div class="tlSetBonus">${bonus}</div><div class="tlSetGrid">${mem}</div></div>`;
+    return `<div class="tlSetPanel"><div class="tlSetHead"><b>${esc(nameOf(it))}</b><span class="tlMeta">${it.n} ${ui('件造物','creations')}</span><button type="button" class="tlBtn" data-tlsetclose="1">${ui('收起','Close')}</button></div><div class="tlSetBonus">${bonus}${note}</div><div class="tlSetGrid">${mem}</div></div>`;
   }
   function draw(){
     if(!host)return;
