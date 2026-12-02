@@ -84,7 +84,8 @@ function charDetail(ak){
     g.count++;g.rounds+=r[1];teams.set(key,g);
   }
   const teamRows=[...teams.values()].sort((x,y)=>y.count-x.count||x.rounds/x.count-y.rounds/y.count).slice(0,10);
-  const teamsHtml=teamRows.length?teamRows.map(g=>`<div class="mhTop mhTopTeamRow"><div class="mhTeam">${g.ids.map(i=>portrait(d.aw[i])).join('')}</div><div class="mhTopTxt"><b>${pct(g.count/n)}</b><small>${g.count} ${ui('次','clears')} · ${ui('均','avg')} ${(g.rounds/g.count).toFixed(1)} ${ui('回合','rd')}</small></div></div>`).join(''):empty;
+  const mini=a=>`<span title="${esc(nameOf(a))}"><img src="${esc(a[3])}" alt=""></span>`;
+  const teamsHtml=teamRows.length?teamRows.map(g=>`<div class="mhTop mhTopTeamRow"><div class="mhTeam">${g.ids.map(i=>mini(d.aw[i])).join('')}</div><div class="mhTopTxt"><b>${pct(g.count/n)}</b><small>${g.count} ${ui('次','clears')} · ${ui('均','avg')} ${(g.rounds/g.count).toFixed(1)} ${ui('回合','rd')}</small></div></div>`).join(''):empty;
 
   // ② 钥令：该角色出战记录里的守密技能
   const toks=new Map();
