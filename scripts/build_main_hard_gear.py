@@ -71,6 +71,18 @@ def main() -> int:
             cv_names[tid] = [it.get('zh') or en, it.get('img') or '']
         return cv_names[tid]
 
+    # 造物：融灾队伍的 recordStageData.relics 只有 tid + stateLayer（叠层），名字/图标查 replay-relics.json
+    relic_cfg = json.loads((D / 'replay-relics.json').read_text(encoding='utf-8')).get('relics', {})
+    rl_names = {}
+
+    def relic_meta(tid: str):
+        if tid not in rl_names:
+            it = relic_cfg.get(str(tid)) or {}
+            icon = it.get('icon', '')
+            img = f'assets/morimens/relics/{icon}.webp' if icon else ''
+            rl_names[tid] = [it.get('zh') or it.get('en') or str(tid), img]
+        return rl_names[tid]
+
     seasons = sorted([p for p in (D / 'dzone').glob('season*') if (p / 'raw-teams').is_dir()],
                      key=lambda p: season_no(p.name), reverse=True)
     gear_map = {}
@@ -86,6 +98,13 @@ def main() -> int:
                         continue
                     uid = str(row.get('uid') or '')
                     items = team.get('items') or {}
+                    relics = []
+                    seen_relic = set()
+                    for rl in ((team.get('recordStageData') or {}).get('relics') or []):
+                        rt = str((rl or {}).get('tid') or '')
+                        if rt and rt not in seen_relic:
+                            seen_relic.add(rt)
+                            relics.append(rt)
                     for aw in team.get('awakers') or []:
                         key = (uid, str(aw.get('tid')))
                         if key not in pairs or key in gear_map:
@@ -103,29 +122,34 @@ def main() -> int:
                             sid = it.get('suitId')
                             if sid:
                                 suits[str(sid)] = suits.get(str(sid), 0) + 1
-                        if not wheels and not suits:
+                        if not wheels and not suits and not relics:
                             continue
-                        gear_map[key] = [no, wheels, sorted(suits.items(), key=lambda x: (-x[1], x[0]))]
+                        gear_map[key] = [no, wheels, sorted(suits.items(), key=lambda x: (-x[1], x[0])), relics]
         print(f'{season.name}: pairs so far {len(gear_map)}', flush=True)
 
     wh_ids = sorted({w[0] for v in gear_map.values() for w in v[1]}, key=int)
     cv_ids = sorted({c[0] for v in gear_map.values() for c in v[2]}, key=int)
+    rl_ids = sorted({t for v in gear_map.values() for t in v[3]}, key=int)
     wh_idx = {t: i for i, t in enumerate(wh_ids)}
     cv_idx = {t: i for i, t in enumerate(cv_ids)}
+    rl_idx = {t: i for i, t in enumerate(rl_ids)}
     out_map = {}
-    for (uid, tid), (no, wheels, suits) in gear_map.items():
-        out_map[f'{uid}|{tid}'] = [no, [[wh_idx[w], s] for w, s in wheels], [[cv_idx[c], n] for c, n in suits]]
+    for (uid, tid), (no, wheels, suits, relics) in gear_map.items():
+        out_map[f'{uid}|{tid}'] = [no, [[wh_idx[w], s] for w, s in wheels],
+                                   [[cv_idx[c], n] for c, n in suits],
+                                   [rl_idx[t] for t in relics]]
     out = {
-        'version': 1,
+        'version': 2,
         'wh': [[t, *wheel_meta(t)] for t in wh_ids],
         'cv': [[t, *cov_meta(t)] for t in cv_ids],
+        'rl': [[t, *relic_meta(t)] for t in rl_ids],
         'map': out_map,
     }
     dest = D / 'mainhard/gear.json'
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print(f'{dest}: {len(out_map)} builds / {len(pairs)} pairs ({100*len(out_map)/max(1,len(pairs)):.1f}%), '
-          f'{len(wh_ids)} wheels, {len(cv_ids)} covenant sets, {dest.stat().st_size:,} bytes')
+          f'{len(wh_ids)} wheels, {len(cv_ids)} covenant sets, {len(rl_ids)} relics, {dest.stat().st_size:,} bytes')
     return 0
 
 
