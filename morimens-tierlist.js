@@ -6,7 +6,7 @@
   const ui=(cn,en)=>zh()?cn:en;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const STORE='morimens.tierlist.v1';
-  const KINDS=[['awakener','唤醒体','Awakeners'],['wheel','命轮','Wheels'],['relic','造物','Creations'],['posse','钥令','Key Tokens'],['covenant','密契','Covenants'],['avatar','头像','Avatars'],['emoji','表情包','Emojis'],['monster','怪物','Monsters']];
+  const KINDS=[['awakener','唤醒体','Awakeners'],['wheel','命轮','Wheels'],['relic','造物','Creations'],['relicset','造物套装','Creation sets'],['posse','钥令','Key Tokens'],['covenant','密契','Covenants'],['avatar','头像','Avatars'],['emoji','表情包','Emojis'],['monster','怪物','Monsters']];
   // pool filters: per kind, facet groups of [tag, 中文, English]; items carry tags in `t` (scripts/build_morimens_tier_pool.mjs)
   const REALMS=[['realm:CHAOS','混沌','Chaos'],['realm:CARO','血肉','Caro'],['realm:AEQUOR','深海','Aequor'],['realm:ULTRA','超维','Ultra']];
   const FACETS={
@@ -84,6 +84,20 @@
     const d=await (await fetch('data/morimens/game/tier-pool.json',{cache:'no-cache'})).json();
     for(const [kind,list] of Object.entries(d.kinds||{}))for(const it of list)catalog.set(key(kind,it.id),{...it,kind});
     try{details=(await (await fetch('data/morimens/game/tier-details.json',{cache:'no-cache'})).json()).items||{}}catch{details={}}
+    // 造物套装：SKeyDB 只有英文名与效果模板，中文在 tier-relicsets.json（scripts/build_tier_relicsets.py 生成）
+    try{
+      const sets=(await (await fetch('data/morimens/game/tier-relicsets.json',{cache:'no-cache'})).json()).sets||[];
+      for(const s of sets){
+        const k=key('relicset',s.id);
+        if(!catalog.has(k))catalog.set(k,{id:s.id,en:s.en,zh:s.zh||s.en,img:'',kind:'relicset'});
+        details[k]={
+          m:[`${ui('造物套装','Creation set')} · ${s.b.map(b=>b.p+' '+ui('件','pc')).join(' / ')}`,
+             `Creation set · ${s.b.map(b=>b.p+'pc').join(' / ')}`],
+          x:s.b.map(b=>({h:[`${b.p} ${ui('件套','-piece')}`,`${b.p}-piece`],t:[b.zh||b.en,b.en],zf:b.zh?0:1}))
+        };
+      }
+    }catch{}
+    try{await import('./morimens-term-270.js?v=270')}catch{}
   }
   const zones=()=>window.MorimensDtideZones;
   function prepareZones(){
@@ -95,6 +109,7 @@
   // ---------- details (tooltip / explanation cards / image) ----------
   const MAX_LINES=10;
   function info(k){
+    const norm=s=>window.MorimensTerm270?.normalize?.(s)??s; // 2.7.0 术语口径（次主动伤害 / 最终伤害 / 号令）
     const it=itemOf(k);if(!it)return null;
     const z=zh(),i=z?0:1,name=nameOf(it);
     const out={name,alt:(z?it.en:it.zh)&&(z?it.en:it.zh)!==name?(z?it.en:it.zh):'',meta:'',lines:[]};
@@ -107,7 +122,7 @@
       }
     }else{
       const d=details[k];
-      if(d){out.meta=d.m?.[i]||'';out.lines=(d.x||[]).map(x=>({h:x.h[i],t:x.t[i],en:z&&x.zf===1}))}
+      if(d){out.meta=d.m?.[i]||'';out.lines=(d.x||[]).map(x=>({h:x.h[i],t:z?norm(x.t[i]):x.t[i],en:z&&x.zf===1}))}
     }
     return out;
   }
@@ -144,7 +159,11 @@
   function tile(k,extra=''){
     const it=itemOf(k);if(!it)return '';
     const nm=nameOf(it),both=[it.zh,it.en].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' / ');
-    return `<div class="tlItem${extra}${ui$.selected===k?' sel':''}" draggable="true" data-k="${esc(k)}" aria-label="${esc(both)}"><img src="${esc(it.img)}" alt="${esc(nm)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="tlTxt" hidden>${esc(nm)}</span></div>`;
+    // 造物套装没有图标：直接用文字块，别给空 src（空 src 会请求当前页面）
+    const inner=it.img
+      ? `<img src="${esc(it.img)}" alt="${esc(nm)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="tlTxt" hidden>${esc(nm)}</span>`
+      : `<span class="tlTxt">${esc(nm)}</span>`;
+    return `<div class="tlItem${extra}${ui$.selected===k?' sel':''}" draggable="true" data-k="${esc(k)}" aria-label="${esc(both)}">${inner}</div>`;
   }
   function draw(){
     if(!host)return;

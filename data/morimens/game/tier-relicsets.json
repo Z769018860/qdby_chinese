@@ -1,0 +1,294 @@
+{
+"version": 1,
+"source": "SKeyDB public-v3 indexes/relic-sets.json (en); zh = community translation, 2.7.0 wording",
+"sets": [
+{
+"id": "relic-set-origin",
+"en": "Origin",
+"zh": "起源",
+"sort": 1,
+"b": [
+{
+"p": 3,
+"en": "Hand Limit +1. At turn start, 33% chance to add 1 {derived:Insight} into hand.",
+"zh": "手牌上限 +1。回合开始时，33% 概率将 1 张「洞悉」加入手牌。"
+},
+{
+"p": 6,
+"en": "Hand Limit +3. At turn start, add 1 {derived:Insight} into hand.",
+"zh": "手牌上限 +3。回合开始时，将 1 张「洞悉」加入手牌。"
+}
+]
+},
+{
+"id": "relic-set-dominion-damage",
+"en": "Dominion",
+"zh": "主宰·伤害",
+"sort": 2,
+"b": [
+{
+"p": 3,
+"en": "DMG Amplification +35%.",
+"zh": "伤害强效 +35%。"
+},
+{
+"p": 6,
+"en": "DMG Amplification +100%.",
+"zh": "伤害强效 +100%。"
+}
+]
+},
+{
+"id": "relic-set-potential",
+"en": "Potential",
+"zh": "潜能",
+"sort": 3,
+"b": [
+{
+"p": 3,
+"en": "After using {Keyflare Rouse} for the first time each battle, place 1 {derived:Silver Key Dawn} into your Hand.",
+"zh": "每场战斗中首次使用「银钥觉醒」后，将 1 张「银钥曦光」置入手中。"
+},
+{
+"p": 6,
+"en": "After using {Keyflare Rouse} for the first 3 times each battle, place 1 {derived:Silver Key Dawn} into your Hand.",
+"zh": "每场战斗中前 3 次使用「银钥觉醒」后，将 1 张「银钥曦光」置入手中。"
+}
+]
+},
+{
+"id": "relic-set-dominion-rouse",
+"en": "Dominion",
+"zh": "主宰·鼓舞",
+"sort": 4,
+"b": [
+{
+"p": 3,
+"en": "The first {Gnosis Rouse} each battle grants the corresponding Awakener's next Exalt this turn {Ascension}.",
+"zh": "每场战斗首次使用「灵知觉醒」时，使对应唤醒体本回合的下一次「号令」获得「飞升」。"
+},
+{
+"p": 6,
+"en": "The first 3 {Gnosis Rouse} uses each battle grant the corresponding Awakener's next Exalt this turn {Ascension}.",
+"zh": "每场战斗前 3 次使用「灵知觉醒」时，使对应唤醒体本回合的下一次「号令」获得「飞升」。"
+}
+]
+},
+{
+"id": "relic-set-execution",
+"en": "Execution",
+"zh": "处决",
+"sort": 5,
+"b": [
+{
+"p": 3,
+"en": "At turn start, gain [Arg1] {STR}.",
+"zh": "回合开始时，获得 [Arg1] 点力量。"
+},
+{
+"p": 6,
+"en": "At turn start, gain [Arg1] {STR}.",
+"zh": "回合开始时，获得 [Arg1] 点力量。"
+}
+]
+},
+{
+"id": "relic-set-corrosion",
+"en": "Corrosion",
+"zh": "侵蚀",
+"sort": 6,
+"b": [
+{
+"p": 3,
+"en": "Fixed {Poison} dealt by all Awakeners and Relics is increased by 10%, and they can inflict {Poison} equal to 2% of the Active DMG and {Fixed DMG} dealt.",
+"zh": "所有唤醒体与造物造成的固定中毒提高 10%，并可施加相当于造成的主动伤害与固定伤害 2% 的中毒。"
+},
+{
+"p": 6,
+"en": "Fixed {Poison} dealt by all Awakeners and Relics is increased by 30%, and they can inflict {Poison} equal to 6% of the Active DMG and {Fixed DMG} dealt.",
+"zh": "所有唤醒体与造物造成的固定中毒提高 30%，并可施加相当于造成的主动伤害与固定伤害 6% 的中毒。"
+}
+]
+},
+{
+"id": "relic-set-insight",
+"en": "Insight",
+"zh": "洞见",
+"sort": 7,
+"b": [
+{
+"p": 3,
+"en": "Fixed {Counter} from all Awakeners and Relics is increased by 10%, and they can gain {Counter} equal to 1% of the Active DMG and {Fixed DMG} dealt.",
+"zh": "所有唤醒体与造物获得的固定反击提高 10%，并可获得相当于造成的主动伤害与固定伤害 1% 的反击。"
+},
+{
+"p": 6,
+"en": "Fixed {Counter} from all Awakeners and Relics is increased by 30%, and they can gain {Counter} equal to 3% of the Active DMG and {Fixed DMG} dealt.",
+"zh": "所有唤醒体与造物获得的固定反击提高 30%，并可获得相当于造成的主动伤害与固定伤害 3% 的反击。"
+}
+]
+},
+{
+"id": "relic-set-apoptosis",
+"en": "Apoptosis",
+"zh": "凋亡",
+"sort": 8,
+"b": [
+{
+"p": 3,
+"en": "Final DMG dealt by all Awakeners is increased by 10%.",
+"zh": "所有唤醒体造成的最终伤害提高 10%。"
+},
+{
+"p": 6,
+"en": "Final DMG dealt by all Awakeners is increased by 30%.",
+"zh": "所有唤醒体造成的最终伤害提高 30%。"
+}
+]
+},
+{
+"id": "relic-set-blood-sacrifice",
+"en": "Blood Sacrifice",
+"zh": "血祭",
+"sort": 9,
+"b": [
+{
+"p": 3,
+"en": "After the turn starts, the Awakener with the lowest Aliemus gains 15 Aliemus.",
+"zh": "回合开始后，狂气最低的唤醒体获得 15 点狂气。"
+},
+{
+"p": 6,
+"en": "After the turn begins, the Awakener with the lowest Aliemus gains 50 Aliemus.",
+"zh": "回合开始后，狂气最低的唤醒体获得 50 点狂气。"
+}
+]
+},
+{
+"id": "relic-set-argent",
+"en": "Argent",
+"zh": "银白",
+"sort": 10,
+"b": [
+{
+"p": 3,
+"en": "The first Posse each turn has a 33% chance to take effect 1 additional time.",
+"zh": "每回合首次释放的钥令有 33% 概率额外生效 1 次。"
+},
+{
+"p": 6,
+"en": "The first Posse each turn takes effect 1 additional time.",
+"zh": "每回合首次释放的钥令额外生效 1 次。"
+}
+]
+},
+{
+"id": "relic-set-overflow",
+"en": "Overflow",
+"zh": "溢出",
+"sort": 11,
+"b": [
+{
+"p": 3,
+"en": "Realm Mastery +100.",
+"zh": "界域精通 +100。"
+},
+{
+"p": 6,
+"en": "Realm Mastery +300.",
+"zh": "界域精通 +300。"
+}
+]
+},
+{
+"id": "relic-set-confluence",
+"en": "Confluence",
+"zh": "汇流",
+"sort": 12,
+"b": [
+{
+"p": 3,
+"en": "Realm Mastery +100.",
+"zh": "界域精通 +100。"
+},
+{
+"p": 6,
+"en": "Realm Mastery +300.",
+"zh": "界域精通 +300。"
+}
+]
+},
+{
+"id": "relic-set-intertwine",
+"en": "Intertwine",
+"zh": "交织",
+"sort": 13,
+"b": [
+{
+"p": 3,
+"en": "Realm Mastery +100.",
+"zh": "界域精通 +100。"
+},
+{
+"p": 6,
+"en": "Realm Mastery +300.",
+"zh": "界域精通 +300。"
+}
+]
+},
+{
+"id": "relic-set-ultra",
+"en": "Ultra",
+"zh": "超维",
+"sort": 14,
+"b": [
+{
+"p": 3,
+"en": "After entering an {Ultra Round}, the next Command Card you play takes effect twice.",
+"zh": "进入「超维回合」后，你打出的下一张指令卡生效两次。"
+},
+{
+"p": 6,
+"en": "After entering an {Ultra Round}, the next 3 Command Cards you play take effect twice.",
+"zh": "进入「超维回合」后，你打出的下 3 张指令卡各生效两次。"
+}
+]
+},
+{
+"id": "relic-set-caro",
+"en": "Caro",
+"zh": "血肉",
+"sort": 15,
+"b": [
+{
+"p": 3,
+"en": "The first 2 times {overlay:Devour} is triggered each turn, refund 15% of maximum {Embryo Fusion}.",
+"zh": "每回合前 2 次触发「吞噬」时，返还 15% 上限的「胚胎融合」。"
+},
+{
+"p": 6,
+"en": "The first 2 times {overlay:Devour} is triggered each turn, refund 50% of maximum {Embryo Fusion}.",
+"zh": "每回合前 2 次触发「吞噬」时，返还 50% 上限的「胚胎融合」。"
+}
+]
+},
+{
+"id": "relic-set-aequor",
+"en": "Aequor",
+"zh": "深海",
+"sort": 16,
+"b": [
+{
+"p": 3,
+"en": "Tentacle DMG dealt by all Awakeners increases by 10%. At turn start, gain 2 stacks of {Tentacle Gathering}.",
+"zh": "所有唤醒体造成的触腕伤害提高 10%。回合开始时，获得 2 层触腕。"
+},
+{
+"p": 6,
+"en": "Tentacle DMG dealt by all Awakeners increases by 30%. At turn start, gain 6 stacks of {Tentacle Gathering}.",
+"zh": "所有唤醒体造成的触腕伤害提高 30%。回合开始时，获得 6 层触腕。"
+}
+]
+}
+]
+}
