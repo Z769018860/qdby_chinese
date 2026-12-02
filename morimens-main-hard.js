@@ -240,7 +240,7 @@ function open(){
   document.querySelectorAll('#morimensTabs .morimensTab').forEach(b=>b.setAttribute('aria-selected',String(b.id===TAB_ID)));
   document.querySelectorAll('main.wrap > [role="tabpanel"]').forEach(p=>{if(p.id!==PANEL_ID)p.hidden=true});
   panel.hidden=false;if(location.hash!==HASH)history.replaceState(null,'',HASH);
-  if(!state.data&&!state.loading){state.loading=fetch(DATA,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{state.data=d;render()}).catch(e=>{state.error=e;render()})}
+  if(!state.data&&!state.loading){state.loading=fetch(DATA,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{state.data=d;render();loadGear()}).catch(e=>{state.error=e;render()})}
   render();panel.scrollIntoView?.({block:'start',behavior:'smooth'});
 }
 function mount(){
