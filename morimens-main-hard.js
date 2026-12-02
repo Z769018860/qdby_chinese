@@ -37,7 +37,13 @@ function style(){
   .mh .mhMem>img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#0b1220}.mh .mhMem b{display:block;font-size:12px;color:#edf2f7}.mh .mhMem small{display:block;color:#8ea0b6;font-size:11px;line-height:1.55}
   .mh .mhMem ul{margin:4px 0 0;padding:0;list-style:none;font-size:11px;color:#b9c5d4}.mh .mhMem li{display:flex;align-items:center;gap:4px;line-height:1.5}.mh .mhMem li img{width:16px;height:16px;border-radius:4px;background:#0b1220;object-fit:cover;object-position:50% 18%;flex:0 0 auto}.mh .mhMem li b{display:inline;font-size:11px;color:#f1d69f}
   .mh .mhSrc{font-size:10px;color:#71809a;line-height:1.6;margin-top:8px}
-  .mh .mhSubHd{display:flex;align-items:baseline;gap:8px;margin:16px 0 4px}.mh .mhSubHd b{font-size:13px;color:#e6d3ae}.mh .mhSubHd small{font-size:10px;color:#7f8da1}
+  .mh .mhSubHd{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}.mh .mhSubHd b{font-size:13px;color:#e6d3ae}.mh .mhSubHd small{font-size:10px;color:#7f8da1}
+  .mh .mhDetailGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 18px}
+  .mh .mhTop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;padding:5px 7px;border:1px solid rgba(148,163,184,.1);border-radius:9px;background:rgba(255,255,255,.02);margin-bottom:5px}
+  .mh .mhTop>img{width:28px;height:28px;border-radius:6px;object-fit:cover;background:#0b1220;object-position:50% 20%}
+  .mh .mhTopTxt{min-width:0}.mh .mhTopTxt b{display:block;font-size:11.5px;color:#edf2f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mh .mhTopTxt small{display:block;font-size:10px;color:#8ea0b6}
+  .mh .mhTopTeamRow{grid-template-columns:auto minmax(0,1fr)}.mh .mhTopTeamRow .mhTeam{justify-content:flex-start;flex-wrap:nowrap}.mh .mhTopTeamRow .mhTeam span,.mh .mhTopTeamRow .mhTeam img{width:30px;height:30px}
+  .mh .mhOpenHint{margin-left:7px;font-size:10px;color:#7f8da1;font-weight:400}
   .mh .mhPot{color:#8fd6a8;font-weight:700}.mh .mhNa{color:#6d7c90}
   @media(max-width:700px){.mh{padding:14px 10px}}`;
   document.head.appendChild(s);
@@ -58,8 +64,67 @@ function stats(rows){
   const b=rows.map(r=>r[1]).filter(x=>x>0).sort((a,b)=>a-b),n=b.length;
   return {n:rows.length,avg:n?b.reduce((s,x)=>s+x,0)/n:0,med:n?b[n>>1]:0,min:n?b[0]:0,max:n?b[n-1]:0};
 }
+// 角色展开：该角色出战的全部通关样本 → Top10 配队 / 命轮 / 造物 / 钥令（配队与钥令按通关条数算，装备按玩家去重算，
+// 因为同一玩家的命轮/造物/密契在融灾记录里只有一套，重复计会把活跃玩家放大）
+function charDetail(ak){
+  const d=state.data,stages=stagesInScope(),a=d.aw[ak];
+  const recs=[];
+  for(const st of stages)for(const r of st.reviews)if(r[5].some(m=>m[0]===ak))recs.push({st,r});
+  const n=recs.length;
+  if(!n)return `<div class="mhCard"><div class="mhSrc">${ui('该角色暂时没有主线困难通关样本。','No hard main-story clears for this Awakener yet.')}</div></div>`;
+  const hd=(title,sub)=>`<div class="mhSubHd"><b>${title}</b><small>${sub}</small></div>`;
+  const empty=`<div class="mhNa" style="font-size:11px;padding:6px 0">${ui('暂无数据','No data')}</div>`;
+  const card=(img,title,meta,extra)=>`<div class="mhTop">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.hidden=true">`:''}<div class="mhTopTxt"><b>${esc(title)}</b><small>${meta}</small></div>${extra||''}</div>`;
+
+  // ① 配队：4 人组合按出现次数
+  const teams=new Map();
+  for(const {r} of recs){
+    const ids=[...new Set(r[5].map(m=>m[0]))].sort((x,y)=>x-y);
+    const key=ids.join(','),g=teams.get(key)||{ids,count:0,rounds:0};
+    g.count++;g.rounds+=r[1];teams.set(key,g);
+  }
+  const teamRows=[...teams.values()].sort((x,y)=>y.count-x.count||x.rounds/x.count-y.rounds/y.count).slice(0,10);
+  const teamsHtml=teamRows.length?teamRows.map(g=>`<div class="mhTop mhTopTeamRow"><div class="mhTeam">${g.ids.map(i=>portrait(d.aw[i])).join('')}</div><div class="mhTopTxt"><b>${pct(g.count/n)}</b><small>${g.count} ${ui('次','clears')} · ${ui('均','avg')} ${(g.rounds/g.count).toFixed(1)} ${ui('回合','rd')}</small></div></div>`).join(''):empty;
+
+  // ② 钥令：该角色出战记录里的守密技能
+  const toks=new Map();
+  for(const {r} of recs){if(r[4]==null||r[4]<0)continue;toks.set(r[4],(toks.get(r[4])||0)+1)}
+  const tokRows=[...toks.entries()].sort((x,y)=>y[1]-x[1]).slice(0,10);
+  const toksHtml=tokRows.length?tokRows.map(([ti,c])=>{const t=d.tk[ti]||['','',''];return card(t[2],tokName(t),`${c} ${ui('次','clears')} · ${pct(c/n)}`)}).join(''):empty;
+
+  // ③④ 命轮 / 造物：同玩家融灾记录里的同一角色（每玩家一套，按玩家去重）
+  const gid=a[4],g=state.gear,whBag=new Map(),rlBag=new Map(),whStack=new Map();
+  const seen=new Set();let withGear=0,withRelic=0,season=null;
+  for(const {r} of recs){
+    const uid=d.players[r[0]][0];if(seen.has(uid))continue;seen.add(uid);
+    const rec=g&&g.map&&g.map[uid+'|'+gid];if(!rec)continue;
+    withGear++;if(rec[3]&&rec[3].length)withRelic++;
+    if(rec[0])season=Math.max(season||0,rec[0]);
+    for(const w of rec[1]||[]){whBag.set(w[0],(whBag.get(w[0])||0)+1);if(w[1]>0)whStack.set(w[0],Math.max(whStack.get(w[0])||0,w[1]))}
+    for(const t of rec[3]||[])rlBag.set(t,(rlBag.get(t)||0)+1);
+  }
+  const whHtml=withGear?[...whBag.entries()].sort((x,y)=>y[1]-x[1]).slice(0,10).map(([i,c])=>{
+    const w=(g.wh&&g.wh[i])||['','',''];const st=whStack.get(i);
+    return card(w[2],w[1]||'—',`${c} ${ui('位玩家','players')} · ${pct(c/withGear)}${st?' · '+ui('叠','x')+st:''}`);
+  }).join(''):empty;
+  const rlHtml=withRelic?[...rlBag.entries()].sort((x,y)=>y[1]-x[1]).slice(0,10).map(([i,c])=>{
+    const t=(g.rl&&g.rl[i])||['','',''];
+    return card(t[2],t[1]||'—',`${c} ${ui('位玩家','players')} · ${pct(c/withRelic)}`);
+  }).join(''):empty;
+
+  const note=withGear
+    ?ui(`命轮 / 造物取自这些玩家在融灾第 ${season} 期（最新有记录的一期）里同一角色的配装，融灾只带 2 个命轮；主线困难回放本身不含装备，仅作养成参考。`,`Wheels / relics come from the same Awakener in these players' D-Zone record (newest recorded season ${season}); the D-Zone carries 2 Wheels and the main-story replay carries no equipment at all — reference only.`)
+    :ui('主线困难回放不含装备，而这些玩家在融灾记录里也没有这名角色的出战数据，命轮与造物无从推断。','The main-story replay carries no equipment, and these players have no D-Zone record for this Awakener, so wheels and relics are unknown.');
+  return `<div class="mhCard"><div class="mhCardHd"><b>${esc(nameOf(a))}</b><span>${ui('出战样本','Clears')} ${n}</span><span>${ui('有装备数据','With gear')} ${withGear}</span><span class="mhTok">${a[3]?`<img src="${esc(a[3])}" alt="" loading="lazy">`:''}${esc(ui('主线困难榜单','Hard main-story'))}</span></div>
+    <div class="mhDetailGrid">
+      <div>${hd(ui('Top10 配队','Top 10 teams'),ui('按该角色的通关条数','by clears'))}${teamsHtml}</div>
+      <div>${hd(ui('Top10 命轮','Top 10 wheels'),ui('按玩家去重','players'))}${whHtml}</div>
+      <div>${hd(ui('Top10 造物','Top 10 relics'),ui('按玩家去重','players'))}${rlHtml}</div>
+      <div>${hd(ui('Top10 钥令','Top 10 keeper skills'),ui('按通关条数','by clears'))}${toksHtml}</div>
+    </div><div class="mhSrc">${note}</div></div>`;
+}
 function usageTable(kind){
-  const d=state.data,isChars=kind==='chars',stages=d.stages;
+  const d=state.data,isChars=kind==='chars',stages=stagesInScope();
   const total=stages.reduce((s,x)=>s+x.reviews.length,0);
   const per=[],agg=new Map();
   stages.forEach((st,si)=>{
@@ -78,10 +143,12 @@ function usageTable(kind){
   const max=stages.map((_,i)=>Math.max(0,...rows.map(r=>r.cells[i]))),maxT=Math.max(0,...rows.map(r=>r.total));
   const arrow=k=>String(state.sort[kind][0])===String(k)?(state.sort[kind][1]>0?' ↑':' ↓'):' ↕';
   const head=`<th>${isChars?ui('角色','Awakener'):ui('钥令','Keeper skill')}</th>${stages.map((s,i)=>`<th title="${esc(stageLabel(s,true))}"><button type="button" data-mh-sort="${kind}|${i}">H${s.chapter}-${s.stage}${arrow(i)}</button></th>`).join('')}<th><button type="button" data-mh-sort="${kind}|total">${ui('汇总','All')}${arrow('total')}</button></th>${isChars?`<th><button type="button" data-mh-sort="${kind}|lv">${ui('平均等级','Avg Lv')}${arrow('lv')}</button></th><th><button type="button" data-mh-sort="${kind}|pot">${ui('平均启灵','Avg Enl.')}${arrow('pot')}</button></th>`:''}<th>${ui('次数','Clears')}</th>`;
+  const cols=1+stages.length+1+(isChars?2:0)+1;
   const body=rows.map(r=>{
     const e=isChars?d.aw[r.k]:d.tk[r.k];
     const nm=isChars?nameOf(e):tokName(e),img=e&&e[isChars?3:2];
-    return `<tr><td class="mhName">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}${esc(nm)}</td>${r.cells.map((v,i)=>`<td style="${heat(v,max[i])}">${v?pct(v):'—'}</td>`).join('')}<td style="${heat(r.total,maxT)}"><b>${pct(r.total)}</b></td>${isChars?`<td>${r.avgLv.toFixed(1)}</td><td>${r.avgPot==null?'—':r.avgPot.toFixed(1)}</td>`:''}<td>${r.cnt}</td></tr>`}).join('');
+    const rk=isChars?'c'+r.k:'',open=!!rk&&state.open.has(rk);
+    return `<tr${rk?` class="mhRow${open?' open':''}" data-mh-row="${rk}"`:''}><td class="mhName">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}${esc(nm)}${isChars?`<small class="mhOpenHint">${open?ui('收起','Hide'):ui('展开配队','Teams')}</small>`:''}</td>${r.cells.map((v,i)=>`<td style="${heat(v,max[i])}">${v?pct(v):'—'}</td>`).join('')}<td style="${heat(r.total,maxT)}"><b>${pct(r.total)}</b></td>${isChars?`<td>${r.avgLv.toFixed(1)}</td><td>${r.avgPot==null?'—':r.avgPot.toFixed(1)}</td>`:''}<td>${r.cnt}</td></tr>${open?`<tr class="mhDetail"><td colspan="${cols}">${charDetail(r.k)}</td></tr>`:''}`}).join('');
   return `<div class="mhScroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 function detailHtml(st,r){
@@ -189,7 +256,7 @@ function mount(){
     if(e.target.closest('[data-mh-more]')){state.limit+=100;render();return}
     if(e.target.closest('[data-mh-morelow]')){state.lowLimit+=20;render();return}
     const c=e.target.closest('.mhCopy');if(c){const code=c.dataset.replayCode,done=()=>{const t=c.textContent;c.textContent=ui('已复制','Copied');setTimeout(()=>{c.textContent=t},1200)};(navigator.clipboard?.writeText(code)||Promise.reject()).then(done).catch(()=>{const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch{}ta.remove()});return}
-    const tr=e.target.closest('tr[data-mh-row]');if(tr){const k=tr.dataset.mhRow,had=state.open.has(k);state.open.clear();if(!had)state.open.add(k);loadGear().then(()=>render());}
+    const tr=e.target.closest('tr[data-mh-row]');if(tr){const k=tr.dataset.mhRow,had=state.open.has(k);state.open.clear();if(!had)state.open.add(k);render();if(k.startsWith('c'))loadGear().then(()=>render());return}
   });
   state.mounted=true;
   if(location.hash===HASH)open();
