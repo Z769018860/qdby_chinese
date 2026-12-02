@@ -149,12 +149,24 @@ def main():
             continue
 
         eng = arg_seq(sk.get("descriptionTemplate"))
-        best = max(cands, key=lambda c: seq_score(eng, arg_seq(c[0])))
-        score = seq_score(eng, arg_seq(best[0]))
-        if len(cands) > 1 and score < 0.5:
-            stat["low-score"] += 1
-            unmatched.append(sk["id"])
-            continue
+        verb = re.compile(r"选择|获得|造成|将|使|恢复|消耗|置入|施加|提高|降低|视为|抽取|驱散")
+        if not eng:
+            # 英文模板没有 Arg 引用（纯「二选一」类技能），指纹失配，只能在同槽位候选唯一且
+            # 文本像技能描述时才认；占位句（如「少女显然并不具备任何特殊能力。」）会被动词表刷掉。
+            pool_cands = [c for c in cands if c[2] != "descRaw"]
+            if len(pool_cands) == 1 and verb.search(pool_cands[0][0]):
+                best = pool_cands[0]
+            else:
+                stat["no-fingerprint"] += 1
+                unmatched.append(sk["id"])
+                continue
+        else:
+            best = max(cands, key=lambda c: seq_score(eng, arg_seq(c[0])))
+            score = seq_score(eng, arg_seq(best[0]))
+            if len(cands) > 1 and score < 0.5:
+                stat["low-score"] += 1
+                unmatched.append(sk["id"])
+                continue
         tmpl = convert(best[0])
         extra = {}
         base_args = sk.get("descriptionArgs") or {}

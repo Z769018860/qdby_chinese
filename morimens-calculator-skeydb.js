@@ -9,8 +9,8 @@
   const auto={base:0,power:0,critRate:0,critDamage:0,vulnerability:0,final:0,realmMastery:0,aliemusRegen:0,keyflareRegen:0,sigilYield:0,deathResistance:0,poisonInfliction:0,fixedPoisonInfliction:0,poisonTrigger:0,counterGeneration:0};
   // 客户端 2.7.0 官方中文技能文本（scripts/build_skill_zh_270.py 生成）：中文界面一律以它为准，
   // 缺条目（超限爆发在客户端没有独立文本）才回退到机翻。
-  const SKILL_ZH_270_URL='data/morimens/calculator/skill-zh-270.json?v=20261202.6';
-  const RELIC_ZH_270_URL='data/morimens/calculator/relic-zh-270.json?v=20261202.6';
+  const SKILL_ZH_270_URL='data/morimens/calculator/skill-zh-270.json?v=20261202.7';
+  const RELIC_ZH_270_URL='data/morimens/calculator/relic-zh-270.json?v=20261202.7';
   let skillZh270=null,relicZh270=null,skillZh270Loading=null;
   const trackedFields={power:'powerBonus',critRate:'critRate',critDamage:'critDamage',vulnerability:'vulnerability',final:'finalBonus'};
   const zhSkillNames={
