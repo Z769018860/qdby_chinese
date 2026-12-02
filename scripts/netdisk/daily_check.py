@@ -98,25 +98,36 @@ class Headless:
               shutil.which('msedge') or shutil.which('google-chrome') or shutil.which('chrome')
         if not exe:
             return None
-        self.tmp = tempfile.mkdtemp(prefix='qdchrome-')
-        self.proc = subprocess.Popen(
-            [exe, '--headless=new', f'--remote-debugging-port={self.port}',
-             f'--user-data-dir={self.tmp}', '--no-first-run', '--no-default-browser-check',
-             '--disable-gpu', '--disable-extensions', 'about:blank'],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        for _ in range(50):
-            try:
-                with urllib.request.urlopen(f'http://127.0.0.1:{self.port}/json/version',
-                                            timeout=1) as r:
-                    if r.status == 200:
-                        return self
-            except Exception:
-                time.sleep(0.5)
-        self.close()
+        # 端口可能被上一轮残留的无头浏览器占着（它只绑 [::1]，IPv4 探测会连不上），
+        # 所以逐个端口重试：起得来就用，起不来换下一个。
+        start = int(self.port)
+        for port in range(start, start + 6):
+            self.port = port
+            self.tmp = tempfile.mkdtemp(prefix='qdchrome-')
+            self.proc = subprocess.Popen(
+                [exe, '--headless=new', f'--remote-debugging-port={self.port}',
+                 f'--user-data-dir={self.tmp}', '--no-first-run', '--no-default-browser-check',
+                 '--disable-gpu', '--disable-extensions', '--edge-skip-compat-layer-relaunch',
+                 'about:blank'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            for _ in range(20):
+                try:
+                    with urllib.request.urlopen(f'http://127.0.0.1:{self.port}/json/version',
+                                                timeout=1) as r:
+                        if r.status == 200:
+                            return self
+                except Exception:
+                    time.sleep(0.5)
+            self.close()
         return None
 
     def close(self):
         if self.proc:
+            try:
+                subprocess.run(['taskkill', '/T', '/F', '/PID', str(self.proc.pid)],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15)
+            except Exception:
+                pass
             try:
                 self.proc.terminate()
                 self.proc.wait(timeout=10)
@@ -177,6 +188,9 @@ def check_all(links, fast=False, node='node'):
                         L['status'], L['detail'] = 'unknown', '未找到可用浏览器'
                     print('      没有找到 Edge/Chrome，浏览器通道跳过')
                 else:
+                    # check_spa.mjs 从 CDP_PORT 环境变量取端口，端口被占时 Headless 会顺延，
+                    # 必须把真实端口告诉它，否则它连旧端口、80 条全变待确认。
+                    os.environ['CDP_PORT'] = str(br.port)
                     n_spa = R.run_spa_checks(spa, node_bin=node)
                     # 迅雷/城通偶尔一直停在「正在加载」，26 秒不够就判成待确认。
                     # 这类只重试一次，比把 9 条链接写成「待确认」干净得多。

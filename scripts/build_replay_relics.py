@@ -39,5 +39,22 @@ for tid, en in ids.items():
     # desc 此前一直没写进产物（脚本开头承诺 {en, zh, icon, desc}，实测 desc 覆盖率 0）：
     # 缺失 RelicConfig 的造物在复盘里连描述都没有，语义评分完全失明。
     out[tid] = {"en": en, **({"zh": z} if z else {}), **({"icon": r["icon"]} if r.get("icon") else {}), **({"desc": r["desc"]} if r.get("desc") else {})}
+
+# 2.7.0 新增造物：dzone 里有数字 id 与英文名，但 SKeyDB / 词条表还没收录中文名与描述。
+# 这些条目由 build_version_270.py 从客户端造物表（relics270.json）整理好，这里合进来并标版本。
+ver_path = D / "version-270.json"
+added = 0
+if ver_path.exists():
+    ver = json.load(open(ver_path, encoding="utf-8"))
+    for tid, it in (ver.get("relics") or {}).items():
+        if tid in out and out[tid].get("zh"):
+            continue
+        row = {"en": it.get("en") or (out.get(tid) or {}).get("en", ""), "v": ver.get("version", "2.7.0")}
+        for k in ("zh", "icon", "desc"):
+            if it.get(k):
+                row[k] = it[k]
+        out[tid] = {**out.get(tid, {}), **row}
+        added += 1
+
 (D / "replay-relics.json").write_text(json.dumps({"version": 1, "relics": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-print(len(out), "zh", sum(1 for v in out.values() if v.get("zh")), "icon", sum(1 for v in out.values() if v.get("icon")), "desc", sum(1 for v in out.values() if v.get("desc")))
+print(len(out), "zh", sum(1 for v in out.values() if v.get("zh")), "icon", sum(1 for v in out.values() if v.get("icon")), "desc", sum(1 for v in out.values() if v.get("desc")), "| +2.7.0", added)

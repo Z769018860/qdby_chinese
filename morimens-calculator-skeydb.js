@@ -7,11 +7,18 @@
   let wheelCatalog=[],covenantCatalog=[],relicCatalog=[],gameplayMathMeta=null,currentWheels=[null,null],currentCovenant=null,currentSignatureRelic=null;
   let applyingAuto=false,gearRealmMasteryAuto=0,wheelMainstatSummary=[];
   const auto={base:0,power:0,critRate:0,critDamage:0,vulnerability:0,final:0,realmMastery:0,aliemusRegen:0,keyflareRegen:0,sigilYield:0,deathResistance:0,poisonInfliction:0,fixedPoisonInfliction:0,poisonTrigger:0,counterGeneration:0};
+  // 客户端 2.7.0 官方中文技能文本（scripts/build_skill_zh_270.py 生成）：中文界面一律以它为准，
+  // 缺条目（超限爆发在客户端没有独立文本）才回退到机翻。
+  const SKILL_ZH_270_URL='data/morimens/calculator/skill-zh-270.json?v=20261202.7';
+  const RELIC_ZH_270_URL='data/morimens/calculator/relic-zh-270.json?v=20261202.7';
+  let skillZh270=null,relicZh270=null,skillZh270Loading=null;
   const trackedFields={power:'powerBonus',critRate:'critRate',critDamage:'critDamage',vulnerability:'vulnerability',final:'finalBonus'};
   const zhSkillNames={
     'derived.doresain.evernights-revel':'永夜','derived.pollux.sacred-heart':'圣心','derived.xu.betroth':'相许','derived.xu.enthrall':'夺魄',
     'skill.24.aberrant-vivisection':'畸变的解剖','skill.24.mediating-personalities':'调停人格',
     'skill.aigis.a-small-wish':'小小愿望','skill.aigis.decomposition':'石质分解','skill.aigis.eye-of-eternity':'万古之眸',
+    // 2.7.0 改过文本的技能：官方中文名（原来下拉里显示英文）
+    'skill.caecus.bloodline-of-heresy':'承自异端之血',
     'skill.clementine.call-of-shaggai':'妖虫的呼唤','skill.clementine.pain-extraction':'痛苦榨取','skill.clementine.soulsalve':'精神抚慰',
     'skill.doll-inferno.terminal-of-truth-and-abyss':'终点，真理与深渊之门','skill.doll-inferno.soulblight':'灵魂瘟疫',
     'skill.helot-catena.sanguine-fetters':'缚身锁链','skill.helot-catena.hatred-unleashed':'恨意宣泄','skill.helot-catena.crimson-shackles':'鲜血链条','skill.helot-catena.reapers-declaration':'索魂者宣言','derived.helot-catena.bloodthirsty-flail':'嗜血链球',
@@ -80,7 +87,7 @@
   function zhFor(rec){return data()?.zhFor?.(rec)||data()?.zhDb?.bySkeydbId?.[rec?.id]||data()?.identityDb?.bySkeydbId?.[rec?.id]||null}
   function labelForAwakener(rec){return isEnglish()?rec.name:(zhFor(rec)?.name||rec.name)}
   function labelForWheel(rec){return data()?.localizedEntity?.('wheel',rec)?.name||rec?.name||''}
-  const realmZh={CHAOS:'混沌',CARO:'血肉',AEQUOR:'深海',ULTRA:'超维'};
+  const realmZh={CHAOS:'混沌',CARO:'血肉',AEQUOR:'深海',ULTRA:'超维',NEUTRAL:'中立'};
   function realmLabel(value){const raw=String(value||'');return isEnglish()?raw:(realmZh[raw.toUpperCase()]||raw)}
   function wheelOptionLabel(wheel){return [labelForWheel(wheel),isEnglish()?wheel?.rarity:'',realmLabel(wheel?.realm)].filter(Boolean).join(' · ')}
   function escape(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -156,7 +163,9 @@
     'skill.24.symbiotic-aberration':'对全体敌人造成 [Damage:Arg1] 伤害。「24」获得 [Energy:Arg2] 狂气。抑郁人格：其他唤醒体额外获得 [DescArg1] 倍狂气。躁狂人格：额外获得 [DescArg2] 倍狂气。',
     'skill.24.mediating-personalities':'「24」获得 [Energy:Arg1] 狂气。{Rouse}：根据当前队伍界域获得不同效果。{Chaos}：暴击率与暴击伤害 +[StateArg4]%。每使用 1 次钥令，「24」的狂气爆发最终伤害 +[StateArg1]%。{Aequor}：「24」造成的伤害享受 [StateArg2]% {Tentacle DMG} 加成，并施加等同于所造成伤害 10% 的 {Poison}；「24」的狂气爆发可触发敌人身上 50% 的 {Poison}。{Caro}：「24」每消耗 1 点算力，{Embryo Fusion} +[Blood:DescArg1]，「24」获得 [StateArg3] {STR}；其狂气爆发享受额外 300% {STR} 加成。{Ultra}：「24」造成的伤害享受 [StateArg5]% {Counter} 伤害加成。回合结束时将 1 张 {derived:Insight} 洗入弃牌堆，手牌上限 +2。',
     'skill.24.aberrant-vivisection':'获得 24 点界域精通。「24」的下一张指令卡生效 3 次。',
-    'overlay.24.realm-and-persona':'探索开始时，「24」进入抑郁人格状态。{Chaos}·抑郁：获得 [StateArg1] 银钥能量；下一次钥令生效 2 次。{Chaos}·躁狂：造成 3 段伤害，并使「24」造成的所有伤害提高 [StateArg2]。{Aequor}·抑郁：对目标施加 {Weakness} 和 {Vulnerable}，持续 2 回合，并生成 1 只触腕，其 {Tentacle DMG} +[StateArg3]。{Aequor}·躁狂：本段伤害享受 [StateArg4]% {Tentacle DMG} 加成，并对全体敌人施加等同于伤害 30% 的 {Poison}。{Caro}·抑郁：{Embryo Fusion} +[Blood:StateArg5]，积累 [StateArg6] {Crimson Furnace}。{Caro}·躁狂：伤害享受 6 倍 {STR▼} 加成，并对目标施加等同于伤害 200% 的 {Bleed}，同时获得 [StateArg7] {STR▼}。{Ultra}·抑郁：将 2 张 {derived:Insight} 加入手牌，临时使目标的 {STR▼} 降低 [StateArg8]。{Ultra}·躁狂：获得等同于所造成伤害 15% 的 {Counter}，随后对其他敌人造成等量 {Pure DMG}。本回合每打出 1 张 {derived:Insight}，该伤害提高 [StateArg9]，最多 [StateArg10]。'
+    'overlay.24.realm-and-persona':'探索开始时，「24」进入抑郁人格状态。{Chaos}·抑郁：获得 [StateArg1] 银钥能量；下一次钥令生效 2 次。{Chaos}·躁狂：造成 3 段伤害，并使「24」造成的所有伤害提高 [StateArg2]。{Aequor}·抑郁：对目标施加 {Weakness} 和 {Vulnerable}，持续 2 回合，并生成 1 只触腕，其 {Tentacle DMG} +[StateArg3]。{Aequor}·躁狂：本段伤害享受 [StateArg4]% {Tentacle DMG} 加成，并对全体敌人施加等同于伤害 30% 的 {Poison}。{Caro}·抑郁：{Embryo Fusion} +[Blood:StateArg5]，积累 [StateArg6] {Crimson Furnace}。{Caro}·躁狂：伤害享受 6 倍 {STR▼} 加成，并对目标施加等同于伤害 200% 的 {Bleed}，同时获得 [StateArg7] {STR▼}。{Ultra}·抑郁：将 2 张 {derived:Insight} 加入手牌，临时使目标的 {STR▼} 降低 [StateArg8]。{Ultra}·躁狂：获得等同于所造成伤害 15% 的 {Counter}，随后对其他敌人造成等量 {Pure DMG}。本回合每打出 1 张 {derived:Insight}，该伤害提高 [StateArg9]，最多 [StateArg10]。',
+    // 2.7.0 改过文本的技能：按客户端新版中文直接落字，避免机翻腔调（「次攻击」已改「次主动伤害」）
+    'skill.caecus.bloodline-of-heresy':'回复 [Arg3] 点生命并驱散自身虚弱状态，对所有敌人施加 [Arg4] 层易伤。触腕伤害 +[Arg1]。反击 +[Arg2]。下回合开始前，每受到 1 次主动伤害，使 1 条触腕反击攻击者。'
   };
   const sentenceZh=[
     // 2.7.0 神王·图鲁句式（按官方中文文本校准）
@@ -169,9 +178,20 @@
     [/Command 1 Tentacle to attack all enemies/gi,'命令 1 只触腕攻击全体敌人'],
     [/Command 1 Tentacle to attack/gi,'命令 1 只触腕攻击'],
     [/,?\s*dealing\s+/gi,'，造成 '],
-    [/to the enemy with the highest HP/gi,'对生命值最高的敌人'],
+    [/to the enemy with the highest HP/gi,'对生命最高的敌人'],
     [/Increase the Tentacle Limit and Tentacle count by/gi,'触腕上限、触腕数量 +'],
     [/,?\s*the first time each other Awakener uses Exalt this battle/gi,'，本场战斗中每名其他唤醒体首次释放狂气爆发后'],
+    // 2.7.0 术语「次攻击 → 次主动伤害」：按主动伤害段数判定，别直译成「攻击」「例」。
+    [/each time you (?:take|takes|took|taking) (?:an? )?Active DMG/gi,'每受到 1 次主动伤害'],
+    [/each time you (?:deal|deals|dealt|dealing) (\d+) instances? of Active DMG/gi,'每造成 $1 次主动伤害'],
+    [/each time you (?:deal|deals|dealt|dealing) an?\s+instances? of Active DMG/gi,'每造成 1 次主动伤害'],
+    [/(\d+) instances? of Active DMG/gi,'$1 次主动伤害'],
+    [/an? instance of Active DMG/gi,'1 次主动伤害'],
+    [/instances? of Active DMG/gi,'次主动伤害'],
+    [/instances? of DMG/gi,'段伤害'],
+    [/Active DMG (?:taken|received)/gi,'受到的主动伤害'],
+    [/(?:take|takes|took|taking) (?:an? )?Active DMG/gi,'受到主动伤害'],
+    [/(?:deal|deals|dealt|dealing) (?:an? )?Active DMG/gi,'造成主动伤害'],
     [/Each time ([^,]+?) triggers/gi,'每当 $1 触发'],
     [/Command multiplier/gi,'号令倍率'],
     [/increases by (\d+(?:\.\d+)?) percentage points/gi,'提高 $1 个百分点'],
@@ -181,13 +201,13 @@
     [/第(\d+)段 hit deals (\d+(?:\.\d+)?)× DMG\.?/gi,'第 $1 段攻击造成 $2 倍伤害。'],
     // 2.7.0 新增句式（神王·图鲁等）：Deal DMG equal to … bonus to the Highest HP Enemy N times / The Nth hit deals …
     [/Deal DMG equal to/gi,'造成等同于'],
-    [/bonus to the Highest HP Enemy/gi,'的伤害，对生命值最高的敌人结算'],
-    [/bonus to the (\d+) Highest HP Enem(?:y|ies)/gi,'的伤害，对生命值最高的 $1 名敌人结算'],
+    [/bonus to the Highest HP Enemy/gi,'的伤害，对生命最高的敌人结算'],
+    [/bonus to the (\d+) Highest HP Enem(?:y|ies)/gi,'的伤害，对生命最高的 $1 名敌人结算'],
     [/The\s*第(\d+)段\s*hit\s*deals?/gi,'第 $1 段造成'],
     [/第(\d+)段\s*hit\s*deals?/gi,'第 $1 段造成'],
     [/(\d+) times\b/gi,'$1 次'],
     [/\bdeals?\b/gi,'造成'],
-    [/\bHighest HP\b/gi,'最高生命值'],
+    [/\bHighest HP\b/gi,'生命最高'],
     [/Gain 1 Arithmetica in the first turn of each battle, and gain an additional 1 Arithmetica every 4 turns during boss battles\./gi,'每场战斗首回合获得 1 点算力；首领战中每 4 回合额外获得 1 点算力。'],
     [/At turn start, obtain a Shield equal to ([^,]+?) DEF and (.+?) equal to ([^,]+?) ATK, generating ([^,]+?) temporary Tentacles that last for ([^.!?]+?) turns?\./gi,'回合开始时，获得等同于 $1 防御力的护盾，以及等同于 $3 攻击力的 $2；并生成 $4 只临时触腕，持续 $5 回合。'],
     [/After ([^,.]+?) plays a card/gi,'$1 打出卡牌后'],
@@ -246,7 +266,7 @@
     [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) to all enemies ([^.!?,;]+?) (?:times?|hits?)/gi,'对全体敌人造成 $1 $2 $3 次'],
     [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) to all enemies/gi,'对全体敌人造成 $1 $2'],
     [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) to (?:the )?enemy with lowest HP/gi,'对生命值最低的敌人造成 $1 $2'],
-    [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) to (?:the )?enemy with highest HP/gi,'对生命值最高的敌人造成 $1 $2'],
+    [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) to (?:the )?enemy with highest HP/gi,'对生命最高的敌人造成 $1 $2'],
     [/Deal ([^.!?,;]+?) guaranteed Critical Hit DMG/gi,'造成必定暴击的 $1 伤害'],
     [/Deal ([^.!?,;]+?) (Pierce DMG|DMG) (\d+|twice) (?:times?|hits?)/gi,'造成 $1 $2 $3 次'],
     [/Deal ([^.!?,;]+?) (Pierce DMG|DMG)/gi,'造成 $1 $2'],
@@ -396,7 +416,7 @@
   function translateResidualEnglish(text){
     return String(text||'').replace(/\b[A-Za-z][A-Za-z'’-]*\b/g,word=>commonWordZh.get(word.toLowerCase())??word);
   }
-  function zhText(value){
+  function zhText(value,options){
     let out=String(value||'');
     if(isEnglish())return out.replace(/\n/g,' ').replace(/\{([^}]+)\}/g,'$1').replace(/\s+/g,' ').trim();
     const protectedResult=protectKnownSkillNames(out);out=protectedResult.text;
@@ -426,6 +446,10 @@
       .replace(/\bthis\b/gi,'本次');
     out=translateResidualEnglish(out);
     out=restoreKnownSkillNames(out,protectedResult.protectedTerms);
+    // 2.7.0 术语归一：激发→号令、次攻击/次伤害→次主动伤害、造成的伤害提高→造成的最终伤害提高、
+    // 生命值最高的敌人→生命最高的敌人。只在最终显示层做，解析层的 token 偏移不受影响。
+    // 官方中文文本本身就是 2.7.0 口径，再跑一遍反而会把官方写法改回去，所以按需跳过。
+    if(options?.normalizeTerms!==false)out=window.MorimensTerm270?.normalize?.(out)||out;
     return out
       .replace(/\s*,\s*/g,'，')
       .replace(/\.(?=\s|$)/g,'。')
@@ -440,6 +464,8 @@
   }
   function localizedSkillName(skill){
     if(isEnglish())return skill?.name||'Skill';
+    const official=officialZhSkill(skill);
+    if(official?.n)return official.n;
     if(zhSkillNames[skill?.id])return zhSkillNames[skill.id];
     return skill?.name||'技能';
   }
@@ -485,9 +511,15 @@
   function renderTemplatePreserveTerms(record,level=1,ctxExtra={}){
     let text=record?.descriptionTemplate||record?.description||'';
     const formatted=(match,name,offset,source)=>{
-      const arg=record?.descriptionArgs?.[name],v=argValue(arg,level,ctxExtra);if(v===null)return name;
+      const arg=record?.descriptionArgs?.[name],v=argValue(arg,level,ctxExtra);
+      // 官方中文会把「灵知觉醒强化后」的整段一起写出来，个别 ArgN 在 SKeyDB 里没有对应数值，
+      // 与其显示 "Arg5" 这种原始 token，不如留一个占位符。
+      if(v===null)return record?.__officialZh?'—':name;
       const suffix=String(arg?.suffix||''),tail=String(source||'').slice(offset+match.length);
-      const shownSuffix=suffix&&tail.startsWith(suffix)?'':suffix;
+      // 官方中文常用全角「％」，SKeyDB 的 suffix 是半角，直接比较会拼出「20%％」
+      const head=tail.charAt(0);
+      const dup=!!suffix&&(tail.startsWith(suffix)||(suffix.startsWith('%')&&/[%％]/.test(head)));
+      const shownSuffix=dup?'':suffix;
       return `${arg?.stat?`${arg.stat} × `:''}${v}${shownSuffix}`;
     };
     text=text.replace(/\[\{([^}]+)\}:([^\]]+)\]/g,(match,kind,name,offset,source)=>formatted(match,name,offset,source));
@@ -530,11 +562,35 @@
       :(meta.glyph?'<span class="skeyTermGlyph" aria-hidden="true">'+escape(meta.glyph)+'</span>':'');
     return '<span class="skeyTerm skeyTerm-'+escape(meta.color||'misc')+'" title="'+escape(String(token||''))+'">'+visual+'<span>'+escape(label)+'</span></span>';
   }
+  function officialZhSkill(record){
+    if(!skillZh270||!record?.id)return null;
+    return skillZh270[record.id]||null;
+  }
+  function officialZhRelic(record){
+    if(!relicZh270||!record?.id)return null;
+    return relicZh270[record.id]||null;
+  }
+  function ensureSkillZh270(){
+    if(skillZh270&&relicZh270)return Promise.resolve(skillZh270);
+    if(skillZh270Loading)return skillZh270Loading;
+    const load=(url)=>fetch(url,{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=> ({}));
+    skillZh270Loading=Promise.all([load(SKILL_ZH_270_URL),load(RELIC_ZH_270_URL)])
+      .then(([skills,relics])=>{
+        skillZh270=skills&&typeof skills==='object'?skills:{};
+        relicZh270=relics&&typeof relics==='object'?relics:{};
+        return skillZh270;
+      })
+      .catch(error=>{console.warn('Official Chinese skill text unavailable',error);skillZh270={};relicZh270={};return skillZh270});
+    return skillZh270Loading;
+  }
   function renderRichRecord(record,level=1,ctxExtra={}){
-    const displayRecord=!isEnglish()&&zhDescriptionOverrides[record?.id]?{...record,descriptionTemplate:zhDescriptionOverrides[record.id]}:record;
+    const official=!isEnglish()?(officialZhSkill(record)||officialZhRelic(record)):null;
+    const displayRecord=official
+      ?{...record,descriptionTemplate:official.t,descriptionArgs:{...(record?.descriptionArgs||{}),...(official.a||{})},__officialZh:1}
+      :(!isEnglish()&&zhDescriptionOverrides[record?.id]?{...record,descriptionTemplate:zhDescriptionOverrides[record.id]}:record);
     let text=renderTemplatePreserveTerms(displayRecord,level,ctxExtra),terms=[];
     text=text.replace(/\{([^{}]+)\}/g,(m,token)=>{const i=terms.push(token)-1;return '@@MTERM'+i+'@@'});
-    let html=escape(zhText(text));
+    let html=escape(zhText(text,{normalizeTerms:!official}));
     return html.replace(/@@MTERM(\d+)@@/g,(m,n)=>termHtml(terms[Number(n)]||''));
   }
   function ensureTermIconStyle(){
@@ -2120,7 +2176,9 @@
     currentWheels[slot]=id?await fetchRecord('wheels',id):null;const levelSel=$(`fateLevel${slot+1}`);if(levelSel)levelSel.value='0';fillLevelSelect(slot,currentWheels[slot]);syncWheelDuplicates();renderWheelsAndBonuses();updateSkillLevel();$('calcBtn')?.click();
   }
   function isConditional(sentence){
-    return /\b(if|when|whenever|after|before|next|per |for each|for every|every time|each time|at the start|at turn|upon|once|during|while|until|first|chance|stacks?|current realm|realm includes|boss battle)\b/i.test(sentence);
+    // 2.7.0 术语：条件触发词从「attack」扩到「Active DMG / instance of DMG」，两种都按条件处理。
+    return /\b(if|when|whenever|after|before|next|per |for each|for every|every time|each time|at the start|at turn|upon|once|during|while|until|first|chance|stacks?|current realm|realm includes|boss battle)\b/i.test(sentence)
+      ||/\binstances? of (?:Active )?DMG\b|\bActive DMG\b|\bDamage taken\b/i.test(sentence);
   }
   function effectiveCardClassifications(skill){
     const values=new Set((skill?.countsAs||[]).map(x=>String(x).toLowerCase()));
@@ -2477,8 +2535,9 @@
       return;
     }
     const enabled=signatureRelicEnabled(),skillMods=signatureRelicSkillMods(),relicRawName=currentSignatureRelic.name||'Dimensional Image';
-    const relicDisplayName=isEnglish()?relicRawName:'当前角色维度影像';
-    if(status)status.textContent=(enabled?ui('已启用 · ','Enabled · '):ui('已匹配 · ','Matched · '))+relicRawName;
+    const officialRelicName=officialZhRelic(currentSignatureRelic)?.n;
+    const relicDisplayName=isEnglish()?relicRawName:(officialRelicName||'当前角色维度影像');
+    if(status)status.textContent=(enabled?ui('已启用 · ','Enabled · '):ui('已匹配 · ','Matched · '))+(isEnglish()?relicRawName:relicDisplayName);
     if(box)box.innerHTML=`<strong>${enabled?ui('已装备','Equipped'):ui('未装备','Not equipped')} · ${escape(relicDisplayName)}</strong>${isEnglish()?': ':'：'}${renderRichRecord(currentSignatureRelic,1)}<br><small>${ui('无条件且可可靠解析的伤害/属性修正会自动计入；第 N 次使用、目标状态、累计触发等条件型效果仅展示，不会因为勾选“启用”就常驻生效。','Unconditional, reliably parsed damage/stat modifiers are applied automatically. Conditional effects such as Nth use, target state, or accumulated triggers are displayed from the source but are not made permanent merely by enabling the item.')}</small>`;
     if(applied){
       applied.classList.toggle('isActive',enabled);
@@ -2673,7 +2732,7 @@
   async function boot(){
     ensureTermIconStyle();ensureCharacterLevel();ensureSecondWheelUi();ensureSyncBadge();ensureSignatureRelicUi();initManualTracking();bindCapture();renderCharacters();
     window.addEventListener('morimens-realm-change',()=>{if(currentSkill)queueMicrotask(updateSkillLevel)});
-    try{await loadCatalogs();if($('targetVulnerableStacks'))$('targetVulnerableStacks').disabled=!$('targetVulnerable')?.checked;await loadAwakener();for(const delay of [500,1800,5000])setTimeout(normalizeProgressionControls,delay);window.addEventListener('morimens-language-change',applyLanguage);window.MorimensBuildData={get wheels(){return wheelCatalog},get covenants(){return covenantCatalog},get relics(){return relicCatalog},get currentWheels(){return currentWheels},get currentCovenant(){return currentCovenant},get currentSignatureRelic(){return currentSignatureRelic}}}catch(error){console.error('Morimens SKeyDB calculator bootstrap failed',error);setText('skeydbBuildText',isEnglish()?'Failed to load SKeyDB character/skill data. Refresh and try again.':'SKeyDB 角色/技能数据加载失败，请刷新后重试');$('skeydbBuildDot')?.classList.add('bad')}
+    try{await ensureSkillZh270();await loadCatalogs();if($('targetVulnerableStacks'))$('targetVulnerableStacks').disabled=!$('targetVulnerable')?.checked;await loadAwakener();for(const delay of [500,1800,5000])setTimeout(normalizeProgressionControls,delay);window.addEventListener('morimens-language-change',applyLanguage);window.MorimensBuildData={get wheels(){return wheelCatalog},get covenants(){return covenantCatalog},get relics(){return relicCatalog},get currentWheels(){return currentWheels},get currentCovenant(){return currentCovenant},get currentSignatureRelic(){return currentSignatureRelic}}}catch(error){console.error('Morimens SKeyDB calculator bootstrap failed',error);setText('skeydbBuildText',isEnglish()?'Failed to load SKeyDB character/skill data. Refresh and try again.':'SKeyDB 角色/技能数据加载失败，请刷新后重试');$('skeydbBuildDot')?.classList.add('bad')}
   }
   if(window.MorimensData?.db&&window.MorimensRepository)boot();else window.addEventListener('morimens-data-ready',boot,{once:true});
 })();

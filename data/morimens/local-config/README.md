@@ -3,6 +3,8 @@
 2026-10-12/13 从 Steam 客户端运行时已加载的 Lua 配置只读导出（由维护者提供，原始包 `morimens-full-local-20261012.zip`）。
 这里保存的是**已上线内容 + 带解锁时间的未上线内容**的子集（页面按 `index.json` 里的 `u` 到点自动解锁，数据文件本身是公开的）（gzip 压缩 JSON），由 `scripts/build_map_overview.py` 生成：
 
+> **2026-12-02 更新**：页面读取的 `data/morimens/maps/`（`index` / `maps` / `battles` / `monsters` / `stage-stats` / `train`）已按客户端 **2.7.0** 运行时内存（只读导出）刷新：关卡 5977 → 6254、地图 1171 → 1177、怪物 622 → 662。本目录下的 `*.json.gz` 仍是上面 2026-10-12 的快照，未随本次刷新重生成；需要重新导出原始表时以客户端内存导出为准（见 `MMA-5771/tools/import_client_memory_270.md`）。
+
 | 文件 | 内容 |
 | --- | --- |
 | `stages.json.gz` | 关卡、地图引用、线性节点序列、怪物数值模板引用 |

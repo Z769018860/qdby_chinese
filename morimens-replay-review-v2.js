@@ -157,7 +157,7 @@
   // ---- icons / entity resolution -------------------------------------------------
   const ART='assets/morimens';
   let awakenerSlugs=null;
-  let gearCatalog=null,relicCatalog={},relicFallback=null,imageRealms=null,tempoDB=null;
+  let gearCatalog=null,relicCatalog={},relicFallback=null,imageRealms=null,tempoDB=null,ver270=null;
   // ---- skeydb 唤醒体建模关联 ------------------------------------------------------
   // 回放的 AwakerConfig 用客户端数值 id（15591 这种），skeydb 用 ingameId（C06 / B03 这种），
   // 两边没有共同的键。dzone 的 id-names.json 正好是这张对照表（62 条，含 ingameId、realm、role），
@@ -194,6 +194,9 @@
     // 合成最小条目（只有名称 / 图标 / 描述，绝不臆造 State 数值），至少让名称、图标与语义匹配可用。
     if(relicFallback&&relicCatalog.loaded){const t=relicFallback.relic=relicFallback.relic||{};for(const [tid,v] of Object.entries(relicCatalog)){if(tid==='loaded'||!v||typeof v!=='object'||t[tid])continue;const nm=v.zh||v.en,tx=v.desc||'';if(!nm&&!tx)continue;t[tid]={ID:Number(tid)||tid,Name:nm||v.en||'',CnID:'造物',Desc:tx,BattleDesc:tx,...(v.icon?{Icon:v.icon}:{}),__synth:1}}}
     if(!gearCatalog){try{const r=await fetch('data/morimens/replay-gear.json',{cache:'force-cache'});gearCatalog=r.ok?await r.json():{wheels:{},covenants:{}}}catch{gearCatalog={wheels:{},covenants:{}}}}
+    // 2.7.0 版本清单：新增的唤醒体 / 命轮 / 密契 / 造物 + 本版改过档案的角色、改过文本的技能、术语替换。
+    // 复盘用它来判断「这场的哪些装备是新版本才有的」，以及「这场的角色/技能在 2.7.0 有没有变动」。
+    if(!ver270){try{const r=await fetch('data/morimens/version-270.json?v=20261202.2',{cache:'force-cache'});ver270=r.ok?await r.json():null}catch{ver270=null}}
     if(awakenerSlugs)return;
     try{const r=await fetch('data/morimens/skeydb/awakeners.json',{cache:'force-cache'});const j=await r.json();
       const recs=j.records||[];
@@ -1798,6 +1801,17 @@
     .mr2mrow{display:grid;grid-template-columns:minmax(80px,1fr) auto 54px 26px;gap:6px;align-items:center;font-size:11px;color:#c9d4e3}.mr2mrow small{display:block;color:#7f8ea2;font-size:9px}.mr2mrow b{color:#e6edf6;font-variant-numeric:tabular-nums}.mr2msc{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}.mr2msc u{display:block;height:100%;background:linear-gradient(90deg,#ff8a3d,#ffd24a)}.mr2mrow em{font-style:normal;font-size:10px;color:#8ea0b6;text-align:right}.mr2effline{font-size:10px;color:#8ea0b6}.mr2by{display:inline-block;margin-right:6px;color:#9fb3c8;cursor:help}.mr2by:hover{color:#e6edf6}
     #morimensReplayTab{position:relative;overflow:visible}.mr2tabdemo{position:absolute;top:-7px;right:-6px;padding:0 5px;border-radius:7px;background:linear-gradient(135deg,#ff8a3d,#ff5c8a);color:#fff;font-size:9px;font-weight:900;line-height:14px;letter-spacing:.3px;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.4)}
     @media(max-width:700px){.mr2bnote{margin-left:0;text-align:left}.mr2io{width:100%}.mr2io button{flex:1}}
+    /* 2.7.0 版本标注：新增实体的 chip 与「本场版本构成」面板 */
+    .mr2vnew{display:inline-block;margin-left:4px;padding:0 4px;border-radius:5px;background:linear-gradient(135deg,rgba(255,138,61,.9),rgba(255,92,138,.9));color:#fff;font-size:9px;font-weight:900;line-height:13px;letter-spacing:.2px;vertical-align:1px;cursor:help}
+    .mr2ver{padding:12px 14px;border:1px solid rgba(213,177,118,.2);border-radius:13px;background:linear-gradient(135deg,rgba(213,177,118,.06),rgba(98,183,255,.04));display:grid;gap:9px}
+    .mr2verhead{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.mr2verhead b{color:#f1d69f;font-size:14px}.mr2verhead small{color:#8b99ac;font-size:11px}
+    .mr2verhead .mr2verpill{margin-left:auto;padding:2px 8px;border-radius:999px;border:1px solid rgba(213,177,118,.3);color:#e2c797;font-size:10px;font-weight:800}
+    .mr2verpill.old{border-color:rgba(148,163,184,.28);color:#9aa8bb}
+    .mr2verrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}.mr2verrow>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .mr2verlab{font-size:10px;color:#7f8ea2;min-width:38px;padding-top:3px}
+    .mr2verchip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 2px;border-radius:999px;border:1px solid rgba(255,138,61,.35);background:rgba(255,138,61,.08);font-size:11px;color:#f3dcc8}
+    .mr2verchip img,.mr2verchip i{width:20px;height:20px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px}
+    .mr2vernote{font-size:11px;line-height:1.7;color:#a9b6c7}.mr2vernote b{color:#e6d2aa}.mr2vernote code{color:#cfe0f5;background:rgba(148,163,184,.12);padding:0 4px;border-radius:4px}
 `;document.head.appendChild(s)}
 
   // ---- rendering -------------------------------------------------------------------
@@ -3306,9 +3320,9 @@
     const cards=roles.map(ri=>{
       const a=tl.actors.get(String(ri.uid));if(!a)return '';
       const nm=String(res.aw[String(ri.tid)]?.NameEn||'').toLowerCase(),m=tm.find(x=>[x.name,x.canonicalName].some(y=>String(y||'').toLowerCase()===nm)),mine=list.filter(x=>String(x.ownerData?.uid)===String(ri.uid));
-      const wheels=mine.filter(x=>(x.source||[]).some(q=>q.sourceType==='Weapon')).map(x=>{const q=x.source.find(z=>z.sourceType==='Weapon'),c=gearCatalog?.wheels?.[String(q.tid)];if(!c)return '';const tw=(m?.wheels||[]).find(w=>String(w.name).toLowerCase()===String(c.en||'').toLowerCase());return `${esc(c.zh||c.en)}${tw?.level!=null?` <small>${esc(wheelStackText(tw.level))}</small>`:''}`}).filter(Boolean);
+      const wheels=mine.filter(x=>(x.source||[]).some(q=>q.sourceType==='Weapon')).map(x=>{const q=x.source.find(z=>z.sourceType==='Weapon'),c=gearCatalog?.wheels?.[String(q.tid)];if(!c)return '';const tw=(m?.wheels||[]).find(w=>String(w.name).toLowerCase()===String(c.en||'').toLowerCase());return `${esc(c.zh||c.en)}${c.v?`<span class="mr2vnew" title="${esc(ui(`2.7.0 新增命轮（${c.v}）`,`Added in ${c.v}`))}">新</span>`:''}${tw?.level!=null?` <small>${esc(wheelStackText(tw.level))}</small>`:''}`}).filter(Boolean);
       const stems=[...new Set(mine.filter(x=>/^状态@饰品/.test(cnOf(x.stateId))).map(x=>cnOf(x.stateId).replace(/^状态@饰品/,'')))],seen=new Set(),covs=[];
-      for(const st of stems){const c=cats.filter(z=>z.zh&&st.startsWith(z.zh)).sort((x,y)=>y.zh.length-x.zh.length)[0];if(c&&!seen.has(c.zh)){seen.add(c.zh);const tc=(m?.covenants||[]).find(k=>String(k.name).toLowerCase()===String(c.en||'').toLowerCase());covs.push(`${esc(c.zh)}${tc?.count?` <small>${esc(tc.count)}${ui('件','pc')}</small>`:''}`)}}
+      for(const st of stems){const c=cats.filter(z=>z.zh&&st.startsWith(z.zh)).sort((x,y)=>y.zh.length-x.zh.length)[0];if(c&&!seen.has(c.zh)){seen.add(c.zh);const tc=(m?.covenants||[]).find(k=>String(k.name).toLowerCase()===String(c.en||'').toLowerCase());covs.push(`${esc(c.zh)}${c.v?`<span class="mr2vnew" title="${esc(ui(`2.7.0 新增密契（${c.v}）`,`Added in ${c.v}`))}">新</span>`:''}${tc?.count?` <small>${esc(tc.count)}${ui('件','pc')}</small>`:''}`)}}
       const sf=full.__sf?.get(String(ri.uid));
       return `<div class="mr2bm">${ico(a.icon,a.name,'av')}<div><b>${esc(a.name)}</b><small>Lv${esc(ri.level)} · ${esc(enl(ri.potencyLevel))}${sf?` · ${ui('灵塑','Soulforge')} ${sf}`:''}${m?.covenantScore!=null?` · ${ui('密契评分','Cov.')} ${esc(m.covenantScore)}`:''}</small>${wheels.length?`<small class="g">${ui('命轮','Wheel')}：${wheels.join(' / ')}</small>`:''}${covs.length?`<small class="g">${ui('密契','Covenant')}：${covs.join(' / ')}</small>`:''}</div></div>`}).join('');
     return cards?`<div class="mr2bteam">${cards}</div>`:'';
@@ -3316,6 +3330,55 @@
   // wheel level 0-15 is the stack ladder: 0..3 = N叠, then +1 … +12
   const wheelStackText=n=>{n=Number(n);return !Number.isFinite(n)?'':n<=3?ui(`${n}叠`,`S${n}`):`+${n-3}`};
   const keeperName=()=>String(lastFull?.battleDat?.playerName||'').trim();
+  // ---- 2.7.0 版本构成：本场用到了哪些新版本才有的东西，以及哪些角色/技能在本版被改过 ----
+  function versionDigest(full,tl){
+    const bd=full.battleDat||{},res=tl.res,v=ver270;
+    if(!v)return null;
+    const roles=(bd.roleData||[]).filter(r=>r&&r.tid!=null);
+    const awNew=[],awChanged=[];
+    const vAw=new Set((v.awakeners||[]).map(a=>String(a.tid)));
+    const chAw=new Set((v.changedAwakeners||[]).map(c=>String(c.name||'')));
+    for(const r of roles){
+      const name=String(res.nameAw?res.nameAw(r.tid):'').replace(/\s+/g,'');
+      if(vAw.has(String(r.tid)))awNew.push({name,icon:awakenerPortrait(res,r.tid)});
+      else if(chAw.has(name))awChanged.push(name);
+    }
+    const vWheel=v.wheels||{},vCov=v.covenants||{},vRelic=v.relics||{};
+    const covZhNew=new Set(Object.values(vCov).map(c=>String(c.zh||'')));
+    const wheels=new Map(),covs=new Map(),relics=new Set();
+    const cnOf=id=>String(res.state[String(id)]?.CnID||'');
+    for(const s of bd.stateList||[]){
+      for(const src of s.source||[])if(src&&src.sourceType==='Weapon'&&src.tid!=null&&vWheel[String(src.tid)])wheels.set(String(src.tid),vWheel[String(src.tid)]);
+      const m=cnOf(s.stateId).match(/^状态@饰品(.+)$/);
+      if(m)for(const zh of covZhNew)if(m[1].startsWith(zh))covs.set(zh,vCov[Object.keys(vCov).find(k=>vCov[k].zh===zh)]||{zh});
+    }
+    for(const r of bd.relics||[]){const tid=String(r&&r.tid!=null?r.tid:r);if(vRelic[tid])relics.add(tid)}
+    // 本场用到的、2.7.0 改过文本的技能（按技能名比对；回放里的 skillName 是中文名）
+    const used=new Set();
+    for(const rd of tl.rounds||[])for(const e of rd.events||[])if(e.skillName)used.add(String(e.skillName).replace(/\s+/g,''));
+    const skChanged=(v.changedSkills||[]).map(s=>String(s.name||'')).filter(nm=>used.has(nm));
+    const totalNew=awNew.length+wheels.size+covs.size+relics.size;
+    const chip=(label,icon,title)=>`<span class="mr2verchip" title="${esc(title||label)}">${icon||`<i>${safeGlyph(label)}</i>`}<span>${esc(label)}</span></span>`;
+    const row=(label,items)=>items.length?`<div class="mr2verrow"><span class="mr2verlab">${label}</span><div>${items.join('')}</div></div>`:'';
+    const wheelChips=[...wheels.entries()].map(([tid,w])=>chip(w.zh||w.en,w.icon?`<img src="${ART}/wheels/${w.icon}.webp" alt="" loading="lazy">`:'',`${w.en||''} · ${tid}`));
+    const covChips=[...covs.values()].map(c=>chip(c.zh||c.en,c.icon?`<img src="${ART}/covenants/Icon/${c.icon}.webp" alt="" loading="lazy">`:'',c.en||c.zh));
+    const relicChips=[...relics].map(tid=>{const c=vRelic[tid];return chip(c.zh||c.en,c.icon?`<img src="${ART}/relics/${c.icon}.webp" alt="" loading="lazy">`:'',`${c.en||''} · ${tid}`)});
+    const awChips=awNew.map(a=>chip(a.name,a.icon?`<img src="${a.icon}" alt="" loading="lazy">`:''));
+    const pill=totalNew?`<span class="mr2verpill">${ui('含 2.7.0 新内容','Includes 2.7.0')}</span>`:`<span class="mr2verpill old">${ui('2.6.x 旧版配装','2.6.x loadout')}</span>`;
+    const notes=[];
+    if(awChanged.length)notes.push(ui(`本场角色中 <b>${awChanged.join('、')}</b> 的档案在 2.7.0 有改动（数值口径不变，仅档案文字）。`,
+      `<b>${awChanged.join(', ')}</b> had profile text changes in 2.7.0.`));
+    if(skChanged.length)notes.push(ui(`本场用到的 <b>${skChanged.join('、')}</b> 在 2.7.0 改过技能文本（判定口径：<code>号令</code> / <code>主动伤害</code> / <code>最终伤害</code>）。`,
+      `Skills used here with text changes in 2.7.0: <b>${skChanged.join(', ')}</b>.`));
+    const terms=(v.terms||[]).filter(t=>t.before&&t.after);
+    if(terms.length)notes.push(ui(`2.7.0 术语：${terms.map(t=>`<code>${esc(t.before)}</code> → <code>${esc(t.after)}</code>`).join('、')}。`,
+      `2.7.0 terms: ${terms.map(t=>`${t.before} → ${t.after}`).join(', ')}.`));
+    if(!totalNew&&!notes.length)notes.push(ui('本场没有使用 2.7.0 新增的唤醒体 / 命轮 / 造物 / 密契，也没有用到本版改过文本的技能。','No 2.7.0 additions or text changes in this battle.'));
+    return `<div class="mr2ver"><div class="mr2verhead"><b>${ui('版本构成','Version mix')}</b><small>${ui(`对照 2.7.0（${v.releasedAt||''}）新增与改动清单；只统计本场实际出现的内容。`,'Compared against the 2.7.0 additions/changes; only what appears in this battle.')}</small>${pill}</div>`
+      +row(ui('新增唤醒体','New awakeners'),awChips)+row(ui('新增命轮','New wheels'),wheelChips)
+      +row(ui('新增密契','New covenants'),covChips)+row(ui('新增造物','New relics'),relicChips)
+      +`<div class="mr2vernote">${notes.join('<br>')}</div></div>`;
+  }
   // some D-Zone stages lose their danger grade in the name ("第二禁区·@4"); the grade letter in the stage's CnID (…70期F2) still gives it: A=C B=B C=A D=S E=SS F=SSS, G is the top tier, shown in-game as 危险等级 ▼
   const DANGER={A:'C',B:'B',C:'A',D:'S',E:'SS',F:'SSS',G:'▼'};
   function dangerName(name,stage){if(!/禁区$/.test(name)||/融灾|危险|警报|癫狂|噩梦|困难/.test(name))return name;const g=(String(stage?.CnID||'').match(/期([A-G])\d+$/)||[])[1];if(!g)return name;
@@ -3600,7 +3663,7 @@
     const eventHtml=openingHtml+rounds.map((r,ri)=>renderRound(r,tl,ri<2)).join('');
     setTimeout(()=>wireInteractions(host),0);
     const exp=document.getElementById('mrReplayExport');if(exp)exp.disabled=false;
-    host.innerHTML=`${renderBattleInfo(full,tl)}${renderMvp(full,tl,st)}${feedbackBar(full)}<details class="mr2detail"><summary><b>${ui('详细数据','Details')}</b><small>${ui('开局 / 数据统计 / 逐回合事件，点击展开','opening / statistics / per-round events')}</small></summary><div class="mr2sum"><span><small>battleTid</small><strong>${esc(bd.battleTid??'—')}</strong></span><span><small>${ui('回合','Rounds')}</small><strong>${rounds.length}</strong></span><span><small>${ui('录像记录','Records')}</small><strong>${fmt(full.recordCount)}</strong></span><span><small>${ui('原始帧','Frames')}</small><strong>${fmt(tl.frameCount)}</strong></span></div><div class="mr2status">${ui('每个回合按「我方/敌方 × 开始结算/行动/结束结算」拆分：算力与资源回复、状态变化归入结算；出牌、爆发、钥令和敌方行动单独成条，其造成的伤害、状态、资源变化嵌套在对应行动下。所有 UID/TID 已对应为唤醒体头像、卡牌名、造物与状态图标，鼠标悬停可看原始 UID/TID，展开「原始事件」可查看完整数据。','Each round is split into ally/enemy × start / action / end. Resource recovery and state changes are grouped as settlement; cards, ultimates, keeper skills and enemy actions are separate entries with their damage, states and resource changes nested beneath. UIDs/TIDs are resolved to awakener portraits, card names, relic and state icons; hover for raw IDs, expand Raw event for the full payload.')}</div><div class="mr2toolbar"><label class="mr2tog"><input type="checkbox" id="mr2ShowDesc"> ${ui('展开所有效果说明','Expand all effect descriptions')}</label><span class="mr2from">${ui('鼠标悬停在卡牌、钥令、意图、状态、造物上可看详细效果；点击行动卡片标题可单独展开。','Hover cards, keyflare skills, intents, states and relics for details; click an action header to expand it.')}</span></div><div class="mr2legend">${[['#ff8a3d',ui('狂气爆发','Burst')],['#ffd24a',ui('灵知觉醒','Awakening')],['#b57cff',ui('钥令','Keyflare')],['#ff6b6b',ui('打击','Strike')],['#4fd18b',ui('防御','Defend')],['#4aa3ff',ui('技能牌','Skill')],['#8e86a8',ui('诅咒','Curse')],['#4fd0c8',ui('其他出牌','Other')],['#ff5c8a',ui('敌方行动','Enemy')]].map(([c,t])=>`<span><i style="--c:${c}"></i>${t}</span>`).join('')}</div>${eventHtml||`<div class="mr2status err">${ui('已解码回放，但没有解析到回合事件。','Replay decoded, but no round events were recognized.')}</div>`}</details>`;
+    host.innerHTML=`${renderBattleInfo(full,tl)}${versionDigest(full,tl)||''}${renderMvp(full,tl,st)}${feedbackBar(full)}<details class="mr2detail"><summary><b>${ui('详细数据','Details')}</b><small>${ui('开局 / 数据统计 / 逐回合事件，点击展开','opening / statistics / per-round events')}</small></summary><div class="mr2sum"><span><small>battleTid</small><strong>${esc(bd.battleTid??'—')}</strong></span><span><small>${ui('回合','Rounds')}</small><strong>${rounds.length}</strong></span><span><small>${ui('录像记录','Records')}</small><strong>${fmt(full.recordCount)}</strong></span><span><small>${ui('原始帧','Frames')}</small><strong>${fmt(tl.frameCount)}</strong></span></div><div class="mr2status">${ui('每个回合按「我方/敌方 × 开始结算/行动/结束结算」拆分：算力与资源回复、状态变化归入结算；出牌、爆发、钥令和敌方行动单独成条，其造成的伤害、状态、资源变化嵌套在对应行动下。所有 UID/TID 已对应为唤醒体头像、卡牌名、造物与状态图标，鼠标悬停可看原始 UID/TID，展开「原始事件」可查看完整数据。','Each round is split into ally/enemy × start / action / end. Resource recovery and state changes are grouped as settlement; cards, ultimates, keeper skills and enemy actions are separate entries with their damage, states and resource changes nested beneath. UIDs/TIDs are resolved to awakener portraits, card names, relic and state icons; hover for raw IDs, expand Raw event for the full payload.')}</div><div class="mr2toolbar"><label class="mr2tog"><input type="checkbox" id="mr2ShowDesc"> ${ui('展开所有效果说明','Expand all effect descriptions')}</label><span class="mr2from">${ui('鼠标悬停在卡牌、钥令、意图、状态、造物上可看详细效果；点击行动卡片标题可单独展开。','Hover cards, keyflare skills, intents, states and relics for details; click an action header to expand it.')}</span></div><div class="mr2legend">${[['#ff8a3d',ui('狂气爆发','Burst')],['#ffd24a',ui('灵知觉醒','Awakening')],['#b57cff',ui('钥令','Keyflare')],['#ff6b6b',ui('打击','Strike')],['#4fd18b',ui('防御','Defend')],['#4aa3ff',ui('技能牌','Skill')],['#8e86a8',ui('诅咒','Curse')],['#4fd0c8',ui('其他出牌','Other')],['#ff5c8a',ui('敌方行动','Enemy')]].map(([c,t])=>`<span><i style="--c:${c}"></i>${t}</span>`).join('')}</div>${eventHtml||`<div class="mr2status err">${ui('已解码回放，但没有解析到回合事件。','Replay decoded, but no round events were recognized.')}</div>`}</details>`;
   }
   async function loadLegacy(uuid){try{const r=await fetch(`${LOCAL_BASE}/${uuid}.json`,{cache:'no-cache'});return r.ok?await r.json():null}catch{return null}}
   // 灵塑 level: the talent state in the replay carries the soulforge arguments resolved at the real level; invert them against the talent table
