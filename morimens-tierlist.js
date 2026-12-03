@@ -6,7 +6,7 @@
   const ui=(cn,en)=>zh()?cn:en;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const STORE='morimens.tierlist.v1';
-  const KINDS=[['awakener','唤醒体','Awakeners'],['wheel','命轮','Wheels'],['relic','造物','Creations'],['posse','钥令','Key Tokens'],['covenant','密契','Covenants'],['avatar','头像','Avatars'],['emoji','表情包','Emojis'],['monster','怪物','Monsters']];
+  const KINDS=[['awakener','唤醒体','Awakeners'],['wheel','命轮','Wheels'],['relic','造物','Creations'],['relicset','造物套装','Creation sets'],['posse','钥令','Key Tokens'],['covenant','密契','Covenants'],['avatar','头像','Avatars'],['emoji','表情包','Emojis'],['monster','怪物','Monsters']];
   // pool filters: per kind, facet groups of [tag, 中文, English]; items carry tags in `t` (scripts/build_morimens_tier_pool.mjs)
   const REALMS=[['realm:CHAOS','混沌','Chaos'],['realm:CARO','血肉','Caro'],['realm:AEQUOR','深海','Aequor'],['realm:ULTRA','超维','Ultra']];
   const FACETS={
@@ -66,6 +66,19 @@
       .tlTab[aria-selected=true]{background:#3a2f17;color:#f1d69f;border-color:#f1d69f}
       .tlFacets{display:flex;flex-direction:column;gap:6px;margin:6px 0}.tlFacet{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.tlFacetName{font-size:12px;color:#8290a2;min-width:52px}.tlChip{border:1px solid rgba(148,163,184,.3);background:#111827;color:#aeb8c7;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}.tlChip:hover{border-color:#f1d69f;color:#f1d69f}.tlChip.on{background:#d5b176;border-color:#d5b176;color:#1a1305;font-weight:700}.tlTools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;color:#8290a2}.tlTools input[type=search]{background:#111827;color:#dbe4f0;border:1px solid rgba(148,163,184,.3);border-radius:8px;padding:6px 10px;min-width:180px}
       .tlPool{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border:1px solid rgba(148,163,184,.25);border-radius:10px;background:#0d121a;min-height:110px;max-height:520px;overflow:auto;align-content:flex-start}
+      .tlMosaic{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1px;background:#0b0f16}
+      .tlMosaic img{width:100%;height:100%;object-fit:cover;display:block}
+      .tlMosaic.n1{grid-template-columns:1fr;grid-template-rows:1fr}
+      .tlMosaic.n2{grid-template-rows:1fr}
+      .tlMosaic.n3 img:first-child{grid-row:span 2}
+      .tlMosaicName{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#f1d69f;font-size:10px;line-height:1.45;text-align:center;padding:10px 2px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+      .tlSetPanel{border:1px solid rgba(241,214,159,.45);border-radius:10px;background:#10161f;padding:10px 12px;display:grid;gap:8px}
+      .tlSetHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tlSetHead b{color:#f1d69f;font-size:15px}.tlSetHead .tlMeta{color:#8fa2bd;font-size:12px;flex:1 1 auto}
+      .tlSetBonus{display:grid;gap:4px;font-size:12.5px;color:#cbd5e1;line-height:1.6}.tlSetBonus .tlLine b{color:#e8c987;margin-right:4px}
+      .tlSetGrid{display:flex;flex-wrap:wrap;gap:8px}
+      .tlSetCell{width:66px;display:grid;justify-items:center;gap:3px}
+      .tlSetCell img{width:52px;height:52px;border-radius:6px;object-fit:cover;background:#0b0f16}
+      .tlSetCell span{font-size:10px;color:#aab6c8;text-align:center;line-height:1.2;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
       .tlNote{font-size:12px;color:#8290a2;line-height:1.6}.tlMsg{font-size:12px;color:#f1d69f;min-height:18px}
       .tlImport{border:1px solid rgba(148,163,184,.25);border-radius:10px;padding:10px;background:#0d121a}.tlImport textarea{width:100%;min-height:110px;background:#111827;color:#dbe4f0;border:1px solid rgba(148,163,184,.3);border-radius:8px;padding:8px;font-family:ui-monospace,monospace;font-size:12px}
       .tlRow>.tlLabel{grid-column:1;grid-row:1/3}.tlRow>.tlItems{grid-column:2;grid-row:1}.tlRow>.tlCtl{grid-column:3;grid-row:1/3}.tlRow>.tlExpl{grid-column:2;grid-row:2}
@@ -84,6 +97,31 @@
     const d=await (await fetch('data/morimens/game/tier-pool.json',{cache:'no-cache'})).json();
     for(const [kind,list] of Object.entries(d.kinds||{}))for(const it of list)catalog.set(key(kind,it.id),{...it,kind});
     try{details=(await (await fetch('data/morimens/game/tier-details.json',{cache:'no-cache'})).json()).items||{}}catch{details={}}
+    // 造物套装：SKeyDB 只有英文名与效果模板，中文在 tier-relicsets.json（scripts/build_tier_relicsets.py 生成）
+    // 成员来自 SKeyDB records/relics 的 variants[].setMemberships：既给造物打 set: 标签（套装筛选），也用来拼套装图标
+    try{
+      const sets=(await (await fetch('data/morimens/game/tier-relicsets.json',{cache:'no-cache'})).json()).sets||[];
+      const opts=[];
+      for(const s of sets){
+        const k=key('relicset',s.id);
+        const mem=Array.isArray(s.m)?s.m:[];
+        if(!catalog.has(k))catalog.set(k,{id:s.id,en:s.en,zh:s.zh||s.en,img:(mem[0]&&mem[0].img)||'',kind:'relicset',mem,n:mem.length,note:s.note||'',noteEn:s.noteEn||''});
+        details[k]={
+          m:[`${ui('造物套装','Creation set')} · ${s.b.map(b=>b.p+' '+ui('件','pc')).join(' / ')} · ${mem.length} ${ui('件造物','creations')}`,
+             `Creation set · ${s.b.map(b=>b.p+'pc').join(' / ')} · ${mem.length} creations`],
+          x:s.b.map(b=>({h:[`${b.p} ${ui('件套','-piece')}`,`${b.p}-piece`],t:[b.zh||b.en,b.en],zf:b.zh?0:1}))
+        };
+        if(mem.length)opts.push(['set:'+s.id,s.zh||s.en,s.en]);
+        for(const m of mem){
+          const it=catalog.get(key('relic',m.id));
+          if(!it)continue;
+          if(!Array.isArray(it.t))it.t=[];
+          if(!it.t.includes('set:'+s.id))it.t.push('set:'+s.id);
+        }
+      }
+      if(opts.length&&!(FACETS.relic||[]).some(g=>g[0]==='套装'))FACETS.relic.push(['套装','Set',opts]);
+    }catch{}
+    try{await import('./morimens-term-270.js?v=270')}catch{}
   }
   const zones=()=>window.MorimensDtideZones;
   function prepareZones(){
@@ -95,6 +133,7 @@
   // ---------- details (tooltip / explanation cards / image) ----------
   const MAX_LINES=10;
   function info(k){
+    const norm=s=>window.MorimensTerm270?.normalize?.(s)??s; // 2.7.0 术语口径（次主动伤害 / 最终伤害 / 号令）
     const it=itemOf(k);if(!it)return null;
     const z=zh(),i=z?0:1,name=nameOf(it);
     const out={name,alt:(z?it.en:it.zh)&&(z?it.en:it.zh)!==name?(z?it.en:it.zh):'',meta:'',lines:[]};
@@ -107,7 +146,7 @@
       }
     }else{
       const d=details[k];
-      if(d){out.meta=d.m?.[i]||'';out.lines=(d.x||[]).map(x=>({h:x.h[i],t:x.t[i],en:z&&x.zf===1}))}
+      if(d){out.meta=d.m?.[i]||'';out.lines=(d.x||[]).map(x=>({h:x.h[i],t:z?norm(x.t[i]):x.t[i],en:z&&x.zf===1}))}
     }
     return out;
   }
@@ -141,10 +180,37 @@
   const hideTip=()=>{if(tipEl)tipEl.hidden=true};
 
   // ---------- rendering ----------
+  // 造物套装没有单张图标：用该套装前 4 件造物的图标拼成 2×2
+  function mosaicHtml(it){
+    const im=(it.mem||[]).map(x=>x.img).filter(Boolean).slice(0,4);
+    if(!im.length)return `<span class="tlTxt">${esc(nameOf(it))}</span>`;
+    return `<span class="tlMosaic n${im.length}">${im.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</span><span class="tlMosaicName">${esc(nameOf(it))}</span>`;
+  }
   function tile(k,extra=''){
     const it=itemOf(k);if(!it)return '';
     const nm=nameOf(it),both=[it.zh,it.en].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' / ');
-    return `<div class="tlItem${extra}${ui$.selected===k?' sel':''}" draggable="true" data-k="${esc(k)}" aria-label="${esc(both)}"><img src="${esc(it.img)}" alt="${esc(nm)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="tlTxt" hidden>${esc(nm)}</span></div>`;
+    // 造物套装用拼图图标；普通图标没有图时用文字块，别给空 src（空 src 会请求当前页面）
+    const inner=it.kind==='relicset'
+      ? mosaicHtml(it)
+      : it.img
+        ? `<img src="${esc(it.img)}" alt="${esc(nm)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="tlTxt" hidden>${esc(nm)}</span>`
+        : `<span class="tlTxt">${esc(nm)}</span>`;
+    return `<div class="tlItem${extra}${ui$.selected===k?' sel':''}" draggable="true" data-k="${esc(k)}" aria-label="${esc(both)}">${inner}</div>`;
+  }
+  // 点套装图标展开：3/6 件套属性 + 该套装全部造物
+  function setPanel(){
+    const k=ui$.setOpen;if(!k)return '';
+    const it=itemOf(k);if(!it||it.kind!=='relicset')return '';
+    const z=zh(),i=z?0:1,d=details[k];
+    const norm=s=>window.MorimensTerm270?.normalize?.(s)??s;
+    const bonus=((d&&d.x)||[]).map(x=>`<div class="tlLine"><b>${esc(x.h[i])}</b>${x.t[i]?esc(z?norm(x.t[i]):x.t[i]):''}</div>`).join('');
+    // 漫溢/汇流/交融 共用同一效果：写清楚来源，否则三套文本一样会被当成复制错误
+    const note=it.note?`<div class="tlLine" style="opacity:.72;font-size:12px">${esc(z?norm(it.note):(it.noteEn||it.note))}</div>`:'';
+    const mem=(it.mem||[]).map(m=>{
+      const nm=z?(m.zh||m.en):(m.en||m.zh);
+      return `<div class="tlSetCell" title="${esc(m.en||'')}"><img src="${esc(m.img)}" alt="" loading="lazy"><span>${esc(nm)}</span></div>`;
+    }).join('');
+    return `<div class="tlSetPanel"><div class="tlSetHead"><b>${esc(nameOf(it))}</b><span class="tlMeta">${it.n} ${ui('件造物','creations')}</span><button type="button" class="tlBtn" data-tlsetclose="1">${ui('收起','Close')}</button></div><div class="tlSetBonus">${bonus}${note}</div><div class="tlSetGrid">${mem}</div></div>`;
   }
   function draw(){
     if(!host)return;
@@ -178,6 +244,7 @@
       <div class="tlFacets" id="tlFacets">${facetHtml()}</div>
       <div class="tlTools"><input type="search" id="tlSearch" value="${esc(ui$.query)}" placeholder="${esc(ui('搜索名称（中 / 英）','Search name (zh / en)'))}"><label><input type="checkbox" id="tlHide"${ui$.hidePlaced?' checked':''}> ${ui('隐藏已放置','Hide placed')}</label><span id="tlCount"></span></div>
       <div class="tlPool" id="tlPool" data-drop="__pool"></div>
+      ${setPanel()}
       <div class="tlNote">${ui('操作：把图标拖到分级行里（也可先点选图标，再点击目标行）；已放置的图标可在行之间拖动，双击移回图库。鼠标悬浮在图标上可查看名称和详细属性。数据保存在本机浏览器中。','How to use: drag icons into tier rows (or click an icon, then click a row); drag placed icons between rows, double-click to return one to the pool. Hover an icon for its name and details. Data is kept in this browser.')}</div>
     </div>`;
     pool=host.querySelector('#tlPool');
@@ -344,8 +411,9 @@
         return;
       }
       const ft=t.closest('[data-tlfacet]');if(ft){const m=facetSel[ui$.kind]||(facetSel[ui$.kind]={});m[ft.dataset.tlfacet]=ft.dataset.tlval;host.querySelector('#tlFacets').innerHTML=facetHtml();drawPool();return}
+      if(t.closest('[data-tlsetclose]')){ui$.setOpen=null;draw();return}
       const fct=t.closest('[data-tlfacet]');if(fct){const m=facetSel[ui$.kind]||(facetSel[ui$.kind]={});m[fct.dataset.tlfacet]=fct.dataset.tlval;host.querySelector('#tlFacets').innerHTML=facetHtml();drawPool();return}
-      const kt=t.closest('[data-tlkind]');if(kt){ui$.kind=kt.dataset.tlkind;ui$.selected=null;draw();return}
+      const kt=t.closest('[data-tlkind]');if(kt){ui$.kind=kt.dataset.tlkind;ui$.selected=null;ui$.setOpen=null;draw();return}
       const rn=t.closest('[data-tlren]');
       if(rn){const r=state.rows.find(x=>x.id===rn.dataset.tlren);if(r){const v=prompt(ui('分级名称：','Tier name:'),r.label);if(v!==null){r.label=v.slice(0,24);save();draw()}}return}
       const lab=t.closest('.tlLabel');
@@ -359,7 +427,14 @@
         save();draw();return;
       }
       const it=t.closest('.tlItem');
-      if(it){const k=it.dataset.k;ui$.selected=ui$.selected===k?null:k;host.querySelectorAll('.tlItem.sel').forEach(x=>x.classList.remove('sel'));if(ui$.selected)host.querySelectorAll(`.tlItem[data-k="${CSS.escape(k)}"]`).forEach(x=>x.classList.add('sel'));return}
+      if(it){
+        const k=it.dataset.k;
+        if(k.startsWith('relicset:')&&it.closest('.tlPool')){
+          ui$.setOpen=ui$.setOpen===k?null:k;draw();
+          host.querySelector(`.tlItem[data-k="${CSS.escape(k)}"]`)?.scrollIntoView({block:'nearest'});
+          return;
+        }
+        ui$.selected=ui$.selected===k?null:k;host.querySelectorAll('.tlItem.sel').forEach(x=>x.classList.remove('sel'));if(ui$.selected)host.querySelectorAll(`.tlItem[data-k="${CSS.escape(k)}"]`).forEach(x=>x.classList.add('sel'));return}
       const zone=t.closest('[data-drop]');
       if(zone&&ui$.selected){const k=ui$.selected;ui$.selected=null;if(zone.dataset.drop==='__pool')toPool(k);else place(k,zone.dataset.drop)}
     });
