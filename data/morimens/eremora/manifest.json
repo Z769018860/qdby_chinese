@@ -3,7 +3,7 @@
     "site": "Eremora",
     "url": "https://eremora.com/leaderboard/abyss",
     "detailEndpointTemplate": "https://eremora.com/u/{uid}/challenges/dzone/{season}/__data.json",
-    "syncedAt": "2026-12-01T20:52:00+08:00",
+    "syncedAt": "2026-12-04T13:25:00+08:00",
     "transport": "Eremora SvelteKit __data.json (server-load stream) via Jina Reader; leaderboard index via public rendered page"
   },
   "currentSeason": 74,
@@ -12,13 +12,13 @@
       "seasonId": 74,
       "labelEn": "Season 74 · Aequor Ring",
       "period": "2026-11-23 – 2026-12-06",
-      "recordCount": 1998,
-      "leaderboardEntryCount": 1998,
+      "recordCount": 2000,
+      "leaderboardEntryCount": 2000,
       "complete": true,
       "coverageMode": "official-rank-top2000",
       "path": "data/morimens/eremora/usage/74-local-gzip/index.json",
       "statsPath": "data/morimens/eremora/stats/74.json",
-      "dataUpdatedAt": "2026-12-01T20:52:00+08:00",
+      "dataUpdatedAt": "2026-12-04T13:25:00+08:00",
       "labelZh": "第74期 融灾 · 深海戒指",
       "periodShort": "11.23–12.6",
       "ringRealm": "Aequor",
@@ -28,9 +28,9 @@
       "battleDetailPath": "data/morimens/eremora/usage/74-battle-gzip/index.json",
       "lowspecPath": "data/morimens/eremora/lowspec/74.json",
       "payloadEncoding": "table-pool-v2",
-      "teamDetailRevision": "cd048ade144b2ffccc589c54a86871684f75c82c92f74dc86311cb97ba24cde6",
-      "battleDetailRevision": "4ba2433aafb7ea275a7cadbd26b8e344c4d2bc684ea0c4ec88d05016f537dcdb",
-      "revision": "cd048ade144b2ffccc589c54a86871684f75c82c92f74dc86311cb97ba24cde6"
+      "teamDetailRevision": "67af23498de95bb24df1dd0c2c2da6a6e92a75dbd414d40332bd7a6adc4fe7bf",
+      "battleDetailRevision": "fc628cff53166bca807607ab63be9e0370a2d24bf80afe755bf8a6bfd411058e",
+      "revision": "67af23498de95bb24df1dd0c2c2da6a6e92a75dbd414d40332bd7a6adc4fe7bf"
     },
     {
       "seasonId": 73,
@@ -268,8 +268,8 @@
     63
   ],
   "current": {
-    "leaderboardEntries": 1998,
-    "records": 1998,
+    "leaderboardEntries": 2000,
+    "records": 2000,
     "complete": true,
     "failures": 0
   },
@@ -372,11 +372,11 @@
   "rankIndex": {
     "seasonId": 74,
     "path": "data/morimens/eremora/rank-index/74.json",
-    "target": 1998,
-    "count": 1998,
+    "target": 2000,
+    "count": 2000,
     "complete": true,
-    "syncedAt": "2026-12-01T20:52:00+08:00",
-    "revision": "s74-top2000-20261201-2052",
+    "syncedAt": "2026-12-04T13:25:00+08:00",
+    "revision": "s74-top2000-20261204-1306",
     "scorePolicy": "official-rank-score",
     "source": "official live Rank.QueryRank response",
     "activityTid": 83305
@@ -385,22 +385,22 @@
     "seasonId": 74,
     "path": "data/morimens/eremora/usage/74-local-gzip/index.json",
     "statsPath": "data/morimens/eremora/stats/74.json",
-    "target": 1998,
-    "rankIndexCount": 1998,
-    "recordCount": 1998,
+    "target": 2000,
+    "rankIndexCount": 2000,
+    "recordCount": 2000,
     "coverage": {
-      "expected": 1998,
-      "covered": 1998,
+      "expected": 2000,
+      "covered": 2000,
       "coveragePct": 100.0,
       "complete": true
     },
-    "syncedAt": "2026-12-01T20:52:00+08:00",
-    "revision": "cd048ade144b2ffccc589c54a86871684f75c82c92f74dc86311cb97ba24cde6",
+    "syncedAt": "2026-12-04T13:25:00+08:00",
+    "revision": "67af23498de95bb24df1dd0c2c2da6a6e92a75dbd414d40332bd7a6adc4fe7bf",
     "format": "gzip-base64-chunked-v2",
     "chunks": 2,
     "chunkSize": 600000,
-    "chunkBytes": 937539,
-    "rawBytes": 4181762,
+    "chunkBytes": 944134,
+    "rawBytes": 4268336,
     "encoding": "table-pool-v2"
   },
   "rawTop1000Import": {
@@ -433,21 +433,21 @@
       1,
       2000
     ],
-    "rankedPlayers": 1998,
-    "parsedRecords": 1998,
-    "teamRows": 17362,
-    "battleRows": 31780,
+    "rankedPlayers": 2000,
+    "parsedRecords": 2000,
+    "teamRows": 20332,
+    "battleRows": 37867,
     "ringRealm": "Aequor",
     "ringRealmZh": "深海",
     "stageNaming": "Zone 1-5",
-    "updatedAt": "2026-12-01T20:52:00+08:00",
-    "revision": "cd048ade144b2ffccc589c54a86871684f75c82c92f74dc86311cb97ba24cde6",
+    "updatedAt": "2026-12-04T13:25:00+08:00",
+    "revision": "67af23498de95bb24df1dd0c2c2da6a6e92a75dbd414d40332bd7a6adc4fe7bf",
     "battleArchive": "data/morimens/dzone/season74/meta.json",
     "battleDetail": "data/morimens/eremora/usage/74-battle-gzip/index.json",
-    "note": "Season 74 snapshot: Top 2000 rank snapshot 2026-12-01 20:52 + teams_latest.jsonl of the same capture; rows the capture lacks come from the older captures (--fallback-raw).",
+    "note": "Season 74 snapshot: Top 2000 rank snapshot 2026-12-04 13:25 + teams_latest.jsonl of the same capture; rows the capture lacks come from the older captures (--fallback-raw).",
     "teamRowsBySource": {
-      "teams_latest.jsonl": 9827,
-      "previous-capture": 7535
+      "teams_latest.jsonl": 9863,
+      "previous-capture": 10469
     },
     "payloadEncoding": "table-pool-v2"
   },
