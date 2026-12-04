@@ -2,8 +2,8 @@
   "source": {
     "repository": "dansa/SKeyDB",
     "ref": "main",
-    "commit": "b632b05318fed46061df90d7e95ae0ab0344b1d9",
-    "syncedAt": "2026-12-03T02:41:46.581Z",
+    "commit": "c8c05ed07db583ab1dbc9930080236a9799c9c20",
+    "syncedAt": "2026-12-04T04:34:37.124Z",
     "license": "CC-BY-NC-SA-4.0 for SKeyDB-original data; game-owned art/text excluded"
   },
   "count": 63,
@@ -4871,6 +4871,7 @@
         "Bleed",
         "STR Up",
         "STR Down",
+        "Prepare",
         "Dispel",
         "Keyflare"
       ],
@@ -5393,6 +5394,7 @@
         "STR Up",
         "Tentacle DMG",
         "Aftershock",
+        "Prepare",
         "Death Resistance",
         "Discard",
         "Draw",
@@ -9653,6 +9655,7 @@
       "searchTags": [
         "Bleed",
         "STR Up",
+        "Prepare",
         "Draw",
         "Hand Limit",
         "Heal",
@@ -10696,6 +10699,7 @@
       "searchTags": [
         "STR Up",
         "Tentacle DMG",
+        "Prepare",
         "Lemurian",
         "Tentacle Generation"
       ],
@@ -11253,6 +11257,7 @@
         "STR Down",
         "Steal STR",
         "Pierce DMG",
+        "Prepare",
         "Arithmetica"
       ],
       "primaryScalingBase": 20,
@@ -13449,6 +13454,7 @@
         "Weakness",
         "Vulnerable",
         "Poison",
+        "Prepare",
         "Dispel",
         "Arithmetica",
         "Draw",
@@ -15056,6 +15062,7 @@
       "lineupToken": "v",
       "searchTags": [
         "Poison",
+        "Prepare",
         "Death Resistance",
         "Heal",
         "Strike"
@@ -16671,6 +16678,7 @@
         "STR Down",
         "Tentacle DMG",
         "Pierce DMG",
+        "Prepare",
         "Arithmetica",
         "Draw",
         "Heal",
@@ -18592,6 +18600,7 @@
       "searchTags": [
         "Tentacle DMG",
         "Aftershock",
+        "Prepare",
         "Dispel",
         "Arithmetica",
         "Divine Realm",
@@ -19142,7 +19151,8 @@
       "availabilityType": "PERMANENT",
       "lineupToken": "f",
       "searchTags": [
-        "Counter"
+        "Counter",
+        "Prepare"
       ],
       "primaryScalingBase": 20,
       "baseStatsLv1": {
@@ -20747,7 +20757,8 @@
         "Vulnerable",
         "Counter",
         "STR Up",
-        "Steal STR"
+        "Steal STR",
+        "Prepare"
       ],
       "primaryScalingBase": 20,
       "baseStatsLv1": {
@@ -21839,6 +21850,7 @@
       "lineupToken": "2",
       "searchTags": [
         "Bleed",
+        "Prepare",
         "Discard",
         "Draw"
       ],
@@ -23434,6 +23446,7 @@
         "Vulnerable",
         "Barrier",
         "STR Up",
+        "Prepare",
         "Heal",
         "Self-Damage"
       ],
@@ -25102,6 +25115,7 @@
         "Barrier",
         "STR Up",
         "Pierce DMG",
+        "Prepare",
         "Arithmetica",
         "Discard",
         "Draw",
@@ -30118,6 +30132,7 @@
       "searchTags": [
         "Final Verdict",
         "Pursuit",
+        "Prepare",
         "Dispel",
         "Divine Realm",
         "Self-Damage",
@@ -31204,6 +31219,7 @@
         "STR Down",
         "Tentacle DMG",
         "Fixed DMG",
+        "Prepare",
         "Dispel",
         "Divine Realm"
       ],
@@ -32295,6 +32311,7 @@
         "STR Up",
         "STR Down",
         "Fixed DMG",
+        "Prepare",
         "Dispel",
         "Corrosion",
         "Divine Realm"
@@ -33751,6 +33768,7 @@
         "Tentacle DMG",
         "Stun",
         "Fixed DMG",
+        "Prepare",
         "Divine Realm",
         "Self-Damage",
         "Lemurian",
