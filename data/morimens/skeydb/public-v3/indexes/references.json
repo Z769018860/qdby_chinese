@@ -487,6 +487,12 @@
         "id": "relic-0066"
       }
     ],
+    "archor off": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.archor-off"
+      }
+    ],
     "argent return": [
       {
         "kind": "relic",
@@ -551,6 +557,12 @@
       {
         "kind": "derivedSkill",
         "id": "derived.global.arouse"
+      }
+    ],
+    "arouse sovereigns power": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.sovereigns-power-arouse"
       }
     ],
     "artistic dionysia": [
@@ -647,6 +659,24 @@
       {
         "kind": "enlighten",
         "id": "enlighten.erica.auto-rectification"
+      }
+    ],
+    "awakening i": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.sovereigns-power-awakening-i"
+      }
+    ],
+    "awakening ii": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.sovereigns-power-awakening-ii"
+      }
+    ],
+    "awakening iii": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.sovereigns-power-awakening-iii"
       }
     ],
     "axis mundis": [
@@ -1519,6 +1549,18 @@
         "id": "overlay.global.charge-unto-glory"
       }
     ],
+    "cheek nuzzles": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.cheek-nuzzles"
+      }
+    ],
+    "chin scritches": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.chin-scritches"
+      }
+    ],
     "chromaphage": [
       {
         "kind": "skill",
@@ -1819,6 +1861,12 @@
         "id": "skill.pollux.cleansing-judgement"
       }
     ],
+    "clear memory": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.clear-memory"
+      }
+    ],
     "cleave out a future": [
       {
         "kind": "enlighten",
@@ -1883,6 +1931,12 @@
       {
         "kind": "enlighten",
         "id": "enlighten.clementine.collective-unconscious"
+      }
+    ],
+    "color": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.primary-color"
       }
     ],
     "colorless spiral": [
@@ -2117,6 +2171,12 @@
       {
         "kind": "posse",
         "id": "posse-0037"
+      }
+    ],
+    "crumble": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.psyche-analysis-crumble"
       }
     ],
     "crusade to utopia": [
@@ -3205,6 +3265,12 @@
         "id": "derived.global.echoes-of-lost-shadows"
       }
     ],
+    "echoes of lost shadows 70 aliemus": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.echoes-of-lost-shadows-70"
+      }
+    ],
     "echoes of whispers": [
       {
         "kind": "derivedSkill",
@@ -3239,6 +3305,12 @@
       {
         "kind": "derivedSkill",
         "id": "derived.doll-inferno.elation"
+      }
+    ],
+    "elation pallid egg": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.pallid-egg-elation"
       }
     ],
     "electromagnetic blast": [
@@ -3757,6 +3829,12 @@
         "id": "enlighten.doresain.feasts-overture"
       }
     ],
+    "feed the otter": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.feed-the-otter"
+      }
+    ],
     "fermented recipes": [
       {
         "kind": "enlighten",
@@ -4049,6 +4127,12 @@
       {
         "kind": "wheel",
         "id": "wheel-0167"
+      }
+    ],
+    "freeze": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.freeze"
       }
     ],
     "frenzied slash": [
@@ -4537,6 +4621,12 @@
         "id": "wheel-0038"
       }
     ],
+    "harbored rest": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.harbored-rest"
+      }
+    ],
     "harfords elixir": [
       {
         "kind": "relic",
@@ -4907,6 +4997,12 @@
       {
         "kind": "derivedSkill",
         "id": "derived.doll-inferno.illusions-end"
+      }
+    ],
+    "illusions end finale research": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.finale-research-illusions-end"
       }
     ],
     "imaginary cathuria": [
@@ -5587,6 +5683,12 @@
         "id": "overlay.ramona-timeworn.loop"
       }
     ],
+    "lost": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.lamp-of-salvation-lost"
+      }
+    ],
     "lost city of lemuria": [
       {
         "kind": "skill",
@@ -5965,6 +6067,12 @@
         "id": "wheel-0086"
       }
     ],
+    "mind barrier psyche analysis": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.psyche-analysis-mind-barrier"
+      }
+    ],
     "mind concerto": [
       {
         "kind": "enlighten",
@@ -6095,6 +6203,12 @@
       {
         "kind": "enlighten",
         "id": "enlighten.hameln.moonlit-rhapsody"
+      }
+    ],
+    "moored off": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.moored-off"
       }
     ],
     "morgue studio": [
@@ -6245,6 +6359,18 @@
       {
         "kind": "wheel",
         "id": "wheel-0114"
+      }
+    ],
+    "navigators choice": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.navigators-dilemma"
+      }
+    ],
+    "navigators dilemma": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.navigators-dilemma"
       }
     ],
     "necropolis of dreams": [
@@ -6589,6 +6715,12 @@
         "id": "relic-0231"
       }
     ],
+    "otters dilemma": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.otters-dilemma"
+      }
+    ],
     "our home": [
       {
         "kind": "relic",
@@ -6743,6 +6875,12 @@
       {
         "kind": "talent",
         "id": "talent.pickman.painters-eye"
+      }
+    ],
+    "paintover": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.paintover"
       }
     ],
     "pale blessing": [
@@ -8179,6 +8317,12 @@
         "id": "skill.daffodil.sea-of-primordial-essence"
       }
     ],
+    "seal": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.sealed"
+      }
+    ],
     "seal of the pact": [
       {
         "kind": "talent",
@@ -8189,6 +8333,12 @@
       {
         "kind": "overlay",
         "id": "overlay.global.sealed"
+      }
+    ],
+    "sealed argent return": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.argent-return-sealed"
       }
     ],
     "secondary swaddle": [
@@ -8249,6 +8399,12 @@
       {
         "kind": "relic",
         "id": "relic-0264"
+      }
+    ],
+    "set sail": [
+      {
+        "kind": "overlay",
+        "id": "overlay.global.set-sail"
       }
     ],
     "seven arts and virtues": [
@@ -8653,6 +8809,12 @@
         "id": "derived.wanda.slumber-counter"
       }
     ],
+    "slumber sovereigns power": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.sovereigns-power-slumber"
+      }
+    ],
     "snarl psalm": [
       {
         "kind": "skill",
@@ -8783,6 +8945,12 @@
       {
         "kind": "skill",
         "id": "skill.vivian.soup-rains-from-above"
+      }
+    ],
+    "sovereign": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.sovereigns-power-sovereign"
       }
     ],
     "sovereigns power": [
@@ -9163,6 +9331,60 @@
         "id": "derived.hameln.symphony-of-harmony"
       }
     ],
+    "symptom claustrophobia": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.symptom-claustrophobia"
+      }
+    ],
+    "symptom delusions": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.symptom-delusions"
+      }
+    ],
+    "symptom epilepsy": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.symptom-epilepsy"
+      }
+    ],
+    "symptom hysteria": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.symptom-hysteria"
+      }
+    ],
+    "symptom madness": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.symptom-madness"
+      }
+    ],
+    "symptom somniloquy": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.symptom-somniloquy"
+      }
+    ],
+    "symptom trauma": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.symptom-trauma"
+      }
+    ],
+    "symptom weakness": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.symptom-weakness"
+      }
+    ],
+    "symptoms": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.symptoms"
+      }
+    ],
     "system reboot": [
       {
         "kind": "enlighten",
@@ -9179,6 +9401,12 @@
       {
         "kind": "wheel",
         "id": "wheel-0002"
+      }
+    ],
+    "taboo trade": [
+      {
+        "kind": "derivedSkill",
+        "id": "derived.global.taboo-trade"
       }
     ],
     "tarantula": [
@@ -10679,12 +10907,6 @@
       {
         "kind": "enlighten",
         "id": "enlighten.pandia.youre-being-naughty"
-      }
-    ],
-    "seal": [
-      {
-        "kind": "overlay",
-        "id": "overlay.global.sealed"
       }
     ]
   },
