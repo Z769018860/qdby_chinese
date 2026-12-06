@@ -433,9 +433,35 @@
   },
   "results": {
     "舌头上的动物园": {
-      "state": "error",
-      "note": "RuntimeError: node C:\\Users\\Administrator\\WorkBuddy\\2026-10-24-17-17-43\\work\\clone\\scripts\\netdisk\\web_download.mjs --quark 失败：Warning: Detected unsettled top-level await at "
+      "source": {
+        "plat": "quark",
+        "name": "舌头上的动物园 汉化补丁1.0.zip",
+        "fid": "5ae2e01fe0d544198907f378e88993cf",
+        "size": 16644547,
+        "score": 1.0
+      },
+      "plan": [
+        "download",
+        "refit",
+        "upload",
+        "share"
+      ],
+      "size": 16645201,
+      "downloaded": 16644547,
+      "md5_before": "c5ff338ee6bb0fbc5e190a0a04c8009b",
+      "refit": "wrap",
+      "token": "c5c2d4eab3318fd980907a63f80aa410",
+      "md5_after": "75adc35131a08dd537b9e3465855ae06",
+      "uploaded": "舌头上的动物园 汉化补丁（补档版）.zip",
+      "shared": {
+        "plat": "quark",
+        "url": "https://pan.quark.cn/s/94e845cd4f3a",
+        "pwd": "qdby",
+        "verified": true,
+        "note": "status=1 audit=4 viol=0"
+      },
+      "state": "done"
     }
   },
-  "ran_at": "2026-12-05 00:08"
+  "ran_at": "2026-12-06 00:12"
 }
