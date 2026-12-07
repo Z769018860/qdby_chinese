@@ -112,8 +112,8 @@ thead th{font-size:10.5px;color:#6a5740;font-weight:600;background:#eee5d2}
 .obs{font-size:12px;line-height:1.85}
 .obs li{margin-left:15px;margin-bottom:2px}
 .obs b{color:#a1281b}
-.guide{font-size:11.5px;line-height:1.75}
-.guide div{margin-bottom:3px}
+.guide{font-size:11.5px;line-height:1.52}
+.guide div{margin-bottom:1px}
 .guide b{color:#3c2c1c}
 /* spread 2 */
 .zblock{border:1px solid #c3b393;margin-bottom:9px;background:#f8f3e6}
@@ -173,7 +173,7 @@ thead th{font-size:10.5px;color:#6a5740;font-weight:600;background:#eee5d2}
 .legend5 i{width:11px;height:11px;display:inline-block}
 .legend5 .rt{margin-left:auto;color:#7b6750;font-size:9.5px}
 .enlw{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
-.enlw .enlrow{grid-template-columns:20px 26px 104px 1fr 50px;gap:7px;font-size:12.5px;padding:6.65px 0;
+.enlw .enlrow{grid-template-columns:20px 26px 104px 1fr 50px;gap:7px;font-size:12.5px;padding:6.2px 0;
   border-bottom:1px dotted #d6c8ac}
 .enlw .enlrow .p{font-size:12px}
 .enlw .enlrow .nm{white-space:normal;line-height:1.15;overflow:visible}
@@ -358,7 +358,7 @@ const s1 = `<div class="page">${head(1, 7, stamp)}${mast(kicker)}
     <div class="hall">${cur.perfect.map((p, i) => `<div class="item"><span><b>${i + 1}</b> ${esc(p.name)}</span><span>#${p.rank}</span></div>`).join('')}</div>
   </div>
 </div>
-<div class="hr2" style="margin-top:14px"></div>
+<div class="hr2" style="margin-top:7px"></div>
 <div class="h">各禁区通关难度分布 <em>Top 2000 · 每名玩家在各自禁区留下的最好难度</em></div>
 <div class="zone">${cur.zones.map(z => {
   const total = Object.values(z.threats).reduce((a, b) => a + b, 0);
@@ -388,16 +388,14 @@ const s1 = `<div class="page">${head(1, 7, stamp)}${mast(kicker)}
     <div><b>第 7 版</b> · 低配榜——五个禁区的 ▼ 与 SSS 各自最省启灵的三套阵容，以及三档分数段里最省玩家的全部队伍。</div>
   </div></div>
 </div>
-<div class="hr2" style="margin-top:14px"></div>
+<div class="hr2" style="margin-top:7px"></div>
 <div class="h">▼ 通关的两张脸 <em>该区 ▼ 通关队里「打满」的人数与比例 · 各区满分 95/100/105/110/115</em></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 26px">
   <div>${cur.zones.slice(0, 3).map(z => zrow(z)).join('')}</div>
   <div>${cur.zones.slice(3).map(z => zrow(z)).join('')}</div>
 </div>
-<div class="note" style="margin-top:8px;font-size:9.6px;line-height:1.6">
-  525 满分要求五个禁区<b style="color:#a1281b">全部打满</b>（95+100+105+110+115）；而 ▼ 只要拿到各区最低档（90/95/100/105/110）就算通关，两者之间往往只差 5 分。
-  于是 ▼ 通关队天然分成「打满」和「擦线」两类：${cur.zones.map(z => `${z.name} ${pct(z.downFull / z.down * 100)}%`).join('、')}（打满人数占该区 ▼ 通关人数的比例）。
-  第四、第五禁区能过的人里每四个就有一个打满，第一、第三这两个送分区只有一成出头——人多的地方，大家只求过线。
+<div class="note" style="margin-top:5px;font-size:9.4px;line-height:1.5">
+  525 满分要求五个禁区<b style="color:#a1281b">全部打满</b>（95+100+105+110+115），▼ 只要拿到各区最低档（90/95/100/105/110）就算通关，往往只差 5 分。于是 ▼ 通关队分成「打满」与「擦线」两类，打满占该区 ▼ 通关人数：${cur.zones.map(z => `${z.name} ${pct(z.downFull / z.down * 100)}%`).join('、')}——第四、第五禁区每四人就有一个打满，第一、第三这两个送分区只有一成出头。
 </div>
 <div class="foot">数据来源：官方 Rank.QueryRank / Facade.QueryFacadeFields 接口抓取（season_83326，2026-11-23 09:18 快照，团队明细截至 09:41）；唤醒体 / 命轮 / 造物 / 钥令中文名参考 SKeyDB、灰机维基与官方公告。统计口径：每名玩家在五个禁区各自的队伍记录合并计算，同阵容（不计站位）计一次。制图：忘忘看报。</div>
 </div>`;
@@ -473,7 +471,7 @@ const s3 = `<div class="page">${head(3, 7, stamp)}${mast(kicker)}
   ${recCell('', '毒伤之王', rec.poison)}
   ${recCell('', '生命之王', rec.hp)}
 </div>
-<div class="hr2" style="margin-top:14px"></div>
+<div class="hr2" style="margin-top:7px"></div>
 <div class="h">最快通关榜 <em>▼ 难度，最少回合</em></div>
 <table class="ftbl"><thead><tr><th>禁区</th><th>回合数</th><th>玩家</th><th style="text-align:left">配队</th></tr></thead><tbody>
 ${cur.fastest.map(f => `<tr><td>第${['一', '二', '三', '四', '五'][f.wave - 1]}禁区</td><td><b>${f.rounds}</b></td><td>${esc(f.name)}</td><td><div class="mem" style="display:flex">${f.chars.map(c => { const img = imgPath(iconOf.char(c.en)); return `<div class="m">${img ? `<img src="file:///${img}">` : ''}<small>${esc(c.zh)}</small></div>`; }).join('')}</div></td></tr>`).join('')}
