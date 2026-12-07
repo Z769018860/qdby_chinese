@@ -4,13 +4,13 @@
   "recordCount": 2000,
   "battleCount": 0,
   "source": "local detailed __data.json import",
-  "revision": "67af23498de95bb24df1dd0c2c2da6a6e92a75dbd414d40332bd7a6adc4fe7bf",
-  "generatedAt": "2026-12-04T13:25:00+08:00",
+  "revision": "9060a62447b9b06532840eab28ccbd3b8ff96fecc4818129034bcd461f7e128a",
+  "generatedAt": "2026-12-08T01:31:00+08:00",
   "chunks": [
     "data/morimens/eremora/usage/74-local-gzip/chunk-000.b64",
     "data/morimens/eremora/usage/74-local-gzip/chunk-001.b64"
   ],
   "chunkSize": 600000,
-  "compressedBytes": 944134,
-  "rawBytes": 4268336
+  "compressedBytes": 941375,
+  "rawBytes": 4317048
 }

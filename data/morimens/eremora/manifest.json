@@ -3,7 +3,7 @@
     "site": "Eremora",
     "url": "https://eremora.com/leaderboard/abyss",
     "detailEndpointTemplate": "https://eremora.com/u/{uid}/challenges/dzone/{season}/__data.json",
-    "syncedAt": "2026-12-04T13:25:00+08:00",
+    "syncedAt": "2026-12-08T01:31:00+08:00",
     "transport": "Eremora SvelteKit __data.json (server-load stream) via Jina Reader; leaderboard index via public rendered page"
   },
   "currentSeason": 74,
@@ -15,10 +15,10 @@
       "recordCount": 2000,
       "leaderboardEntryCount": 2000,
       "complete": true,
-      "coverageMode": "official-rank-top2000",
+      "coverageMode": "official-rank-top2000-final",
       "path": "data/morimens/eremora/usage/74-local-gzip/index.json",
       "statsPath": "data/morimens/eremora/stats/74.json",
-      "dataUpdatedAt": "2026-12-04T13:25:00+08:00",
+      "dataUpdatedAt": "2026-12-08T01:31:00+08:00",
       "labelZh": "第74期 融灾 · 深海戒指",
       "periodShort": "11.23–12.6",
       "ringRealm": "Aequor",
@@ -28,9 +28,9 @@
       "battleDetailPath": "data/morimens/eremora/usage/74-battle-gzip/index.json",
       "lowspecPath": "data/morimens/eremora/lowspec/74.json",
       "payloadEncoding": "table-pool-v2",
-      "teamDetailRevision": "67af23498de95bb24df1dd0c2c2da6a6e92a75dbd414d40332bd7a6adc4fe7bf",
-      "battleDetailRevision": "fc628cff53166bca807607ab63be9e0370a2d24bf80afe755bf8a6bfd411058e",
-      "revision": "67af23498de95bb24df1dd0c2c2da6a6e92a75dbd414d40332bd7a6adc4fe7bf"
+      "teamDetailRevision": "9060a62447b9b06532840eab28ccbd3b8ff96fecc4818129034bcd461f7e128a",
+      "battleDetailRevision": "51a3569975917f63e11854ddfee787063e3926a32930b40259684f166d9f362c",
+      "revision": "9060a62447b9b06532840eab28ccbd3b8ff96fecc4818129034bcd461f7e128a"
     },
     {
       "seasonId": 73,
@@ -375,8 +375,8 @@
     "target": 2000,
     "count": 2000,
     "complete": true,
-    "syncedAt": "2026-12-04T13:25:00+08:00",
-    "revision": "s74-top2000-20261204-1306",
+    "syncedAt": "2026-12-08T01:31:00+08:00",
+    "revision": "s74-top2000-final-20261208-0131",
     "scorePolicy": "official-rank-score",
     "source": "official live Rank.QueryRank response",
     "activityTid": 83305
@@ -394,13 +394,13 @@
       "coveragePct": 100.0,
       "complete": true
     },
-    "syncedAt": "2026-12-04T13:25:00+08:00",
-    "revision": "67af23498de95bb24df1dd0c2c2da6a6e92a75dbd414d40332bd7a6adc4fe7bf",
+    "syncedAt": "2026-12-08T01:31:00+08:00",
+    "revision": "9060a62447b9b06532840eab28ccbd3b8ff96fecc4818129034bcd461f7e128a",
     "format": "gzip-base64-chunked-v2",
     "chunks": 2,
     "chunkSize": 600000,
-    "chunkBytes": 944134,
-    "rawBytes": 4268336,
+    "chunkBytes": 941375,
+    "rawBytes": 4317048,
     "encoding": "table-pool-v2"
   },
   "rawTop1000Import": {
@@ -435,19 +435,19 @@
     ],
     "rankedPlayers": 2000,
     "parsedRecords": 2000,
-    "teamRows": 20332,
-    "battleRows": 37867,
+    "teamRows": 23273,
+    "battleRows": 44227,
     "ringRealm": "Aequor",
     "ringRealmZh": "深海",
     "stageNaming": "Zone 1-5",
-    "updatedAt": "2026-12-04T13:25:00+08:00",
-    "revision": "67af23498de95bb24df1dd0c2c2da6a6e92a75dbd414d40332bd7a6adc4fe7bf",
+    "updatedAt": "2026-12-08T01:31:00+08:00",
+    "revision": "9060a62447b9b06532840eab28ccbd3b8ff96fecc4818129034bcd461f7e128a",
     "battleArchive": "data/morimens/dzone/season74/meta.json",
     "battleDetail": "data/morimens/eremora/usage/74-battle-gzip/index.json",
-    "note": "Season 74 snapshot: Top 2000 rank snapshot 2026-12-04 13:25 + teams_latest.jsonl of the same capture; rows the capture lacks come from the older captures (--fallback-raw).",
+    "note": "Season 74 FINAL (settled): Top 2000 rank snapshot 2026-12-08 01:31 + teams_latest.jsonl of the same capture; rows the capture lacks come from the older captures (--fallback-raw).",
     "teamRowsBySource": {
-      "teams_latest.jsonl": 9863,
-      "previous-capture": 10469
+      "teams_latest.jsonl": 9631,
+      "previous-capture": 13642
     },
     "payloadEncoding": "table-pool-v2"
   },

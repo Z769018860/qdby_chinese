@@ -59,3 +59,7 @@
 {"uid": 102081262, "stageGroupId": 83418, "reason": "详情与最新榜单不一致：stageTid"}
 {"uid": 100768272, "stageGroupId": 83414, "reason": "详情与最新榜单不一致：score"}
 {"uid": 100755202, "stageGroupId": 83417, "reason": "详情与最新榜单不一致：stageTid"}
+{"uid": 100558721, "stageGroupId": 83415, "reason": "详情与最新榜单不一致：stageTid"}
+{"uid": 101104672, "stageGroupId": 83418, "reason": "详情与最新榜单不一致：stageTid"}
+{"uid": 101701330, "stageGroupId": 83414, "reason": "详情与最新榜单不一致：stageTid,team.missing"}
+{"uid": 102091611, "stageGroupId": 83416, "reason": "详情与最新榜单不一致：stageTid"}
