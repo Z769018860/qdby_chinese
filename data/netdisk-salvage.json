@@ -259,6 +259,13 @@
           "score": 1.0
         },
         {
+          "plat": "quark",
+          "name": "拍卖开始的五分钟后 汉化补丁（补档版）.zip",
+          "fid": "9d5eddfd49a24337ad05ad42d590325b",
+          "size": 10460600,
+          "score": 1.0
+        },
+        {
           "plat": "baidu",
           "name": "拍卖开始的五分钟后 汉化补丁by青灯不弈（补档版）.zip",
           "fid": 978934862076484,
@@ -395,6 +402,13 @@
         },
         {
           "plat": "quark",
+          "name": "舌头上的动物园 汉化补丁（补档版）(1).zip",
+          "fid": "85d90e8dd3e44135b6ff17dc03f84cbc",
+          "size": 16645201,
+          "score": 1.0
+        },
+        {
+          "plat": "quark",
           "name": "舌头上的动物园 汉化补丁（补档版）.zip",
           "fid": "56c64991a6a64d1fa3d24276f30be117",
           "size": 16645201,
@@ -420,13 +434,6 @@
           "fid": 25664583204932,
           "size": 16644547,
           "score": 1.0
-        },
-        {
-          "plat": "baidu",
-          "name": "动物园",
-          "fid": 1008253276233595,
-          "size": 0,
-          "score": 0.852
         }
       ]
     }
@@ -450,12 +457,12 @@
       "downloaded": 16644547,
       "md5_before": "c5ff338ee6bb0fbc5e190a0a04c8009b",
       "refit": "wrap",
-      "token": "c5c2d4eab3318fd980907a63f80aa410",
-      "md5_after": "75adc35131a08dd537b9e3465855ae06",
+      "token": "e27e0d6cefa6356ca0f9f2d4432a459e",
+      "md5_after": "521f8450972dbc96e9830042a587a579",
       "uploaded": "舌头上的动物园 汉化补丁（补档版）.zip",
       "shared": {
         "plat": "quark",
-        "url": "https://pan.quark.cn/s/94e845cd4f3a",
+        "url": "https://pan.quark.cn/s/f1a5a0ee9c1b",
         "pwd": "qdby",
         "verified": true,
         "note": "status=1 audit=4 viol=0"
@@ -463,5 +470,5 @@
       "state": "done"
     }
   },
-  "ran_at": "2026-12-06 00:12"
+  "ran_at": "2026-12-07 00:15"
 }
