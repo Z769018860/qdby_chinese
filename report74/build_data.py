@@ -4,7 +4,11 @@
 from __future__ import annotations
 import gzip, json, statistics
 from collections import Counter, defaultdict
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+from dzone_archive import raw_teams_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent  # repo root
 D = ROOT / 'data/morimens'
@@ -74,7 +78,7 @@ def zone_of(names, stage_tid):
 
 def read_teams(season):
     rows = []
-    for shard in sorted((D / f'dzone/season{season}/raw-teams').glob('teams-*.jsonl.gz')):
+    for shard in sorted(raw_teams_dir(season, D / 'dzone').glob('teams-*.jsonl.gz')):
         with gzip.open(shard, 'rt', encoding='utf-8') as fh:
             for line in fh:
                 if line.strip():

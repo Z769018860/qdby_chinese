@@ -9,6 +9,8 @@ Source: official `Rank.QueryRank` / `Facade.QueryFacadeFields` responses (`seaso
 | `ranking.json.gz` | Raw Top 2000 rank rows (2026-11-23 09:18) |
 | `ranking-previous.json.gz` | The rank snapshot the collector held before this one |
 | `raw-teams/teams-NNN.jsonl.gz` | Lossless copy of the merged team rows (19,138: player × stage group, clear + extra team, full battle record) |
+
+> `raw-teams/` 已移出发布仓库（613 MB 原始行，线上不加载）：现在在 `H:/morimens_work/archive/dzone-raw-teams/season73/`，读写走 `scripts/dzone_archive.py`。
 | `battle-summary.jsonl.gz` | One row per battle (37,101): rounds, death-resist count, cards / energy, max damages, per-awakener damage / block / heal, relics |
 | `id-names.json` | id → name dictionaries; stage ids map to Zone 1-5 and threat level (A=C … F=SSS, G=▼). Wheel 155077 = Next Time It Rains / 下一个雨天 (SKeyDB wheel-0184 + the HuijiWiki wheel list — see `_inferred`); creation 98420 is still unnamed (shown as `#98420`) |
 | `scores.json`, `statistics.json` | Score distribution and battle totals |

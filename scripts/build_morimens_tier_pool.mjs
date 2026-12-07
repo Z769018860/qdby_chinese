@@ -59,8 +59,9 @@ kinds.wheel=await fromCatalog('wheels.json',{zh:Object.fromEntries(Object.entrie
 const nrm=v=>String(v||'').toLowerCase().replace(/\+/g,'').replace(/[^a-z0-9]/g,'');
 const relicIdByName=new Map((await readJson(`${D}/skeydb/public-v3/catalogs/relics.json`)).records.map(r=>[nrm(r.name),r.id]));
 const dzRelics=new Set();
+const rawRoot=process.env.MORIMENS_DZONE_RAW_ROOT||'H:/morimens_work/archive/dzone-raw-teams';
 for(const season of await readdir(`${D}/dzone`)){
-  const dir=`${D}/dzone/${season}/raw-teams`;
+  const dir=await exists(`${D}/dzone/${season}/raw-teams`)?`${D}/dzone/${season}/raw-teams`:`${rawRoot}/${season}`;
   if(!await exists(dir)||!await exists(`${D}/dzone/${season}/id-names.json`))continue;
   const names=(await readJson(`${D}/dzone/${season}/id-names.json`)).creation||{};
   for(const f of await readdir(dir)){

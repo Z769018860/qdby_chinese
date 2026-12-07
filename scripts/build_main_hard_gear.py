@@ -19,6 +19,8 @@ import re
 import sys
 from pathlib import Path
 
+from dzone_archive import archive_root, raw_teams_dir
+
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / 'data/morimens'
 norm = lambda s: re.sub(r'[^a-z0-9]', '', str(s).lower().replace('+', ''))
@@ -90,12 +92,13 @@ def main() -> int:
         it = relic_cfg.get(str(tid)) or {}
         return '指轮' in str(it.get('zh') or '') or str(it.get('en') or '').lower().endswith(' ring')
 
-    seasons = sorted([p for p in (D / 'dzone').glob('season*') if (p / 'raw-teams').is_dir()],
-                     key=lambda p: season_no(p.name), reverse=True)
+    seasons = sorted({p.name for p in (D / 'dzone').glob('season*') if p.is_dir()} |
+                     {p.name for p in archive_root().glob('season*') if p.is_dir()},
+                     key=season_no, reverse=True)
     gear_map = {}
-    for season in seasons:
-        no = season_no(season.name)
-        for f in sorted((season / 'raw-teams').glob('*.jsonl.gz')):
+    for season_name in seasons:
+        no = season_no(season_name)
+        for f in sorted(raw_teams_dir(no, D / 'dzone').glob('*.jsonl.gz')):
             with gzip.open(f, 'rt', encoding='utf-8') as fh:
                 for line in fh:
                     try:
@@ -132,7 +135,7 @@ def main() -> int:
                         if not wheels and not suits and not relics:
                             continue
                         gear_map[key] = [no, wheels, sorted(suits.items(), key=lambda x: (-x[1], x[0])), relics]
-        print(f'{season.name}: pairs so far {len(gear_map)}', flush=True)
+        print(f'{season_name}: pairs so far {len(gear_map)}', flush=True)
 
     wh_ids = sorted({w[0] for v in gear_map.values() for w in v[1]}, key=int)
     cv_ids = sorted({c[0] for v in gear_map.values() for c in v[2]}, key=int)

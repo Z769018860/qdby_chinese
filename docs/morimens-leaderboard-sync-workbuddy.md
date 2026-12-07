@@ -25,7 +25,7 @@ git status                                      # 看改了什么
 
 1. 把分卷 zip 拼起来解压出 `ranking.json` 与 `teams_latest.jsonl`，逐文件校验 CRC32；
 2. 检查抓取里出现的 **唤醒体 / 命轮 / 造物 / 钥令 / 密契 / 关卡** id 是否都在 `data/morimens/dzone/season<期>/id-names.json` 里有名字，缺的会列出来并停下（`--allow-missing` 才继续）；
-3. 把当前的榜单快照另存为 `ranking-<yyyymmdd-hhmm>.json.gz`（Top 1000 的会带 `-top1000`），并把当前的 `raw-teams` 作为 `--fallback-raw`（见 §3.3）；
+3. 把当前的榜单快照另存为 `ranking-<yyyymmdd-hhmm>.json.gz`（Top 1000 的会带 `-top1000`），并把当前的 `raw-teams` 目录（现在在 `H:/morimens_work/archive/dzone-raw-teams/season<期>/`）作为 `--fallback-raw`（见 §3.3）；
 4. 调 `scripts/import_morimens_season<期>_top2000.py` → `scripts/postprocess_morimens_eremora.mjs` → `scripts/pack_morimens_usage_v2.py` → `scripts/compact_json.py`；
 5. 重写 `data/morimens/eremora/manifest.json`（**保持 CRLF 换行**），并把 `assetVersion` 加一；可选追加「更新日志」。
 
@@ -58,7 +58,8 @@ git status                                      # 看改了什么
 ## 3. 数据处理细节（脚本里发生了什么，出问题时对照）
 
 ### 3.1 导入 `scripts/import_morimens_season<期>_top2000.py`
-- 无损归档：`data/morimens/dzone/season<期>/` 下写入 `ranking.json.gz`、`raw-teams/teams-NNN.jsonl.gz`（`teams_latest.jsonl` 的逐字节拷贝，拼起来能还原）、`battle-summary.jsonl.gz`（每场战斗一行）、`scores.json`、`statistics.json`、`meta.json`，以及有就归档的 `uids.csv` / `team-errors.jsonl` / `pending-queries.jsonl.gz`。
+- 无损归档：`data/morimens/dzone/season<期>/` 下写入 `ranking.json.gz`、`battle-summary.jsonl.gz`（每场战斗一行）、`scores.json`、`statistics.json`、`meta.json`，以及有就归档的 `uids.csv` / `team-errors.jsonl` / `pending-queries.jsonl.gz`。
+- **原始队伍行不进仓库**：`raw-teams/teams-NNN.jsonl.gz`（`teams_latest.jsonl` 的逐字节拷贝，拼起来能还原）约 613 MB，线上一个字节都不加载，所以改写到仓库外的归档目录 `H:/morimens_work/archive/dzone-raw-teams/season<期>/`（可用环境变量 `MORIMENS_DZONE_RAW_ROOT` 覆盖）。读写都走 `scripts/dzone_archive.py` 的 `raw_teams_dir()` / `raw_out_dir()`：仓库里如果还留着某一期的 raw-teams 就优先用仓库那份，否则去归档找。`meta.json.files.rawArchive` 记着这一期的实际归档路径。
 - 站点格式：`work/seasons/<期>.json`（逐玩家 → 逐禁区 → 队伍，含 `battle` 统计）和 `work/rank-index/<期>.json`；逐场战斗统计另存为 `usage/<期>-battle-gzip`。
 - 去重：同一 uid 占了相邻两个名次时只保留名次靠前的一条，记在 `meta.json.duplicateRankRowsDropped`（所以在榜人数可能是 1998 而不是 2000，这是正常的）。
 - 禁区编号：`GROUP_WAVE`（stageGroupId → 禁区 1-5）写死在导入脚本里；关卡难度（C/B/A/S/SS/SSS/▼）来自 `id-names.json.stages` 的名字 `Zone N: Threat Level X / ▼`。

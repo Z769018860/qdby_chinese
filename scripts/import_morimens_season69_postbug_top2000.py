@@ -29,6 +29,8 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
+from dzone_archive import raw_out_dir
+
 ACTIVITY = 83329
 SEASON = 69
 VARIANT = "69-postbug"
@@ -247,7 +249,7 @@ def main():
     rows = ranking["rows"]
     rank_of = {r["uid"]: r for r in rows}
 
-    raw_dir, raw_shards = out / "raw-teams", []
+    raw_dir, raw_shards = raw_out_dir(SEASON), []  # 归档到仓库外（raw 不进发布产物）
     raw_dir.mkdir(parents=True, exist_ok=True)
     stale_shards = list(raw_dir.glob("teams-*.jsonl.gz"))  # removed only after a successful run
     summary, site_teams, buf, shard_no, lines = [], {}, [], 0, 0
@@ -367,7 +369,7 @@ def main():
         "season": SEASON, "updatedAt": args.updated_at, "rankCount": len(rows),
         "playersWithTeamDetail": len(records), "teamRows": lines, "battleRows": len(summary),
         "clearBattleTotals": totals,
-        "note": "死扛触发次数(deathResistCount)、回合数(stageRoundCount/bossBattleRoundCount)等字段尚未计入榜单统计，已逐场保存在 battle-summary.jsonl.gz 与 raw-teams 中。",
+        "note": "死扛触发次数(deathResistCount)、回合数(stageRoundCount/bossBattleRoundCount)等字段尚未计入榜单统计，已逐场保存在 battle-summary.jsonl.gz 中（原始行归档在仓库外的 dzone-raw-teams/season<N>/）。",
     }, indent=2)
     dump_json(out / "meta.json", {
         "season": SEASON, "snapshot": VARIANT, "activityTid": ACTIVITY, "name": "第69期 · Bug后 终榜 Top 2000", "date": "9.14-9.28",
@@ -381,6 +383,7 @@ def main():
         "files": {
             "ranking": "ranking.json.gz",
             "battleSummary": "battle-summary.jsonl.gz", "rawTeams": raw_shards,
+            "rawArchive": str(raw_dir),  # 仓库外的原始行归档目录
             "uids": "uids.csv", "teamErrors": "team-errors.jsonl", "pendingQueries": "pending-queries.jsonl.gz",
             "idNames": "id-names.json", "scores": "scores.json", "statistics": "statistics.json",
         },

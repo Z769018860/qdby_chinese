@@ -11,6 +11,8 @@ Team rows = the complete `teams_latest.jsonl` of the 2026-10-12 14:08 capture (f
 | `ranking.json.gz` | Raw Top 2000 rank rows (uid, name, score, per-stage-group battle ids) |
 | `ranking-previous.json.gz` | Previous rank snapshot (Top 1000) |
 | `raw-teams/teams-NNN.jsonl.gz` | Original team rows (one per player × stage group, both the clear and the extra team, full battle record incl. `battleStatPack`), byte for byte as captured; rows that exist in several captures keep the newest |
+
+> `raw-teams/` 已移出发布仓库（613 MB 原始行，线上不加载）：现在在 `H:/morimens_work/archive/dzone-raw-teams/season70/`，读写走 `scripts/dzone_archive.py`。
 | `battle-summary.jsonl.gz` | One row per battle: rounds (`stageRoundCount`, `bossBattleRoundCount`), `deathResistCount`, `respawnedNum`, cards / energy used, max counter / tentacle / bout damage, HP, per-awakener damage / block / heal, relics |
 | `id-names.json` | id → name dictionaries (awakeners, wheels, creations, tokens, covenants, stages) used for the site format |
 | `scores.json`, `statistics.json` | Score distribution and battle totals |

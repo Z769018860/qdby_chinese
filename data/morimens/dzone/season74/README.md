@@ -11,6 +11,8 @@ The collector reports 7,118 of 7,136 expected players with a verifiable team; th
 | `meta.json` | Season metadata and file index |
 | `ranking.json.gz` | Raw Top 2000 rank rows (2026-11-24 03:38); 3 uids appear on two adjacent ranks, so 1,997 unique players |
 | `raw-teams/teams-NNN.jsonl.gz` | Lossless copy of the imported team rows (7,118: player × stage group, clear + extra team, full battle record) |
+
+> `raw-teams/` 已移出发布仓库（613 MB 原始行，线上不加载）：现在在 `H:/morimens_work/archive/dzone-raw-teams/season74/`，读写走 `scripts/dzone_archive.py`。
 | `battle-summary.jsonl.gz` | One row per battle (13,135): rounds, death-resist count, cards / energy, max damages, per-awakener damage / block / heal, relics |
 | `id-names.json` | id → name dictionaries; stage ids map to Zone 1-5 and threat level (A=C … F=SSS, G=▼), `madness` = the client `StageLevel`. Wheel / creation / token / covenant tables carried over from Season 73 (no new ids this season); creation 98420 is still unnamed (shown as `#98420`) |
 | `scores.json`, `statistics.json` | Score distribution and battle totals |
