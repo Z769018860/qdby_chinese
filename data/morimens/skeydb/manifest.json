@@ -2,8 +2,8 @@
   "source": {
     "repository": "dansa/SKeyDB",
     "ref": "main",
-    "commit": "d11c240a7cb7996a79eab743ed8470ff88945a18",
-    "syncedAt": "2026-12-06T12:14:09.635Z",
+    "commit": "b96ceb938045010ee4f96696706c7842ac02cae0",
+    "syncedAt": "2026-12-07T13:52:18.543Z",
     "license": "CC-BY-NC-SA-4.0 for SKeyDB-original data; game-owned art/text excluded"
   },
   "counts": {
