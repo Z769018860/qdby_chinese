@@ -1,0 +1,76 @@
+{
+  "season": 75,
+  "activityTid": 83325,
+  "name": "第75期 融灾 · 混沌戒指",
+  "date": "12.7-12.20",
+  "updatedAt": "2026-12-08 02:12",
+  "source": "official live Rank.QueryRank response",
+  "sourceRetrievedAt": "2026-12-08T02:12:49.709939+08:00",
+  "rankRange": [
+    1,
+    1000
+  ],
+  "teamRowsBySource": {
+    "teams_latest.jsonl": 4613
+  },
+  "skippedTailLines": 0,
+  "duplicateRankRowsDropped": [],
+  "recordCount": 1000,
+  "playersWithTeamDetail": 1000,
+  "teamRows": 4613,
+  "stageGroupIds": [
+    83409,
+    83410,
+    83411,
+    83412,
+    83413
+  ],
+  "files": {
+    "ranking": "ranking.json.gz",
+    "rankingPrevious": "ranking-previous.json.gz",
+    "battleSummary": "battle-summary.jsonl.gz",
+    "rawTeams": [
+      {
+        "file": "raw-teams/teams-000.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-001.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-002.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-003.jsonl.gz",
+        "lines": 1013
+      }
+    ],
+    "uids": "uids.csv",
+    "teamErrors": "team-errors.jsonl",
+    "pendingQueries": "pending-queries.jsonl.gz",
+    "idNames": "id-names.json",
+    "scores": "scores.json",
+    "statistics": "statistics.json"
+  },
+  "battleFields": [
+    "stageRoundCount",
+    "bossBattleRoundCount",
+    "deathResistCount",
+    "respawnedNum",
+    "totalUseCard",
+    "totalEnergyCost",
+    "maxBoutUseCard",
+    "maxBoutEnergyCost",
+    "maxBoutDamage",
+    "maxCounterAtt",
+    "maxTentacleDamage",
+    "maxStrength",
+    "maxPosion",
+    "maxHp",
+    "leftHp",
+    "playerLevel",
+    "recordTime"
+  ]
+}

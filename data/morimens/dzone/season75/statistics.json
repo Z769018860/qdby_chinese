@@ -1,0 +1,16 @@
+{
+  "season": 75,
+  "updatedAt": "2026-12-08 02:12",
+  "rankCount": 1000,
+  "playersWithTeamDetail": 1000,
+  "teamRows": 4613,
+  "battleRows": 8212,
+  "clearBattleTotals": {
+    "deathResistCount": 1925,
+    "stageRoundCount": 67672,
+    "bossBattleRoundCount": 29155,
+    "totalUseCard": 415755,
+    "totalEnergyCost": 429404
+  },
+  "note": "死扛触发次数(deathResistCount)、回合数(stageRoundCount/bossBattleRoundCount)等字段尚未计入榜单统计，已逐场保存在 battle-summary.jsonl.gz 与 raw-teams 中。"
+}

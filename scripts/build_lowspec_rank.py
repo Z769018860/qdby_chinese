@@ -16,6 +16,8 @@ Usage: python3 scripts/build_lowspec_rank.py <season> [<season> ...]   (the firs
 """
 import collections, gzip, json, re, sys
 from pathlib import Path
+
+from dzone_archive import raw_teams_dir
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / 'data/morimens'
 DIFFS = ['C', 'B', 'A', 'S', 'SS', 'SSS', '▼']
@@ -24,7 +26,7 @@ OLD_DIFFS_ZH = ['普通', '困难', '噩梦', '癫狂']
 norm = lambda s: re.sub(r'[^a-z0-9]', '', str(s).lower().replace('+', ''))
 
 def raw_rows(season):
-    for shard in sorted((D / f'dzone/season{season}/raw-teams').glob('teams-*.jsonl.gz')):
+    for shard in sorted(raw_teams_dir(season, D / 'dzone').glob('teams-*.jsonl.gz')):
         for line in gzip.decompress(shard.read_bytes()).splitlines():
             if line.strip():
                 try: yield json.loads(line)

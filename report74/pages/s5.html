@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>融灾第74期特刊-第5版</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1000px;height:1800px;overflow:hidden}
+body{background:#f5efdf;color:#2b2118;font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.page{position:relative;width:1000px;height:1800px;padding:26px 34px 20px;}
+.serif{font-family:"Source Han Serif SC","Noto Serif SC","SimSun",serif}
+.head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#5d4b34;
+  border-bottom:1px solid #b9a884;padding-bottom:7px;letter-spacing:.5px}
+.head b{font-weight:700;color:#3c2c1c}
+.mast{margin:14px 0 0;text-align:center}
+.mast .latin{font-size:11.5px;letter-spacing:3.6px;color:#7c6444}
+.mast h1{font-family:"Source Han Serif SC","SimSun",serif;font-size:74px;font-weight:900;letter-spacing:8px;
+  line-height:1.05;color:#211a12;margin-top:2px;text-shadow:0 1px 0 #fff}
+.mast .rule{height:3px;background:#3c2c1c;margin:9px 62px 6px;position:relative}
+.mast .rule:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:#3c2c1c}
+.kicker{font-size:14px;letter-spacing:1px;color:#4b3a28;padding:7px 0 0}
+h2.lead{font-family:"Source Han Serif SC","SimSun",serif;font-size:44px;line-height:1.22;font-weight:900;
+  color:#a1281b;text-align:center;margin:24px 0 10px;letter-spacing:1px}
+h2.lead small{display:block;font-size:44px}
+.sub{text-align:center;font-size:13px;color:#4c3b29;line-height:1.6;margin-bottom:16px}
+.sub b{color:#a1281b}
+.hr{height:1px;background:#c3b393;margin:12px 0}
+.hr2{height:2px;background:#3c2c1c;margin:10px 0 8px}
+.grid-stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid #3c2c1c;border-bottom:2px solid #3c2c1c}
+.stat{padding:10px 8px;text-align:center;border-right:1px solid #c3b393}
+.stat:last-child{border-right:0}
+.stat span{display:block;font-size:10.5px;color:#6a5740;letter-spacing:.5px;margin-bottom:3px}
+.stat b{font-size:26px;font-weight:800;font-family:"Source Han Serif SC","SimSun",serif}
+.stat.hot b{color:#a1281b}
+.stat i{display:block;font-size:10px;color:#8b765c;font-style:normal}
+.cols3{display:grid;grid-template-columns:1.05fr .95fr 1fr;gap:0}
+.col{padding:0 12px}
+.col+.col{border-left:1px solid #c3b393}
+.h{font-size:15px;font-weight:800;letter-spacing:.6px;margin-bottom:8px;border-bottom:2px solid #3c2c1c;
+  padding-bottom:4px;display:flex;justify-content:space-between;align-items:flex-end}
+.h em{font-style:normal;font-size:10px;color:#7b6750;font-weight:400}
+.bars{display:flex;align-items:flex-end;gap:2.5px;height:392px;padding-top:10px}
+.bars .b{flex:1;background:#2c2318;position:relative;min-height:1px}
+.axis{display:flex;gap:2.5px;margin-top:3px;border-top:1px solid #c3b393;padding-top:2px}
+.axis span{flex:1;text-align:center;font-size:7.5px;color:#6f5c45;line-height:1.1}
+.bars .b em{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-style:normal;font-size:7.5px;color:#4b3a28}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{padding:4px 3px;text-align:right;border-bottom:1px solid #d8ccb4}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:10.5px;color:#6a5740;font-weight:600;background:#eee5d2}
+.ladder td:nth-child(2){width:70px}
+.ladder .track{height:9px;background:#e6dcc6;position:relative;border-radius:1px}
+.ladder .track b{position:absolute;left:0;top:0;bottom:0;background:#3a2c1d}
+.ladder td.n{font-weight:700;font-size:11px;white-space:nowrap}
+.hall{font-size:12px}
+.hall td{none}
+.hall .item{display:flex;justify-content:space-between;padding:3.5px 0;border-bottom:1px dotted #cfc0a4;font-size:11.5px}
+.hall .item b{color:#a1281b}
+.zone{margin-top:4px}
+.zonerow{display:grid;grid-template-columns:64px 150px 1fr 210px;align-items:center;gap:8px;
+  padding:6.5px 0;border-bottom:1px solid #ddd0b6;font-size:11px}
+.zonerow .nm{font-weight:800;font-size:12.5px}
+.zonerow .num b{color:#a1281b;font-size:13px}
+.zonerow .track{height:14px;background:#e9dfc8;display:flex;overflow:hidden}
+.zonerow .track i{display:block;height:100%}
+.zonerow .legend{font-size:9.5px;color:#6a5740;display:flex;gap:7px;justify-content:flex-end}
+.tag{display:inline-block;padding:0 4px;border-radius:2px;font-size:9px;color:#fff;margin-right:2px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.note{font-size:9.5px;color:#6d5a43;line-height:1.55;margin-top:6px}
+.foot{position:absolute;left:34px;right:34px;bottom:14px;border-top:1px solid #b9a884;padding-top:6px;
+  font-size:9px;color:#6d5a43;line-height:1.5}
+.obs{font-size:12px;line-height:1.85}
+.obs li{margin-left:15px;margin-bottom:2px}
+.obs b{color:#a1281b}
+.guide{font-size:11.5px;line-height:1.52}
+.guide div{margin-bottom:1px}
+.guide b{color:#3c2c1c}
+/* spread 2 */
+.zblock{border:1px solid #c3b393;margin-bottom:9px;background:#f8f3e6}
+.zblock .zt{display:flex;align-items:center;gap:10px;padding:5px 10px;background:#ece2cc;border-bottom:1px solid #c3b393}
+.zblock .zt h3{font-family:"Source Han Serif SC","SimSun",serif;font-size:19px;color:#a1281b;font-weight:900}
+.zblock .zt span{font-size:10.5px;color:#5f4c36}
+.zbody{display:grid;grid-template-columns:1.35fr 1.2fr 1.25fr .95fr .95fr;gap:9px;padding:7px 9px}
+.zbody .ttl{font-size:10.5px;font-weight:700;color:#4b3a28;margin-bottom:4px;border-bottom:1px solid #d6c8ac;padding-bottom:2px}
+.mem{display:flex;gap:3px}
+.mem .m{text-align:center;width:38px}
+.mem .m img{width:36px;height:36px;border-radius:3px;object-fit:cover;border:1px solid #b7a685;background:#ddd}
+.mem .m small{display:block;font-size:7.5px;line-height:1.15;color:#3a2c1d;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mem .m u{display:block;font-size:7px;color:#8a6a3a;text-decoration:none}
+.hotline{display:flex;align-items:center;gap:5px;margin-bottom:3px;font-size:10px}
+.hotline .rk{width:12px;font-weight:800;color:#a1281b}
+.hotline .cnt{font-size:9px;color:#5f4c36;white-space:nowrap}
+.mini{font-size:9.5px;line-height:1.5;color:#3a2c1d}
+.mini b{color:#a1281b}
+.rank1{font-size:10px;line-height:1.45}
+.rank1 li{list-style:none;display:flex;justify-content:space-between;gap:4px;padding:1.5px 0;border-bottom:1px dotted #d3c4a6}
+.rank1 li span:last-child{color:#a1281b;font-weight:700}
+/* spread 3/4 */
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.rec{padding:8px 12px;border-right:1px solid #c3b393;border-bottom:1px solid #c3b393}
+.rec:nth-child(3n){border-right:0}
+.rec .k{font-size:11px;color:#6a5740;letter-spacing:.4px}
+.rec .v{font-family:"Source Han Serif SC","SimSun",serif;font-size:29px;font-weight:900;color:#a1281b;line-height:1.15}
+.rec .d{font-size:10px;color:#4b3a28;line-height:1.45}
+.rec .mem{margin-top:4px}
+.tbl-people td{font-size:10.5px}
+.ftbl th,.ftbl td{font-size:10.5px;padding:3.5px 3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rankbox .h{margin-bottom:6px}
+.rankrow{display:flex;align-items:center;gap:6px;padding:2.1px 0;border-bottom:1px dotted #d3c4a6;font-size:11px}
+.rankrow .p{width:16px;font-weight:800;color:#a1281b;font-size:11px}
+.rankrow .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rankrow .track{width:92px;height:10px;background:#e9dfc8;position:relative}
+.rankrow .track b{position:absolute;left:0;top:0;bottom:0;background:#2c2318}
+.rankrow .v{width:48px;text-align:right;font-weight:700;font-size:10.5px}
+.rankrow .v em{font-style:normal;font-size:8.5px;color:#8a7458}
+/* enlight */
+.enl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.enlrow{display:grid;grid-template-columns:18px 132px 1fr 44px;align-items:center;gap:5px;font-size:10.5px;padding:2.6px 0;
+  border-bottom:1px dotted #d6c8ac}
+.enlrow .p{font-weight:800;color:#a1281b;text-align:right}
+.enlrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.enlrow .nm em{font-style:normal;color:#8a7458;font-size:9px}
+.enlrow .track{display:flex;height:12px;background:#e9dfc8;overflow:hidden}
+.enlrow .track i{display:block;height:100%}
+.enlrow .pc{text-align:right;font-weight:700}
+.enl1 .enlrow{grid-template-columns:20px 146px 1fr 66px 46px;gap:6px;font-size:10.6px;padding:1.9px 0}
+.enl1 .enlrow .track{height:12.5px}
+.enl1 .enlrow .pc{font-size:11.5px}
+.enl1 .enlrow .nn{text-align:right;font-size:9.5px;color:#7b6750}
+.legend5{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:10.5px;color:#4b3a28;padding:2px 0 8px}
+.legend5 span{display:inline-flex;align-items:center;gap:4px}
+.legend5 i{width:11px;height:11px;display:inline-block}
+.legend5 .rt{margin-left:auto;color:#7b6750;font-size:9.5px}
+.enlw{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.enlw .enlrow{grid-template-columns:20px 26px 104px 1fr 50px;gap:7px;font-size:12.5px;padding:6.2px 0;
+  border-bottom:1px dotted #d6c8ac}
+.enlw .enlrow .p{font-size:12px}
+.enlw .enlrow .nm{white-space:normal;line-height:1.15;overflow:visible}
+.enlw .enlrow .nm em{display:block;font-size:9.5px;color:#8a7458;font-style:normal}
+.enlw .enlrow .track{height:17px}
+.enlw .enlrow .pc{font-size:13px}
+.myinfo{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:10.5px;white-space:nowrap;
+  border-left:1px solid #c3b393;padding-left:16px}
+.myinfo span{color:#7b6750}
+.myinfo b{color:#a1281b}
+.myinfo i{font-style:normal;color:#c3b393;margin:0 3px}
+.subh{display:flex;align-items:baseline;gap:8px;font-size:11.5px;font-weight:800;color:#3c2c1c;
+  border-bottom:2px solid #3c2c1c;padding:9px 0 3px;margin-bottom:2px}
+.subh em{font-style:normal;font-size:9.5px;font-weight:400;color:#7b6750}
+.ovw{margin-bottom:10px}
+.ovwbar{display:flex;height:38px;border:1.5px solid #3c2c1c;background:#e9dfc8}
+.ovwbar i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;
+  font-size:11px;font-weight:700;letter-spacing:.5px;overflow:hidden}
+.ovwnums{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1.5px solid #3c2c1c}
+.ovwnums div{text-align:center;padding:5px 2px;border-right:1px dotted #c3b393}
+.ovwnums div:last-child{border-right:0}
+.ovwnums b{display:block;font-size:15px;font-family:"Source Han Serif SC","SimSun",serif}
+.ovwnums span{font-size:9.5px;color:#6a5740}
+.zavg{display:grid;grid-template-columns:74px 1fr 62px;align-items:center;gap:7px;font-size:11px;
+  padding:4px 0;border-bottom:1px dotted #d3c4a6}
+.zavg .track{height:13px;background:#e9dfc8;position:relative}
+.zavg .track b{position:absolute;left:0;top:0;bottom:0;background:#2c2318}
+.zavg .track i{position:absolute;top:-2px;bottom:-2px;width:1px;background:#a1281b}
+.zavg .v{text-align:right;font-weight:700;font-size:11.5px}
+.zavg .v em{font-style:normal;font-size:9px;color:#8a7458}
+.zavg.zv2{grid-template-columns:74px 1fr 122px;padding:8px 0}
+.thcmp{margin-top:4px}
+.thcmp .row{display:grid;grid-template-columns:38px 1fr 74px;align-items:center;gap:6px;font-size:11px;margin-bottom:5px}
+.thcmp .bar{display:flex;height:15px;background:#e9dfc8}
+.thcmp .bar i{display:block;height:100%}
+.thcmp .row>span:first-child{font-weight:800;color:#a1281b;font-size:12px}
+.thcmp .row>span:last-child{text-align:right;font-size:10.5px;color:#4b3a28}
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid #3c2c1c;border-bottom:2px solid #3c2c1c}
+.cmp .c{padding:8px 6px;text-align:center;border-right:1px solid #c3b393}
+.cmp .c:last-child{border-right:0}
+.cmp .c span{display:block;font-size:10px;color:#6a5740}
+.cmp .c b{display:block;font-size:15px;font-weight:800;font-family:"Source Han Serif SC","SimSun",serif;line-height:1.5}
+.cmp .c b u{text-decoration:none;color:#2c2318}
+.cmp .c b s{text-decoration:none;color:#a1281b}
+.cmp .c i{font-style:normal;font-size:9.5px;color:#7b6750}
+.up{color:#a1281b}.down{color:#3d6b46}
+.hz{display:grid;grid-template-columns:66px 1fr 46px;align-items:center;gap:8px;font-size:11px;padding:6px 0;
+  border-bottom:1px solid #ddd0b6}
+.hz .zl{font-weight:700}
+.hz .vstack{display:flex;flex-direction:column;gap:3px}
+.hz .line{display:grid;grid-template-columns:1fr 34px;align-items:center;gap:5px}
+.hz .line i{display:block;height:10px}
+.hz .line em{font-style:normal;font-size:9.5px;color:#6a5740;text-align:right}
+.hz .bar{background:#3d6b46}
+.hz .bar2{background:#a1281b}
+.hz .dl{text-align:right;font-size:10.5px;color:#a1281b;font-weight:700}
+.hz .dl.down{color:#3d6b46}
+.assist{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 10px;font-size:10.5px}
+.assist span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assist b{color:#a1281b;margin-right:2px}
+.assist em{font-style:normal;color:#7b6750;font-size:9.5px}
+.close{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid #3c2c1c;margin-top:12px}
+.close>div{padding:8px 12px;border-right:1px solid #c3b393}
+.close>div:last-child{border-right:0}
+.close .k{font-size:10.5px;color:#6a5740;letter-spacing:.3px}
+.close .v{font-size:17px;font-family:"Source Han Serif SC","SimSun",serif;font-weight:900;line-height:1.35}
+.close .v b{color:#a1281b}
+.close .d{font-size:9.6px;color:#4b3a28;line-height:1.55;margin-top:3px}
+/* icons inside rank rows and lists */
+.ico{object-fit:cover;border-radius:2px;border:1px solid #b7a685;background:#e6dcc6;vertical-align:-2px;margin-right:4px;flex:none}
+.ico-token{background:transparent;filter:brightness(.42) contrast(1.3)}
+.ico-relic,.ico-cov{background:#f0e8d4}
+.rankrow .n{display:flex;align-items:center;gap:4px;min-width:0}
+.rankrow .n i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank1 li span:first-child{display:flex;align-items:center;gap:4px;min-width:0}
+.rank1 li span:first-child i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nmico{display:inline-flex;align-items:center;gap:4px;vertical-align:-3px}
+/* spread 7 low-cost */
+.zblk{border:1px solid #c3b393;background:#f8f3e6;margin-bottom:8px}
+.zh{display:flex;align-items:baseline;gap:10px;padding:4px 9px;background:#ece2cc;border-bottom:1px solid #c3b393}
+.zh b{font-family:"Source Han Serif SC","SimSun",serif;font-size:14px;letter-spacing:.6px;color:#3c2c1c}
+.zh em{font-style:normal;font-size:9px;color:#6a5740}
+.zh .rt{margin-left:auto;font-size:9px;color:#4b3a28}
+.zh .rt b{color:#a1281b}
+.zcols{display:grid;grid-template-columns:1fr 1fr}
+.zcol{padding:2px 9px 3px;border-right:1px solid #d6c8ac;min-width:0}
+.zcol:last-child{border-right:0}
+.zt{display:flex;align-items:baseline;gap:6px;font-size:9px;font-weight:800;letter-spacing:.4px;color:#4b3a28;padding-bottom:1px;border-bottom:1px solid #ddd0b4}
+.zt b{color:#a1281b;font-size:11px;font-family:"Source Han Serif SC","SimSun",serif}
+.zt em{font-style:normal;font-weight:400;font-size:8.6px;color:#7b6750;margin-left:auto}
+.lrow{display:flex;align-items:center;gap:5px;padding:2.9px 0;border-bottom:1px dotted #d6c8ac;min-width:0}
+.lrow:last-child{border-bottom:0}
+.mb{display:inline-flex;align-items:center;gap:2px;font-size:9px;white-space:nowrap}
+.mb img{width:15px;height:15px;border-radius:2px;border:1px solid #b7a685;object-fit:cover;flex:none}
+.mb span{max-width:52px;overflow:hidden;text-overflow:ellipsis}
+.mb i{font-style:normal;font-size:8px;font-weight:700;color:#a1281b}
+.lrow .lm{margin-left:auto;font-size:8.6px;color:#6a5740;white-space:nowrap}
+.lrow .lm b{color:#a1281b;font-size:12.5px;font-family:"Source Han Serif SC","SimSun",serif;font-weight:900}
+.bband{border:1px solid #c3b393;background:#f8f3e6;margin-bottom:7px}
+.bhead{display:flex;align-items:baseline;gap:10px;padding:3px 10px;background:#ece2cc;border-bottom:1px solid #c3b393}
+.bhead h3{font-family:"Source Han Serif SC","SimSun",serif;font-size:15px;color:#a1281b;font-weight:900;letter-spacing:.6px}
+.bhead em{font-style:normal;font-size:9px;color:#5f4c36}
+.bhead .rt{margin-left:auto;font-size:9px;color:#4b3a28}
+.bhead .rt b{color:#a1281b}
+.bwho{display:flex;align-items:baseline;gap:10px;padding:3px 10px;font-size:10px;color:#3c2c1c;border-bottom:1px solid #e2d7bd;background:#fbf7ec}
+.bwho .rt{margin-left:auto;white-space:nowrap;font-size:9px;color:#6a5740}
+.bwho .rt i{font-style:normal;color:#a1281b;font-weight:800}
+.bwho b{font-size:12px;font-family:"Source Han Serif SC","SimSun",serif}
+.bwho i{font-style:normal;color:#a1281b;font-weight:800}
+.bwho em{font-style:normal;font-size:9px;color:#7b6750}
+.bcols{display:grid;grid-template-columns:repeat(5,1fr)}
+.bcol{padding:3px 8px 4px;border-right:1px solid #d6c8ac;min-width:0}
+.bcol:last-child{border-right:0}
+.bch{font-size:9px;font-weight:800;color:#3c2c1c;border-bottom:1px solid #ddd0b4;padding-bottom:1px;margin-bottom:2px}
+.bch b{color:#a1281b}
+.bch span{float:right;font-weight:400;color:#7b6750;font-size:8.4px}
+.bm{display:flex;align-items:center;gap:3px;font-size:8.8px;line-height:1.5;white-space:nowrap;min-width:0}
+.bm img{width:14px;height:14px;border-radius:2px;border:1px solid #b7a685;object-fit:cover;flex:none}
+.bm span{overflow:hidden;text-overflow:ellipsis}
+.bm i{font-style:normal;font-size:8px;font-weight:700;color:#a1281b;margin-left:auto}
+.bcf{font-size:8.6px;color:#6a5740;margin-top:1px;border-top:1px dotted #d6c8ac;padding-top:2px}
+.bcf b{color:#a1281b;font-size:12px;font-family:"Source Han Serif SC","SimSun",serif;font-weight:900}
+.btot{display:flex;gap:14px;align-items:baseline;font-size:9px;color:#4b3a28;margin:0 0 6px}
+.btot b{color:#a1281b}
+</style></head><body><div class="page"><div class="head"><div>忘忘看报 · 融灾特刊</div><div>第 5 版 / 共 7 版</div><div>融灾快报 2026-12-08 01:31（北京时间）</div></div><div class="mast"><div class="latin">T H E &nbsp; M O R I M E N S &nbsp; D A I L Y &nbsp; · &nbsp; D I S S O L U T E D &nbsp; A B Y S S &nbsp; S P E C I A L</div>
+  <h1>忘忘看报</h1><div class="rule"></div><div class="kicker">融灾第 74 期 ·「深海戒指」· 2026 年 11 月 23 日 — 12 月 6 日 · 终核特刊</div></div>
+<h2 class="lead">▼ 与 SSS 难度里，<br><small>42.1% 的出场位已经 +12</small></h2>
+<div class="sub">统计 ▼ 与 SSS 难度的 2,495 支队伍（含通关队与额外队），共 9,980 个唤醒体出场位，按各唤醒体「+12」占比从高到低排序——在 ▼ / SSS 出场过的 <b>63</b> 个唤醒体全部列入（出场位不足 20 场的另列在末尾）。主榜里 +12 占比最高的是：<b>奥吉尔</b> 99.3%、<b>朵尔</b> 95.9%、<b>环行·拉蒙娜</b> 94.3%。</div>
+<div class="legend5">
+  <span><i style="background:#3d6b46"></i>0-2 启 · 1,235 个出场位（12.4%）</span><span><i style="background:#d9c06a"></i>3-5 启 · 1,998 个出场位（20.0%）</span><span><i style="background:#c98f4a"></i>6-8 启 · 1,984 个出场位（19.9%）</span><span><i style="background:#a1281b"></i>9-11 启 · 563 个出场位（5.6%）</span><span><i style="background:#6d1a12"></i>12+ 启 · 4,200 个出场位（42.1%）</span>
+  <span class="rt">条 = 启灵构成 · 右侧数字 = +12 占比 · 小字 = 出场位，※ 为不足 20 场</span>
+</div>
+<div class="hr2"></div>
+<div class="enlw">
+  <div><div class="enlrow"><span class="p">1</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/ogier.webp" style="width:22px;height:22px"></span>
+  <span class="nm">奥吉尔<em>140 场</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:0.7142857142857143%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:99.28571428571429%;background:#6d1a12"></i></span>
+  <span class="pc">99.3%</span></div><div class="enlrow"><span class="p">2</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/doll.webp" style="width:22px;height:22px"></span>
+  <span class="nm">朵尔<em>74 场</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:1.3513513513513513%;background:#d9c06a"></i><i style="width:2.7027027027027026%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:95.94594594594594%;background:#6d1a12"></i></span>
+  <span class="pc">95.9%</span></div><div class="enlrow"><span class="p">3</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/ramona-timeworn.webp" style="width:22px;height:22px"></span>
+  <span class="nm">环行·拉蒙娜<em>35 场</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:0%;background:#c98f4a"></i><i style="width:5.714285714285714%;background:#a1281b"></i><i style="width:94.28571428571428%;background:#6d1a12"></i></span>
+  <span class="pc">94.3%</span></div><div class="enlrow"><span class="p">4</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/karen.webp" style="width:22px;height:22px"></span>
+  <span class="nm">珈伦<em>41 场</em></span>
+  <span class="track"><i style="width:2.4390243902439024%;background:#3d6b46"></i><i style="width:2.4390243902439024%;background:#d9c06a"></i><i style="width:2.4390243902439024%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:92.6829268292683%;background:#6d1a12"></i></span>
+  <span class="pc">92.7%</span></div><div class="enlrow"><span class="p">5</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/ramona.webp" style="width:22px;height:22px"></span>
+  <span class="nm">拉蒙娜<em>46 场</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:0%;background:#c98f4a"></i><i style="width:8.695652173913043%;background:#a1281b"></i><i style="width:91.30434782608695%;background:#6d1a12"></i></span>
+  <span class="pc">91.3%</span></div><div class="enlrow"><span class="p">6</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/lotan.webp" style="width:22px;height:22px"></span>
+  <span class="nm">萝坦<em>30 场</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:10%;background:#c98f4a"></i><i style="width:3.3333333333333335%;background:#a1281b"></i><i style="width:86.66666666666667%;background:#6d1a12"></i></span>
+  <span class="pc">86.7%</span></div><div class="enlrow"><span class="p">7</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/nautila.webp" style="width:22px;height:22px"></span>
+  <span class="nm">诺缔拉<em>67 场</em></span>
+  <span class="track"><i style="width:1.4925373134328357%;background:#3d6b46"></i><i style="width:4.477611940298507%;background:#d9c06a"></i><i style="width:5.970149253731343%;background:#c98f4a"></i><i style="width:2.9850746268656714%;background:#a1281b"></i><i style="width:85.07462686567165%;background:#6d1a12"></i></span>
+  <span class="pc">85.1%</span></div><div class="enlrow"><span class="p">8</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/mouchette.webp" style="width:22px;height:22px"></span>
+  <span class="nm">茉夏<em>220 场</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:4.545454545454546%;background:#d9c06a"></i><i style="width:11.363636363636363%;background:#c98f4a"></i><i style="width:0.9090909090909091%;background:#a1281b"></i><i style="width:83.18181818181817%;background:#6d1a12"></i></span>
+  <span class="pc">83.2%</span></div><div class="enlrow"><span class="p">9</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/kathigu-ra.webp" style="width:22px;height:22px"></span>
+  <span class="nm">凯蒂古拉<em>45 场</em></span>
+  <span class="track"><i style="width:2.2222222222222223%;background:#3d6b46"></i><i style="width:6.666666666666667%;background:#d9c06a"></i><i style="width:8.88888888888889%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:82.22222222222221%;background:#6d1a12"></i></span>
+  <span class="pc">82.2%</span></div><div class="enlrow"><span class="p">10</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/doresain.webp" style="width:22px;height:22px"></span>
+  <span class="nm">杜勒赛因<em>59 场</em></span>
+  <span class="track"><i style="width:6.779661016949152%;background:#3d6b46"></i><i style="width:8.47457627118644%;background:#d9c06a"></i><i style="width:5.084745762711865%;background:#c98f4a"></i><i style="width:3.389830508474576%;background:#a1281b"></i><i style="width:76.27118644067797%;background:#6d1a12"></i></span>
+  <span class="pc">76.3%</span></div><div class="enlrow"><span class="p">11</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/caecus.webp" style="width:22px;height:22px"></span>
+  <span class="nm">凯刻斯<em>91 场</em></span>
+  <span class="track"><i style="width:2.197802197802198%;background:#3d6b46"></i><i style="width:10.989010989010989%;background:#d9c06a"></i><i style="width:5.4945054945054945%;background:#c98f4a"></i><i style="width:6.593406593406594%;background:#a1281b"></i><i style="width:74.72527472527473%;background:#6d1a12"></i></span>
+  <span class="pc">74.7%</span></div><div class="enlrow"><span class="p">12</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/nymphaea.webp" style="width:22px;height:22px"></span>
+  <span class="nm">宁菲亚<em>27 场</em></span>
+  <span class="track"><i style="width:3.7037037037037033%;background:#3d6b46"></i><i style="width:11.11111111111111%;background:#d9c06a"></i><i style="width:3.7037037037037033%;background:#c98f4a"></i><i style="width:7.4074074074074066%;background:#a1281b"></i><i style="width:74.07407407407408%;background:#6d1a12"></i></span>
+  <span class="pc">74.1%</span></div><div class="enlrow"><span class="p">13</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/tulu-godking.webp" style="width:22px;height:22px"></span>
+  <span class="nm">神王·图鲁<em>1238 场</em></span>
+  <span class="track"><i style="width:0.16155088852988692%;background:#3d6b46"></i><i style="width:9.36995153473344%;background:#d9c06a"></i><i style="width:16.720516962843295%;background:#c98f4a"></i><i style="width:1.6962843295638126%;background:#a1281b"></i><i style="width:72.05169628432955%;background:#6d1a12"></i></span>
+  <span class="pc">72.1%</span></div><div class="enlrow"><span class="p">14</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/goliath.webp" style="width:22px;height:22px"></span>
+  <span class="nm">戈利亚<em>504 场</em></span>
+  <span class="track"><i style="width:5.952380952380952%;background:#3d6b46"></i><i style="width:4.563492063492063%;background:#d9c06a"></i><i style="width:11.11111111111111%;background:#c98f4a"></i><i style="width:8.134920634920634%;background:#a1281b"></i><i style="width:70.23809523809523%;background:#6d1a12"></i></span>
+  <span class="pc">70.2%</span></div><div class="enlrow"><span class="p">15</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/aurita.webp" style="width:22px;height:22px"></span>
+  <span class="nm">奥瑞塔<em>99 场</em></span>
+  <span class="track"><i style="width:12.121212121212121%;background:#3d6b46"></i><i style="width:4.040404040404041%;background:#d9c06a"></i><i style="width:9.090909090909092%;background:#c98f4a"></i><i style="width:5.05050505050505%;background:#a1281b"></i><i style="width:69.6969696969697%;background:#6d1a12"></i></span>
+  <span class="pc">69.7%</span></div><div class="enlrow"><span class="p">16</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/sanga.webp" style="width:22px;height:22px"></span>
+  <span class="nm">珊<em>127 场</em></span>
+  <span class="track"><i style="width:3.149606299212598%;background:#3d6b46"></i><i style="width:7.874015748031496%;background:#d9c06a"></i><i style="width:13.385826771653544%;background:#c98f4a"></i><i style="width:6.299212598425196%;background:#a1281b"></i><i style="width:69.29133858267717%;background:#6d1a12"></i></span>
+  <span class="pc">69.3%</span></div><div class="enlrow"><span class="p">17</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/aigis.webp" style="width:22px;height:22px"></span>
+  <span class="nm">艾继丝<em>42 场</em></span>
+  <span class="track"><i style="width:4.761904761904762%;background:#3d6b46"></i><i style="width:7.142857142857142%;background:#d9c06a"></i><i style="width:11.904761904761903%;background:#c98f4a"></i><i style="width:7.142857142857142%;background:#a1281b"></i><i style="width:69.04761904761905%;background:#6d1a12"></i></span>
+  <span class="pc">69.0%</span></div><div class="enlrow"><span class="p">18</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/helot-catena.webp" style="width:22px;height:22px"></span>
+  <span class="nm">血链·希洛<em>22 场</em></span>
+  <span class="track"><i style="width:4.545454545454546%;background:#3d6b46"></i><i style="width:4.545454545454546%;background:#d9c06a"></i><i style="width:9.090909090909092%;background:#c98f4a"></i><i style="width:13.636363636363635%;background:#a1281b"></i><i style="width:68.18181818181817%;background:#6d1a12"></i></span>
+  <span class="pc">68.2%</span></div><div class="enlrow"><span class="p">19</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/celeste.webp" style="width:22px;height:22px"></span>
+  <span class="nm">希莱斯特<em>394 场</em></span>
+  <span class="track"><i style="width:3.2994923857868024%;background:#3d6b46"></i><i style="width:10.913705583756345%;background:#d9c06a"></i><i style="width:11.6751269035533%;background:#c98f4a"></i><i style="width:12.944162436548224%;background:#a1281b"></i><i style="width:61.16751269035533%;background:#6d1a12"></i></span>
+  <span class="pc">61.2%</span></div><div class="enlrow"><span class="p">20</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/helot.webp" style="width:22px;height:22px"></span>
+  <span class="nm">希洛<em>36 场</em></span>
+  <span class="track"><i style="width:13.88888888888889%;background:#3d6b46"></i><i style="width:8.333333333333332%;background:#d9c06a"></i><i style="width:16.666666666666664%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:61.111111111111114%;background:#6d1a12"></i></span>
+  <span class="pc">61.1%</span></div><div class="enlrow"><span class="p">21</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/casiah.webp" style="width:22px;height:22px"></span>
+  <span class="nm">卡茜亚<em>89 场</em></span>
+  <span class="track"><i style="width:4.49438202247191%;background:#3d6b46"></i><i style="width:13.48314606741573%;background:#d9c06a"></i><i style="width:13.48314606741573%;background:#c98f4a"></i><i style="width:11.235955056179774%;background:#a1281b"></i><i style="width:57.30337078651685%;background:#6d1a12"></i></span>
+  <span class="pc">57.3%</span></div><div class="enlrow"><span class="p">22</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/ogier-oathbound.webp" style="width:22px;height:22px"></span>
+  <span class="nm">负誓·奥吉尔<em>105 场</em></span>
+  <span class="track"><i style="width:28.57142857142857%;background:#3d6b46"></i><i style="width:11.428571428571429%;background:#d9c06a"></i><i style="width:4.761904761904762%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:55.23809523809524%;background:#6d1a12"></i></span>
+  <span class="pc">55.2%</span></div><div class="enlrow"><span class="p">23</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/faint.webp" style="width:22px;height:22px"></span>
+  <span class="nm">菲茵特<em>91 场</em></span>
+  <span class="track"><i style="width:9.89010989010989%;background:#3d6b46"></i><i style="width:16.483516483516482%;background:#d9c06a"></i><i style="width:12.087912087912088%;background:#c98f4a"></i><i style="width:10.989010989010989%;background:#a1281b"></i><i style="width:50.54945054945055%;background:#6d1a12"></i></span>
+  <span class="pc">50.5%</span></div><div class="enlrow"><span class="p">24</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/castor.webp" style="width:22px;height:22px"></span>
+  <span class="nm">卡斯托尔<em>39 场</em></span>
+  <span class="track"><i style="width:2.564102564102564%;background:#3d6b46"></i><i style="width:28.205128205128204%;background:#d9c06a"></i><i style="width:12.82051282051282%;background:#c98f4a"></i><i style="width:7.6923076923076925%;background:#a1281b"></i><i style="width:48.717948717948715%;background:#6d1a12"></i></span>
+  <span class="pc">48.7%</span></div><div class="enlrow"><span class="p">25</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/xu.webp" style="width:22px;height:22px"></span>
+  <span class="nm">徐<em>137 场</em></span>
+  <span class="track"><i style="width:2.9197080291970803%;background:#3d6b46"></i><i style="width:24.087591240875913%;background:#d9c06a"></i><i style="width:24.817518248175183%;background:#c98f4a"></i><i style="width:2.9197080291970803%;background:#a1281b"></i><i style="width:45.25547445255474%;background:#6d1a12"></i></span>
+  <span class="pc">45.3%</span></div></div>
+  <div><div class="enlrow"><span class="p">26</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/faros.webp" style="width:22px;height:22px"></span>
+  <span class="nm">法洛思<em>276 场</em></span>
+  <span class="track"><i style="width:11.956521739130435%;background:#3d6b46"></i><i style="width:13.768115942028986%;background:#d9c06a"></i><i style="width:17.391304347826086%;background:#c98f4a"></i><i style="width:11.956521739130435%;background:#a1281b"></i><i style="width:44.927536231884055%;background:#6d1a12"></i></span>
+  <span class="pc">44.9%</span></div><div class="enlrow"><span class="p">27</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/clementine.webp" style="width:22px;height:22px"></span>
+  <span class="nm">克莱门汀<em>94 场</em></span>
+  <span class="track"><i style="width:6.382978723404255%;background:#3d6b46"></i><i style="width:26.595744680851062%;background:#d9c06a"></i><i style="width:14.893617021276595%;background:#c98f4a"></i><i style="width:9.574468085106384%;background:#a1281b"></i><i style="width:42.5531914893617%;background:#6d1a12"></i></span>
+  <span class="pc">42.6%</span></div><div class="enlrow"><span class="p">28</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/pickman.webp" style="width:22px;height:22px"></span>
+  <span class="nm">皮克曼<em>66 场</em></span>
+  <span class="track"><i style="width:4.545454545454546%;background:#3d6b46"></i><i style="width:10.606060606060606%;background:#d9c06a"></i><i style="width:36.36363636363637%;background:#c98f4a"></i><i style="width:9.090909090909092%;background:#a1281b"></i><i style="width:39.39393939393939%;background:#6d1a12"></i></span>
+  <span class="pc">39.4%</span></div><div class="enlrow"><span class="p">29</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/vortice.webp" style="width:22px;height:22px"></span>
+  <span class="nm">莫丝<em>224 场</em></span>
+  <span class="track"><i style="width:7.5892857142857135%;background:#3d6b46"></i><i style="width:10.714285714285714%;background:#d9c06a"></i><i style="width:37.05357142857143%;background:#c98f4a"></i><i style="width:7.142857142857142%;background:#a1281b"></i><i style="width:37.5%;background:#6d1a12"></i></span>
+  <span class="pc">37.5%</span></div><div class="enlrow"><span class="p">30</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/doll-inferno.webp" style="width:22px;height:22px"></span>
+  <span class="nm">熔毁·朵尔<em>171 场</em></span>
+  <span class="track"><i style="width:1.7543859649122806%;background:#3d6b46"></i><i style="width:1.7543859649122806%;background:#d9c06a"></i><i style="width:48.53801169590643%;background:#c98f4a"></i><i style="width:10.526315789473683%;background:#a1281b"></i><i style="width:37.42690058479532%;background:#6d1a12"></i></span>
+  <span class="pc">37.4%</span></div><div class="enlrow"><span class="p">31</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/caraboo.webp" style="width:22px;height:22px"></span>
+  <span class="nm">卡拉布<em>91 场</em></span>
+  <span class="track"><i style="width:4.395604395604396%;background:#3d6b46"></i><i style="width:41.75824175824176%;background:#d9c06a"></i><i style="width:13.186813186813188%;background:#c98f4a"></i><i style="width:5.4945054945054945%;background:#a1281b"></i><i style="width:35.16483516483517%;background:#6d1a12"></i></span>
+  <span class="pc">35.2%</span></div><div class="enlrow"><span class="p">32</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/murphy-fauxborn.webp" style="width:22px;height:22px"></span>
+  <span class="nm">诞妄·墨菲<em>939 场</em></span>
+  <span class="track"><i style="width:4.15335463258786%;background:#3d6b46"></i><i style="width:9.904153354632587%;background:#d9c06a"></i><i style="width:44.40894568690096%;background:#c98f4a"></i><i style="width:6.922257720979766%;background:#a1281b"></i><i style="width:34.611288604898824%;background:#6d1a12"></i></span>
+  <span class="pc">34.6%</span></div><div class="enlrow"><span class="p">33</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/tawil.webp" style="width:22px;height:22px"></span>
+  <span class="nm">塔薇<em>168 场</em></span>
+  <span class="track"><i style="width:7.738095238095238%;background:#3d6b46"></i><i style="width:19.047619047619047%;background:#d9c06a"></i><i style="width:28.57142857142857%;background:#c98f4a"></i><i style="width:10.119047619047619%;background:#a1281b"></i><i style="width:34.523809523809526%;background:#6d1a12"></i></span>
+  <span class="pc">34.5%</span></div><div class="enlrow"><span class="p">34</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/saya.webp" style="width:22px;height:22px"></span>
+  <span class="nm">沙耶<em>254 场</em></span>
+  <span class="track"><i style="width:5.118110236220472%;background:#3d6b46"></i><i style="width:39.37007874015748%;background:#d9c06a"></i><i style="width:19.68503937007874%;background:#c98f4a"></i><i style="width:2.7559055118110236%;background:#a1281b"></i><i style="width:33.07086614173229%;background:#6d1a12"></i></span>
+  <span class="pc">33.1%</span></div><div class="enlrow"><span class="p">35</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/pontos.webp" style="width:22px;height:22px"></span>
+  <span class="nm">庞托斯<em>114 场</em></span>
+  <span class="track"><i style="width:15.789473684210526%;background:#3d6b46"></i><i style="width:35.96491228070175%;background:#d9c06a"></i><i style="width:12.280701754385964%;background:#c98f4a"></i><i style="width:4.385964912280701%;background:#a1281b"></i><i style="width:31.57894736842105%;background:#6d1a12"></i></span>
+  <span class="pc">31.6%</span></div><div class="enlrow"><span class="p">36</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/corposant.webp" style="width:22px;height:22px"></span>
+  <span class="nm">克珀珊特<em>153 场</em></span>
+  <span class="track"><i style="width:23.52941176470588%;background:#3d6b46"></i><i style="width:23.52941176470588%;background:#d9c06a"></i><i style="width:18.954248366013072%;background:#c98f4a"></i><i style="width:7.18954248366013%;background:#a1281b"></i><i style="width:26.797385620915033%;background:#6d1a12"></i></span>
+  <span class="pc">26.8%</span></div><div class="enlrow"><span class="p">37</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/arachne.webp" style="width:22px;height:22px"></span>
+  <span class="nm">阿拉克涅<em>252 场</em></span>
+  <span class="track"><i style="width:5.158730158730158%;background:#3d6b46"></i><i style="width:48.41269841269841%;background:#d9c06a"></i><i style="width:15.079365079365079%;background:#c98f4a"></i><i style="width:5.555555555555555%;background:#a1281b"></i><i style="width:25.793650793650798%;background:#6d1a12"></i></span>
+  <span class="pc">25.8%</span></div><div class="enlrow"><span class="p">38</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/lily.webp" style="width:22px;height:22px"></span>
+  <span class="nm">莉莉<em>79 场</em></span>
+  <span class="track"><i style="width:7.59493670886076%;background:#3d6b46"></i><i style="width:41.77215189873418%;background:#d9c06a"></i><i style="width:17.72151898734177%;background:#c98f4a"></i><i style="width:7.59493670886076%;background:#a1281b"></i><i style="width:25.31645569620253%;background:#6d1a12"></i></span>
+  <span class="pc">25.3%</span></div><div class="enlrow"><span class="p">39</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/ryker.webp" style="width:22px;height:22px"></span>
+  <span class="nm">莱克<em>48 场</em></span>
+  <span class="track"><i style="width:25%;background:#3d6b46"></i><i style="width:31.25%;background:#d9c06a"></i><i style="width:16.666666666666664%;background:#c98f4a"></i><i style="width:2.083333333333333%;background:#a1281b"></i><i style="width:25%;background:#6d1a12"></i></span>
+  <span class="pc">25.0%</span></div><div class="enlrow"><span class="p">40</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/lotan-cetarchon.webp" style="width:22px;height:22px"></span>
+  <span class="nm">蚀灭·萝坦<em>136 场</em></span>
+  <span class="track"><i style="width:11.76470588235294%;background:#3d6b46"></i><i style="width:37.5%;background:#d9c06a"></i><i style="width:23.52941176470588%;background:#c98f4a"></i><i style="width:2.941176470588235%;background:#a1281b"></i><i style="width:24.264705882352942%;background:#6d1a12"></i></span>
+  <span class="pc">24.3%</span></div><div class="enlrow"><span class="p">41</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/thais.webp" style="width:22px;height:22px"></span>
+  <span class="nm">泰旖丝<em>106 场</em></span>
+  <span class="track"><i style="width:11.320754716981133%;background:#3d6b46"></i><i style="width:33.9622641509434%;background:#d9c06a"></i><i style="width:23.58490566037736%;background:#c98f4a"></i><i style="width:7.547169811320755%;background:#a1281b"></i><i style="width:23.58490566037736%;background:#6d1a12"></i></span>
+  <span class="pc">23.6%</span></div><div class="enlrow"><span class="p">42</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/vivian.webp" style="width:22px;height:22px"></span>
+  <span class="nm">薇薇安<em>184 场</em></span>
+  <span class="track"><i style="width:19.021739130434785%;background:#3d6b46"></i><i style="width:45.108695652173914%;background:#d9c06a"></i><i style="width:13.586956521739129%;background:#c98f4a"></i><i style="width:0.5434782608695652%;background:#a1281b"></i><i style="width:21.73913043478261%;background:#6d1a12"></i></span>
+  <span class="pc">21.7%</span></div><div class="enlrow"><span class="p">43</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/mason.webp" style="width:22px;height:22px"></span>
+  <span class="nm">"24"<em>159 场</em></span>
+  <span class="track"><i style="width:18.867924528301888%;background:#3d6b46"></i><i style="width:40.88050314465409%;background:#d9c06a"></i><i style="width:19.49685534591195%;background:#c98f4a"></i><i style="width:5.660377358490567%;background:#a1281b"></i><i style="width:15.09433962264151%;background:#6d1a12"></i></span>
+  <span class="pc">15.1%</span></div><div class="enlrow"><span class="p">44</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/tulu.webp" style="width:22px;height:22px"></span>
+  <span class="nm">图鲁<em>917 场</em></span>
+  <span class="track"><i style="width:29.225736095965104%;background:#3d6b46"></i><i style="width:26.172300981461287%;background:#d9c06a"></i><i style="width:25.408942202835334%;background:#c98f4a"></i><i style="width:5.0163576881134135%;background:#a1281b"></i><i style="width:14.176663031624864%;background:#6d1a12"></i></span>
+  <span class="pc">14.2%</span></div><div class="enlrow"><span class="p">45</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/salvador.webp" style="width:22px;height:22px"></span>
+  <span class="nm">萨尔瓦多<em>124 场</em></span>
+  <span class="track"><i style="width:33.87096774193548%;background:#3d6b46"></i><i style="width:35.483870967741936%;background:#d9c06a"></i><i style="width:12.096774193548388%;background:#c98f4a"></i><i style="width:6.451612903225806%;background:#a1281b"></i><i style="width:12.096774193548388%;background:#6d1a12"></i></span>
+  <span class="pc">12.1%</span></div><div class="enlrow"><span class="p">46</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/murphy.webp" style="width:22px;height:22px"></span>
+  <span class="nm">墨菲<em>301 场</em></span>
+  <span class="track"><i style="width:25.91362126245847%;background:#3d6b46"></i><i style="width:32.89036544850498%;background:#d9c06a"></i><i style="width:21.92691029900332%;background:#c98f4a"></i><i style="width:8.305647840531561%;background:#a1281b"></i><i style="width:10.96345514950166%;background:#6d1a12"></i></span>
+  <span class="pc">11.0%</span></div><div class="enlrow"><span class="p">47</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/hameln.webp" style="width:22px;height:22px"></span>
+  <span class="nm">哈姆林<em>48 场</em></span>
+  <span class="track"><i style="width:37.5%;background:#3d6b46"></i><i style="width:31.25%;background:#d9c06a"></i><i style="width:10.416666666666668%;background:#c98f4a"></i><i style="width:10.416666666666668%;background:#a1281b"></i><i style="width:10.416666666666668%;background:#6d1a12"></i></span>
+  <span class="pc">10.4%</span></div><div class="enlrow"><span class="p">48</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/miryam.webp" style="width:22px;height:22px"></span>
+  <span class="nm">弥利亚姆<em>912 场</em></span>
+  <span class="track"><i style="width:33.00438596491228%;background:#3d6b46"></i><i style="width:35.96491228070175%;background:#d9c06a"></i><i style="width:16.557017543859647%;background:#c98f4a"></i><i style="width:5.0438596491228065%;background:#a1281b"></i><i style="width:9.429824561403509%;background:#6d1a12"></i></span>
+  <span class="pc">9.4%</span></div><div class="enlrow"><span class="p">49</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/horla.webp" style="width:22px;height:22px"></span>
+  <span class="nm">奥尔拉<em>256 场</em></span>
+  <span class="track"><i style="width:30.078125%;background:#3d6b46"></i><i style="width:38.28125%;background:#d9c06a"></i><i style="width:18.75%;background:#c98f4a"></i><i style="width:5.078125%;background:#a1281b"></i><i style="width:7.8125%;background:#6d1a12"></i></span>
+  <span class="pc">7.8%</span></div></div>
+</div>
+<div class="subh">出场位不足 20 场 <em>※ 一两个满启玩家就能把比例推满，排在后面仅供参考</em></div>
+<div class="enlw">
+  <div><div class="enlrow"><span class="p">50</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/uvhash.webp" style="width:22px;height:22px"></span>
+  <span class="nm">尤乌哈希<em>4 场 ※</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:0%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:100%;background:#6d1a12"></i></span>
+  <span class="pc">100.0%</span></div><div class="enlrow"><span class="p">51</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/liz.webp" style="width:22px;height:22px"></span>
+  <span class="nm">莉兹<em>3 场 ※</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:0%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:100%;background:#6d1a12"></i></span>
+  <span class="pc">100.0%</span></div><div class="enlrow"><span class="p">52</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/pollux.webp" style="width:22px;height:22px"></span>
+  <span class="nm">波吕克斯<em>13 场 ※</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:7.6923076923076925%;background:#d9c06a"></i><i style="width:0%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:92.3076923076923%;background:#6d1a12"></i></span>
+  <span class="pc">92.3%</span></div><div class="enlrow"><span class="p">53</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/leigh.webp" style="width:22px;height:22px"></span>
+  <span class="nm">雷娅<em>15 场 ※</em></span>
+  <span class="track"><i style="width:20%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:0%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:80%;background:#6d1a12"></i></span>
+  <span class="pc">80.0%</span></div><div class="enlrow"><span class="p">54</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/winkle.webp" style="width:22px;height:22px"></span>
+  <span class="nm">温柯尔<em>10 场 ※</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:20%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:80%;background:#6d1a12"></i></span>
+  <span class="pc">80.0%</span></div><div class="enlrow"><span class="p">55</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/daffodil.webp" style="width:22px;height:22px"></span>
+  <span class="nm">达芙黛尔<em>5 场 ※</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:20%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:80%;background:#6d1a12"></i></span>
+  <span class="pc">80.0%</span></div><div class="enlrow"><span class="p">56</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/alva.webp" style="width:22px;height:22px"></span>
+  <span class="nm">艾尔瓦<em>12 场 ※</em></span>
+  <span class="track"><i style="width:16.666666666666664%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:0%;background:#c98f4a"></i><i style="width:16.666666666666664%;background:#a1281b"></i><i style="width:66.66666666666666%;background:#6d1a12"></i></span>
+  <span class="pc">66.7%</span></div></div>
+  <div><div class="enlrow"><span class="p">57</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/erica.webp" style="width:22px;height:22px"></span>
+  <span class="nm">艾瑞卡<em>10 场 ※</em></span>
+  <span class="track"><i style="width:20%;background:#3d6b46"></i><i style="width:10%;background:#d9c06a"></i><i style="width:10%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:60%;background:#6d1a12"></i></span>
+  <span class="pc">60.0%</span></div><div class="enlrow"><span class="p">58</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/pandia.webp" style="width:22px;height:22px"></span>
+  <span class="nm">潘狄娅<em>10 场 ※</em></span>
+  <span class="track"><i style="width:10%;background:#3d6b46"></i><i style="width:20%;background:#d9c06a"></i><i style="width:10%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:60%;background:#6d1a12"></i></span>
+  <span class="pc">60.0%</span></div><div class="enlrow"><span class="p">59</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/agrippa.webp" style="width:22px;height:22px"></span>
+  <span class="nm">阿格里帕<em>9 场 ※</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:11.11111111111111%;background:#d9c06a"></i><i style="width:0%;background:#c98f4a"></i><i style="width:33.33333333333333%;background:#a1281b"></i><i style="width:55.55555555555556%;background:#6d1a12"></i></span>
+  <span class="pc">55.6%</span></div><div class="enlrow"><span class="p">60</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/sorel.webp" style="width:22px;height:22px"></span>
+  <span class="nm">索蕾尔<em>4 场 ※</em></span>
+  <span class="track"><i style="width:25%;background:#3d6b46"></i><i style="width:25%;background:#d9c06a"></i><i style="width:0%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:50%;background:#6d1a12"></i></span>
+  <span class="pc">50.0%</span></div><div class="enlrow"><span class="p">61</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/jenkin.webp" style="width:22px;height:22px"></span>
+  <span class="nm">詹金<em>2 场 ※</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:50%;background:#d9c06a"></i><i style="width:0%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:50%;background:#6d1a12"></i></span>
+  <span class="pc">50.0%</span></div><div class="enlrow"><span class="p">62</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/wanda.webp" style="width:22px;height:22px"></span>
+  <span class="nm">旺达<em>12 场 ※</em></span>
+  <span class="track"><i style="width:50%;background:#3d6b46"></i><i style="width:25%;background:#d9c06a"></i><i style="width:8.333333333333332%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:16.666666666666664%;background:#6d1a12"></i></span>
+  <span class="pc">16.7%</span></div><div class="enlrow"><span class="p">63</span>
+  <span class="av"><img class="ico ico-char" src="file:///H:/work/tmp/s75c/assets/morimens/portraits/tinct.webp" style="width:22px;height:22px"></span>
+  <span class="nm">汀克特<em>1 场 ※</em></span>
+  <span class="track"><i style="width:0%;background:#3d6b46"></i><i style="width:0%;background:#d9c06a"></i><i style="width:100%;background:#c98f4a"></i><i style="width:0%;background:#a1281b"></i><i style="width:0%;background:#6d1a12"></i></span>
+  <span class="pc">0.0%</span></div></div>
+</div>
+<div class="foot">口径：启灵 = 唤醒体的潜能等级（0-15，本版分 0-2 / 3-5 / 6-8 / 9-11 / 12+ 五段，+12 及以上为满启）；同一队伍里同一唤醒体只计一次，出场位 = 该唤醒体在 ▼ / SSS 队伍中的出场次数。<b>※ 标记的唤醒体出场位不足 20 场</b>，一两个满启玩家就能把比例推到 100%，排序看看即可。全场平均启灵 9.08：▼ 通关队 48.4% 的出场位满启，SSS 通关队 31.7%；按部分段看，队伍平均启灵 0-2 时平均 13.91 回合收工、12 以上 22.15 回合。制图：忘忘看报。</div>
+</div></body></html>

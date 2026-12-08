@@ -3,22 +3,22 @@
   "activityTid": 83305,
   "name": "第74期 融灾 · 深海戒指",
   "date": "11.23-12.6",
-  "updatedAt": "2026-12-04 13:25",
+  "updatedAt": "2026-12-08 01:31",
   "source": "official live Rank.QueryRank response",
-  "sourceRetrievedAt": "2026-12-04T13:06:04.379945+08:00",
+  "sourceRetrievedAt": "2026-12-08T01:31:57.787386+08:00",
   "rankRange": [
     1,
     2000
   ],
   "teamRowsBySource": {
-    "teams_latest.jsonl": 9863,
-    "previous-capture": 10469
+    "teams_latest.jsonl": 9631,
+    "previous-capture": 13642
   },
   "skippedTailLines": 0,
   "duplicateRankRowsDropped": [],
   "recordCount": 2000,
   "playersWithTeamDetail": 2000,
-  "teamRows": 20332,
+  "teamRows": 23273,
   "stageGroupIds": [
     83414,
     83415,
@@ -97,7 +97,19 @@
       },
       {
         "file": "raw-teams/teams-016.jsonl.gz",
-        "lines": 1132
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-017.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-018.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-019.jsonl.gz",
+        "lines": 473
       }
     ],
     "uids": "uids.csv",

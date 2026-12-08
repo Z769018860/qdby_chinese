@@ -212,6 +212,13 @@
           "score": 1.0
         },
         {
+          "plat": "quark",
+          "name": "恶魔之心：被诅咒的试炼 汉化补丁（补档版）.zip",
+          "fid": "0f54f58622db48d7aa35fe27f9bede0d",
+          "size": 32006384,
+          "score": 1.0
+        },
+        {
           "plat": "baidu",
           "name": "恶魔之心 被诅咒的试炼 汉化魔改补丁.zip",
           "fid": 39137737173972,
@@ -238,13 +245,6 @@
           "fid": 1078007216793929,
           "size": 0,
           "score": 0.559
-        },
-        {
-          "plat": "baidu",
-          "name": "恶魔之心：猎人 机翻汉化补丁.zip",
-          "fid": 400237375888132,
-          "size": 1150053,
-          "score": 0.475
         }
       ]
     },
@@ -256,6 +256,13 @@
           "name": "拍卖开始的五分钟后 汉化补丁by青灯不弈.zip",
           "fid": "528b5355f8c440f8807dd49fc4d275e5",
           "size": 10459934,
+          "score": 1.0
+        },
+        {
+          "plat": "quark",
+          "name": "拍卖开始的五分钟后 汉化补丁（补档版）(1).zip",
+          "fid": "67c1dc114b0c4ab691e5ad872a4c0fb3",
+          "size": 10460600,
           "score": 1.0
         },
         {
@@ -409,6 +416,13 @@
         },
         {
           "plat": "quark",
+          "name": "舌头上的动物园 汉化补丁（补档版）(2).zip",
+          "fid": "f9e90f8d6a9e4357b5fb2b5cab7aa4cd",
+          "size": 16645201,
+          "score": 1.0
+        },
+        {
+          "plat": "quark",
           "name": "舌头上的动物园 汉化补丁（补档版）.zip",
           "fid": "56c64991a6a64d1fa3d24276f30be117",
           "size": 16645201,
@@ -426,13 +440,6 @@
           "name": "舌头上的动物园 汉化备份.zip",
           "fid": 1058497566917548,
           "size": 300743066,
-          "score": 1.0
-        },
-        {
-          "plat": "baidu",
-          "name": "舌头上的动物园 汉化补丁1.0.zip",
-          "fid": 25664583204932,
-          "size": 16644547,
           "score": 1.0
         }
       ]
@@ -457,12 +464,12 @@
       "downloaded": 16644547,
       "md5_before": "c5ff338ee6bb0fbc5e190a0a04c8009b",
       "refit": "wrap",
-      "token": "e27e0d6cefa6356ca0f9f2d4432a459e",
-      "md5_after": "521f8450972dbc96e9830042a587a579",
+      "token": "4b262ba7aca7329672ff2808d9c86ae7",
+      "md5_after": "400b0e4fbcd8a08dc6fb95dd3d24fcfc",
       "uploaded": "舌头上的动物园 汉化补丁（补档版）.zip",
       "shared": {
         "plat": "quark",
-        "url": "https://pan.quark.cn/s/f1a5a0ee9c1b",
+        "url": "https://pan.quark.cn/s/9e4f5d3baa69",
         "pwd": "qdby",
         "verified": true,
         "note": "status=1 audit=4 viol=0"
@@ -470,5 +477,5 @@
       "state": "done"
     }
   },
-  "ran_at": "2026-12-07 00:15"
+  "ran_at": "2026-12-08 00:14"
 }
