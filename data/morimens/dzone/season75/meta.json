@@ -3,21 +3,21 @@
   "activityTid": 83325,
   "name": "第75期 融灾 · 混沌戒指",
   "date": "12.7-12.20",
-  "updatedAt": "2026-12-08 02:12",
+  "updatedAt": "2026-12-10 03:00",
   "source": "official live Rank.QueryRank response",
-  "sourceRetrievedAt": "2026-12-08T02:12:49.709939+08:00",
+  "sourceRetrievedAt": "2026-12-10T03:00:56.621914+08:00",
   "rankRange": [
     1,
-    1000
+    2000
   ],
   "teamRowsBySource": {
-    "teams_latest.jsonl": 4613
+    "teams_latest.jsonl": 9895
   },
   "skippedTailLines": 0,
   "duplicateRankRowsDropped": [],
-  "recordCount": 1000,
-  "playersWithTeamDetail": 1000,
-  "teamRows": 4613,
+  "recordCount": 2000,
+  "playersWithTeamDetail": 2000,
+  "teamRows": 9895,
   "stageGroupIds": [
     83409,
     83410,
@@ -44,9 +44,30 @@
       },
       {
         "file": "raw-teams/teams-003.jsonl.gz",
-        "lines": 1013
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-004.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-005.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-006.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-007.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-008.jsonl.gz",
+        "lines": 295
       }
     ],
+    "rawArchive": "H:\\morimens_work\\archive\\dzone-raw-teams\\season75",
     "uids": "uids.csv",
     "teamErrors": "team-errors.jsonl",
     "pendingQueries": "pending-queries.jsonl.gz",
