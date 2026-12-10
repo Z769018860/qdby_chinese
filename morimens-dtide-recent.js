@@ -11,6 +11,29 @@ const $=id=>document.getElementById(id);
 const INDEX_URL='data/morimens/eremora/recent/index.json';
 const state={active:false,data:null,loading:null,error:false,sort:'avgRank',dir:1,min:2,q:'',limit:100,open:new Set()};
 const seasonFiles=new Map(); // season key -> Promise<{d, byPlayer:Map<uid,{p,teams}>}>
+const RATES_URL='data/morimens/eremora/rates/aw.json';
+let ratesP=null,ratesCache=null;
+function loadRates(){
+  if(!ratesP)ratesP=fetch(RATES_URL,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  return ratesP;
+}
+// the same seasons the recent board covers: the character's average rate over them
+function avgRates(data,seasonIds){
+  if(!data)return new Map();
+  const key=seasonIds.join(',');
+  if(ratesCache&&ratesCache.key===key)return ratesCache.map;
+  const pos=new Map();(data.seasons||[]).forEach((s,i)=>pos.set(s.id,i));
+  const map=new Map();
+  for(const row of data.rows||[]){
+    const it=(data.chars||[])[row.i];if(!it)continue;
+    let n=0,d=0;
+    for(const sid of seasonIds){const i=pos.get(sid);if(i==null||i<(row.b||0))continue;n+=row.n[i]||0;d+=data.seasons[i].players||0}
+    if(d)map.set(String(it[0]),n/d*100);
+  }
+  ratesCache={key,map};
+  return map;
+}
+const heatOf=t=>`hsla(${Math.round(215-215*t)},78%,46%,${(.4*t).toFixed(2)})`;
 let rowsCache=null;
 
 function style(){
@@ -25,7 +48,11 @@ function style(){
   .dtideRecent .rcCharHd{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;margin:0 0 8px;color:#ead9b9;font-size:13px}
   .dtideRecent .rcCharHd span{color:#9fb0c4;font-size:11px}
   .dtideRecent .rcChars{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:7px}
-  .dtideRecent .rcChar{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid rgba(148,163,184,.12);border-radius:9px;background:rgba(255,255,255,.02)}
+  .dtideRecent .rcChar{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid rgba(148,163,184,.12);border-radius:9px;background:var(--rc-h,rgba(255,255,255,.02))}
+  .dtideRecent .rcCmp{font-style:normal;font-size:9px;font-weight:700;margin-left:4px;padding:0 3px;border-radius:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dtideRecent .rcCmp.up{color:#ff9d8c;background:rgba(255,96,72,.16)}
+  .dtideRecent .rcCmp.dn{color:#7fd6a2;background:rgba(72,196,132,.14)}
+  .dtideRecent .rcCmp.eq{color:#93a3b6;background:rgba(148,163,184,.14)}
   .dtideRecent .rcChar img{width:34px;height:34px;border-radius:7px;object-fit:cover;background:#0b1220}
   .dtideRecent .rcChar b{display:block;font-size:12px;color:#edf2f7;font-weight:600;line-height:1.35}
   .dtideRecent .rcChar b em{font-style:normal;font-size:9px;font-weight:400;color:#1b1406;background:#d7a85b;border-radius:4px;padding:0 3px;margin-left:3px}
@@ -107,8 +134,9 @@ function render(){
 }
 // Enlightenment colour ramp: 0 = cold blue, 15 = gold (matches the site accent)
 const enlStyle=e=>{const t=Math.max(0,Math.min(15,Number(e)||0))/15,h=Math.round(210-165*t);return `background:hsl(${h},58%,23%);color:hsl(${h},86%,76%);border:1px solid hsl(${h},58%,40%)`};
-// characters the player used, aggregated over every season: seasons used, appearance rate, enlightenment (colour only)
-function charBlock(list,denom,seasons){
+// characters the player used, aggregated over every season: seasons used, appearance rate,
+// enlightenment (colour only) and how it compares with the character's recent average
+function charBlock(list,denom,seasons,avg){
   list.sort((a,b)=>b.ss.size-a.ss.size||b.enl.size-a.enl.size||String(a.zh||a.en).localeCompare(String(b.zh||b.en)));
   const items=list.map(o=>{
     const n=o.ss.size,rate=denom?n/denom*100:0;
@@ -116,10 +144,19 @@ function charBlock(list,denom,seasons){
     const main=enls[0][0],alt=enls.slice(1).map(e=>e[0]);
     const ss=[...o.ss].sort((a,b)=>a-b).map(id=>`<i>${id}</i>`).join('');
     const altHtml=alt.length?`<div class="rcEnlAlt">${alt.slice(0,3).map(v=>`<i style="${enlStyle(v)}" title="${esc(ui('也用过启灵 '+v,'also used E'+v))}">${v}</i>`).join('')}</div>`:'';
-    const tip=esc(ui(`出场 ${n}/${denom} 期，最常用启灵 ${main}`,'Used in '+n+'/'+denom+' seasons, most used enlightenment '+main));
-    return `<div class="rcChar" title="${tip}"><img src="${esc(o.img)}" alt="" loading="lazy"><div><b>${esc(o.zh||o.en)}${o.assist?` <em>${ui('助','A')}</em>`:''}</b><small>${n}/${denom} ${ui('期','seasons')} · ${rate.toFixed(1)}%</small><div class="rcSs">${ss}</div></div><div><span class="rcEnl" style="${enlStyle(main)}"><u>${ui('启灵','Enl')}</u>${main}</span>${altHtml}</div></div>`;
+    const g=avg.get(String(o.id));
+    let cmp='',cmpTip='';
+    if(g!=null){
+      const dv=rate-g;
+      const cls=Math.abs(dv)<0.5?'eq':(dv>0?'up':'dn');
+      const sign=dv>0?'+':'';
+      cmp=`<em class="rcCmp ${cls}" title="${esc(ui(`本人 ${rate.toFixed(1)}% · 近期平均 ${g.toFixed(1)}%`,'player '+rate.toFixed(1)+'% · recent average '+g.toFixed(1)+'%'))}">${Math.abs(dv)<0.5?'≈':(dv>0?'↑':'↓')}${Math.abs(dv).toFixed(1)}</em>`;
+      cmpTip=ui(`，近期平均 ${g.toFixed(1)}%`,' (recent average '+g.toFixed(1)+'%)');
+    }
+    const tip=esc(ui(`出场 ${n}/${denom} 期，最常用启灵 ${main}`,'Used in '+n+'/'+denom+' seasons, most used enlightenment '+main)+cmpTip);
+    return `<div class="rcChar" style="--rc-h:${heatOf(Math.min(1,rate/100))}" title="${tip}"><img src="${esc(o.img)}" alt="" loading="lazy"><div><b>${esc(o.zh||o.en)}${o.assist?` <em>${ui('助','A')}</em>`:''}</b><small>${n}/${denom} ${ui('期','seasons')} · ${rate.toFixed(1)}%${cmp}</small><div class="rcSs">${ss}</div></div><div><span class="rcEnl" style="${enlStyle(main)}"><u>${ui('启灵','Enl')}</u>${main}</span>${altHtml}</div></div>`;
   }).join('');
-  return `<div class="rcCharW"><div class="rcCharHd">${ui('角色出场率','Awakener appearance rate')}<span>${ui('最近','latest')} ${seasons} ${ui('期 · ','seasons · ')}${list.length} ${ui('名角色 · 启灵取最常用的等级','Awakeners · enlightenment = most used level')}</span></div><div class="rcChars">${items}</div></div>`;
+  return `<div class="rcCharW"><div class="rcCharHd">${ui('角色出场率','Awakener appearance rate')}<span>${ui('最近','latest')} ${seasons} ${ui('期 · ','seasons · ')}${list.length} ${ui('名角色 · 颜色=本人出场率，↑↓=与该角色近期平均的差值','Awakeners · colour = own rate, ↑↓ = gap to the character’s recent average')}</span></div><div class="rcChars">${items}</div></div>`;
 }
 async function fillDetail(uid){
   const box=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"]`);if(!box)return;
@@ -137,7 +174,7 @@ async function fillDetail(uid){
         for(const t of teams)for(const m of (t[6]||[])){
           const a=f.d.aw[m[0]];if(!a)continue;
           const k=String(a[0]);let o=chars.get(k);
-          if(!o)chars.set(k,o={en:a[1],zh:a[2],img:a[3],ss:new Set(),enl:new Map(),assist:false});
+          if(!o)chars.set(k,o={id:k,en:a[1],zh:a[2],img:a[3],ss:new Set(),enl:new Map(),assist:false});
           o.ss.add(s.id);o.enl.set(m[1],(o.enl.get(m[1])||0)+1);if(m[5])o.assist=true;
         }
       }
@@ -146,7 +183,9 @@ async function fillDetail(uid){
     parts.push(`<div class="rcSeason"><div class="rcSeasonHd"><b>${esc(zh()?s.zh:s.en)}</b><span>${ui('排名','Rank')} #${x[0]} · ${x[1]}${ui('分','pts')}</span></div>${html}</div>`);
   }
   const cur=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"]`);
-  const charHtml=chars.size?charBlock([...chars.values()],seen,S.length):'';
+  let avg=new Map();
+  if(chars.size){try{avg=avgRates(await loadRates(),S.map(x=>x.id))}catch{}}
+  const charHtml=chars.size?charBlock([...chars.values()],seen,S.length,avg):'';
   if(cur)cur.innerHTML=charHtml+(parts.join('')||(chars.size?'':`<div class="lsNote">${ui('暂无数据','No data')}</div>`));
 }
 const HIDE=['#dtideMatrix','#dtideTableDownload','.dtideCreationFilter','#dtideRatioLegend'];
