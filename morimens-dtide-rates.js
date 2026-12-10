@@ -20,6 +20,32 @@ const TAB={aw:['角色近期出场率','Awakener rate'],wheel:['命轮近期出�
 const state={kind:null,data:{},loading:{},error:{},sort:'total',dir:-1,q:'',open:new Set(),limit:60};
 const pct=(n,d)=>d?n/d*100:0;
 
+// 界域 / 唤醒体类型：主榜上的筛选芯片同样作用于角色出场率榜（都是角色自身的属性）。
+// 命轮没有这两个属性，所以只在 aw 榜过滤。
+let dimsCache=new Map(),dimsStamp='';
+function dimsOf(id){
+  const db=window.MorimensData?.db?.records||[];
+  const stamp=String(db.length);
+  if(stamp!==dimsStamp){dimsStamp=stamp;dimsCache=new Map()}
+  const k=String(id||'');
+  if(dimsCache.has(k))return dimsCache.get(k);
+  const rec=db.find(x=>String(x.id)===k||String(x.ingameId)===k);
+  const dims={realm:rec?.realm??rec?.realmId??rec?.domain??'',role:rec?.role??rec?.roleId??rec?.type??''};
+  dimsCache.set(k,dims);return dims;
+}
+const sameText=(a,b)=>String(a||'').toLowerCase()===String(b||'').toLowerCase();
+function activeChips(sel,attr){
+  return [...document.querySelectorAll(sel+' .dtideFilterChip.isActive')].map(x=>String(x.dataset[attr]||''));
+}
+function matchDims(id){
+  const realms=activeChips('#dtideRealmFilters','realm'),roles=activeChips('#dtideRoleFilters','role');
+  if(!realms.length&&!roles.length)return true;
+  const d=dimsOf(id);
+  if(realms.length&&!realms.some(r=>sameText(r,d.realm)))return false;
+  if(roles.length&&!roles.some(r=>sameText(r,d.role)))return false;
+  return true;
+}
+
 function style(){
   if($('dtideRatesStyle'))return;
   const s=document.createElement('style');s.id='dtideRatesStyle';s.textContent=`
@@ -136,6 +162,7 @@ function rowsOf(kind){
     if(!it)continue;
     const name=zh()?(it[2]||it[1]):(it[1]||it[2]);
     if(q&&!`${it[1]||''} ${it[2]||''}`.toLowerCase().includes(q))continue;
+    if(kind==='aw'&&!matchDims(it[0]))continue;
     rows.push({r,it,tot,as,den,debut,rate:pct(tot,den),asRate:pct(as,den)});
   }
   const key=state.sort;
@@ -254,7 +281,13 @@ function render(){
   const scope=kind==='aw'
     ?ui('展开明细已剔除各禁区初始造物、锈蚀钥匙、赛季戒指，以及除该角色自己以外的维度影像。','The breakdown drops each zone’s starting creations, the Rusted Key, the season rings and every other Awakener’s Dimensional Image.')
     :ui('展开明细已剔除各禁区初始造物、锈蚀钥匙、赛季戒指与全部维度影像。','The breakdown drops each zone’s starting creations, the Rusted Key, the season rings and all Dimensional Images.');
-  host.innerHTML=`<div class="rtWrap"><div class="rtNote">${note}</div>
+  
+  const capSel=String($('dtideRankScope')?.value||'all'),scoreSel=String($('dtideTotalScore')?.value||'all');
+  const scopeNote=(capSel!=='all'||scoreSel!=='all')
+    ?`<div class="rtFoot" style="color:#d9a441">${ui('榜单范围 / 融灾总得分只作用于上方主榜，本榜按全部玩家与全部分数统计。','Rank scope / total score only apply to the main board above; this board counts all players and all scores.')}</div>`:'';
+  const chipsNote=(kind==='wheel'&&(activeChips('#dtideRealmFilters','realm').length||activeChips('#dtideRoleFilters','role').length))
+    ?`<div class="rtFoot" style="color:#d9a441">${ui('界域 / 唤醒体类型对命轮不适用，已忽略。','Realm / type filters do not apply to wheels and were ignored.')}</div>`:'';
+host.innerHTML=`<div class="rtWrap"><div class="rtNote">${note}</div>${scopeNote}${chipsNote}
     <div class="rtBar"><label>${ui('搜索','Search')}<input type="search" class="rtInp" data-rt-q value="${esc(state.q)}" placeholder="${esc(ui('中文名 / 英文名','Chinese / English name'))}"></label><span class="rtHeat"><i></i>${ui('出场率 低 → 高','rate low → high')}</span></div>
     <div class="rtScroll"><table>${cols}<thead>${head}</thead><tbody>${body||`<tr><td colspan="${S.length+4}">${ui('没有符合条件的记录','No rows match')}</td></tr>`}</tbody></table></div>
     ${rows.length>shown.length?`<button type="button" class="rtMore" data-rt-more>${ui('显示更多','Show more')}（${shown.length}/${rows.length}）</button>`:`<div class="rtFoot">${ui('共','Total')} ${rows.length} ${ui('条','rows')} · ${ui('玩家人次合计','player-seasons')} ${totalPlayers.toLocaleString('en-US')}</div>`}
@@ -284,6 +317,7 @@ function apply(){
   const host=$('dtideRates');if(host)host.hidden=!on;
 }
 function activate(kind){
+  document.dispatchEvent(new CustomEvent('dtide:board',{detail:{board:'rates'}}));
   if(!$('dtideBattle')?.hidden)document.querySelector('[data-dtide-entity="character"]')?.click();
   const host=$('dtideRates');
   // coming back to the same board with the same filters: the DOM is still there, just show it again
@@ -308,6 +342,8 @@ function deactivate(tab){
   $('dtideEntityType')?.dispatchEvent(new Event('change',{bubbles:true}));
   if(tab&&tab.classList.contains('dtideLeaderboardTab'))tab.setAttribute('aria-selected','true');
 }
+// 玩家近期排名抢了标签：这边无条件退场（详情在 recent 那边自己卸）
+document.addEventListener('dtide:board',e=>{if(e.detail&&e.detail.board!=='rates'&&state.kind)deactivate(null)});
 let titleWatch=null;
 function watchTitle(){
   const title=$('dtideMatrixTitle');if(!title||titleWatch)return;
@@ -345,6 +381,7 @@ document.addEventListener('click',e=>{
   const tab=t.closest('[data-dtide-rates-tab]');
   if(tab){const kind=tab.getAttribute('data-dtide-rates-tab');if(state.kind!==kind)activate(kind);return}
   if(state.kind&&t.closest('[data-dtide-entity],[data-dtide-battle-tab],[data-dtide-lowspec-tab],[data-dtide-recent-tab]')){deactivate(t.closest('.dtideLeaderboardTab'));return}
+  if(state.kind&&t.closest('#dtideRealmFilters .dtideFilterChip,#dtideRoleFilters .dtideFilterChip')){setTimeout(()=>{if(state.kind)render()},0);return}
   const host=$('dtideRates');if(!host||!host.contains(t))return;
   const so=t.closest('[data-rt-sort]');
   if(so){const k=so.dataset.rtSort;if(state.sort===k)state.dir=-state.dir;else{state.sort=k;state.dir=-1}state.limit=60;render();return}

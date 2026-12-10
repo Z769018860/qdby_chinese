@@ -56,7 +56,20 @@
 
   const rawMemberKey=m=>String(m?.skeydbId||m?.ingameId||m?.id||m?.canonicalName||m?.name||'');
   const normalizeCharacterName=value=>String(value||'').normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
+  // 角色查询记忆化。这几个函数内部是「线性扫整个 SKeyDB」，而切一次榜单 / 重算一次分组
+  // 会对同一批成员反复调用几百次（2026-12-10 实测：点一次榜单标签主线程卡 3.5 秒，
+  // 热点全在 memberKey / characterInfo / localizedProfile）。表在一次会话里是稳定的，
+  // 用「记录数 + 本地化表是否就绪」当签名，换了表就整批作废。
+  let memoStamp='',memoKey=new Map(),memoInfo=new Map(),memoRec=new Map();
+  function memoCheck(){
+    const db=window.MorimensData?.db?.records||[];
+    const stamp=db.length+'|'+(window.MorimensData?.identityDb?1:0)+'|'+(window.MorimensData?.localizedProfile?1:0);
+    if(stamp!==memoStamp){memoStamp=stamp;memoKey.clear();memoInfo.clear();memoRec.clear()}
+  }
+  const memoId=m=>[m?.skeydbId,m?.ingameId,m?.id,m?.canonicalName,m?.name].map(x=>x==null?'':String(x)).join('|');
   function memberKey(m){
+    const id=memoId(m);memoCheck();
+    if(memoKey.has(id))return memoKey.get(id);
     const db=window.MorimensData?.db?.records||[];
     let rec=db.find(x=>
       (m?.skeydbId&&(x.id===m.skeydbId||x.ingameId===m.skeydbId))||
@@ -71,25 +84,35 @@
         return [x.name,identity?.name,localized?.name].some(name=>normalizeCharacterName(name)===canonical);
       });
     }
-    if(rec?.id)return String(rec.id);
-    if(canonical&&!/^(awakener(?:-\d+)?|unknown|角色|唤醒体)$/i.test(canonical))return `name:${canonical}`;
-    const raw=rawMemberKey(m).trim();
-    return raw?`raw:${raw.toLowerCase()}`:'';
+    let out='';
+    if(rec?.id)out=String(rec.id);
+    else if(canonical&&!/^(awakener(?:-\d+)?|unknown|角色|唤醒体)$/i.test(canonical))out=`name:${canonical}`;
+    else{const raw=rawMemberKey(m).trim();out=raw?`raw:${raw.toLowerCase()}`:''}
+    memoKey.set(id,out);
+    return out;
   }
   const difficultyOf=(team,wave)=>{const raw=String(team?.stageName||wave?.stageName||team?.difficulty||wave?.difficulty||'unknown').trim();if(/(?:threat level\s*)?▼\s*$/i.test(raw))return 'threatDown';const match=raw.match(/threat level\s*(sss|ss|s|a|b|c)(?:$|[^a-z])/i);return match?`threat${match[1].toUpperCase()}`:'unknown'};
   const enlightOf=m=>{const p=Number(m?.potencyLevel);if(Number.isFinite(p))return p<=2?'low':p<=6?'e3plus3':p<=14?'plus4plus11':'plus12';const n=Number(m?.enlightenCount);if(Number.isFinite(n))return n<=2?'low':n===3?'e3plus3':n===4?'plus4plus11':'plus12';return /AA/i.test(String(m?.progression||''))?'plus12':/OE/i.test(String(m?.progression||''))?'plus4plus11':/E[0-2]/i.test(String(m?.progression||''))?'low':'e3plus3'};
   function displayCharacterName(...values){return values.map(decodeMojibake).find(value=>{const name=String(value||'').trim();return name&&!/^(awakener|unknown|角色|唤醒体)$/i.test(name)})||(zh()?'未知':'Unknown')}
   function characterInfo(m){
+    const id=memoId(m);memoCheck();
+    const hit=memoInfo.get(id);if(hit)return hit;
     const key=memberKey(m),db=window.MorimensData?.db?.records||[];
     const rec=db.find(x=>x.id===key||x.ingameId===m?.ingameId||x.id===m?.skeydbId);
     const loc=rec&&window.MorimensData?.localizedProfile?.(rec);
     const fallbackKey=String(key||'').replace(/^(?:name|raw):/,'');
     const name=displayCharacterName(loc?.name,m?.canonicalName,m?.name,rec?.name,fallbackKey),source=rec&&window.MorimensData?.zhFor?.(rec)?.source;
-    return {name,image:rec?.assets?.portrait||m?.image||'',art:rec?.assets?.card||rec?.assets?.portrait||m?.image||'',wikiUrl:source?.url||`https://morimens.huijiwiki.com/wiki/${encodeURIComponent(name)}`};
+    const info={name,image:rec?.assets?.portrait||m?.image||'',art:rec?.assets?.card||rec?.assets?.portrait||m?.image||'',wikiUrl:source?.url||`https://morimens.huijiwiki.com/wiki/${encodeURIComponent(name)}`};
+    memoInfo.set(id,info);
+    return info;
   }
   function characterRecord(m){
+    const id=memoId(m);memoCheck();
+    if(memoRec.has(id))return memoRec.get(id);
     const key=memberKey(m),db=window.MorimensData?.db?.records||[];
-    return db.find(x=>x.id===key||x.ingameId===m?.ingameId||x.id===m?.skeydbId)||null;
+    const rec=db.find(x=>x.id===key||x.ingameId===m?.ingameId||x.id===m?.skeydbId)||null;
+    memoRec.set(id,rec);
+    return rec;
   }
   function characterDimensions(m){
     const rec=characterRecord(m);

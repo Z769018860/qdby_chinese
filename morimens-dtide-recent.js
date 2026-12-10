@@ -35,6 +35,7 @@ function avgRates(data,seasonIds){
 }
 const heatOf=t=>`hsla(${Math.round(215-215*t)},78%,46%,${(.4*t).toFixed(2)})`;
 let rowsCache=null;
+const detailHtml=new Map(); // uid -> 展开后的成品 HTML
 
 function style(){
   window.MorimensLowspecStyle?.();
@@ -213,6 +214,10 @@ function charBlock(list,denom,seasons,avg){
 }
 async function fillDetail(uid){
   const box=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"]`);if(!box)return;
+  // 展开过一次就把成品 HTML 记住：切榜单 / 排序 / 搜索后重画整表时直接贴回来，
+  // 不再重跑「逐期取队伍 + 拼卡片」（一个玩家展开后是一万多节点，重建一次几百毫秒）
+  const cached=detailHtml.get(uid);
+  if(cached){box.innerHTML=cached;return}
   const r=rowsOf().find(x=>x.uid===uid);if(!r)return;
   const S=state.data.seasons,parts=[],chars=new Map();let seen=0;
   let shard=null;
@@ -257,16 +262,34 @@ async function fillDetail(uid){
   if(chars.size){
     const list=[...chars.values()];
     cur.innerHTML=charBlock(list,seen,S.length,new Map())+(parts.join(''));
+    detailHtml.set(uid,cur.innerHTML);
     loadRates().then(d=>{
       if(!d)return;
       const avg=avgRates(d,S.map(x=>x.id));
       if(!avg.size)return;
       const slot=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"] [data-rc-chars]`);
-      if(slot)slot.outerHTML=charBlock(list,seen,S.length,avg);
+      if(slot){slot.outerHTML=charBlock(list,seen,S.length,avg);detailHtml.set(uid,cur.innerHTML)}
     }).catch(()=>{});
   }else{
     cur.innerHTML=parts.join('')||`<div class="lsNote">${ui('暂无数据','No data')}</div>`;
+    detailHtml.set(uid,cur.innerHTML);
   }
+}
+// 切到别的榜单时把详情内容卸下来（行留着，否则表格会错位）：
+// 一个玩家展开就是一萬多个节点，body 上切一次 class 都要让它们全部重算样式，
+// 这就是「展开两个玩家后点标签半天没反应」的直接原因。内容已经存进 detailHtml，切回即还原。
+function parkDetails(host){
+  if(!host)return;
+  host.querySelectorAll('tr.lsDetail [data-rc-detail]').forEach(el=>{if(el.innerHTML)el.innerHTML=''});
+}
+function unparkDetails(host){
+  if(!host)return;
+  host.querySelectorAll('tr.lsDetail [data-rc-detail]').forEach(el=>{
+    const uid=el.getAttribute('data-rc-detail');
+    if(!uid)return;
+    const h=detailHtml.get(uid);
+    if(h)el.innerHTML=h;else fillDetail(uid);
+  });
 }
 const HIDE=['#dtideMatrix','#dtideTableDownload','.dtideCreationFilter','#dtideRatioLegend'];
 let savedTitle=null;
@@ -285,16 +308,21 @@ function apply(){
   const host=$('dtideRecent');if(host)host.hidden=!on;
 }
 async function activate(){
+  // 让「角色 / 命轮近期出场率」先退场：两个模块各自 hide 别人的面板容易漏，
+  // 漏了就是「两个面板的 state 都算激活」——详情不卸载、body class 一直挂着
+  document.dispatchEvent(new CustomEvent('dtide:board',{detail:{board:'recent'}}));
   if(!$('dtideBattle')?.hidden)document.querySelector('[data-dtide-entity="character"]')?.click();
   state.active=true;apply();
   const host=$('dtideRecent');
   // the table is still rendered from the last visit: keep it (and the player rows already expanded)
-  if(state.data&&host&&host.querySelector('table'))return;
+  if(state.data&&host&&host.querySelector('table')){unparkDetails(host);return}
   state.limit=100;
   if(host)host.innerHTML=`<div class="dtideEmpty">${ui('正在读取…','Loading…')}</div>`;
   await load();render();
 }
-function deactivate(restore){if(!state.active)return;state.active=false;apply();if(restore)$('dtideEntityType')?.dispatchEvent(new Event('change',{bubbles:true}))}
+function deactivate(restore){if(!state.active)return;state.active=false;parkDetails($('dtideRecent'));apply();if(restore)$('dtideEntityType')?.dispatchEvent(new Event('change',{bubbles:true}))}
+// 另一个出场率榜抢了标签：这边无条件退场（不 dispatch change，别去触发主榜重画）
+document.addEventListener('dtide:board',e=>{if(e.detail&&e.detail.board!=='recent'&&state.active)deactivate(false)});
 let titleWatch=null;
 function watchTitle(){
   const title=$('dtideMatrixTitle');if(!title||titleWatch)return;
@@ -325,7 +353,7 @@ document.addEventListener('click',e=>{
   const t=e.target;if(!t.closest)return;
   if(t.closest('[data-dtide-recent-tab]')){if(!state.active)activate();return}
   if(state.active&&t.closest('[data-dtide-entity],[data-dtide-battle-tab],[data-dtide-lowspec-tab]')){deactivate(!t.closest('[data-dtide-lowspec-tab]'));return}
-  const host=$('dtideRecent');if(!host||!host.contains(t))return;
+  const host=$('dtideRecent');if(!host||!state.active||!host.contains(t))return;
   const so=t.closest('[data-rc-sort]');if(so){const k=so.dataset.rcSort;if(state.sort===k)state.dir=-state.dir;else{state.sort=k;state.dir=(k==='avgScore'||k==='n')?-1:1}state.limit=100;render();return}
   const row=t.closest('tr[data-rc-key]');if(row&&!t.closest('a,button')){
     const k=row.dataset.rcKey;
@@ -358,11 +386,11 @@ document.addEventListener('pointerover',e=>{
   prefTimer=setTimeout(()=>{loadShard(uid).catch(()=>{});loadRates()},200);
 });
 document.addEventListener('change',e=>{
-  const host=$('dtideRecent');if(!host||!host.contains(e.target))return;
+  const host=$('dtideRecent');if(!state.active||!host||!host.contains(e.target))return;
   if(e.target.matches('[data-rc-min]')){state.min=Number(e.target.value);state.limit=100;render()}
 });
 document.addEventListener('input',e=>{
-  const host=$('dtideRecent');if(!host||!host.contains(e.target))return;
+  const host=$('dtideRecent');if(!state.active||!host||!host.contains(e.target))return;
   if(e.target.matches('[data-rc-q]')){state.q=e.target.value;state.limit=100;state.keepFocus=true;render()}
 });
 // keep the tab attached when the leaderboard module redraws its strip
