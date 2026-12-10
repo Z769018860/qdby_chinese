@@ -41,8 +41,10 @@ function style(){
   #dtideRates tr.rtRow.open td{background:#16232f}
   #dtideRates td.rtCell b{color:#ecdcb9;font-weight:700}
   #dtideRates td.rtCell small{display:block;font-size:9px;color:#8fa0b5;margin-top:1px}
-  #dtideRates td.rtCell.none{color:#4f5d6f}
-  #dtideRates td.rtCell.hl{background:#1b2a3a}
+  #dtideRates td.rtCell{background:rgba(227,179,65,var(--rt-h,0))}
+  #dtideRates td.rtCell.none{color:#4f5d6f;background:transparent}
+  #dtideRates td.rtCell.hl{outline:1px solid rgba(110,168,255,.55);outline-offset:-1px}
+  #dtideRates tr.rtRow:hover td.rtCell{box-shadow:inset 0 0 0 9999px rgba(255,255,255,.05)}
   #dtideRates .rtName{display:flex;align-items:center;gap:7px;text-align:left}
   #dtideRates .rtName img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#182430;flex:0 0 auto}
   #dtideRates .rtName img.rtSq{border-radius:6px;object-fit:contain;padding:2px}
@@ -53,25 +55,43 @@ function style(){
   #dtideRates .rtDistBar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:#1b2836}
   #dtideRates .rtDistBar i{display:block;height:100%}
   #dtideRates .rtDistTxt{font-size:8px;color:#8fa0b5;letter-spacing:.2px;white-space:nowrap}
-  #dtideRates tr.rtDetail>td{background:#0c141e;padding:10px 12px;text-align:left;white-space:normal}
-  #dtideRates .rtSeason{margin:0 0 12px;padding:0 0 10px;border-bottom:1px dashed rgba(148,163,184,.16)}
-  #dtideRates .rtSeason:last-child{border-bottom:0;margin:0;padding:0}
-  #dtideRates .rtSeasonHd{display:flex;gap:8px;align-items:baseline;margin:0 0 8px;font-size:12px;color:#ead9b9;flex-wrap:wrap}
+  #dtideRates tr.rtDetail>td{padding:0;background:#0a121a;text-align:left;white-space:normal;border-bottom:0}
+  #dtideRates .rtDetailInner{position:sticky;left:0;width:min(1160px,calc(100vw - 92px));padding:12px 14px 4px}
+  #dtideRates .rtSeason{margin:0 0 10px;padding:10px 12px 12px;border:1px solid rgba(148,163,184,.13);border-radius:10px;background:#0e1823}
+  #dtideRates .rtSeason:last-child{margin:0}
+  #dtideRates .rtSeasonHd{display:flex;gap:8px;align-items:baseline;margin:0 0 10px;font-size:12px;color:#ead9b9;flex-wrap:wrap;padding:0 0 8px;border-bottom:1px solid rgba(148,163,184,.1)}
   #dtideRates .rtSeasonHd em{font-style:normal;font-size:10px;color:#d9a441;border:1px solid rgba(217,164,65,.35);border-radius:999px;padding:1px 7px}
   #dtideRates .rtSeasonHd em.none{color:#8fa0b5;border-color:rgba(148,163,184,.25)}
-  #dtideRates .rtSeasonHd span{color:#8fa0b5;font-size:10px}
-  #dtideRates .rtGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px}
-  #dtideRates .rtGroup h4{margin:0 0 5px;font-size:10px;color:#8fa0b5;font-weight:600;letter-spacing:.3px}
+  #dtideRates .rtSeasonHd span{color:#8fa0b5;font-size:10px;margin-left:auto}
+  #dtideRates .rtSumHd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 7px;font-size:12px;color:#ead9b9}
+  #dtideRates .rtSumHd b{font-size:13px}
+  #dtideRates .rtSumHd span{color:#8fa0b5;font-size:11px}
+  #dtideRates .rtSumHd em{font-style:normal;margin-left:auto;color:#7b8ca1;font-size:10px}
+  #dtideRates .rtRings{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 11px}
+  #dtideRates .rtRing{font-size:9px;color:#9fb0c4;border:1px solid rgba(148,163,184,.16);border-radius:999px;padding:2px 8px;background:#101b26;white-space:nowrap}
+  #dtideRates .rtRing b{color:#d9a441;margin-right:4px;font-weight:600}
+  #dtideRates .rtGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 16px;align-items:start}
+  #dtideRates .rtGroup.wide{grid-column:span 2}
+  #dtideRates .rtGroup.wide .rtGears{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:5px}
+  #dtideRates .rtGroup.wide .rtGear{max-width:none}
+  #dtideRates .rtGroup.wide .rtGear b{max-width:none}
+  #dtideRates .rtGroup.wide .rtCombos{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px}
+  #dtideRates .rtGroup h4{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:10px;color:#9fb0c4;font-weight:600;letter-spacing:.3px}
+  #dtideRates .rtGroup h4:after{content:'';flex:1;height:1px;background:rgba(148,163,184,.12)}
   #dtideRates .rtGears{display:flex;flex-wrap:wrap;gap:5px}
-  #dtideRates .rtGear{display:flex;align-items:center;gap:5px;padding:3px 7px;border:1px solid rgba(148,163,184,.16);border-radius:8px;background:#111c27;font-size:10px;color:#cfdae6;max-width:100%}
+  #dtideRates .rtGear{display:flex;align-items:center;gap:5px;padding:3px 6px;border:1px solid rgba(148,163,184,.14);border-radius:8px;background:#101b26;font-size:10px;color:#cfdae6;max-width:100%}
   #dtideRates .rtGear img{width:18px;height:18px;border-radius:4px;object-fit:contain;background:#0b131c;flex:0 0 auto}
-  #dtideRates .rtGear b{font-weight:500;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+  #dtideRates .rtGear b{font-weight:500;overflow:hidden;text-overflow:ellipsis;max-width:112px}
   #dtideRates .rtGear small{color:#8fa0b5;font-size:9px;flex:0 0 auto}
   #dtideRates .rtCombos{display:flex;flex-wrap:wrap;gap:6px}
-  #dtideRates .rtCombo{padding:4px 6px;border:1px solid rgba(148,163,184,.16);border-radius:8px;background:#111c27}
-  #dtideRates .rtComboAv{display:flex;gap:2px}
-  #dtideRates .rtComboAv img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#182430}
-  #dtideRates .rtCombo small{display:block;margin-top:2px;font-size:9px;color:#8fa0b5;text-align:center}
+  #dtideRates .rtCombo{display:flex;flex-direction:column;gap:3px;padding:5px 7px;border:1px solid rgba(148,163,184,.14);border-radius:9px;background:#101b26}
+  #dtideRates .rtComboAv{display:flex}
+  #dtideRates .rtComboAv img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#182430;border:1px solid #0d1621;margin-right:-5px}
+  #dtideRates .rtComboAv img:last-child{margin-right:0}
+  #dtideRates .rtCombo small{font-size:9px;color:#8fa0b5;white-space:nowrap}
+  #dtideRates .rtHeat{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#8fa0b5}
+  #dtideRates .rtHeat i{display:block;width:74px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(227,179,65,.05),rgba(227,179,65,.52))}
+  @media (max-width:820px){#dtideRates .rtGroup.wide{grid-column:span 1}}
   #dtideRates .rtMore{margin:10px 0 0;padding:7px 12px;border:1px solid rgba(148,163,184,.22);border-radius:8px;background:#111c27;color:#cfdae6;font-size:11px;cursor:pointer}
   #dtideRates .rtFoot{margin:8px 0 0;color:#8fa0b5;font-size:10px}`;
   document.head.appendChild(s);
@@ -79,7 +99,10 @@ function style(){
 function load(kind){
   if(state.data[kind])return Promise.resolve(state.data[kind]);
   if(state.loading[kind])return state.loading[kind];
-  state.loading[kind]=fetch(URLS[kind],{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+  const ctrl=typeof AbortController==='function'?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),20000):null;
+  state.loading[kind]=fetch(URLS[kind],{cache:'no-cache',...(ctrl?{signal:ctrl.signal}:{})}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+    if(timer)clearTimeout(timer);
     state.loading[kind]=null;state.data[kind]=d;state.error[kind]=!d;return d;
   });
   return state.loading[kind];
@@ -134,39 +157,56 @@ function comboList(items,chars,denom){
     return c[3]?`<img src="${esc(c[3])}" loading="lazy" alt="" title="${esc(c[2]||c[1]||'')}" onerror="this.style.display='none'">`:`<span style="font-size:9px;color:#8fa0b5">${esc(c[2]||i)}</span>`;
   }).join('')}</div><small>${n} · ${pct(n,denom).toFixed(1)}%</small></div>`).join('')||`<span class="rtGear"><b>—</b></span>`;
 }
+function mergedDetail(kind,row){
+  const combos=new Map(),flat=new Map(),g={w:new Map(),c:new Map(),t:new Map(),r:new Map()};
+  let total=0;
+  (row.r.d||[]).forEach((det,i)=>{
+    total+=row.r.n[i]||0;
+    if(!det)return;
+    for(const it of det.a||[]){
+      if(kind==='aw'){const key=it[1].join(',');const old=combos.get(key);combos.set(key,[(old?old[0]:0)+it[0],it[1]]);}
+      else flat.set(it[0],(flat.get(it[0])||0)+it[1]);
+    }
+    for(const k of ['w','c','t','r'])for(const it of det[k]||[])g[k].set(it[0],(g[k].get(it[0])||0)+it[1]);
+  });
+  const top=(m,n=10)=>[...m.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,n).map(([k,v])=>[k,v]);
+  const lines=[...combos.values()].sort((a,b)=>b[0]-a[0]).slice(0,10);
+  return {total,lines,a:top(flat),w:top(g.w),c:top(g.c),t:top(g.t),r:top(g.r)};
+}
 function detailHtml(kind,row){
   const d=state.data[kind];
+  const m=mergedDetail(kind,row);
   const chars=d.chars||[],wheels=d.wheels||[],covs=d.covs||[],tokens=d.tokens||[],creas=d.creas||[];
-  const parts=[];
-  d.seasons.forEach((s,i)=>{
-    const n=row.r.n[i]||0;
-    if(!n)return;
-    const det=row.r.d[i]||{};
-    const ringTxt=zh()?s.ringZh:s.ringEn;
-    const head=`<div class="rtSeasonHd"><b>${esc(zh()?s.zh:s.en)}</b><em class="${s.ring?'':'none'}">${esc(ringTxt)}</em><span>${n} ${ui('次出场','lineups')} · ${pct(n,s.teams).toFixed(1)}%</span></div>`;
-    const groups=[];
-    if(kind==='aw'){
-      groups.push(`<div class="rtGroup"><h4>${ui('配队 Top 10','Top 10 lineups')}</h4><div class="rtCombos">${comboList(det.a,chars,n)}</div></div>`);
-      groups.push(`<div class="rtGroup"><h4>${ui('命轮 Top 10','Top 10 wheels')}</h4><div class="rtGears">${gearList(det.w,wheels,n)}</div></div>`);
-      groups.push(`<div class="rtGroup"><h4>${ui('密契 Top 10','Top 10 covenants')}</h4><div class="rtGears">${gearList(det.c,covs,n)}</div></div>`);
-      groups.push(`<div class="rtGroup"><h4>${ui('钥令 Top 10','Top 10 posse')}</h4><div class="rtGears">${gearList(det.t,tokens,n)}</div></div>`);
-      groups.push(`<div class="rtGroup"><h4>${ui('造物 Top 10','Top 10 creations')}</h4><div class="rtGears">${gearList(det.r,creas,n)}</div></div>`);
-    }else{
-      groups.push(`<div class="rtGroup"><h4>${ui('携带角色 Top 10','Top 10 carriers')}</h4><div class="rtGears">${gearList(det.a,chars,n)}</div></div>`);
-      groups.push(`<div class="rtGroup"><h4>${ui('同队命轮 Top 10','Top 10 team wheels')}</h4><div class="rtGears">${gearList(det.w,wheels,n)}</div></div>`);
-      groups.push(`<div class="rtGroup"><h4>${ui('密契 Top 10','Top 10 covenants')}</h4><div class="rtGears">${gearList(det.c,covs,n)}</div></div>`);
-      groups.push(`<div class="rtGroup"><h4>${ui('钥令 Top 10','Top 10 posse')}</h4><div class="rtGears">${gearList(det.t,tokens,n)}</div></div>`);
-      groups.push(`<div class="rtGroup"><h4>${ui('造物 Top 10','Top 10 creations')}</h4><div class="rtGears">${gearList(det.r,creas,n)}</div></div>`);
-    }
-    parts.push(`<div class="rtSeason">${head}<div class="rtGroups">${groups.join('')}</div></div>`);
-  });
-  return parts.join('')||`<div class="rtNote">${ui('该对象暂无明细。','No breakdown available.')}</div>`;
+  const rings=d.seasons.map(s=>`<span class="rtRing"><b>${s.id}</b>${esc(zh()?s.ringZh:s.ringEn)}</span>`).join('');
+  const g=(title,body,wide)=>`<section class="rtGroup${wide?' wide':''}"><h4>${title}</h4>${body}</section>`;
+  const groups=[];
+  if(kind==='aw'){
+    groups.push(g(ui('配队 Top 10','Top 10 lineups'),`<div class="rtCombos">${comboList(m.lines,chars,m.total)}</div>`,true));
+    groups.push(g(ui('命轮 Top 10','Top 10 wheels'),`<div class="rtGears">${gearList(m.w,wheels,m.total)}</div>`));
+    groups.push(g(ui('密契 Top 10','Top 10 covenants'),`<div class="rtGears">${gearList(m.c,covs,m.total)}</div>`));
+    groups.push(g(ui('钥令 Top 10','Top 10 posse'),`<div class="rtGears">${gearList(m.t,tokens,m.total)}</div>`));
+    groups.push(g(ui('造物 Top 10','Top 10 creations'),`<div class="rtGears">${gearList(m.r,creas,m.total)}</div>`));
+  }else{
+    groups.push(g(ui('携带角色 Top 10','Top 10 carriers'),`<div class="rtGears">${gearList(m.a,chars,m.total)}</div>`,true));
+    groups.push(g(ui('同队命轮 Top 10','Top 10 team wheels'),`<div class="rtGears">${gearList(m.w,wheels,m.total)}</div>`));
+    groups.push(g(ui('密契 Top 10','Top 10 covenants'),`<div class="rtGears">${gearList(m.c,covs,m.total)}</div>`));
+    groups.push(g(ui('钥令 Top 10','Top 10 posse'),`<div class="rtGears">${gearList(m.t,tokens,m.total)}</div>`));
+    groups.push(g(ui('造物 Top 10','Top 10 creations'),`<div class="rtGears">${gearList(m.r,creas,m.total)}</div>`));
+  }
+  if(!m.total)return `<div class="rtDetailInner"><div class="rtNote">${ui('该对象暂无明细。','No breakdown available.')}</div></div>`;
+  return `<div class="rtDetailInner"><div class="rtSeason">
+    <div class="rtSumHd"><b>${ui('第 '+d.seasons[0].id+'–'+d.seasons[d.seasons.length-1].id+' 期合计','Seasons '+d.seasons[0].id+'–'+d.seasons[d.seasons.length-1].id)}</b><span>${m.total} ${ui('次出场','lineups')}</span><em>${ui('各期戒指','Season rings')}</em></div>
+    <div class="rtRings">${rings}</div>
+    <div class="rtGroups">${groups.join('')}</div>
+  </div></div>`;
 }
 function render(){
   const host=$('dtideRates');if(!host||!state.kind)return;
   const kind=state.kind,d=state.data[kind];
   if(!d){host.innerHTML=`<div class="dtideEmpty">${state.error[kind]?ui('数据读取失败，请稍后刷新重试。','Failed to load the data, please refresh and retry.'):ui('正在读取…','Loading…')}</div>`;return}
   const S=d.seasons,rows=rowsOf(kind),shown=rows.slice(0,state.limit);
+  let maxRate=1;
+  for(const x of rows)for(let i=0;i<S.length;i++){const v=pct(x.r.n[i]||0,S[i].teams);if(v>maxRate)maxRate=v;}
   const arrow=k=>k===state.sort?(state.dir>0?' ↑':' ↓'):' ↕';
   const head=`<tr><th>#</th><th class="rtNameTh">${ui(kind==='aw'?'角色':'命轮','Name')}</th>${S.map((s,i)=>`<th class="rtSeasonTh"><button type="button" class="rtSort" data-rt-sort="s${i}" title="${esc(ui('按该期出场率排序','Sort by this season'))}">${esc(ui('第'+s.id+'期','S'+s.id))}${arrow('s'+i)}</button><small>${esc(zh()?s.ringZh:s.ringEn)}</small></th>`).join('')}<th class="rtTotalTh"><button type="button" class="rtSort" data-rt-sort="total">${ui('合计','Total')}${arrow('total')}</button></th><th class="rtDistTh">${ui(kind==='aw'?'启灵分布':'叠位分布','Distribution')}</th></tr>`;
   const body=shown.map((x,i)=>{
@@ -174,8 +214,8 @@ function render(){
     const cells=S.map((s,si)=>{
       const n=x.r.n[si]||0;
       if(!n)return `<td class="rtCell none">—</td>`;
-      const rk=x.r.p[si];
-      return `<td class="rtCell${state.sort==='s'+si?' hl':''}"><b>${rk?'#'+rk:''}</b><small>${pct(n,s.teams).toFixed(1)}%</small></td>`;
+      const rk=x.r.p[si],rate=pct(n,s.teams),t=Math.min(1,rate/maxRate);
+      return `<td class="rtCell${state.sort==='s'+si?' hl':''}" style="--rt-h:${(0.03+t*0.46).toFixed(3)}"><b>${rk?'#'+rk:''}</b><small>${rate.toFixed(1)}%</small></td>`;
     }).join('');
     const img=x.it[3]?`<img class="${kind==='aw'?'':'rtSq'}" src="${esc(x.it[3])}" loading="lazy" alt="" onerror="this.style.display='none'">`:'';
     const tr=`<tr class="rtRow${open?' open':''}" data-rt-key="${kind}:${x.r.i}"><td>${i+1}</td><td class="rtNameTd"><div class="rtName">${img}<span><b>${esc(zh()?(x.it[2]||x.it[1]):(x.it[1]||x.it[2]))}</b><small>${esc(zh()?(x.it[1]||''):(x.it[2]||''))}</small></span></div></td>${cells}<td class="rtCell rtTotalTd"><b>${x.rate.toFixed(1)}%</b><small>${x.tot} ${ui('次','×')}</small></td><td class="rtDistTd">${distBar(x.r.e,kind)}</td></tr>`;
@@ -192,7 +232,7 @@ function render(){
     ?ui('展开明细已剔除各禁区初始造物、锈蚀钥匙、赛季戒指，以及除该角色自己以外的维度影像。','The breakdown drops each zone’s starting creations, the Rusted Key, the season rings and every other Awakener’s Dimensional Image.')
     :ui('展开明细已剔除各禁区初始造物、锈蚀钥匙、赛季戒指与全部维度影像。','The breakdown drops each zone’s starting creations, the Rusted Key, the season rings and all Dimensional Images.');
   host.innerHTML=`<div class="rtWrap"><div class="rtNote">${note}</div>
-    <div class="rtBar"><label>${ui('搜索','Search')}<input type="search" class="rtInp" data-rt-q value="${esc(state.q)}" placeholder="${esc(ui(kind==='aw'?'中文名 / 英文名':'中文名 / 英文名','Chinese / English name'))}"></label></div>
+    <div class="rtBar"><label>${ui('搜索','Search')}<input type="search" class="rtInp" data-rt-q value="${esc(state.q)}" placeholder="${esc(ui('中文名 / 英文名','Chinese / English name'))}"></label><span class="rtHeat"><i></i>${ui('出场率 低 → 高','rate low → high')}</span></div>
     <div class="rtScroll"><table><thead>${head}</thead><tbody>${body||`<tr><td colspan="${S.length+4}">${ui('没有符合条件的记录','No rows match')}</td></tr>`}</tbody></table></div>
     ${rows.length>shown.length?`<button type="button" class="rtMore" data-rt-more>${ui('显示更多','Show more')}（${shown.length}/${rows.length}）</button>`:`<div class="rtFoot">${ui('共','Total')} ${rows.length} ${ui('条','rows')} · ${ui('配队行合计','lineups')} ${totalTeams.toLocaleString('en-US')}</div>`}
     <div class="rtFoot">${scope}</div></div>`;

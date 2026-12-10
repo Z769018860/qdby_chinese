@@ -10,3 +10,12 @@ data/morimens/dzone/*/raw-teams/
 # D-Zone 原始队伍归档（613 MB，线上不加载）已移出发布仓库：
 # H:/morimens_work/archive/dzone-raw-teams/season<N>/（见 scripts/dzone_archive.py）
 data/morimens/dzone/*/raw-teams/
+
+# 本地验证用的无头浏览器配置与临时脚本，不进仓库
+profile/
+profile2/
+shot_*.png
+ui_*.mjs
+tools_*.py
+http.log
+probe_*.mjs
