@@ -178,7 +178,7 @@ function render(){
     <div class="lsNote">${note}</div>
     <div class="lsTabs lsInc"><span class="lsIncLbl">${ui('评分计入：','Score counts:')}</span>${METRICS.map(m=>`<button type="button" data-ls-inc="${m.key}" aria-pressed="${!state.skip.has(m.key)}" title="${esc(ui(m.tip[0],m.tip[1]))}">${esc(lbl(m))}</button>`).join('')}</div>
     <div class="lsBar">${all?'':`<label>${ui('难度','Threat level')}<select data-ls-diff>${diffOpts}</select></label>`}${all?`<label>${ui('玩家总分','Player score')}<select data-ls-score>${scoreSel}</select></label>`:''}
-    ${all?`<label>${ui('阵容数','Lineups')}<select data-ls-count><option value="all">${ui('不限','Any')}</option>${counts.map(c=>`<option value="${c}"${String(state.count)===String(c)?' selected':''}>${c}${ui(' 个阵容',' lineups')}</option>`).join('')}</select></label>`:''}<label class="lsChk" title="${esc(ui('常驻角色（常驻池 20 名 + 福利 SR 4 名）的启灵不计入总启灵数','Enlightenment of permanent Awakeners (20 standard-banner + 4 welfare SR) is left out of the total'))}"><input type="checkbox" data-ls-perm${state.noPerm?' checked':''}> ${ui('总启灵数不计常驻角色','Total enlightenment: skip permanent Awakeners')}</label><label class="lsChk" title="${esc(ui('常驻命轮（常驻角色的专属 SSR 命轮）的叠位不计入 SSR 命轮叠位','Stacks of permanent wheels (exclusive SSR wheels of permanent Awakeners) are left out'))}"><input type="checkbox" data-ls-permwheel${state.noPermWheel?' checked':''}> ${ui('命轮叠位不计常驻命轮','Wheel stacks: skip permanent wheels')}</label><label class="lsChk" title="${esc(ui('通用命轮 = 没有专属角色的 SSR 命轮，包含纪行命轮、赠送命轮，以及数据里无法判定来源的命轮','Generic wheels = SSR wheels without an exclusive Awakener: pass / archive and gifted wheels plus any whose source cannot be told'))}"><input type="checkbox" data-ls-genwheel${state.noGenWheel?' checked':''}> ${ui('命轮叠位不计通用命轮','Wheel stacks: skip generic wheels')}</label><label class="lsChk"><input type="checkbox" data-ls-assist${state.noAssist?' checked':''}> ${ui('排除含助战角色的阵容','Exclude lineups with a borrowed Awakener')}</label></div>
+    ${all?`<label>${ui('阵容数','Lineups')}<select data-ls-count><option value="all">${ui('不限','Any')}</option>${counts.map(c=>`<option value="${c}"${String(state.count)===String(c)?' selected':''}>${c}${ui(' 个阵容',' lineups')}</option>`).join('')}</select></label>`:''}<label class="lsChk" title="${esc(ui('常驻角色（常驻池 20 名 + 福利 SR 4 名）的启灵不计入总启灵数','Enlightenment of permanent Awakeners (20 standard-banner + 4 welfare SR) is left out of the total'))}"><input type="checkbox" data-ls-perm${state.noPerm?' checked':''}> ${ui('总启灵数不计常驻角色','Total enlightenment: skip permanent Awakeners')}</label><label class="lsChk" title="${esc(ui('常驻命轮（常驻角色的专属 SSR 命轮）的叠位不计入 SSR 命轮叠位','Stacks of permanent wheels (exclusive SSR wheels of permanent Awakeners) are left out'))}"><input type="checkbox" data-ls-permwheel${state.noPermWheel?' checked':''}> ${ui('命轮叠位不计常驻命轮','Wheel stacks: skip permanent wheels')}</label><label class="lsChk" title="${esc(ui('通用命轮 = 没有专属角色的 SSR 命轮，包含纪行命轮、赠送命轮，以及数据里无法判定来源的命轮','Generic wheels = SSR wheels without an exclusive Awakener: pass / archive and gifted wheels plus any whose source cannot be told'))}"><input type="checkbox" data-ls-genwheel${state.noGenWheel?' checked':''}> ${ui('命轮叠位不计通用命轮','Wheel stacks: skip generic wheels')}</label><label class="lsChk"><input type="checkbox" data-ls-assist${state.noAssist?' checked':''}> ${ui('排除含助战角色的阵容','Exclude lineups with a borrowed Awakener')}</label><button type="button" class="dtideTableDownload" data-ls-download style="margin:0 0 0 auto">${ui('下载图片','Download Image')}</button></div>
     <div class="dtideScroll"><table><thead><tr><th>#</th><th>${ui('玩家','Player')}</th><th>${all?ui('阵容数','Lineups'):ui('阵容','Lineup')}</th>${head}<th title="${esc(ui('五项投入的百分位加权平均（启灵 27%，其余四项各 18%）：越高越“低配”；升序即高配','Weighted average of the five investment percentiles (enlightenment 27%, the other four 18% each): higher = lower investment; ascending = high investment'))}"><button type="button" class="dtideSortHead" data-ls-sort="score">${all?ui('平均评分','Avg score'):ui('综合评分','Score')}${arrow('score')}</button></th></tr></thead><tbody>${body||`<tr><td colspan="10">${ui('该筛选下暂无阵容','No lineups for this filter')}</td></tr>`}</tbody></table></div>
     ${total>shown.length?`<button type="button" class="lsMore" data-ls-more>${ui('显示更多','Show more')}（${shown.length}/${total}）</button>`:`<div class="lsNote">${ui('共','Total')} ${total} ${all?ui('名玩家','players'):ui('支阵容','lineups')}</div>`}</div>`;
 }
@@ -187,9 +187,9 @@ const HIDE=['#dtideMatrix','#dtideTableDownload','.dtideCreationFilter','#dtideR
 let savedTitle=null;
 function apply(){
   const on=state.active;
-  document.querySelectorAll('.dtideLeaderboardTab').forEach(x=>{if(on)x.setAttribute('aria-selected',String(x.hasAttribute('data-dtide-lowspec-tab')&&(x.dataset.dtideLowspecTab||'low')===state.mode))});
   const ext=window.__dtideExt=window.__dtideExt||{on:new Set()};
   if(on)ext.on.add('lowspec');else ext.on.delete('lowspec');
+  window.__dtideLowspecMode=state.mode;      // 高配 / 低配共用一个页签槽位，选中态由 syncDtideTabs 统一决定
   // several tabs hide the same native blocks; a shared body class with !important keeps a
   // stale module from un-hiding them when the board re-renders on a filter change
   document.body.classList.toggle('dtide-ext-on',ext.on.size>0);
@@ -197,6 +197,7 @@ function apply(){
   const title=$('dtideMatrixTitle');
   if(title){if(on){if(savedTitle==null&&title.textContent!==ui('低配榜单','Low-investment Leaderboard')&&title.textContent!==ui('高配榜单','High-investment Leaderboard'))savedTitle=title.textContent;title.textContent=titleOf()}else if(savedTitle!=null){title.textContent=savedTitle;savedTitle=null}}
   const host=$('dtideLowspec');if(host)host.hidden=!on;
+  window.MorimensDtideTabsSync?.();
 }
 async function activate(mode){
   state.mode=mode||'low';
@@ -274,6 +275,14 @@ document.addEventListener('click',e=>{
   if(state.active&&e.target.closest?.('[data-dtide-recent-tab],[data-dtide-rates-tab]')){state.active=false;apply();return}
   if(state.active&&e.target.closest?.('[data-dtide-entity],[data-dtide-battle-tab]')){deactivate();return}
   const host=$('dtideLowspec');if(!host||!host.contains(e.target))return;
+  const dl=e.target.closest('[data-ls-download]');
+  if(dl){
+    const seasonLabel=(($('dtideSeason')?.selectedOptions?.[0]?.textContent||'').match(/第\s*\d+\s*期|Season\s*\d+|S\d+/)||[''])[0].replace(/\s+/g,'')||'当前';
+    const rows=host.querySelectorAll('tbody tr[data-ls-key]').length;
+    window.MorimensDtideExport?.(host,{button:dl,title:`${seasonLabel?seasonLabel+' · ':''}${state.mode==='high'?ui('高配榜单','High-investment Leaderboard'):ui('低配榜单','Low-investment Leaderboard')}`,status:ui(`当前筛选与排序 · ${rows} 行`,`current filters · ${rows} rows`),filename:zh()?`融灾${state.mode==='high'?'高配':'低配'}榜单-${seasonLabel||'当前'}.png`:`dzone-${state.mode}-leaderboard.png`})
+      .catch(err=>{console.error('lowspec image export failed',err);alert((zh()?'图片生成失败：':'Image generation failed: ')+(err?.message||err))});
+    return;
+  }
   const l=e.target.closest('[data-ls-sort]');if(l){const k=l.dataset.lsSort;if(state.list===k)state.dir=-state.dir;else{state.list=k;state.dir=k==='score'?-1:1}state.limit=100;render();return}
   const row=e.target.closest('tr[data-ls-key]');if(row&&!e.target.closest('a,button')){const k=row.dataset.lsKey;if(state.open.has(k))state.open.delete(k);else state.open.add(k);render();return}
   const inc=e.target.closest('button[data-ls-inc]');if(inc){const k=inc.dataset.lsInc;if(state.skip.has(k))state.skip.delete(k);else if(state.skip.size<METRICS.length-1)state.skip.add(k);if(state.skip.has(state.list))state.list='score',state.dir=-1;render();return}

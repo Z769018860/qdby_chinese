@@ -244,7 +244,7 @@
        这个页签要过几秒才「跳」出来。现在页签 + 面板跟其它页签一起建，
        box.js 只负责往里面填内容（见其 boot()）。 */
     const boxPanel=document.createElement('div');boxPanel.id='morimensBoxPanel';boxPanel.setAttribute('role','tabpanel');boxPanel.hidden=true;boxPanel.innerHTML='<p style="padding:20px 4px;color:#93a1b1;font-size:12px">定制配队推荐正在载入…</p>';
-    hero.after(tabs,dtide,zones,tier,assist,calc,summon,fortune,love,boxPanel,comments);$('morimensBootShell')?.remove();document.body.classList.remove('morimensBooting');dtide.querySelector('.dtideLeaderboardTabs')?.addEventListener('click',e=>{const tab=e.target.closest('[data-dtide-entity]');if(!tab)return;const field=$('dtideEntityType'),entity=tab.dataset.dtideEntity;if(!field||field.value===entity)return;dtide.querySelectorAll('[data-dtide-entity]').forEach(x=>x.setAttribute('aria-selected',String(x===tab)));field.value=entity;window.__dtideMatrixSort='total';window.__dtideMatrixAsc=false;/* legacy 渲染器（morimens-dtide-usage.js）自己也监听 dtideEntityType 的 change。以前这里直接调本文件的老 renderMatrix，会把新版矩阵（排名升降箭头、助战使用率、命轮详情展开）整个覆盖掉，而且它每次都要重算 computeGroup（第75期实测卡 1.9 秒）。现在只发 change，让真正在用的渲染器去画。 */if(window.MorimensDtideRenderer==='legacy'){field.dispatchEvent(new Event('change',{bubbles:true}));return}const title=$('dtideMatrixTitle'),host=$('dtideMatrix'),label=entity==='wheel'?ui('命轮','Wheel'):entity==='creation'?ui('造物','Creation'):ui('角色','Awakener');if(title)title.textContent=zh()?label+'逐波出场率':label+' Appearance Rate by Wave';if(host)host.setAttribute('aria-busy','true');renderMatrix();if(host)host.removeAttribute('aria-busy')});
+    hero.after(tabs,dtide,zones,tier,assist,calc,summon,fortune,love,boxPanel,comments);$('morimensBootShell')?.remove();document.body.classList.remove('morimensBooting');dtide.querySelector('.dtideLeaderboardTabs')?.addEventListener('click',e=>{const tab=e.target.closest('[data-dtide-entity]');if(!tab)return;const field=$('dtideEntityType'),entity=tab.dataset.dtideEntity;if(!field)return;if(field.value!==entity){field.value=entity;window.__dtideMatrixSort='total';window.__dtideMatrixAsc=false;/* legacy 渲染器（morimens-dtide-usage.js）自己也监听 dtideEntityType 的 change。以前这里直接调本文件的老 renderMatrix，会把新版矩阵（排名升降箭头、助战使用率、命轮详情展开）整个覆盖掉，而且它每次都要重算 computeGroup（第75期实测卡 1.9 秒）。现在只发 change，让真正在用的渲染器去画。 */if(window.MorimensDtideRenderer==='legacy'){field.dispatchEvent(new Event('change',{bubbles:true}))}else{const title=$('dtideMatrixTitle'),host=$('dtideMatrix'),label=entity==='wheel'?ui('命轮','Wheel'):entity==='creation'?ui('造物','Creation'):ui('角色','Awakener');if(title)title.textContent=zh()?label+'逐波出场率':label+' Appearance Rate by Wave';if(host)host.setAttribute('aria-busy','true');renderMatrix();if(host)host.removeAttribute('aria-busy')}}window.MorimensDtideTabsSync?.();/* 扩展榜单（低配 / 近期排名 / 出场率 / 战斗）在 document 上的监听器比这个容器监听器晚执行，等它们退场完再对齐一次高亮 */setTimeout(()=>window.MorimensDtideTabsSync?.(),0);});
     const extraTabs=[];
     const activate=name=>{if(name==='changelog'||name==='about'||name==='birthday'||name==='notice'){openModal(name);return}closeModal();const isS=name==='summon',isT=name==='tier',isZ=name==='zones',isD=name==='dtide',isH=name==='assist',isC=name==='calc',isF=name==='fortune',isR=name==='love',isL=name==='changelog',isM=name==='comments',isA=name==='about',isB=name==='box';for(const [id,on] of [['morimensDtideTab',isD],['morimensZonesTab',isZ],['morimensTierTab',isT],['morimensAssistTab',isH],['morimensCalcTab',isC],['morimensSummonTab',isS],['morimensFortuneTab',isF],['morimensLoveTab',isR],['morimensTab-box',isB],['morimensCommentsTab',isM]])$(id).setAttribute('aria-selected',String(on));dtide.hidden=!isD;zones.hidden=!isZ;tier.hidden=!isT;assist.hidden=!isH;calc.hidden=!isC;summon.hidden=!isS;fortune.hidden=!isF;love.hidden=!isR;comments.hidden=!isM;boxPanel.hidden=!isB;history.replaceState(null,'',`#${name}`);if(isD||isZ)loadOnce();if(isZ)window.MorimensDtideZones?.open?.();if(isT)window.MorimensTierList?.open?.();if(isS)window.MorimensSummonCalendar?.open?.();if(isH){window.MorimensAssistList?.open?.();window.dispatchEvent(new CustomEvent('morimens-assist-list-open'))}if(isR){window.MorimensLoveRanking?.open?.();window.dispatchEvent(new CustomEvent('morimens-love-ranking-open'))}if(isM)initComments();if(isB)window.MorimensBox?.ensure?.();for(const e of extraTabs){e.panel.hidden=e.name!==name;if(e.tab)e.tab.setAttribute('aria-selected',String(e.name===name))}};
     $('morimensDtideTab').addEventListener('click',()=>activate('dtide'));$('morimensZonesTab').addEventListener('click',()=>activate('zones'));$('morimensTierTab').addEventListener('click',()=>activate('tier'));$('morimensAssistTab').addEventListener('click',()=>activate('assist'));$('morimensCalcTab').addEventListener('click',()=>activate('calc'));$('morimensSummonTab').addEventListener('click',()=>activate('summon'));$('morimensFortuneTab').addEventListener('click',()=>activate('fortune'));$('morimensLoveTab').addEventListener('click',()=>activate('love'));$('morimensChangelogTab').addEventListener('click',()=>activate('changelog'));$('morimensTab-box').addEventListener('click',()=>activate('box'));$('morimensCommentsTab').addEventListener('click',()=>activate('comments'));$('morimensAboutTab').addEventListener('click',()=>activate('about'));activate(['#zones','#tier','#assist','#calc','#summon','#fortune','#love','#comments','#box'].includes(location.hash)?location.hash.slice(1):'dtide');
@@ -793,28 +793,80 @@
     renderCoverage();
   }
 
+  // 页签选中态只由这一个函数决定：谁在 window.__dtideExt.on 里、实体类型是什么、战斗榜是否打开。
+  // 以前每个模块各自 forEach 一遍 aria-selected，但都写成「只有激活时我才写」，
+  // 退场时不清自己的高亮 —— 于是出现「内容切过去了、高亮还留在上一个榜」
+  // （2026-12-10 用户反馈：点角色榜单，玩家近期排名仍高亮）。
+  function syncDtideTabs(){
+    const entity=$('dtideEntityType')?.value||'character';
+    const ext=window.__dtideExt?.on||new Set();
+    const battleOpen=!!$('dtideBattle')&&!$('dtideBattle').hidden;
+    const lowMode=window.__dtideLowspecMode||'low';
+    const rateKind=window.__dtideRatesKind||'aw';
+    const active=ext.has('recent')?'recent':ext.has('lowspec')?'lowspec':ext.has('rates')?'rates':(ext.has('battle')||battleOpen)?'battle':'entity';
+    document.querySelectorAll('.dtideLeaderboardTab').forEach(x=>{
+      if(x.hasAttribute('data-bview'))return;   // 战斗榜自己的子页签（在隐藏容器里）由它自己管
+      let on=false;
+      if(x.hasAttribute('data-dtide-entity'))on=active==='entity'&&x.getAttribute('data-dtide-entity')===entity;
+      else if(x.hasAttribute('data-dtide-battle-tab'))on=active==='battle';
+      else if(x.hasAttribute('data-dtide-lowspec-tab'))on=active==='lowspec'&&(x.getAttribute('data-dtide-lowspec-tab')||'low')===lowMode;
+      else if(x.hasAttribute('data-dtide-recent-tab'))on=active==='recent';
+      else if(x.getAttribute('data-dtide-rates-tab'))on=active==='rates'&&x.getAttribute('data-dtide-rates-tab')===rateKind;
+      if(x.getAttribute('aria-selected')!==String(on))x.setAttribute('aria-selected',String(on));
+    });
+  }
+  window.MorimensDtideTabsSync=syncDtideTabs;
 const dtideHeatStyle=(rate,max=0)=>{const safeMax=Math.max(Number(max)||0,Number.EPSILON),t=Math.max(0,Math.min(1,Number(rate||0)/safeMax)),h=Math.round(215-215*t),a=(.52*t).toFixed(2);return `--dtide-heat:hsla(${h},78%,46%,${a})`};
 function sortUsageRows(a,b,groups,waves){const spec=$('dtideSort')?.value||'total-desc';const m=spec.match(/^wave(\d+)-(asc|desc)$/);let av=a.total||a.count||0,bv=b.total||b.count||0;if(m){const w=Number(m[1]),g=groups?.get(w),find=x=>g?.characters?.find(y=>y.key===x.key)?.count||0;av=find(a);bv=find(b)}const d=bv-av;return spec.endsWith('-asc')?-d:d||String(a.name||a.key).localeCompare(String(b.name||b.key),'zh-CN')}
-  async function downloadRenderedTable(button){
-    const table=$('dtideMatrix')?.querySelector('table.dtideTable');if(!table)throw new Error(ui('当前筛选条件下没有可下载的表格','No downloadable table under the current filters'));
-    const headers=[...table.querySelectorAll('thead tr:first-child th')].map(th=>({lines:th.innerText.trim().replace(/[↕↑↓]\s*$/,'').split(/\n+/).map(x=>x.trim()).filter(Boolean),color:getComputedStyle(th.querySelector('small')||th).color}));
-    const body=[...table.tBodies[0]?.rows||[]].filter(tr=>!tr.classList.contains('dtideLegacyDetailRow')).map(tr=>[...tr.cells].map(td=>{
-      const image=td.querySelector('img:not([hidden])'),bar=td.querySelector('.dtideRatioBar,.dtideEnlightBar');
-      return {text:(td.querySelector('.dtideChar > span')?.innerText||td.innerText||'').trim(),image:image?.getAttribute('src')||'',color:getComputedStyle(td).color,background:getComputedStyle(td).backgroundColor,bar:bar?[...bar.children].map(part=>({color:getComputedStyle(part).backgroundColor,width:parseFloat(getComputedStyle(part).width)||0})):null};
+  // 通用表格导出：任何榜单（原生矩阵 / 低配 / 玩家近期排名 / 出场率 / 战斗）都能把「当前 DOM 里的那张表」画成 PNG。
+  // 只读 DOM（文字、单元格背景色、首图、启灵条），不重算数据 —— 所见即所得，筛选与排序结果原样导出。
+  async function exportTableImage(container,opts={}){
+    if(!container)throw new Error(ui('当前榜单还没有生成表格','This leaderboard has no table yet'));
+    const table=container.querySelector('table');
+    const skip=new Set(['lsDetail','rtDetail','dtideLegacyDetailRow','dtideBattleDetail']);
+    const rows=table?[...(table.tBodies[0]?.rows||[])].filter(tr=>!tr.hidden&&![...tr.classList].some(c=>skip.has(c))):[];
+    const headRow=table?.querySelector('thead tr:first-child');
+    const headers=table?[...(headRow?.cells||[])].map(th=>{
+      const small=th.querySelector('small');
+      const lines=th.innerText.split(/\n+/).map(x=>x.replace(/[↕↑↓]/g,'').trim()).filter(Boolean);
+      return {lines:lines.length?lines:[''],color:getComputedStyle(small||th).color};
+    }):[];
+    const body=rows.map(tr=>[...tr.cells].map(td=>{
+      const img=td.querySelector('img:not([hidden])'),bar=td.querySelector('.dtideRatioBar,.dtideEnlightBar'),name=td.querySelector('.dtideChar > span');
+      const text=(name?name.innerText:[...td.childNodes].map(n=>n.nodeType===3?n.textContent:(n.innerText||'')).join(' ')).replace(/\s+/g,' ').trim()||(td.innerText||'').replace(/\s+/g,' ').trim();
+      return {text,image:img?.getAttribute('src')||'',color:getComputedStyle(td).color,background:getComputedStyle(td).backgroundColor,bar:bar?[...bar.children].map(part=>({color:getComputedStyle(part).backgroundColor,width:parseFloat(getComputedStyle(part).width)||0})):null};
     }));
     if(!headers.length||!body.length)throw new Error(ui('当前筛选条件下没有可下载的表格','No downloadable table under the current filters'));
-    const title=season?.legacy?ui('旧版融灾425出场率（来源：@却尘）','Legacy D-Zone 425 Appearance Rate (source: @却尘)'):(zh()?`第 ${season?.seasonId||''} 期 · ${$('dtideMatrixTitle')?.textContent||'融灾榜单'}`:`Season ${season?.seasonId||''} · ${$('dtideMatrixTitle')?.textContent||'D-Zone Ranking'}`);
-    const selectedLabel=id=>$(id)?.selectedOptions?.[0]?.textContent?.trim()||'';
-    const status=season?.legacy?(zh()?`排序：${headers.find((_,i)=>table.querySelectorAll('thead th')[i]?.querySelector('[data-legacy-sort]')?.textContent?.includes('↓'))?.lines.join(' ')||'当前排序'}`:`Sort: ${headers.find((_,i)=>table.querySelectorAll('thead th')[i]?.querySelector('[data-legacy-sort]')?.textContent?.includes('↓'))?.lines.join(' ')||'current order'}`):[selectedLabel('dtideDifficulty'),selectedLabel('dtideRankScope'),selectedLabel('dtideTotalScore'),$('dtideRateMode')?.value==='slot'?ui('角色槽位率','Character Slot Rate'):ui('队伍出场率','Team Appearance Rate')].filter(Boolean).join(' · ');
-    button.disabled=true;button.textContent=ui('正在生成图片…','Generating image…');
+    const button=opts.button,before=button?.textContent;
+    if(button){button.disabled=true;button.textContent=ui('正在生成图片…','Generating image…')}
     try{
-      const pad=36,nameWidth=240,colWidths=headers.map((h,i)=>i===0?nameWidth:Math.max(114,Math.min(205,Math.max(...h.lines.map(s=>s.length),0)*13+28))),width=pad*2+colWidths.reduce((a,b)=>a+b,0),rowHeight=46,headerY=142,headerHeight=78,footerHeight=108;
+      // 列宽按「表头字宽」与「单元格实测字宽」取大：只按表头算会让长单元格被 fillText 的 maxWidth 压扁；
+      // 中文比数字宽得多，所以按字符类别估宽（CJK 16px / 其它 9.8px，对应 15px 粗体）。
+      const textW=s=>[...String(s||'')].reduce((a,ch)=>a+(/[\u2e80-\u9fff\uff00-\uffef]/.test(ch)?16:9.8),0);
+      const pad=36,colWidths=headers.map((h,i)=>{
+        const headMax=Math.max(...h.lines.map(textW),0);
+        const cellMax=Math.max(0,...body.map(r=>textW(r[i]?.text)));
+        return Math.min(i===0?340:420,Math.max(96,headMax+34,cellMax+36));
+      });
+      const width=pad*2+colWidths.reduce((a,b)=>a+b,0),rowHeight=46,headerY=142,headerHeight=Math.max(56,Math.max(...headers.map(h=>h.lines.length))*23+34),footerHeight=108;
       const canvas=document.createElement('canvas');canvas.width=width;canvas.height=headerY+headerHeight+body.length*rowHeight+footerHeight;
       const ctx=canvas.getContext('2d');if(!ctx)throw new Error(ui('浏览器不支持图片导出','This browser does not support image export'));
+      const title=opts.title||(season?.legacy?ui('旧版融灾425出场率（来源：@却尘）','Legacy D-Zone 425 Appearance Rate (source: @却尘)'):(zh()?`第 ${season?.seasonId||''} 期 · ${$('dtideMatrixTitle')?.textContent||'融灾榜单'}`:`Season ${season?.seasonId||''} · ${$('dtideMatrixTitle')?.textContent||'D-Zone Ranking'}`));
       ctx.fillStyle='#0e1624';ctx.fillRect(0,0,canvas.width,canvas.height);
       ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#f1d69f';ctx.font='bold 27px system-ui,sans-serif';ctx.fillText(title,pad,45,width-pad*2);
-      ctx.fillStyle='#b8c5d6';ctx.font='16px system-ui,sans-serif';ctx.fillText(status,pad,86,width-pad*2);
-      ctx.fillText(zh()?`当前表格 · ${body.length} 条`:`Current table · ${body.length} rows`,pad,116);
+      ctx.fillStyle='#b8c5d6';ctx.font='16px system-ui,sans-serif';if(opts.status)ctx.fillText(opts.status,pad,86,width-pad*2);
+      ctx.fillText(ui(`当前表格 · ${body.length} 条`,`Current table · ${body.length} rows`),pad,116);
+      // 超宽文字改成「…」而不是横向压扁（fillText 的 maxWidth 会挤压字形，中文长名字会糊成一团）
+      const fitText=(c,text,max)=>{
+        if(c.measureText(text).width<=max)return text;
+        // 「名字 UID 123456」这类单元格优先截名字，UID 必须留着（不然图上的玩家没法核对）
+        const m=/^(.*?)\s+(UID\s+\S+)$/.exec(text);
+        if(m){
+          const tail=' '+m[2],room=max-c.measureText(tail).width;let t=m[1];
+          while(t.length>1&&c.measureText(t+'…').width>room)t=t.slice(0,-1);
+          return t+'…'+tail;
+        }
+        let t=text;while(t.length>1&&c.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
       const xPositions=colWidths.map((_,i)=>pad+colWidths.slice(0,i).reduce((a,b)=>a+b,0));
       ctx.fillStyle='#192638';ctx.fillRect(pad,headerY,width-pad*2,headerHeight);
       headers.forEach((h,i)=>{ctx.textAlign=i?'center':'left';ctx.font='bold 16px system-ui,sans-serif';h.lines.forEach((line,j)=>{ctx.fillStyle=j&&h.lines.length>1?h.color:'#f0f4fa';ctx.fillText(line,xPositions[i]+(i?colWidths[i]/2:12),headerY+headerHeight/2+(j-(h.lines.length-1)/2)*23,colWidths[i]-18)})});
@@ -822,16 +874,25 @@ function sortUsageRows(a,b,groups,waves){const spec=$('dtideSort')?.value||'tota
       const images=new Map(await Promise.all(sources.map(async src=>{try{const url=new URL(src,document.baseURI);if(url.origin!==location.origin)return [src,null];const img=new Image();img.src=url.href;await img.decode();return [src,img]}catch{return [src,null]}})));
       body.forEach((cells,r)=>{const y=headerY+headerHeight+r*rowHeight;ctx.fillStyle=r%2?'#152031':'#111b2a';ctx.fillRect(pad,y,width-pad*2,rowHeight);
         cells.forEach((c,i)=>{const x=xPositions[i],w=colWidths[i];if(c.background&&c.background!=='rgba(0, 0, 0, 0)'&&c.background!=='transparent'){ctx.fillStyle=c.background;ctx.fillRect(x,y,w,rowHeight)}
-          const img=images.get(c.image);if(img){ctx.save();ctx.beginPath();ctx.roundRect(x+8,y+7,32,32,6);ctx.clip();ctx.drawImage(img,x+8,y+7,32,32);ctx.restore()}
+          const img=images.get(c.image);if(img){ctx.save();ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x+8,y+7,32,32,6);else ctx.rect(x+8,y+7,32,32);ctx.clip();ctx.drawImage(img,x+8,y+7,32,32);ctx.restore()}
           if(c.bar?.length){const sum=c.bar.reduce((a,b)=>a+b.width,0)||1,bw=Math.min(74,w-24);let bx=x+(w-bw)/2;c.bar.forEach(part=>{ctx.fillStyle=part.color;ctx.fillRect(bx,y+rowHeight/2-4,bw*part.width/sum,8);bx+=bw*part.width/sum})}
-          ctx.textAlign=i?'center':'left';ctx.font='bold 15px system-ui,sans-serif';ctx.fillStyle=c.color&&c.color!=='rgba(0, 0, 0, 0)'?c.color:'#edf2f7';ctx.fillText(c.text,x+(i?w/2:(img?47:12)),y+rowHeight/2,w-(img?55:18));
+          ctx.textAlign=i?'center':'left';ctx.font='bold 15px system-ui,sans-serif';ctx.fillStyle=c.color&&c.color!=='rgba(0, 0, 0, 0)'?c.color:'#edf2f7';const tx=x+(i?w/2:(img?47:12)),tw=w-(img?55:18);ctx.fillText(fitText(ctx,c.text,tw),tx,y+rowHeight/2,tw);
         });ctx.fillStyle='rgba(148,163,184,.13)';ctx.fillRect(pad,y+rowHeight-1,width-pad*2,1);
       });
       ctx.textAlign='right';ctx.fillStyle='#b8c5d6';ctx.font='15px system-ui,sans-serif';ctx.fillText('https://qingdengbuyi.top/morimens-tools.html#dtide',width-pad,canvas.height-58);
       ctx.fillStyle='#f1d69f';ctx.font='bold 16px system-ui,sans-serif';ctx.fillText('copyright@青灯不弈',width-pad,canvas.height-27);
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error(ui('图片生成失败','Image generation failed'));
-      const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=zh()?`融灾榜单-${season?.legacy?'旧版':season?.seasonId||'当前'}-${$('dtideEntityType')?.value||'角色'}.png`:`dzone-ranking-${season?.legacy?'legacy':season?.seasonId||'current'}-${$('dtideEntityType')?.value||'character'}.png`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-    }finally{button.disabled=false;button.textContent=ui('下载图片','Download Image')}
+      const name=opts.filename||(zh()?`融灾榜单-${season?.legacy?'旧版':season?.seasonId||'当前'}-${$('dtideEntityType')?.value||'角色'}.png`:`dzone-ranking-${season?.legacy?'legacy':season?.seasonId||'current'}-${$('dtideEntityType')?.value||'character'}.png`);
+      const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      return canvas;   // 供离线核对/二次处理，调用方可以忽略
+    }finally{if(button){button.disabled=false;button.textContent=before}}
+  }
+  window.MorimensDtideExport=exportTableImage;
+  async function downloadRenderedTable(button){
+    const selectedLabel=id=>$(id)?.selectedOptions?.[0]?.textContent?.trim()||'';
+    const sortedTh=[...(document.querySelectorAll('#dtideMatrix thead th')||[])].find(th=>/↓/.test(th.textContent));
+    const status=season?.legacy?(zh()?`排序：${(sortedTh?.innerText||'当前排序').replace(/[↕↑↓]/g,'').trim()}`:`Sort: ${sortedTh?(sortedTh.innerText||'').replace(/[↕↑↓]/g,'').trim():'current order'}`):[selectedLabel('dtideDifficulty'),selectedLabel('dtideRankScope'),selectedLabel('dtideTotalScore'),$('dtideRateMode')?.value==='slot'?ui('角色槽位率','Character Slot Rate'):ui('队伍出场率','Team Appearance Rate')].filter(Boolean).join(' · ');
+    return exportTableImage($('dtideMatrix'),{button,status});
   }
   function legacyDetailExtras(name,periods){
     const data=legacyStructured?.characters?.[name]||{},assist=data.assistRates||{},teamTotal=Number(data.teamTotal||0),realmColor={混沌:'#e7b65c',超维:'#b98cff',深海:'#5cb8ff',血肉:'#ff7180'},teamMap=new Map();

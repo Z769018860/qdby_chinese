@@ -179,7 +179,7 @@ function render(){
     :`The latest ${S.length} seasons (up to ten, counted from Season 70 on) of the D-Zone Top 2000: rank and score per season. Average score / rank only count the seasons the player made the Top 2000 (use the seasons filter). Click a row to open the player’s Awakener appearance rate (seasons, share, most used enlightenment — warmer colour = higher) followed by the lineups of every season; click a header to sort.`;
   host.innerHTML=`<div class="dtideLowspec dtideRecent">
     <div class="lsNote">${note}</div>
-    <div class="lsBar"><label>${ui('参与期数','Seasons played')}<select data-rc-min>${minOpts}</select></label><label>${ui('搜索玩家 ID / UID','Search ID / UID')}<input type="search" class="rcInp" data-rc-q value="${esc(state.q)}" placeholder="${esc(ui('输入ID或UID','ID or UID'))}"></label></div>
+    <div class="lsBar"><label>${ui('参与期数','Seasons played')}<select data-rc-min>${minOpts}</select></label><label>${ui('搜索玩家 ID / UID','Search ID / UID')}<input type="search" class="rcInp" data-rc-q value="${esc(state.q)}" placeholder="${esc(ui('输入ID或UID','ID or UID'))}"></label><button type="button" class="dtideTableDownload" data-rc-download style="margin:0 0 0 auto">${ui('下载图片','Download Image')}</button></div>
     <div class="dtideScroll"><table><thead>${head}</thead><tbody>${body||`<tr><td colspan="${S.length+5}">${ui('没有符合条件的玩家','No players match')}</td></tr>`}</tbody></table></div>
     ${total>shown.length?`<button type="button" class="lsMore" data-rc-more>${ui('显示更多','Show more')}（${shown.length}/${total}）</button>`:`<div class="lsNote">${ui('共','Total')} ${total} ${ui('名玩家','players')}</div>`}</div>`;
   const focus=host.querySelector('[data-rc-q]');
@@ -296,7 +296,6 @@ let savedTitle=null;
 const titleOf=()=>ui('玩家近期排名','Recent Player Ranking');
 function apply(){
   const on=state.active;
-  document.querySelectorAll('.dtideLeaderboardTab').forEach(x=>{if(on)x.setAttribute('aria-selected',String(x.hasAttribute('data-dtide-recent-tab')))});
   const ext=window.__dtideExt=window.__dtideExt||{on:new Set()};
   if(on)ext.on.add('recent');else ext.on.delete('recent');
   // several tabs hide the same native blocks; a shared body class with !important keeps a
@@ -306,6 +305,7 @@ function apply(){
   const title=$('dtideMatrixTitle');
   if(title){if(on){if(savedTitle==null&&title.textContent!==titleOf())savedTitle=title.textContent;title.textContent=titleOf()}else if(savedTitle!=null){title.textContent=savedTitle;savedTitle=null}}
   const host=$('dtideRecent');if(host)host.hidden=!on;
+  window.MorimensDtideTabsSync?.();
 }
 async function activate(){
   // 让「角色 / 命轮近期出场率」先退场：两个模块各自 hide 别人的面板容易漏，
@@ -354,6 +354,14 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-dtide-recent-tab]')){if(!state.active)activate();return}
   if(state.active&&t.closest('[data-dtide-entity],[data-dtide-battle-tab],[data-dtide-lowspec-tab]')){deactivate(!t.closest('[data-dtide-lowspec-tab]'));return}
   const host=$('dtideRecent');if(!host||!state.active||!host.contains(t))return;
+  const dl=t.closest('[data-rc-download]');
+  if(dl){
+    const seasonLabel=(($('dtideSeason')?.selectedOptions?.[0]?.textContent||'').match(/第\s*\d+\s*期|Season\s*\d+|S\d+/)||[''])[0].replace(/\s+/g,'')||'当前';
+    const rows=host.querySelectorAll('tbody tr[data-rc-key]').length;
+    window.MorimensDtideExport?.(host,{button:dl,title:`${seasonLabel?seasonLabel+' · ':''}${ui('玩家近期排名','Recent Player Ranking')}`,status:ui(`当前筛选与排序 · ${rows} 名玩家`,`current filters · ${rows} players`),filename:zh()?`融灾玩家近期排名-${seasonLabel||'当前'}.png`:`dzone-recent-ranking.png`})
+      .catch(err=>{console.error('recent image export failed',err);alert((zh()?'图片生成失败：':'Image generation failed: ')+(err?.message||err))});
+    return;
+  }
   const so=t.closest('[data-rc-sort]');if(so){const k=so.dataset.rcSort;if(state.sort===k)state.dir=-state.dir;else{state.sort=k;state.dir=(k==='avgScore'||k==='n')?-1:1}state.limit=100;render();return}
   const row=t.closest('tr[data-rc-key]');if(row&&!t.closest('a,button')){
     const k=row.dataset.rcKey;

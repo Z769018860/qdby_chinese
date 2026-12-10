@@ -263,10 +263,17 @@
   let savedTitle=null;
   function applyActive(){
     const on=state.active&&!!ctx&&hasBattle(ctx);
-    document.querySelectorAll('.dtideLeaderboardTab').forEach(x=>x.setAttribute('aria-selected',String(on?x.hasAttribute('data-dtide-battle-tab'):(!x.hasAttribute('data-dtide-battle-tab')&&x.getAttribute('aria-selected')==='true'))));
-    for(const sel of SWAP){const el=document.querySelector(sel);if(el)el.style.display=on?'none':''}
+    // 战斗榜也要在 __dtideExt.on 里登记：以前它只把 #dtideMatrix 等 style.display 设成 none，
+    // 从低配 / 出场率榜切过来时对方的 apply() 已经把 body.dtide-ext-on 摘掉，
+    // 结果矩阵和战斗榜两个面板同时可见（页签高亮也对不上）。
+    const ext=window.__dtideExt=window.__dtideExt||{on:new Set()};
+    if(on)ext.on.add('battle');else ext.on.delete('battle');
+    for(const id of ['dtideLowspec','dtideRecent','dtideRates']){const el=document.getElementById(id);if(el&&on)el.hidden=true}
+    document.body.classList.toggle('dtide-ext-on',ext.on.size>0);
+    if(!on&&!ext.on.size)for(const sel of SWAP){const el=document.querySelector(sel);if(el&&el.style.display==='none')el.style.display=''}
     const title=document.getElementById('dtideMatrixTitle');
     if(title){if(on){if(savedTitle==null)savedTitle=title.textContent;title.textContent=ui('战斗数据榜','Battle Stats Leaderboard')}else if(savedTitle!=null){title.textContent=savedTitle;savedTitle=null}}
+    window.MorimensDtideTabsSync?.();
   }
   const hasBattle=c=>!!(c&&(c.battlePath||(c.records||[]).some(r=>(r.waves||[]).some(w=>(w.teams||[]).some(t=>t.battle)))));
   // Per-battle statistics are a separate, lazily fetched payload (only needed once the tab is opened).
