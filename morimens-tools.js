@@ -80,12 +80,12 @@ function setupMorimensReplayShell(){
 
 (async()=>{
   try{
-  const assetVersion="20261210.3";
+  const assetVersion="20261210.4";
   /* 页签系统初始化时会把 hash 改写成 #<当前页签>，所以深链（#awaken 之类）必须在这里先记下来，
      否则晚加载的模块读到的 location.hash 早就被冲掉了。 */
   window.MorimensInitialHash=location.hash;
   // fetch every module in parallel up front; the sequential imports below then only evaluate them
-  for(const m of ["morimens-dtide-loader","morimens-dtide-battle","morimens-dtide-battle-ui","morimens-dtide-zones","morimens-tierlist","morimens-summon-calendar","morimens-birthday-calendar","morimens-dtide","morimens-awaken-calendar","morimens-catlog","morimens-replay-scoring","morimens-replay-timeline","morimens-data","morimens-skeydb","morimens-love-ranking","morimens-i18n","morimens-calculator-formulas","morimens-calculator-skeydb","morimens-calculator-stats","morimens-calculator-realms","morimens-calculator-combat","morimens-calculator-export","morimens-replay-score-enhancer","morimens-replay-export-v2","morimens-dtide-usage","morimens-dtide-team-ui","morimens-dtide-progression-fix","morimens-assist-list"]){const l=document.createElement("link");l.rel="modulepreload";l.href=`./${m}.js?v=${assetVersion}`;document.head.appendChild(l)}
+  for(const m of ["morimens-dtide-loader","morimens-dtide-battle","morimens-dtide-battle-ui","morimens-dtide-zones","morimens-tierlist","morimens-summon-calendar","morimens-birthday-calendar","morimens-dtide","morimens-awaken-calendar","morimens-catlog","morimens-replay-scoring","morimens-replay-timeline","morimens-data","morimens-skeydb","morimens-love-ranking","morimens-i18n","morimens-calculator-formulas","morimens-calculator-skeydb","morimens-calculator-stats","morimens-calculator-realms","morimens-calculator-combat","morimens-calculator-export","morimens-replay-score-enhancer","morimens-replay-export-v2","morimens-dtide-usage","morimens-dtide-team-ui","morimens-dtide-progression-fix","morimens-assist-list","morimens-dtide-rates"]){const l=document.createElement("link");l.rel="modulepreload";l.href=`./${m}.js?v=${assetVersion}`;document.head.appendChild(l)}
     window.MorimensDtideRenderer="legacy";
     const urls=[
       "morimens-v03/part1.b64",
@@ -167,6 +167,7 @@ function setupMorimensReplayShell(){
     await import(`./morimens-dtide-usage.js?v=${assetVersion}`);
     await import(`./morimens-dtide-lowspec.js?v=${assetVersion}`);
     await import(`./morimens-dtide-recent.js?v=${assetVersion}`);
+    await import(`./morimens-dtide-rates.js?v=${assetVersion}`);
     await import(`./morimens-dtide-team-ui.js?v=${assetVersion}`);
     await import(`./morimens-dtide-progression-fix.js?v=${assetVersion}`);
     await import(`./morimens-assist-list.js?v=${assetVersion}`);

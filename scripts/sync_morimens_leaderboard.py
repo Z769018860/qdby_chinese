@@ -238,6 +238,8 @@ def main():
     # low-investment ranking data ("低配榜单"): needs the raw teams of this and the previous seasons for the soulforge talent inference
     run([sys.executable, ROOT / "scripts/build_lowspec_rank.py", n, str(int(n) - 1), str(int(n) - 2)])
     run([sys.executable, ROOT / "scripts/build_recent_players.py"])  # player recent-ranking tab (latest 10 seasons)
+    # awakener / wheel appearance-rate tabs (Season 68 on, latest 10 seasons; reads the usage datasets)
+    run([sys.executable, ROOT / "scripts/build_appearance_rates.py"])
 
     # manifest
     mpath = data / "eremora/manifest.json"
