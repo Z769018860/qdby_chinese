@@ -13,7 +13,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 const URLS={aw:'data/morimens/eremora/rates/aw.json',wheel:'data/morimens/eremora/rates/wheel.json'};
 const TITLE={aw:['角色近期出场率','Awakener appearance rate'],wheel:['命轮近期出场率','Wheel appearance rate']};
-const TAB={aw:['角色出场率','Awakener rate'],wheel:['命轮出场率','Wheel rate']};
+const TAB={aw:['角色近期出场率','Awakener rate'],wheel:['命轮近期出场率','Wheel rate']};
 const state={kind:null,data:{},loading:{},error:{},sort:'total',dir:-1,q:'',open:new Set(),limit:60};
 const pct=(n,d)=>d?n/d*100:0;
 

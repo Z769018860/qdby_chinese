@@ -20,7 +20,26 @@ function style(){
   .dtideRecent td.rc,.dtideRecent th.rc{white-space:nowrap}.dtideRecent td.rc small{display:block;margin-top:1px;font-size:10px;color:#9fb0c4;font-weight:400}
   .dtideRecent td.rc.none{color:#5f6e82}.dtideRecent td.rc b{color:#ecdcb9;font-weight:700}.dtideRecent .rcInp{min-height:34px;border:1px solid rgba(148,163,184,.22);border-radius:8px;background:#0d1621;color:#e9eef5;padding:0 10px;min-width:180px}
   .dtideRecent .rcSeason{margin:0 0 12px}.dtideRecent .rcSeasonHd{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:0 0 6px;color:#ead9b9;font-size:13px}.dtideRecent .rcSeasonHd span{color:#9fb0c4;font-size:11px}
-  .dtideRecent th.rcSeasonTh small{display:block;font-size:9px;font-weight:400;color:#8fa0b5}`;
+  .dtideRecent th.rcSeasonTh small{display:block;font-size:9px;font-weight:400;color:#8fa0b5}
+  .dtideRecent .rcCharW{margin:0 0 12px;padding:10px;border:1px solid rgba(148,163,184,.14);border-radius:11px;background:rgba(9,16,27,.55)}
+  .dtideRecent .rcCharHd{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;margin:0 0 8px;color:#ead9b9;font-size:13px}
+  .dtideRecent .rcCharHd span{color:#9fb0c4;font-size:11px}
+  .dtideRecent .rcChars{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:7px}
+  .dtideRecent .rcChar{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid rgba(148,163,184,.12);border-radius:9px;background:rgba(255,255,255,.02)}
+  .dtideRecent .rcChar img{width:34px;height:34px;border-radius:7px;object-fit:cover;background:#0b1220}
+  .dtideRecent .rcChar b{display:block;font-size:12px;color:#edf2f7;font-weight:600;line-height:1.35}
+  .dtideRecent .rcChar b em{font-style:normal;font-size:9px;font-weight:400;color:#1b1406;background:#d7a85b;border-radius:4px;padding:0 3px;margin-left:3px}
+  .dtideRecent .rcChar small{display:block;font-size:10px;color:#8ea0b6;line-height:1.5;font-variant-numeric:tabular-nums}
+  .dtideRecent .rcSs{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+  .dtideRecent .rcSs i{font-style:normal;font-size:9px;line-height:14px;padding:0 4px;border-radius:4px;background:rgba(148,163,184,.15);color:#a9b8ca;font-variant-numeric:tabular-nums}
+  .dtideRecent .rcEnl{display:block;min-width:44px;font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;padding:3px 7px;border-radius:7px;line-height:1.2;text-align:center;white-space:nowrap}
+  .dtideRecent .rcEnl u{display:block;text-decoration:none;font-size:9px;font-weight:400;opacity:.78;letter-spacing:.04em}
+  .dtideRecent .rcEnlAlt{margin-top:3px;display:flex;gap:3px;justify-content:flex-end;flex-wrap:wrap}
+  .dtideRecent .rcEnlAlt i{font-style:normal;font-size:9px;font-weight:700;line-height:14px;padding:0 4px;border-radius:4px;font-variant-numeric:tabular-nums}
+  @media(max-width:760px){
+    .dtideRecent .rcCharW,.dtideRecent .rcSeason{max-width:calc(100vw - 30px)}
+    .dtideRecent .rcChars{grid-template-columns:1fr}
+  }`;
   document.head.appendChild(s);
 }
 function load(){
@@ -75,8 +94,8 @@ function render(){
     return tr+detail;
   }).join('');
   const note=zh()
-    ?`汇总最近 ${S.length} 期的融灾 Top2000（仅统计第70期起，目前共 ${S.length} 期，满十期后只取最近十期）：显示每期排名与分数，平均分数 / 平均排名只统计该玩家上榜的期次（未上榜的期次不计入，所以建议配合“参与期数”筛选）。点击玩家行展开每一期出的队伍；点击表头可升序 / 降序。`
-    :`The latest ${S.length} seasons (up to ten, counted from Season 70 on) of the D-Zone Top 2000: rank and score per season. Average score / rank only count the seasons the player made the Top 2000 (use the seasons filter). Click a row for the lineups of every season; click a header to sort.`;
+    ?`汇总最近 ${S.length} 期的融灾 Top2000（仅统计第70期起，目前共 ${S.length} 期，满十期后只取最近十期）：显示每期排名与分数，平均分数 / 平均排名只统计该玩家上榜的期次（未上榜的期次不计入，所以建议配合“参与期数”筛选）。点击玩家行展开：顶部是该玩家的角色出场率（出场期次、占比与最常用启灵，颜色越暖启灵越高），下面是每一期出的队伍；点击表头可升序 / 降序。`
+    :`The latest ${S.length} seasons (up to ten, counted from Season 70 on) of the D-Zone Top 2000: rank and score per season. Average score / rank only count the seasons the player made the Top 2000 (use the seasons filter). Click a row to open the player’s Awakener appearance rate (seasons, share, most used enlightenment — warmer colour = higher) followed by the lineups of every season; click a header to sort.`;
   host.innerHTML=`<div class="dtideLowspec dtideRecent">
     <div class="lsNote">${note}</div>
     <div class="lsBar"><label>${ui('参与期数','Seasons played')}<select data-rc-min>${minOpts}</select></label><label>${ui('搜索玩家 ID / UID','Search ID / UID')}<input type="search" class="rcInp" data-rc-q value="${esc(state.q)}" placeholder="${esc(ui('输入ID或UID','ID or UID'))}"></label></div>
@@ -86,10 +105,26 @@ function render(){
   if(state.keepFocus){state.keepFocus=false;if(focus){focus.focus();const l=focus.value.length;focus.setSelectionRange(l,l)}}
   for(const uid of state.open)fillDetail(uid);
 }
+// Enlightenment colour ramp: 0 = cold blue, 15 = gold (matches the site accent)
+const enlStyle=e=>{const t=Math.max(0,Math.min(15,Number(e)||0))/15,h=Math.round(210-165*t);return `background:hsl(${h},58%,23%);color:hsl(${h},86%,76%);border:1px solid hsl(${h},58%,40%)`};
+// characters the player used, aggregated over every season: seasons used, appearance rate, enlightenment (colour only)
+function charBlock(list,denom,seasons){
+  list.sort((a,b)=>b.ss.size-a.ss.size||b.enl.size-a.enl.size||String(a.zh||a.en).localeCompare(String(b.zh||b.en)));
+  const items=list.map(o=>{
+    const n=o.ss.size,rate=denom?n/denom*100:0;
+    const enls=[...o.enl.entries()].sort((x,y)=>y[1]-x[1]||y[0]-x[0]);
+    const main=enls[0][0],alt=enls.slice(1).map(e=>e[0]);
+    const ss=[...o.ss].sort((a,b)=>a-b).map(id=>`<i>${id}</i>`).join('');
+    const altHtml=alt.length?`<div class="rcEnlAlt">${alt.slice(0,3).map(v=>`<i style="${enlStyle(v)}" title="${esc(ui('也用过启灵 '+v,'also used E'+v))}">${v}</i>`).join('')}</div>`:'';
+    const tip=esc(ui(`出场 ${n}/${denom} 期，最常用启灵 ${main}`,'Used in '+n+'/'+denom+' seasons, most used enlightenment '+main));
+    return `<div class="rcChar" title="${tip}"><img src="${esc(o.img)}" alt="" loading="lazy"><div><b>${esc(o.zh||o.en)}${o.assist?` <em>${ui('助','A')}</em>`:''}</b><small>${n}/${denom} ${ui('期','seasons')} · ${rate.toFixed(1)}%</small><div class="rcSs">${ss}</div></div><div><span class="rcEnl" style="${enlStyle(main)}"><u>${ui('启灵','Enl')}</u>${main}</span>${altHtml}</div></div>`;
+  }).join('');
+  return `<div class="rcCharW"><div class="rcCharHd">${ui('角色出场率','Awakener appearance rate')}<span>${ui('最近','latest')} ${seasons} ${ui('期 · ','seasons · ')}${list.length} ${ui('名角色 · 启灵取最常用的等级','Awakeners · enlightenment = most used level')}</span></div><div class="rcChars">${items}</div></div>`;
+}
 async function fillDetail(uid){
   const box=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"]`);if(!box)return;
   const r=rowsOf().find(x=>x.uid===uid);if(!r)return;
-  const S=state.data.seasons,parts=[];
+  const S=state.data.seasons,parts=[],chars=new Map();let seen=0;
   for(let i=0;i<S.length;i++){
     const x=r.rs[i];if(!x)continue;
     const s=S[i];
@@ -97,12 +132,22 @@ async function fillDetail(uid){
     try{
       const f=await loadSeason(s),pi=f.idx.get(uid),teams=(pi==null?[]:(f.teams.get(pi)||[])).slice().sort((a,b)=>a[1]-b[1]||a[3]-b[3]);
       const pl=f.d.players[pi];
+      if(pi!=null){
+        seen++;
+        for(const t of teams)for(const m of (t[6]||[])){
+          const a=f.d.aw[m[0]];if(!a)continue;
+          const k=String(a[0]);let o=chars.get(k);
+          if(!o)chars.set(k,o={en:a[1],zh:a[2],img:a[3],ss:new Set(),enl:new Map(),assist:false});
+          o.ss.add(s.id);o.enl.set(m[1],(o.enl.get(m[1])||0)+1);if(m[5])o.assist=true;
+        }
+      }
       html=teams.length?teams.map(t=>window.MorimensLowspecCard(f.d,s.id,t,pl)).join(''):`<div class="lsNote">${ui('该期没有可展示的队伍详情。','No lineup details for this season.')}</div>`;
     }catch{html=`<div class="lsNote">${ui('队伍详情读取失败。','Failed to load lineup details.')}</div>`}
     parts.push(`<div class="rcSeason"><div class="rcSeasonHd"><b>${esc(zh()?s.zh:s.en)}</b><span>${ui('排名','Rank')} #${x[0]} · ${x[1]}${ui('分','pts')}</span></div>${html}</div>`);
   }
   const cur=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"]`);
-  if(cur)cur.innerHTML=parts.join('')||`<div class="lsNote">${ui('暂无数据','No data')}</div>`;
+  const charHtml=chars.size?charBlock([...chars.values()],seen,S.length):'';
+  if(cur)cur.innerHTML=charHtml+(parts.join('')||(chars.size?'':`<div class="lsNote">${ui('暂无数据','No data')}</div>`));
 }
 const HIDE=['#dtideMatrix','#dtideTableDownload','.dtideCreationFilter','#dtideRatioLegend'];
 let savedTitle=null;
