@@ -271,8 +271,12 @@
   const hasBattle=c=>!!(c&&(c.battlePath||(c.records||[]).some(r=>(r.waves||[]).some(w=>(w.teams||[]).some(t=>t.battle)))));
   // Per-battle statistics are a separate, lazily fetched payload (only needed once the tab is opened).
   const detail={path:null,promise:null,battles:null,error:null};
+  // detail.battles 是「某一期」的战斗明细。以前 ready() 只看有没有值、不看是哪一期的，
+  // 于是切期次后立刻判定就绪、拿上一期的数据画（0 行），新期次的数据集永远不会被请求 —— 表现就是战斗榜切期后空榜。
+  const detailReady=()=>!ctx?.battlePath||(!!detail.battles&&detail.path===ctx.battlePath);
   function attachDetail(){
     if(!detail.battles||!ctx)return;
+    if(ctx.battlePath&&detail.path!==ctx.battlePath)return;
     for(const rec of ctx.records||[])for(const w of rec.waves||[])for(const t of w.teams||[]){
       if(t.battle)continue;
       const d=detail.battles[t.battleUuid];if(!d)continue;
@@ -280,16 +284,18 @@
     }
   }
   function ensureDetail(){
-    if(!ctx?.battlePath||detail.battles&&detail.path===ctx.battlePath){attachDetail();return Promise.resolve()}
+    if(!ctx?.battlePath){attachDetail();return Promise.resolve()}
+    if(detail.battles&&detail.path===ctx.battlePath){attachDetail();return Promise.resolve()}
     if(detail.promise&&detail.path===ctx.battlePath)return detail.promise;
-    detail.path=ctx.battlePath;detail.error=null;
+    const path=ctx.battlePath;
+    detail.path=path;detail.battles=null;detail.error=null;
     const loader=window.MorimensDtideDataLoader;
-    detail.promise=(loader?.loadDataset?loader.loadDataset(ctx.battlePath):Promise.reject(new Error('loader unavailable')))
-      .then(d=>{detail.battles=d.battles||{};attachDetail()})
-      .catch(e=>{console.warn('battle detail unavailable',e);detail.error=e;detail.promise=null});
+    detail.promise=(loader?.loadDataset?loader.loadDataset(path):Promise.reject(new Error('loader unavailable')))
+      .then(d=>{if(detail.path===path)detail.battles=d.battles||{};attachDetail()})
+      .catch(e=>{console.warn('battle detail unavailable',e);if(detail.path===path){detail.error=e;detail.promise=null}});
     return detail.promise;
   }
-  const ready=()=>!ctx?.battlePath||!!detail.battles;
+  const ready=detailReady;
   function setActive(on){
     state.active=!!on;applyActive();
     if(!on){document.getElementById('dtideEntityType')?.dispatchEvent(new Event('change',{bubbles:true}));if(host)host.hidden=true;return}

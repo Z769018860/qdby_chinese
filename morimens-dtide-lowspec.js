@@ -200,6 +200,7 @@ function apply(){
 }
 async function activate(mode){
   state.mode=mode||'low';
+  document.dispatchEvent(new CustomEvent('dtide:board',{detail:{board:'lowspec'}}));
   // leave the battle-stats tab first (it listens to clicks on the other tabs)
   if(!$('dtideBattle')?.hidden)document.querySelector('[data-dtide-entity="character"]')?.click();
   state.active=true;state.limit=100;apply();
@@ -226,7 +227,14 @@ async function refreshTab(){
 let titleWatch=null;
 function watchTitle(){
   const title=$('dtideMatrixTitle');if(!title||titleWatch)return;
-  titleWatch=new MutationObserver(()=>{if(state.active&&title.textContent!==titleOf()){savedTitle=null;title.textContent=titleOf()}});
+  let writes=0,writeAt=0;
+  titleWatch=new MutationObserver(()=>{
+    if(!state.active||title.textContent===titleOf())return;
+    const now=Date.now();
+    if(now-writeAt>1000){writes=0;writeAt=now}
+    if(++writes>8){titleWatch.disconnect();titleWatch=null;return}   // 两个模块互相改标题时立刻止损
+    savedTitle=null;title.textContent=titleOf();
+  });
   titleWatch.observe(title,{childList:true,characterData:true,subtree:true});
 }
 function mount(){
@@ -260,9 +268,10 @@ let seasonBound=false;
 let healQueued=false;
 function heal(){healQueued=false;if(mainTabs())mount()}
 new MutationObserver(()=>{if(healQueued)return;const t=mainTabs();if(t&&t.querySelector('[data-dtide-lowspec-tab]')&&$('dtideLowspec'))return;healQueued=true;requestAnimationFrame(heal)}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('dtide:board',e=>{if(e.detail&&e.detail.board!=='lowspec'&&state.active){state.active=false;apply()}});
 document.addEventListener('click',e=>{
   const lt=e.target.closest?.('[data-dtide-lowspec-tab]');if(lt){const mode=lt.dataset.dtideLowspecTab||'low';if(!state.active)activate(mode);else if(state.mode!==mode){state.mode=mode;state.limit=100;apply();render()}return}
-  if(state.active&&e.target.closest?.('[data-dtide-recent-tab]')){state.active=false;apply();return}
+  if(state.active&&e.target.closest?.('[data-dtide-recent-tab],[data-dtide-rates-tab]')){state.active=false;apply();return}
   if(state.active&&e.target.closest?.('[data-dtide-entity],[data-dtide-battle-tab]')){deactivate();return}
   const host=$('dtideLowspec');if(!host||!host.contains(e.target))return;
   const l=e.target.closest('[data-ls-sort]');if(l){const k=l.dataset.lsSort;if(state.list===k)state.dir=-state.dir;else{state.list=k;state.dir=k==='score'?-1:1}state.limit=100;render();return}
@@ -285,6 +294,12 @@ document.addEventListener('change',e=>{
   state.limit=100;render();
 });
 // the season select is filled after this module starts and may change without a change event: follow it
-setInterval(()=>{if(mainTabs()&&(!document.querySelector('[data-dtide-lowspec-tab]')||!$('dtideLowspec')))mount();const k=seasonKey(stateOf());if(document.querySelector('[data-dtide-lowspec-tab]')&&k!==lastKey)refreshTab()},700);
+// 原来每 700ms 就查一遍 DOM；页签和面板都在的时候根本没事可做，降到 1.5s 并先做最便宜的判断
+setInterval(()=>{
+  const k=seasonKey(stateOf());
+  const btn=document.querySelector('[data-dtide-lowspec-tab]');
+  if(!btn||!$('dtideLowspec')){if(mainTabs())mount();return}
+  if(k!==lastKey)refreshTab();
+},1500);
 mount();
 })();

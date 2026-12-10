@@ -257,10 +257,14 @@ function mergedDetail(kind,row){
   return {total,lines,a:top(flat),w:top(g.w),c:top(g.c),t:top(g.t),r:top(g.r)};
 }
 function detailHtml(kind,row){
-  const d=state.data[kind];
+  // state.data[kind] 是按难度分层的容器（{all:{…},hard:{…}}），这里必须取当前难度那一层；
+  // 取错层会让 seasons / chars 全是 undefined（展开行报错、名字退化成 #12）
+  const d=(state.data[kind]||{})[scopeOf()]||{};
   const m=mergedDetail(kind,row);
   const chars=d.chars||[],wheels=d.wheels||[],covs=d.covs||[],tokens=d.tokens||[],creas=d.creas||[];
-  const from=row.r.b||0, span=d.seasons.slice(from);
+  const seasons=d.seasons||[];
+  const from=Math.min(Math.max(row.r.b||0,0),seasons.length);
+  const span=seasons.slice(from);
   const rings=span.map(s=>`<span class="rtRing"><b>${s.id}</b>${esc(zh()?s.ringZh:s.ringEn)}</span>`).join('');
   const g=(title,body,wide)=>`<section class="rtGroup${wide?' wide':''}"><h4>${title}</h4>${body}</section>`;
   const groups=[];
@@ -277,8 +281,10 @@ function detailHtml(kind,row){
     groups.push(g(ui('钥令 Top 10','Top 10 posse'),`<div class="rtGears">${gearList(m.t,tokens,m.total)}</div>`));
     groups.push(g(ui('造物 Top 10','Top 10 creations'),`<div class="rtGears">${gearList(m.r,creas,m.total)}</div>`));
   }
-  if(!m.total)return `<div class="rtDetailInner"><div class="rtNote">${ui('该对象暂无明细。','No breakdown available.')}</div></div>`;
-  return `<div class="rtDetailInner"><div class="rtSeason">
+  if(!m.total||!span.length)return `<div class="rtDetailInner"><div class="rtNote">${ui('该对象暂无明细。','No breakdown available.')}</div></div>`;
+  // 逐期 Top 10 没有按 (排名档 × 分数档) 拆分，选中榜单范围时明细仍是全部范围，这里明说
+  const bucketHint=bucketSel().active?`<div class="rtNote" style="margin:0 0 8px;color:#d9a441">${ui('展开明细按全部榜单范围统计，不受上方「榜单范围 / 融灾总得分」筛选影响。','The breakdown always covers every rank; the rank / score filters above do not apply to it.')}</div>`:'';
+  return `<div class="rtDetailInner">${bucketHint}<div class="rtSeason">
     <div class="rtSumHd"><b>${ui('第 '+span[0].id+'–'+span[span.length-1].id+' 期合计','Seasons '+span[0].id+'–'+span[span.length-1].id)}</b><span>${m.total} ${ui('人次使用','players')}</span><em>${ui('各期戒指','Season rings')}</em></div>
     <div class="rtRings">${rings}</div>
     <div class="rtGroups">${groups.join('')}</div>
@@ -385,7 +391,14 @@ document.addEventListener('dtide:board',e=>{if(e.detail&&e.detail.board!=='rates
 let titleWatch=null;
 function watchTitle(){
   const title=$('dtideMatrixTitle');if(!title||titleWatch)return;
-  titleWatch=new MutationObserver(()=>{if(state.kind&&title.textContent!==titleOf()){savedTitle=null;title.textContent=titleOf()}});
+  let writes=0,writeAt=0;
+  titleWatch=new MutationObserver(()=>{
+    if(!state.kind||title.textContent===titleOf())return;
+    const now=Date.now();
+    if(now-writeAt>1000){writes=0;writeAt=now}
+    if(++writes>8){titleWatch.disconnect();titleWatch=null;return}   // 两个模块互相改标题时立刻止损
+    savedTitle=null;title.textContent=titleOf();
+  });
   titleWatch.observe(title,{childList:true,characterData:true,subtree:true});
 }
 const mainTabs=()=>[...document.querySelectorAll('.dtideLeaderboardTabs')].find(t=>t.querySelector('[data-dtide-entity]'))||null;

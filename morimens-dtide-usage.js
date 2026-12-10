@@ -61,6 +61,8 @@
   // 热点全在 memberKey / characterInfo / localizedProfile）。表在一次会话里是稳定的，
   // 用「记录数 + 本地化表是否就绪」当签名，换了表就整批作废。
   let memoStamp='',memoKey=new Map(),memoInfo=new Map(),memoRec=new Map();
+  // 当前矩阵画的是哪个实体（character / wheel / creation）：退场时发的 change 靠它判断要不要重画
+  let renderedEntity=null,matrixFrame=0;
   function memoCheck(){
     const db=window.MorimensData?.db?.records||[];
     const stamp=db.length+'|'+(window.MorimensData?.identityDb?1:0)+'|'+(window.MorimensData?.localizedProfile?1:0);
@@ -200,7 +202,8 @@
     return {applied,skipped,recordCount:records.length,communityRecordCount:communityUsageMetaByUid.size};
   }
   window.MorimensDtideUsageCommunity={getSeasonId:()=>activeSeason,mergeRecords:mergeCommunityUsageRecords};
-  function flatten(records=usage?.records||[]){const unique=new Map(),richness=t=>(t.token?8:0)+(t.creations?.length||0)*3+(t.members||[]).reduce((n,m)=>n+(m.wheels?.length||m.weapons?.length||0)*4+(m.covenants?.length||m.suits?.length||(m.covenant?1:0))*4+(m.covenantScore!=null?2:0)+(m.level!=null?1:0)+(m.enlightenment?.length||0),0);for(const record of records){const rank=rankOf(record),normalized=rank!=null&&record.rank!==rank?{...record,rank}:record;for(const wave of normalized.waves||[])for(const team of wave.teams||[]){const difficulty=difficultyOf(team,wave),members=(team.members||[]).map(memberKey).filter(Boolean).sort().join(','),key=[normalized.uid||normalized.rank||'',wave.wave||'',team.clearType||'',difficulty,members].join('|'),row={record:normalized,wave,team,difficulty},old=unique.get(key);if(!old||richness(team)>richness(old.team))unique.set(key,row)}}return [...unique.values()]}
+  const flattenCache=new WeakMap();let dataEpoch=0;
+  function flatten(records=usage?.records||[]){const _fc=flattenCache.get(records);if(_fc&&_fc.e===dataEpoch)return _fc.out;const unique=new Map(),richness=t=>(t.token?8:0)+(t.creations?.length||0)*3+(t.members||[]).reduce((n,m)=>n+(m.wheels?.length||m.weapons?.length||0)*4+(m.covenants?.length||m.suits?.length||(m.covenant?1:0))*4+(m.covenantScore!=null?2:0)+(m.level!=null?1:0)+(m.enlightenment?.length||0),0);for(const record of records){const rank=rankOf(record),normalized=rank!=null&&record.rank!==rank?{...record,rank}:record;for(const wave of normalized.waves||[])for(const team of wave.teams||[]){const difficulty=difficultyOf(team,wave),members=(team.members||[]).map(memberKey).filter(Boolean).sort().join(','),key=[normalized.uid||normalized.rank||'',wave.wave||'',team.clearType||'',difficulty,members].join('|'),row={record:normalized,wave,team,difficulty},old=unique.get(key);if(!old||richness(team)>richness(old.team))unique.set(key,row)}}const _out=[...unique.values()];flattenCache.set(records,{e:dataEpoch,out:_out});return _out}
   function activeCharacterFilters(){return {realms:new Set([...document.querySelectorAll('#dtideRealmFilters .dtideFilterChip.isActive')].map(x=>String(x.dataset.realm))),roles:new Set([...document.querySelectorAll('#dtideRoleFilters .dtideFilterChip.isActive')].map(x=>String(x.dataset.role)))}}
   function characterMatchesFilters(character){const {realms,roles}=activeCharacterFilters(),characterRealms=character?.realms||new Set(),characterRoles=character?.roles||new Set();return (!realms.size||[...realms].some(x=>characterRealms.has(x)))&&(!roles.size||[...roles].some(x=>characterRoles.has(x)))}
   async function loadRankMap(id,entry=null){
@@ -214,7 +217,7 @@
         loader.loadRankMap(path,{revision:dataVersion,fresh:true}),
         json(path,{fresh:true}).catch(error=>{console.warn('usage layer rank score index unavailable',error);return null})
       ]);
-      rankByUid=new Map(base||[]);
+      rankByUid=new Map(base||[]);dataEpoch++;
       for(const row of baseDoc?.rows||[]){
         const uid=String(row?.uid??''),score=Number(row?.score);
         if(uid&&Number.isFinite(score))rankScoreByUid.set(uid,score);
@@ -397,8 +400,21 @@
     const teamCount=rows.length||0,items=[...map.values()].map(x=>({...x,teamRatePct:teamCount?x.count/teamCount*100:0})).filter(x=>{if(!$('dtideCreationFilter')?.checked)return true;const name=String(x.name||'').replace(/^"|"$/g,'').trim();const waves=new Set(rows.map(r=>Number(r.wave?.wave)).filter(Boolean)),init=initialRelics.has(activeSeason,waves.size===1?[...waves][0]:null,name);return (init===null?x.teamRatePct<100:!init)&&!/^(?:维度影像|Dimensional Image)(?:\s*[:：]|$)/i.test(name)&&!/^(?:锈蚀钥匙|Rusted Key)$/i.test(name)}).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'zh-CN'));
     return {teamCount,items};
   }
-  const entityGroup=(rows,entity)=>entity==='character'?group(rows):entity==='creation'?creationGroup(rows):wheelGroup(rows);
+  const entityGroupCache=new WeakMap();
+  function entityGroup(rows,entity){
+    let m=entityGroupCache.get(rows);if(!m){m=new Map();entityGroupCache.set(rows,m)}
+    const hit=m.get(entity);if(hit&&hit.e===dataEpoch)return hit.out;
+    const out=entity==='character'?group(rows):entity==='creation'?creationGroup(rows):wheelGroup(rows);
+    m.set(entity,{e:dataEpoch,out});
+    return out;
+  }
+  const rowsForCache=new WeakMap();
   function rowsFor(records,{cap,difficulty,clearType}){
+    let _m=rowsForCache.get(records);if(!_m){_m=new Map();rowsForCache.set(records,_m)}
+    const _k=cap+'|'+difficulty+'|'+clearType,_hit=_m.get(_k);if(_hit&&_hit.e===dataEpoch)return _hit.out;
+    const _out=_rowsFor(records,{cap,difficulty,clearType});_m.set(_k,{e:dataEpoch,out:_out});return _out;
+  }
+  function _rowsFor(records,{cap,difficulty,clearType}){
     return flatten(records).filter(x=>{if(!rankMatches(x.record,cap))return false;if(difficulty!=='all'&&x.difficulty!==difficulty)return false;if(!scoreMatches(x.record))return false;if(clearType!=='all'&&x.team.clearType!==clearType)return false;return true});
   }
   function rankedRows(records,entity,{cap,difficulty,clearType,sortKey,asc}){
@@ -497,7 +513,7 @@
   }
 
   function renderMatrix(){
-    const cap=selectedRankCap(),difficulty=$('dtideDifficulty')?.value||'all',ct=$('dtideClearType')?.value||'all',mode=$('dtideRateMode')?.value||'team',entity=$('dtideEntityType')?.value||'character';
+    const cap=selectedRankCap(),difficulty=$('dtideDifficulty')?.value||'all',ct=$('dtideClearType')?.value||'all',mode=$('dtideRateMode')?.value||'team',entity=$('dtideEntityType')?.value||'character';renderedEntity=entity;
     const sortKey=window.__dtideMatrixSort||'total',asc=window.__dtideMatrixAsc||false,currentRecords=entity==='character'?(usage?.records||[]):(detailUsage?.records||[]),previousRecords=entity==='character'?(previousUsage?.records||[]):(previousDetailUsage?.records||[]);
     const current=rankedRows(currentRecords,entity,{cap,difficulty,clearType:ct,sortKey,asc}),{waves,hit:getHit}=current,rows=entity==='character'?current.rows.map((c,i)=>({...c,fullRank:i+1})).filter(characterMatchesFilters):current.rows;
     const prior=rankedRows(previousRecords,entity,{cap,difficulty,clearType:ct,sortKey,asc}),previousRanks=new Map(prior.rows.map((x,i)=>[x.key,i+1]));
@@ -576,7 +592,15 @@
       return true
     }catch(e){usage=null;usageStats=null;console.warn('season data unavailable',id,e);return false}
   }
-  function bind(){if(bound)return;const ids=['dtideRankScope','dtideDifficulty','dtideTotalScore','dtideClearType','dtideRateMode','dtideSort','dtideCreationFilter'];for(const id of ids)$(id)?.addEventListener('change',()=>setTimeout(renderAll,0));$('dtideEntityType')?.addEventListener('change',()=>{if(!usage)return;window.__dtideMatrixSort='total';window.__dtideMatrixAsc=false;requestAnimationFrame(renderMatrix)});$('dtideSeason')?.addEventListener('change',async()=>{try{await loadForSeason($('dtideSeason').value)}catch(e){console.warn('usage layer season load failed',e)}});document.addEventListener('click',e=>{if(!e.target.closest('#dtideRealmFilters .dtideFilterChip,#dtideRoleFilters .dtideFilterChip'))return;queueMicrotask(renderAll)});bound=true}
+  function bind(){if(bound)return;const ids=['dtideRankScope','dtideDifficulty','dtideTotalScore','dtideClearType','dtideRateMode','dtideSort','dtideCreationFilter'];for(const id of ids)$(id)?.addEventListener('change',()=>setTimeout(renderAll,0));$('dtideEntityType')?.addEventListener('change',()=>{
+      if(!usage)return;
+      // 低配榜 / 战斗数据榜 / 两个出场率榜退场时都会发一次 change 把矩阵要回来。
+      // 实体没变就没必要重画（第75期实测一次 300ms），这里直接跳过。
+      if(($('dtideEntityType')?.value||'character')===renderedEntity)return;
+      window.__dtideMatrixSort='total';window.__dtideMatrixAsc=false;
+      if(matrixFrame)return;
+      matrixFrame=requestAnimationFrame(()=>{matrixFrame=0;renderMatrix()});
+    });$('dtideSeason')?.addEventListener('change',async()=>{try{await loadForSeason($('dtideSeason').value)}catch(e){console.warn('usage layer season load failed',e)}});document.addEventListener('click',e=>{if(!e.target.closest('#dtideRealmFilters .dtideFilterChip,#dtideRoleFilters .dtideFilterChip'))return;queueMicrotask(renderAll)});bound=true}
   function renderUsageLayerNote(){
     const note=$('dtideCoverageNote');if(!note||!manifest||!usage)return;
     note.querySelector('.dtideUsageLayerNote')?.remove();
