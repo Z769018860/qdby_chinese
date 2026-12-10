@@ -88,6 +88,43 @@ def flatten(records):
     return out
 
 
+RANK_CAPS = [50, 200, 500, 1000, 2000]
+SCORE_BANDS = 21   # 20 个分数区间 + 未知
+
+
+def rank_idx(rank):
+    try:
+        r = int(rank)
+    except (TypeError, ValueError):
+        return 5
+    if r <= 0:
+        return 5
+    for i, cap in enumerate(RANK_CAPS):
+        if r <= cap:
+            return i
+    return 5
+
+
+def score_idx(score):
+    try:
+        v = float(score)
+    except (TypeError, ValueError):
+        return 20
+    if v < 330:
+        return 20
+    if v >= 520:
+        return 0
+    return 1 + int((519 - v) // 10)
+
+
+def bucket_of(rec):
+    return rank_idx(rec.get('rank')) * SCORE_BANDS + score_idx(rec.get('score'))
+
+
+def flat_bucket(cnt):
+    return [x for b, c in sorted(cnt.items()) for x in (b, c)]
+
+
 def main():
     min_season = 68
     max_seasons = 10
@@ -147,9 +184,15 @@ def main():
     wheel_det = {}
     season_players = {}
     ring_votes = {}
+    char_bucket = {}   # (season, scope) -> {ci: Counter(bucket)}
+    char_asst_bucket = {}
+    wheel_bucket = {}
+    wheel_asst_bucket = {}
+    den_bucket = {}    # (season, scope) -> Counter(bucket): players per bucket
 
     for season in seasons:
         idx, doc = load_records(FOLDERS[season])
+        rec_by_uid = {str(r.get('uid')): r for r in (doc.get('records') or []) if r.get('uid')}
         # one player counts once per season: de-duplicate their lineup rows first
         by_uid_all, seen_rows = {}, set()
         for r in doc.get('records') or []:
@@ -189,15 +232,21 @@ def main():
                         't': collections.Counter(), 'r': collections.Counter()}
             cc = collections.Counter()
             ca = collections.Counter()
+            cb = collections.defaultdict(collections.Counter)
+            cab = collections.defaultdict(collections.Counter)
             pot = collections.defaultdict(collections.Counter)
             det = collections.defaultdict(blank)
             wc = collections.Counter()
             wa = collections.Counter()
+            wb = collections.defaultdict(collections.Counter)
+            wab = collections.defaultdict(collections.Counter)
             wst = collections.defaultdict(collections.Counter)
             wdet = collections.defaultdict(blank)
             rv = collections.Counter()
 
             for uid, teams in by_uid.items():
+                bkt = bucket_of(rec_by_uid.get(uid) or {})
+                den_bucket.setdefault(sk, collections.Counter())[bkt] += 1
                 loc = {}   # ci -> this player's usage, merged over every lineup of the season
                 wl = {}    # wi -> this player's usage of that wheel
                 for t in teams:
@@ -306,8 +355,10 @@ def main():
                 # merge this player into the season totals: one count per player, not per lineup row
                 for ci, e in loc.items():
                     cc[ci] += 1
+                    cb[ci][bkt] += 1
                     if e['as']:
                         ca[ci] += 1
+                        cab[ci][bkt] += 1
                     pot[ci][e['pot']] += 1
                     d = det[ci]
                     for k, col in (('a', 'a'), ('w', 'w'), ('c', 'c'), ('t', 't'), ('r', 'r')):
@@ -315,8 +366,10 @@ def main():
                             d[col][item] += 1
                 for wi, x in wl.items():
                     wc[wi] += 1
+                    wb[wi][bkt] += 1
                     if x['as']:
                         wa[wi] += 1
+                        wab[wi][bkt] += 1
                     wst[wi][x['st']] += 1
                     d = wdet[wi]
                     for k in ('a', 'w', 'c', 't', 'r'):
@@ -324,10 +377,14 @@ def main():
                             d[k][item] += 1
 
             char_rows[sk] = cc
+            char_bucket[sk] = cb
+            char_asst_bucket[sk] = cab
             char_asst[sk] = ca
             char_pot[sk] = pot
             char_det[sk] = det
             wheel_rows[sk] = wc
+            wheel_bucket[sk] = wb
+            wheel_asst_bucket[sk] = wab
             wheel_asst[sk] = wa
             wheel_stack[sk] = wst
             wheel_det[sk] = wdet
@@ -361,6 +418,8 @@ def main():
         aw_p = [[] for _ in chars]
         aw_e = [[0] * 16 for _ in chars]
         aw_d = [[] for _ in chars]
+        aw_nb = [[] for _ in chars]
+        aw_ab = [[] for _ in chars]
         for season in seasons:
             sk = (season, scope)
             cc = char_rows.get(sk) or collections.Counter()
@@ -371,6 +430,8 @@ def main():
             rank = {ci: i + 1 for i, (ci, _) in enumerate(order)}
             for ci in range(len(chars)):
                 aw_n[ci].append(cc.get(ci, 0))
+                aw_nb[ci].append(flat_bucket((char_bucket.get(sk) or {}).get(ci) or {}))
+                aw_ab[ci].append(flat_bucket((char_asst_bucket.get(sk) or {}).get(ci) or {}))
                 aw_s[ci].append(asst.get(ci, 0))
                 aw_p[ci].append(rank.get(ci) or None)
                 for lv, n in (pot.get(ci) or {}).items():
@@ -391,6 +452,7 @@ def main():
             'chars': chars,
             'rows': [],
         }
+        aw_payload['db'] = [flat_bucket(den_bucket.get((s, scope)) or {}) for s in seasons]
         for season in seasons:
             ring = ring_by_season.get(season)
             if not ring:
@@ -412,7 +474,8 @@ def main():
             if not any(aw_n[ci]):
                 continue
             aw_payload['rows'].append({'i': ci, 'b': aw_b[ci], 'n': aw_n[ci], 'as': aw_s[ci],
-                                       'p': aw_p[ci], 'e': aw_e[ci], 'd': aw_d[ci]})
+                                       'p': aw_p[ci], 'e': aw_e[ci], 'd': aw_d[ci],
+                                       'nb': aw_nb[ci], 'ab': aw_ab[ci]})
 
         # ---- wheels ------------------------------------------------------
         wh_n = [[] for _ in wheels]
@@ -420,6 +483,8 @@ def main():
         wh_p = [[] for _ in wheels]
         wh_e = [[0] * 16 for _ in wheels]
         wh_d = [[] for _ in wheels]
+        wh_nb = [[] for _ in wheels]
+        wh_ab = [[] for _ in wheels]
         for season in seasons:
             sk = (season, scope)
             wc = wheel_rows.get(sk) or collections.Counter()
@@ -430,6 +495,8 @@ def main():
             rank = {wi: i + 1 for i, (wi, _) in enumerate(order)}
             for wi in range(len(wheels)):
                 wh_n[wi].append(wc.get(wi, 0))
+                wh_nb[wi].append(flat_bucket((wheel_bucket.get(sk) or {}).get(wi) or {}))
+                wh_ab[wi].append(flat_bucket((wheel_asst_bucket.get(sk) or {}).get(wi) or {}))
                 wh_s[wi].append(asst.get(wi, 0))
                 wh_p[wi].append(rank.get(wi) or None)
                 for lv, n in (st.get(wi) or {}).items():
@@ -456,8 +523,10 @@ def main():
             if not any(wh_n[wi]):
                 continue
             wh_payload['rows'].append({'i': wi, 'b': wh_b[wi], 'n': wh_n[wi], 'as': wh_s[wi],
-                                       'p': wh_p[wi], 'e': wh_e[wi], 'd': wh_d[wi]})
+                                       'p': wh_p[wi], 'e': wh_e[wi], 'd': wh_d[wi],
+                                       'nb': wh_nb[wi], 'ab': wh_ab[wi]})
 
+        wh_payload['db'] = [flat_bucket(den_bucket.get((s, scope)) or {}) for s in seasons]
         # the awakener payload needs the gear pools too (expansion shows wheels/covenants/tokens/creations)
         aw_payload['wheels'] = wheels
         aw_payload['covs'] = covs

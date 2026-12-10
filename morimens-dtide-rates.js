@@ -20,6 +20,36 @@ const TAB={aw:['角色近期出场率','Awakener rate'],wheel:['命轮近期出�
 const state={kind:null,data:{},loading:{},error:{},sort:'total',dir:-1,q:'',open:new Set(),limit:60};
 const pct=(n,d)=>d?n/d*100:0;
 
+// 榜单范围 / 融灾总得分：数据里每行还带一份按 (rank 档 × 分数档) 拆开的稀疏人次 nb / ab，
+// 以及每期每桶的玩家数 db（scripts/build_appearance_rates.py）。这里把选中的桶加起来，
+// 就能在任意组合下重算出场率，而不用为每种组合单独出一份文件。
+const RANK_CAPS=[50,200,500,1000,2000];
+const scoreBand=i=>i===0?[520,525]:i===20?[-1,329]:[519-10*(i-1)-9,519-10*(i-1)];
+function bucketSel(){
+  const capRaw=String($('dtideRankScope')?.value||'all');
+  const scoreRaw=String($('dtideTotalScore')?.value||'all');
+  const rIdx=new Set(),sIdx=new Set();
+  if(capRaw==='all'){for(let i=0;i<6;i++)rIdx.add(i)}
+  else{const cap=Number(capRaw)||0;for(let i=0;i<5;i++)if(RANK_CAPS[i]<=cap)rIdx.add(i)}
+  if(scoreRaw==='all'){for(let i=0;i<21;i++)sIdx.add(i)}
+  else{
+    const parts=scoreRaw.split(':');
+    const lo=parts[0]===''?-Infinity:Number(parts[0]);
+    const hi=parts[1]===undefined||parts[1]===''?Infinity:Number(parts[1]);
+    for(let i=0;i<21;i++){const b=scoreBand(i);if(b[1]>=lo&&b[0]<=hi)sIdx.add(i)}
+  }
+  return {rIdx,sIdx,active:capRaw!=='all'||scoreRaw!=='all'};
+}
+function sumBuckets(flat,sel){
+  if(!flat||!flat.length)return 0;
+  let n=0;
+  for(let i=0;i<flat.length;i+=2){
+    const b=flat[i];
+    if(sel.rIdx.has(Math.floor(b/21))&&sel.sIdx.has(b%21))n+=flat[i+1]||0;
+  }
+  return n;
+}
+function scopeKey(){return scopeOf()+'|'+String($('dtideRankScope')?.value||'all')+'|'+String($('dtideTotalScore')?.value||'all')}
 // 界域 / 唤醒体类型：主榜上的筛选芯片同样作用于角色出场率榜（都是角色自身的属性）。
 // 命轮没有这两个属性，所以只在 aw 榜过滤。
 let dimsCache=new Map(),dimsStamp='';
@@ -147,15 +177,23 @@ function load(kind){
 function rowsOf(kind){
   const d=(state.data[kind]||{})[scopeOf()];if(!d)return [];
   const q=state.q.trim().toLowerCase();
+  const sel=bucketSel();
+  // 老缓存里的文件没有 nb：这时按全部范围统计，页面顶部会说明
+  const useBucket=sel.active&&d.rows.some(r=>Array.isArray(r.nb)&&r.nb.length);
   const rows=[];
   for(const r of d.rows){
     const debut=r.b||0;
     let den=0,tot=0,as=0;
+    const nS=[],aS=[],dS=[];
     for(let i=0;i<d.seasons.length;i++){
+      const dv=useBucket?sumBuckets(d.db&&d.db[i],sel):(d.seasons[i].players||0);
+      const nv=useBucket?sumBuckets(r.nb&&r.nb[i],sel):(r.n[i]||0);
+      const av=useBucket?sumBuckets(r.ab&&r.ab[i],sel):((r.as&&r.as[i])||0);
+      nS.push(nv);aS.push(av);dS.push(dv);
       if(i<debut)continue;                       // the item did not exist yet: leave the season out
-      den+=d.seasons[i].players||0;
-      tot+=r.n[i]||0;
-      as+=(r.as&&r.as[i])||0;
+      den+=dv;
+      tot+=nv;
+      as+=av;
     }
     if(!tot)continue;
     const it=kind==='aw'?d.chars[r.i]:d.wheels[r.i];
@@ -163,15 +201,14 @@ function rowsOf(kind){
     const name=zh()?(it[2]||it[1]):(it[1]||it[2]);
     if(q&&!`${it[1]||''} ${it[2]||''}`.toLowerCase().includes(q))continue;
     if(kind==='aw'&&!matchDims(it[0]))continue;
-    rows.push({r,it,tot,as,den,debut,rate:pct(tot,den),asRate:pct(as,den)});
+    rows.push({r,it,tot,as,den,debut,nS,aS,dS,rate:pct(tot,den),asRate:pct(as,den)});
   }
   const key=state.sort;
   const val=x=>{
     if(key==='total')return x.rate;
     const i=Number(key.slice(1));
-    const s=d.seasons[i];
-    if(i<x.debut||!s||!s.players)return -1;
-    return pct(x.r.n[i]||0,s.players);
+    if(i<x.debut||!x.dS[i])return -1;
+    return pct(x.nS[i]||0,x.dS[i]);
   };
   rows.sort((a,b)=>{const dd=(val(a)-val(b))*state.dir;return dd||(b.rate-a.rate)});
   return rows;
@@ -251,21 +288,22 @@ function render(){
   const host=$('dtideRates');if(!host||!state.kind)return;
   const kind=state.kind,curScope=scopeOf(),d=(state.data[kind]||{})[curScope];
   if(!d){host.innerHTML=`<div class="dtideEmpty">${(state.error[kind]||{})[curScope]?ui('数据读取失败，请稍后刷新重试。','Failed to load the data, please refresh and retry.'):ui('正在读取…','Loading…')}</div>`;return}
-  host.dataset.scope=curScope;
+  host.dataset.scope=scopeKey();
   const S=d.seasons,rows=rowsOf(kind),shown=rows.slice(0,state.limit);
+  const sel=bucketSel();
   let maxRate=1;
-  for(const x of rows)for(let i=0;i<S.length;i++){if(i<x.debut)continue;const v=pct(x.r.n[i]||0,S[i].players);if(v>maxRate)maxRate=v;}
+  for(const x of rows)for(let i=0;i<S.length;i++){if(i<x.debut)continue;const v=pct(x.nS[i]||0,x.dS[i]||1);if(v>maxRate)maxRate=v;}
   const arrow=k=>k===state.sort?(state.dir>0?' ↑':' ↓'):' ↕';
   const cols=`<colgroup><col style="width:48px"><col style="width:198px">${S.map(()=>'<col>').join('')}<col style="width:94px"><col style="width:178px"></colgroup>`;
   const head=`<tr><th>#</th><th class="rtNameTh">${ui(kind==='aw'?'角色':'命轮','Name')}</th>${S.map((s,i)=>`<th class="rtSeasonTh"><button type="button" class="rtSort" data-rt-sort="s${i}" title="${esc(ui('按该期出场率排序','Sort by this season'))}">${esc(ui('第'+s.id+'期','S'+s.id))}${arrow('s'+i)}</button><small>${esc(zh()?s.ringZh:s.ringEn)}</small></th>`).join('')}<th class="rtTotalTh"><button type="button" class="rtSort" data-rt-sort="total">${ui('合计','Total')}${arrow('total')}</button></th><th class="rtDistTh">${ui(kind==='aw'?'启灵分布':'叠位分布','Distribution')}</th></tr>`;
   const body=shown.map((x,i)=>{
     const open=state.open.has(`${kind}:${x.r.i}`);
     const cells=S.map((s,si)=>{
-      const n=x.r.n[si]||0,a=(x.r.as&&x.r.as[si])||0;
+      const n=x.nS[si]||0,a=x.aS[si]||0,dp=x.dS[si]||0;
       if(si<x.debut)return `<td class="rtCell pre" title="${esc(ui('第'+s.id+'期尚未上线','Not released in S'+s.id))}">·</td>`;
       if(!n)return `<td class="rtCell none">—</td>`;
-      const rk=x.r.p[si],rate=pct(n,s.players),t=Math.min(1,rate/maxRate);
-      return `<td class="rtCell${state.sort==='s'+si?' hl':''}" style="--rt-h:${heatOf(t)}"><b>${rk?'#'+rk:''}</b><small>${rate.toFixed(1)}%</small><em>${ui('助','A')} ${pct(a,s.players).toFixed(1)}%</em></td>`;
+      const rk=sel.active?'':x.r.p[si],rate=pct(n,dp),t=Math.min(1,rate/maxRate);
+      return `<td class="rtCell${state.sort==='s'+si?' hl':''}" style="--rt-h:${heatOf(t)}"><b>${rk?'#'+rk:''}</b><small>${rate.toFixed(1)}%</small><em>${ui('助','A')} ${pct(a,dp).toFixed(1)}%</em></td>`;
     }).join('');
     const img=x.it[3]?`<img class="${kind==='aw'?'':'rtSq'}" src="${esc(x.it[3])}" loading="lazy" alt="" onerror="this.style.display='none'">`:'';
     const tr=`<tr class="rtRow${open?' open':''}" data-rt-key="${kind}:${x.r.i}"><td>${i+1}</td><td class="rtNameTd"><div class="rtName">${img}<span><b>${esc(zh()?(x.it[2]||x.it[1]):(x.it[1]||x.it[2]))}</b><small>${esc(zh()?(x.it[1]||''):(x.it[2]||''))}</small></span></div></td>${cells}<td class="rtCell rtTotalTd"><b>${x.rate.toFixed(1)}%</b><small>${x.tot} ${ui('人','players')}</small><em>${ui('助','A')} ${x.asRate.toFixed(1)}%</em></td><td class="rtDistTd">${distBar(x.r.e,kind)}</td></tr>`;
@@ -283,8 +321,8 @@ function render(){
     :ui('展开明细已剔除各禁区初始造物、锈蚀钥匙、赛季戒指与全部维度影像。','The breakdown drops each zone’s starting creations, the Rusted Key, the season rings and all Dimensional Images.');
   
   const capSel=String($('dtideRankScope')?.value||'all'),scoreSel=String($('dtideTotalScore')?.value||'all');
-  const scopeNote=(capSel!=='all'||scoreSel!=='all')
-    ?`<div class="rtFoot" style="color:#d9a441">${ui('榜单范围 / 融灾总得分只作用于上方主榜，本榜按全部玩家与全部分数统计。','Rank scope / total score only apply to the main board above; this board counts all players and all scores.')}</div>`:'';
+  const scopeNote=((capSel!=='all'||scoreSel!=='all')&&!d.rows.some(r=>Array.isArray(r.nb)))
+    ?`<div class="rtFoot" style="color:#d9a441">${ui('这份数据还是旧版（没有分桶明细），榜单范围与融灾总得分暂时按全部统计。刷新页面即可。','This data file predates the rank/score buckets; rank scope and total score are ignored. Reload the page.')}</div>`:'';
   const chipsNote=(kind==='wheel'&&(activeChips('#dtideRealmFilters','realm').length||activeChips('#dtideRoleFilters','role').length))
     ?`<div class="rtFoot" style="color:#d9a441">${ui('界域 / 唤醒体类型对命轮不适用，已忽略。','Realm / type filters do not apply to wheels and were ignored.')}</div>`:'';
 host.innerHTML=`<div class="rtWrap"><div class="rtNote">${note}</div>${scopeNote}${chipsNote}
@@ -321,7 +359,7 @@ function activate(kind){
   if(!$('dtideBattle')?.hidden)document.querySelector('[data-dtide-entity="character"]')?.click();
   const host=$('dtideRates');
   // coming back to the same board with the same filters: the DOM is still there, just show it again
-  const reuse=state.kind===kind&&host&&host.dataset.scope===scopeOf()&&!!host.querySelector('table');
+  const reuse=state.kind===kind&&host&&host.dataset.scope===scopeKey()&&!!host.querySelector('table');
   state.kind=kind;
   if(!reuse){state.sort='total';state.dir=-1;state.q='';state.open=new Set();state.limit=60}
   apply();
@@ -391,7 +429,12 @@ document.addEventListener('click',e=>{
 });
 // the difficulty select above the tabs drives this board too: reload that scope's file
 document.addEventListener('change',e=>{
-  if(e.target.id!=='dtideDifficulty'||!state.kind)return;
+  if(!state.kind)return;
+  if(e.target.id!=='dtideDifficulty'){
+    // 榜单范围 / 融灾总得分：数据已经在本地，按桶重算就行，不用重新下载
+    if(e.target.id==='dtideRankScope'||e.target.id==='dtideTotalScore'){state.open=new Set();state.limit=60;render()}
+    return
+  }
   const host=$('dtideRates');
   state.open=new Set();state.limit=60;
   const d=(state.data[state.kind]||{})[scopeOf()];
