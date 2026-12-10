@@ -94,8 +94,10 @@ def main():
             if x['availabilityType'] == 'PERMANENT' or (x['availabilityType'] == 'WELFARE' and x['rarity'] == 'SR')}  # permanent banner + welfare SR
     stages = {}; old_style = False
     for sid, st in names['stages'].items():
-        m = re.match(r'Zone (\d): (?:Threat Level (\w+)|▼)', st['name'])
-        if m: stages[sid] = (int(m.group(1)), DIFFS.index(m.group(2) or '▼'))
+        # "Zone 3: Threat Level SSS" and "Zone 3: ▼" are both used across seasons, and season 75 writes the
+        # hardest tier as "Zone 3: Threat Level ▼" - \w+ does not match ▼, so it must be an explicit alternative.
+        m = re.match(r'Zone (\d): (?:Threat Level )?(\w+|▼)$', st['name'])
+        if m and m.group(2) in DIFFS: stages[sid] = (int(m.group(1)), DIFFS.index(m.group(2)))
         else:  # season 69 and older: "D-Effect Zone: Wave N: <Difficulty>"
             m = re.match(r'D-Effect Zone: Wave (\d): (\w+)', st['name'])
             if m and m.group(2) in OLD_DIFFS: stages[sid] = (int(m.group(1)), OLD_DIFFS.index(m.group(2))); old_style = True

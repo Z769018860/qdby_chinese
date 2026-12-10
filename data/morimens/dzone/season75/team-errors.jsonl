@@ -4,3 +4,7 @@
 {"uid": 100293675, "stageGroupId": 83410, "reason": "详情与最新榜单不一致：score"}
 {"uid": 101185828, "stageGroupId": 83409, "reason": "详情与最新榜单不一致：stageTid"}
 {"uid": 101894453, "stageGroupId": 83411, "reason": "详情与最新榜单不一致：stageTid"}
+{"uid": 101361657, "stageGroupId": 83410, "reason": "详情与最新榜单不一致：score"}
+{"uid": 100632201, "stageGroupId": 83410, "reason": "详情与最新榜单不一致：stageTid,team.missing"}
+{"uid": 100385209, "stageGroupId": 83411, "reason": "详情与最新榜单不一致：stageTid"}
+{"uid": 100497458, "stageGroupId": 83411, "reason": "详情与最新榜单不一致：stageTid"}
