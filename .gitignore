@@ -19,3 +19,11 @@ ui_*.mjs
 tools_*.py
 http.log
 probe_*.mjs
+prof/
+prof2/
+prof3/
+prof4/
+prof5/
+prof6/
+prof7/
+*.mjs.bak

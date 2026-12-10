@@ -134,10 +134,13 @@ def main():
             store.append(row)
         return i
 
-    char_rows = {}    # season -> Counter(ci): players who fielded it (own or assist)
-    char_asst = {}    # season -> Counter(ci): players who used it as an assist (borrowed)
-    char_pot = {}     # season -> {ci: Counter(potency)}
-    char_det = {}     # season -> {ci: {a,w,c,t,r}}
+    DIFFS = ['threatC', 'threatB', 'threatA', 'threatS', 'threatSS', 'threatSSS', 'threatDown']
+    SCOPES = ['all'] + DIFFS
+
+    char_rows = {}    # (season, scope) -> Counter(ci): players who fielded it (own or assist)
+    char_asst = {}    # (season, scope) -> Counter(ci): players who used it as an assist (borrowed)
+    char_pot = {}     # (season, scope) -> {ci: Counter(potency)}
+    char_det = {}     # (season, scope) -> {ci: {a,w,c,t,r}}
     wheel_rows = {}
     wheel_asst = {}
     wheel_stack = {}
@@ -148,7 +151,7 @@ def main():
     for season in seasons:
         idx, doc = load_records(FOLDERS[season])
         # one player counts once per season: de-duplicate their lineup rows first
-        by_uid, seen_rows = {}, set()
+        by_uid_all, seen_rows = {}, set()
         for r in doc.get('records') or []:
             uid = str(r.get('uid') or '')
             if not uid:
@@ -163,159 +166,174 @@ def main():
                     if key in seen_rows:
                         continue
                     seen_rows.add(key)
-                    by_uid.setdefault(uid, []).append(t)
-        season_players[season] = len(by_uid)
+                    by_uid_all.setdefault(uid, []).append(t)
 
-        def blank():
-            return {'a': collections.Counter(), 'w': collections.Counter(), 'c': collections.Counter(),
-                    't': collections.Counter(), 'r': collections.Counter()}
-        cc = collections.Counter()
-        ca = collections.Counter()
-        pot = collections.defaultdict(collections.Counter)
-        det = collections.defaultdict(blank)
-        wc = collections.Counter()
-        wa = collections.Counter()
-        wst = collections.defaultdict(collections.Counter)
-        wdet = collections.defaultdict(blank)
-        rv = collections.Counter()
+        # one pass per difficulty: the board is filtered by the difficulty select, so each scope
+        # needs its own counts, ranks and Top 10 breakdowns
+        for scope in SCOPES:
+            if scope == 'all':
+                by_uid = by_uid_all
+            else:
+                by_uid = {}
+                for uid, teams in by_uid_all.items():
+                    sub = [t for t in teams if t.get('difficulty') == scope]
+                    if sub:
+                        by_uid[uid] = sub
+            if not by_uid:
+                continue
+            sk = (season, scope)
+            season_players[sk] = len(by_uid)
 
-        for uid, teams in by_uid.items():
-            loc = {}   # ci -> this player's usage, merged over every lineup of the season
-            wl = {}    # wi -> this player's usage of that wheel
-            for t in teams:
-                members = t.get('members') or []
-                pairs = []
-                for m in members:
-                    ck = char_key(m)
-                    if not ck:
+            def blank():
+                return {'a': collections.Counter(), 'w': collections.Counter(), 'c': collections.Counter(),
+                        't': collections.Counter(), 'r': collections.Counter()}
+            cc = collections.Counter()
+            ca = collections.Counter()
+            pot = collections.defaultdict(collections.Counter)
+            det = collections.defaultdict(blank)
+            wc = collections.Counter()
+            wa = collections.Counter()
+            wst = collections.defaultdict(collections.Counter)
+            wdet = collections.defaultdict(blank)
+            rv = collections.Counter()
+
+            for uid, teams in by_uid.items():
+                loc = {}   # ci -> this player's usage, merged over every lineup of the season
+                wl = {}    # wi -> this player's usage of that wheel
+                for t in teams:
+                    members = t.get('members') or []
+                    pairs = []
+                    for m in members:
+                        ck = char_key(m)
+                        if not ck:
+                            continue
+                        info = aw_pool.get(norm(m.get('canonicalName') or m.get('name')), {})
+                        ci = idx_of(chars, char_idx, ck, [
+                            ck, m.get('canonicalName') or m.get('name') or ck,
+                            info.get('zh') or m.get('canonicalName') or ck,
+                            info.get('img') or '', m.get('realm') or '', m.get('role') or ''])
+                        pairs.append((ci, m))
+                    if not pairs:
                         continue
-                    info = aw_pool.get(norm(m.get('canonicalName') or m.get('name')), {})
-                    ci = idx_of(chars, char_idx, ck, [
-                        ck, m.get('canonicalName') or m.get('name') or ck,
-                        info.get('zh') or m.get('canonicalName') or ck,
-                        info.get('img') or '', m.get('realm') or '', m.get('role') or ''])
-                    pairs.append((ci, m))
-                if not pairs:
-                    continue
-                combo = tuple(sorted({ci for ci, _ in pairs}))
-                # raw creations of this lineup: drop the Rusted Key and the season rings (rings are shown per season)
-                raw_creas, seen_c = [], set()
-                for c in t.get('creations') or []:
-                    nm = c.get('name')
-                    if not nm:
-                        continue
-                    clean = nm.replace('"', '').strip()
-                    if clean in RING_NAMES:
-                        rv[clean] += 1
-                        continue
-                    if norm(clean) in SKIP_CREATIONS:
-                        continue
-                    key = str(c.get('id') or nm)
-                    if key in seen_c:
-                        continue
-                    seen_c.add(key)
-                    base = clean.rstrip('+').strip()
-                    info = relic_pool.get(norm(base))
-                    zh = (info or {}).get('zh') or base
-                    if clean.endswith('+'):
-                        zh += '+'
-                    raw_creas.append((key, nm, clean, zh, (info or {}).get('img') or ''))
-                # the wheel tab has no single owning Awakener: it drops every Dimensional Image
-                creas_no_dim = [idx_of(creas, crea_idx, key, [key, nm, zh, img]) for key, nm, clean, zh, img in raw_creas
-                                if not clean.lower().startswith(DIMENSIONAL)]
-                token = t.get('token') or {}
-                ti = None
-                if token.get('name'):
-                    key = str(token.get('id') or token.get('name'))
-                    info = posse_pool.get(norm(token.get('name')))
-                    ti = idx_of(tokens, token_idx, key, [key, token.get('name'), (info or {}).get('zh') or token.get('name'), (info or {}).get('img') or ''])
-                team_wheels, team_covs = [], []
-                for ci, m in pairs:
-                    e = loc.get(ci)
-                    if e is None:
-                        e = loc[ci] = {'a': set(), 'w': set(), 'c': set(), 't': set(), 'r': set(),
-                                       'own': 0, 'as': 0, 'pot': 0}
-                    if m.get('borrowed'):
-                        e['as'] = 1
-                    else:
-                        e['own'] = 1
-                    e['pot'] = max(e['pot'], m.get('potencyLevel') or 0)
-                    e['a'].add(combo)
-                    for w in m.get('wheels') or []:
-                        nm = w.get('name')
+                    combo = tuple(sorted({ci for ci, _ in pairs}))
+                    # raw creations of this lineup: drop the Rusted Key and the season rings (rings are shown per season)
+                    raw_creas, seen_c = [], set()
+                    for c in t.get('creations') or []:
+                        nm = c.get('name')
                         if not nm:
                             continue
-                        key = str(w.get('id') or nm)
-                        info = wheel_pool.get(WHEEL_ALIAS.get(norm(nm), norm(nm)))
-                        wi = idx_of(wheels, wheel_idx, key, [key, nm, (info or {}).get('zh') or nm, (info or {}).get('img') or ''])
-                        e['w'].add(wi)
-                        if wi not in team_wheels:
-                            team_wheels.append(wi)
-                        x = wl.get(wi)
-                        if x is None:
-                            x = wl[wi] = {'st': 0, 'a': set(), 'w': set(), 'c': set(), 't': set(), 'r': set(), 'as': 0}
-                        x['st'] = max(x['st'], w.get('level') or 0)
-                        x['a'].add(ci)
+                        clean = nm.replace('"', '').strip()
+                        if clean in RING_NAMES:
+                            rv[clean] += 1
+                            continue
+                        if norm(clean) in SKIP_CREATIONS:
+                            continue
+                        key = str(c.get('id') or nm)
+                        if key in seen_c:
+                            continue
+                        seen_c.add(key)
+                        base = clean.rstrip('+').strip()
+                        info = relic_pool.get(norm(base))
+                        zh = (info or {}).get('zh') or base
+                        if clean.endswith('+'):
+                            zh += '+'
+                        raw_creas.append((key, nm, clean, zh, (info or {}).get('img') or ''))
+                    # the wheel tab has no single owning Awakener: it drops every Dimensional Image
+                    creas_no_dim = [idx_of(creas, crea_idx, key, [key, nm, zh, img]) for key, nm, clean, zh, img in raw_creas
+                                    if not clean.lower().startswith(DIMENSIONAL)]
+                    token = t.get('token') or {}
+                    ti = None
+                    if token.get('name'):
+                        key = str(token.get('id') or token.get('name'))
+                        info = posse_pool.get(norm(token.get('name')))
+                        ti = idx_of(tokens, token_idx, key, [key, token.get('name'), (info or {}).get('zh') or token.get('name'), (info or {}).get('img') or ''])
+                    team_wheels, team_covs = [], []
+                    for ci, m in pairs:
+                        e = loc.get(ci)
+                        if e is None:
+                            e = loc[ci] = {'a': set(), 'w': set(), 'c': set(), 't': set(), 'r': set(),
+                                           'own': 0, 'as': 0, 'pot': 0}
                         if m.get('borrowed'):
-                            x['as'] = 1
-                    for v in m.get('covenants') or []:
-                        nm = v.get('name')
-                        if not nm:
-                            continue
-                        key = str(v.get('id') or nm)
-                        info = cov_pool.get(norm(nm))
-                        vi = idx_of(covs, cov_idx, key, [key, nm, (info or {}).get('zh') or nm, (info or {}).get('img') or ''])
-                        e['c'].add(vi)
-                        if vi not in team_covs:
-                            team_covs.append(vi)
-                    if ti is not None:
-                        e['t'].add(ti)
-                    # only this Awakener's own Dimensional Image counts as a creation of its lineups
-                    own = {norm(chars[ci][1]), norm(m.get('canonicalName') or m.get('name'))}
-                    for key, nm, clean, zh, img in raw_creas:
-                        if clean.lower().startswith(DIMENSIONAL):
-                            who = clean.split(':', 1)[1].strip() if ':' in clean else ''
-                            if norm(who) not in own:
+                            e['as'] = 1
+                        else:
+                            e['own'] = 1
+                        e['pot'] = max(e['pot'], m.get('potencyLevel') or 0)
+                        e['a'].add(combo)
+                        for w in m.get('wheels') or []:
+                            nm = w.get('name')
+                            if not nm:
                                 continue
-                        e['r'].add(idx_of(creas, crea_idx, key, [key, nm, zh, img]))
-                for wi in team_wheels:
-                    x = wl[wi]
-                    x['w'] |= {o for o in team_wheels if o != wi}
-                    x['c'] |= set(team_covs)
-                    if ti is not None:
-                        x['t'].add(ti)
-                    x['r'] |= set(creas_no_dim)
-            # merge this player into the season totals: one count per player, not per lineup row
-            for ci, e in loc.items():
-                cc[ci] += 1
-                if e['as']:
-                    ca[ci] += 1
-                pot[ci][e['pot']] += 1
-                d = det[ci]
-                for k, col in (('a', 'a'), ('w', 'w'), ('c', 'c'), ('t', 't'), ('r', 'r')):
-                    for item in e[k]:
-                        d[col][item] += 1
-            for wi, x in wl.items():
-                wc[wi] += 1
-                if x['as']:
-                    wa[wi] += 1
-                wst[wi][x['st']] += 1
-                d = wdet[wi]
-                for k in ('a', 'w', 'c', 't', 'r'):
-                    for item in x[k]:
-                        d[k][item] += 1
+                            key = str(w.get('id') or nm)
+                            info = wheel_pool.get(WHEEL_ALIAS.get(norm(nm), norm(nm)))
+                            wi = idx_of(wheels, wheel_idx, key, [key, nm, (info or {}).get('zh') or nm, (info or {}).get('img') or ''])
+                            e['w'].add(wi)
+                            if wi not in team_wheels:
+                                team_wheels.append(wi)
+                            x = wl.get(wi)
+                            if x is None:
+                                x = wl[wi] = {'st': 0, 'a': set(), 'w': set(), 'c': set(), 't': set(), 'r': set(), 'as': 0}
+                            x['st'] = max(x['st'], w.get('level') or 0)
+                            x['a'].add(ci)
+                            if m.get('borrowed'):
+                                x['as'] = 1
+                        for v in m.get('covenants') or []:
+                            nm = v.get('name')
+                            if not nm:
+                                continue
+                            key = str(v.get('id') or nm)
+                            info = cov_pool.get(norm(nm))
+                            vi = idx_of(covs, cov_idx, key, [key, nm, (info or {}).get('zh') or nm, (info or {}).get('img') or ''])
+                            e['c'].add(vi)
+                            if vi not in team_covs:
+                                team_covs.append(vi)
+                        if ti is not None:
+                            e['t'].add(ti)
+                        # only this Awakener's own Dimensional Image counts as a creation of its lineups
+                        own = {norm(chars[ci][1]), norm(m.get('canonicalName') or m.get('name'))}
+                        for key, nm, clean, zh, img in raw_creas:
+                            if clean.lower().startswith(DIMENSIONAL):
+                                who = clean.split(':', 1)[1].strip() if ':' in clean else ''
+                                if norm(who) not in own:
+                                    continue
+                            e['r'].add(idx_of(creas, crea_idx, key, [key, nm, zh, img]))
+                    for wi in team_wheels:
+                        x = wl[wi]
+                        x['w'] |= {o for o in team_wheels if o != wi}
+                        x['c'] |= set(team_covs)
+                        if ti is not None:
+                            x['t'].add(ti)
+                        x['r'] |= set(creas_no_dim)
+                # merge this player into the season totals: one count per player, not per lineup row
+                for ci, e in loc.items():
+                    cc[ci] += 1
+                    if e['as']:
+                        ca[ci] += 1
+                    pot[ci][e['pot']] += 1
+                    d = det[ci]
+                    for k, col in (('a', 'a'), ('w', 'w'), ('c', 'c'), ('t', 't'), ('r', 'r')):
+                        for item in e[k]:
+                            d[col][item] += 1
+                for wi, x in wl.items():
+                    wc[wi] += 1
+                    if x['as']:
+                        wa[wi] += 1
+                    wst[wi][x['st']] += 1
+                    d = wdet[wi]
+                    for k in ('a', 'w', 'c', 't', 'r'):
+                        for item in x[k]:
+                            d[k][item] += 1
 
-        char_rows[season] = cc
-        char_asst[season] = ca
-        char_pot[season] = pot
-        char_det[season] = det
-        wheel_rows[season] = wc
-        wheel_asst[season] = wa
-        wheel_stack[season] = wst
-        wheel_det[season] = wdet
-        ring_votes[season] = rv
-        print(f'season {season}: {len(by_uid)} players / {len(seen_rows)} lineup rows, '
-              f'{len(cc)} awakeners, {len(wc)} wheels')
+            char_rows[sk] = cc
+            char_asst[sk] = ca
+            char_pot[sk] = pot
+            char_det[sk] = det
+            wheel_rows[sk] = wc
+            wheel_asst[sk] = wa
+            wheel_stack[sk] = wst
+            wheel_det[sk] = wdet
+            if scope == 'all':
+                ring_votes[season] = rv
+            print(f'season {season} [{scope}]: {len(by_uid)} players / {len(cc)} awakeners / {len(wc)} wheels')
 
     # ---- payload helpers -------------------------------------------------
     def pack_detail(det_season, mapping):
@@ -336,108 +354,128 @@ def main():
                 out[mapping(key)] = packed
         return out
 
-    # ---- awakeners -------------------------------------------------------
-    aw_n = [[] for _ in chars]
-    aw_s = [[] for _ in chars]
-    aw_p = [[] for _ in chars]
-    aw_e = [[0] * 16 for _ in chars]
-    aw_d = [[] for _ in chars]
-    for season in seasons:
-        cc = char_rows[season]
-        order = sorted(cc.items(), key=lambda kv: (-kv[1], kv[0]))
-        rank = {ci: i + 1 for i, (ci, _) in enumerate(order)}
+    def build(scope):
+        # ---- awakeners ---------------------------------------------------
+        aw_n = [[] for _ in chars]
+        aw_s = [[] for _ in chars]
+        aw_p = [[] for _ in chars]
+        aw_e = [[0] * 16 for _ in chars]
+        aw_d = [[] for _ in chars]
+        for season in seasons:
+            sk = (season, scope)
+            cc = char_rows.get(sk) or collections.Counter()
+            asst = char_asst.get(sk) or collections.Counter()
+            pot = char_pot.get(sk) or {}
+            det = char_det.get(sk) or {}
+            order = sorted(cc.items(), key=lambda kv: (-kv[1], kv[0]))
+            rank = {ci: i + 1 for i, (ci, _) in enumerate(order)}
+            for ci in range(len(chars)):
+                aw_n[ci].append(cc.get(ci, 0))
+                aw_s[ci].append(asst.get(ci, 0))
+                aw_p[ci].append(rank.get(ci) or None)
+                for lv, n in (pot.get(ci) or {}).items():
+                    if 0 <= lv < 16:
+                        aw_e[ci][lv] += n
+                entry = det.get(ci)
+                aw_d[ci].append(pack_detail({ci: entry}, lambda x: x).get(ci, {}) if entry else {})
+        # a character only exists from the season it first shows up in: earlier seasons are left out of
+        # its total rate and its rank, so a late release is not penalised by the seasons before it
+        aw_b = [next((i for i, v in enumerate(aw_n[ci]) if v), 0) for ci in range(len(chars))]
+
+        aw_payload = {
+            'v': 2,
+            'kind': 'awakener',
+            'scope': scope,
+            'generatedAt': man.get('updatedAt'),
+            'seasons': [],
+            'chars': chars,
+            'rows': [],
+        }
+        for season in seasons:
+            ring = ring_by_season.get(season)
+            if not ring:
+                votes = ring_votes.get(season)
+                if votes:
+                    ring = RING_REALM.get(votes.most_common(1)[0][0])
+            realm = str(ring).upper() if ring else ''
+            aw_payload['seasons'].append({
+                'id': season,
+                'zh': f'第{season}期',
+                'en': f'S{season}',
+                'period': period_by_season.get(season),
+                'ring': realm,
+                'ringZh': RING_ZH.get(realm, '无戒指（早期）') if realm else '无戒指（早期）',
+                'ringEn': RING_EN.get(realm, 'No ring') if realm else 'No ring',
+                'players': season_players.get((season, scope)) or 0,
+            })
         for ci in range(len(chars)):
-            aw_n[ci].append(cc.get(ci, 0))
-            aw_s[ci].append(char_asst[season].get(ci, 0))
-            aw_p[ci].append(rank.get(ci) or None)
-            for lv, n in (char_pot[season].get(ci) or {}).items():
-                if 0 <= lv < 16:
-                    aw_e[ci][lv] += n
-            aw_d[ci].append(pack_detail({ci: char_det[season][ci]}, lambda x: x).get(ci, {}))
-    # a character only exists from the season it first shows up in: earlier seasons are left out of
-    # its total rate and its rank, so a late release is not penalised by the seasons before it
-    aw_b = [next((i for i, v in enumerate(aw_n[ci]) if v), 0) for ci in range(len(chars))]
+            if not any(aw_n[ci]):
+                continue
+            aw_payload['rows'].append({'i': ci, 'b': aw_b[ci], 'n': aw_n[ci], 'as': aw_s[ci],
+                                       'p': aw_p[ci], 'e': aw_e[ci], 'd': aw_d[ci]})
 
-    aw_payload = {
-        'v': 2,
-        'kind': 'awakener',
-        'generatedAt': man.get('updatedAt'),
-        'seasons': [],
-        'chars': chars,
-        'rows': [],
-    }
-    for si, season in enumerate(seasons):
-        ring = ring_by_season.get(season)
-        if not ring:
-            votes = ring_votes[season]
-            if votes:
-                ring = RING_REALM.get(votes.most_common(1)[0][0])
-        realm = str(ring).upper() if ring else ''
-        aw_payload['seasons'].append({
-            'id': season,
-            'zh': f'第{season}期',
-            'en': f'S{season}',
-            'period': period_by_season.get(season),
-            'ring': realm,
-            'ringZh': RING_ZH.get(realm, '无戒指（早期）') if realm else '无戒指（早期）',
-            'ringEn': RING_EN.get(realm, 'No ring') if realm else 'No ring',
-            'players': season_players.get(season) or 0,
-        })
-    for ci in range(len(chars)):
-        if not any(aw_n[ci]):
-            continue
-        aw_payload['rows'].append({'i': ci, 'b': aw_b[ci], 'n': aw_n[ci], 'as': aw_s[ci],
-                                   'p': aw_p[ci], 'e': aw_e[ci], 'd': aw_d[ci]})
+        # ---- wheels ------------------------------------------------------
+        wh_n = [[] for _ in wheels]
+        wh_s = [[] for _ in wheels]
+        wh_p = [[] for _ in wheels]
+        wh_e = [[0] * 16 for _ in wheels]
+        wh_d = [[] for _ in wheels]
+        for season in seasons:
+            sk = (season, scope)
+            wc = wheel_rows.get(sk) or collections.Counter()
+            asst = wheel_asst.get(sk) or collections.Counter()
+            st = wheel_stack.get(sk) or {}
+            det = wheel_det.get(sk) or {}
+            order = sorted(wc.items(), key=lambda kv: (-kv[1], kv[0]))
+            rank = {wi: i + 1 for i, (wi, _) in enumerate(order)}
+            for wi in range(len(wheels)):
+                wh_n[wi].append(wc.get(wi, 0))
+                wh_s[wi].append(asst.get(wi, 0))
+                wh_p[wi].append(rank.get(wi) or None)
+                for lv, n in (st.get(wi) or {}).items():
+                    if 0 <= lv < 16:
+                        wh_e[wi][lv] += n
+                entry = det.get(wi)
+                wh_d[wi].append(pack_detail({wi: entry}, lambda x: x).get(wi, {}) if entry else {})
+        wh_b = [next((i for i, v in enumerate(wh_n[wi]) if v), 0) for wi in range(len(wheels))]
 
-    # ---- wheels ----------------------------------------------------------
-    wh_n = [[] for _ in wheels]
-    wh_s = [[] for _ in wheels]
-    wh_p = [[] for _ in wheels]
-    wh_e = [[0] * 16 for _ in wheels]
-    wh_d = [[] for _ in wheels]
-    for season in seasons:
-        wc = wheel_rows[season]
-        order = sorted(wc.items(), key=lambda kv: (-kv[1], kv[0]))
-        rank = {wi: i + 1 for i, (wi, _) in enumerate(order)}
+        wh_payload = {
+            'v': 2,
+            'kind': 'wheel',
+            'scope': scope,
+            'generatedAt': man.get('updatedAt'),
+            'seasons': aw_payload['seasons'],
+            'chars': chars,
+            'wheels': wheels,
+            'covs': covs,
+            'tokens': tokens,
+            'creas': creas,
+            'rows': [],
+        }
         for wi in range(len(wheels)):
-            wh_n[wi].append(wc.get(wi, 0))
-            wh_s[wi].append(wheel_asst[season].get(wi, 0))
-            wh_p[wi].append(rank.get(wi) or None)
-            for lv, n in (wheel_stack[season].get(wi) or {}).items():
-                if 0 <= lv < 16:
-                    wh_e[wi][lv] += n
-            wh_d[wi].append(pack_detail({wi: wheel_det[season][wi]}, lambda x: x).get(wi, {}))
-    wh_b = [next((i for i, v in enumerate(wh_n[wi]) if v), 0) for wi in range(len(wheels))]
+            if not any(wh_n[wi]):
+                continue
+            wh_payload['rows'].append({'i': wi, 'b': wh_b[wi], 'n': wh_n[wi], 'as': wh_s[wi],
+                                       'p': wh_p[wi], 'e': wh_e[wi], 'd': wh_d[wi]})
 
-    wh_payload = {
-        'v': 2,
-        'kind': 'wheel',
-        'generatedAt': man.get('updatedAt'),
-        'seasons': aw_payload['seasons'],
-        'chars': chars,
-        'wheels': wheels,
-        'covs': covs,
-        'tokens': tokens,
-        'creas': creas,
-        'rows': [],
-    }
-    for wi in range(len(wheels)):
-        if not any(wh_n[wi]):
-            continue
-        wh_payload['rows'].append({'i': wi, 'b': wh_b[wi], 'n': wh_n[wi], 'as': wh_s[wi],
-                                   'p': wh_p[wi], 'e': wh_e[wi], 'd': wh_d[wi]})
-
-    # the awakener payload needs the gear pools too (expansion shows wheels/covenants/tokens/creations)
-    aw_payload['wheels'] = wheels
-    aw_payload['covs'] = covs
-    aw_payload['tokens'] = tokens
-    aw_payload['creas'] = creas
+        # the awakener payload needs the gear pools too (expansion shows wheels/covenants/tokens/creations)
+        aw_payload['wheels'] = wheels
+        aw_payload['covs'] = covs
+        aw_payload['tokens'] = tokens
+        aw_payload['creas'] = creas
+        return aw_payload, wh_payload
 
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, payload in (('aw', aw_payload), ('wheel', wh_payload)):
-        dest = OUT / f'{name}.json'
-        dest.write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-        print(f'{dest}: {len(payload["rows"])} rows, {dest.stat().st_size:,} bytes')
+    for scope in SCOPES:
+        aw_payload, wh_payload = build(scope)
+        if not aw_payload['rows'] and not wh_payload['rows']:
+            print(f'scope {scope}: no data, skipped')
+            continue
+        suffix = '' if scope == 'all' else '-' + scope
+        for name, payload in (('aw', aw_payload), ('wheel', wh_payload)):
+            dest = OUT / f'{name}{suffix}.json'
+            dest.write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+            print(f'{dest.name}: {len(payload["rows"])} rows, {dest.stat().st_size:,} bytes')
 
 
 if __name__ == '__main__':

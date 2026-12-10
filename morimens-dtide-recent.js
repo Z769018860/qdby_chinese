@@ -14,7 +14,7 @@ const seasonFiles=new Map(); // season key -> Promise<{d, byPlayer:Map<uid,{p,te
 const RATES_URL='data/morimens/eremora/rates/aw.json';
 let ratesP=null,ratesCache=null;
 function loadRates(){
-  if(!ratesP)ratesP=fetch(RATES_URL,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!ratesP)ratesP=fetch(RATES_URL).then(r=>r.ok?r.json():null).catch(()=>null);
   return ratesP;
 }
 // the same seasons the recent board covers: the character's average rate over them
@@ -64,20 +64,73 @@ function style(){
   .dtideRecent .rcEnlAlt{margin-top:3px;display:flex;gap:3px;justify-content:flex-end;flex-wrap:wrap}
   .dtideRecent .rcEnlAlt i{font-style:normal;font-size:9px;font-weight:700;line-height:14px;padding:0 4px;border-radius:4px;font-variant-numeric:tabular-nums}
   @media(max-width:760px){
-    .dtideRecent .rcCharW,.dtideRecent .rcSeason{max-width:calc(100vw - 30px)}
+    /* the detail row lives inside a wide, horizontally scrollable table: pin its content
+       to the viewport so the enlightenment chip on the right is never clipped */
+    .dtideRecent .rcCharW,.dtideRecent .rcSeason{width:calc(100vw - 44px);max-width:calc(100vw - 44px)}
     .dtideRecent .rcChars{grid-template-columns:1fr}
+    .dtideRecent .rcChar{padding:6px;gap:6px}
+    .dtideRecent .rcEnl{min-width:38px;font-size:13px}
   }`;
   document.head.appendChild(s);
 }
 function load(){
   if(state.data)return Promise.resolve(state.data);
   if(state.loading)return state.loading;
-  state.loading=fetch(INDEX_URL,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{state.loading=null;state.data=d;state.error=!d;rowsCache=null;return d});
+  state.loading=fetch(INDEX_URL).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{state.loading=null;state.data=d;state.error=!d;rowsCache=null;return d});
   return state.loading;
+}
+// ---- data access -------------------------------------------------------
+// Player shards are pre-bucketed by uid (scripts/build_recent_player_shards.py):
+// opening a player costs one ~25 KB request instead of six 1 MB lowspec files.
+// The URL carries ?v=<gen>, so a Cache Storage copy can never be stale.
+const SHARD_CACHE='morimens-dtide-shards-v1';
+const inflight=new Map();
+function cachedJson(url){
+  if(inflight.has(url))return inflight.get(url);
+  const p=(async()=>{
+    try{
+      if(typeof caches!=='undefined'){
+        const c=await caches.open(SHARD_CACHE);
+        const hit=await c.match(url);
+        if(hit)return await hit.json();
+      }
+    }catch{}
+    const res=await fetch(url);
+    if(!res.ok)throw new Error('http '+res.status);
+    try{
+      if(typeof caches!=='undefined'){
+        const c=await caches.open(SHARD_CACHE);
+        c.put(url,res.clone()).catch(()=>{});
+      }
+    }catch{}
+    return await res.json();
+  })();
+  inflight.set(url,p);
+  const done=()=>inflight.delete(url);
+  p.then(done,done);
+  return p;
+}
+const shardFiles=new Map();
+let shardOff=false;
+function shardUrl(uid){
+  const sh=state.data&&state.data.shard;
+  if(!sh||!sh.buckets||shardOff)return null;
+  const n=Number(uid);
+  if(!Number.isFinite(n))return null;
+  const b=((n%sh.buckets)+sh.buckets)%sh.buckets;
+  return `data/morimens/eremora/recent/pl/b${String(b).padStart(3,'0')}.json?v=${encodeURIComponent(sh.gen||sh.v||1)}`;
+}
+function loadShard(uid){
+  const url=shardUrl(uid);
+  if(!url)return Promise.resolve(null);
+  if(shardFiles.has(url))return shardFiles.get(url);
+  const p=cachedJson(url).catch(e=>{shardFiles.delete(url);shardOff=true;throw e});
+  shardFiles.set(url,p);
+  return p;
 }
 function loadSeason(s){
   if(seasonFiles.has(s.key))return seasonFiles.get(s.key);
-  const p=fetch(s.path,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+  const p=fetch(s.path).then(r=>r.ok?r.json():null).then(d=>{
     if(!d)throw new Error('missing');
     const idx=new Map();d.players.forEach((p,i)=>idx.set(p[0],i));
     const teams=new Map();for(const t of d.teams){let a=teams.get(t[0]);if(!a)teams.set(t[0],a=[]);a.push(t)}
@@ -156,37 +209,64 @@ function charBlock(list,denom,seasons,avg){
     const tip=esc(ui(`出场 ${n}/${denom} 期，最常用启灵 ${main}`,'Used in '+n+'/'+denom+' seasons, most used enlightenment '+main)+cmpTip);
     return `<div class="rcChar" style="--rc-h:${heatOf(Math.min(1,rate/100))}" title="${tip}"><img src="${esc(o.img)}" alt="" loading="lazy"><div><b>${esc(o.zh||o.en)}${o.assist?` <em>${ui('助','A')}</em>`:''}</b><small>${n}/${denom} ${ui('期','seasons')} · ${rate.toFixed(1)}%${cmp}</small><div class="rcSs">${ss}</div></div><div><span class="rcEnl" style="${enlStyle(main)}"><u>${ui('启灵','Enl')}</u>${main}</span>${altHtml}</div></div>`;
   }).join('');
-  return `<div class="rcCharW"><div class="rcCharHd">${ui('角色出场率','Awakener appearance rate')}<span>${ui('最近','latest')} ${seasons} ${ui('期 · ','seasons · ')}${list.length} ${ui('名角色 · 颜色=本人出场率，↑↓=与该角色近期平均的差值','Awakeners · colour = own rate, ↑↓ = gap to the character’s recent average')}</span></div><div class="rcChars">${items}</div></div>`;
+  return `<div class="rcCharW" data-rc-chars><div class="rcCharHd">${ui('角色出场率','Awakener appearance rate')}<span>${ui('最近','latest')} ${seasons} ${ui('期 · ','seasons · ')}${list.length} ${ui('名角色 · 颜色=本人出场率，↑↓=与该角色近期平均的差值','Awakeners · colour = own rate, ↑↓ = gap to the character’s recent average')}</span></div><div class="rcChars">${items}</div></div>`;
 }
 async function fillDetail(uid){
   const box=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"]`);if(!box)return;
   const r=rowsOf().find(x=>x.uid===uid);if(!r)return;
   const S=state.data.seasons,parts=[],chars=new Map();let seen=0;
+  let shard=null;
+  try{shard=await loadShard(uid)}catch{}
+  const sh=shard&&shard.players?shard.players[uid]:null;
   for(let i=0;i<S.length;i++){
     const x=r.rs[i];if(!x)continue;
-    const s=S[i];
+    const s=S[i],sk=String(s.id);
     let html='';
     try{
-      const f=await loadSeason(s),pi=f.idx.get(uid),teams=(pi==null?[]:(f.teams.get(pi)||[])).slice().sort((a,b)=>a[1]-b[1]||a[3]-b[3]);
-      const pl=f.d.players[pi];
-      if(pi!=null){
+      let d=null,teams=[],prow=null;
+      const e=sh&&sh.s?sh.s[sk]:null;
+      if(e){
+        prow=[uid,sh.n||uid,0,0];
+        d={season:Number(s.id),diffs:shard.diffs,aw:shard.aw,names:shard.names,players:[prow],teams:e.t};
+        teams=e.t;
+      }else{
+        // shard missing this season (or shards unavailable): the old per-season file
+        const f=await loadSeason(s),pi=f.idx.get(uid);
+        if(pi!=null){d=f.d;teams=f.teams.get(pi)||[];prow=f.d.players[pi]}
+      }
+      if(d){
         seen++;
         for(const t of teams)for(const m of (t[6]||[])){
-          const a=f.d.aw[m[0]];if(!a)continue;
+          const a=d.aw[m[0]];if(!a)continue;
           const k=String(a[0]);let o=chars.get(k);
           if(!o)chars.set(k,o={id:k,en:a[1],zh:a[2],img:a[3],ss:new Set(),enl:new Map(),assist:false});
           o.ss.add(s.id);o.enl.set(m[1],(o.enl.get(m[1])||0)+1);if(m[5])o.assist=true;
         }
+        const sorted=teams.slice().sort((a,b)=>a[1]-b[1]||a[3]-b[3]);
+        html=sorted.length?sorted.map(t=>window.MorimensLowspecCard(d,s.id,t,prow)).join(''):`<div class="lsNote">${ui('该期没有可展示的队伍详情。','No lineup details for this season.')}</div>`;
+      }else{
+        html=`<div class="lsNote">${ui('该期没有可展示的队伍详情。','No lineup details for this season.')}</div>`;
       }
-      html=teams.length?teams.map(t=>window.MorimensLowspecCard(f.d,s.id,t,pl)).join(''):`<div class="lsNote">${ui('该期没有可展示的队伍详情。','No lineup details for this season.')}</div>`;
     }catch{html=`<div class="lsNote">${ui('队伍详情读取失败。','Failed to load lineup details.')}</div>`}
     parts.push(`<div class="rcSeason"><div class="rcSeasonHd"><b>${esc(zh()?s.zh:s.en)}</b><span>${ui('排名','Rank')} #${x[0]} · ${x[1]}${ui('分','pts')}</span></div>${html}</div>`);
   }
   const cur=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"]`);
-  let avg=new Map();
-  if(chars.size){try{avg=avgRates(await loadRates(),S.map(x=>x.id))}catch{}}
-  const charHtml=chars.size?charBlock([...chars.values()],seen,S.length,avg):'';
-  if(cur)cur.innerHTML=charHtml+(parts.join('')||(chars.size?'':`<div class="lsNote">${ui('暂无数据','No data')}</div>`));
+  if(!cur)return;
+  // the lineups are already in hand: paint them first and let the appearance-rate file arrive afterwards,
+  // instead of blocking the whole panel on a second request
+  if(chars.size){
+    const list=[...chars.values()];
+    cur.innerHTML=charBlock(list,seen,S.length,new Map())+(parts.join(''));
+    loadRates().then(d=>{
+      if(!d)return;
+      const avg=avgRates(d,S.map(x=>x.id));
+      if(!avg.size)return;
+      const slot=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"] [data-rc-chars]`);
+      if(slot)slot.outerHTML=charBlock(list,seen,S.length,avg);
+    }).catch(()=>{});
+  }else{
+    cur.innerHTML=parts.join('')||`<div class="lsNote">${ui('暂无数据','No data')}</div>`;
+  }
 }
 const HIDE=['#dtideMatrix','#dtideTableDownload','.dtideCreationFilter','#dtideRatioLegend'];
 let savedTitle=null;
@@ -194,15 +274,24 @@ const titleOf=()=>ui('玩家近期排名','Recent Player Ranking');
 function apply(){
   const on=state.active;
   document.querySelectorAll('.dtideLeaderboardTab').forEach(x=>{if(on)x.setAttribute('aria-selected',String(x.hasAttribute('data-dtide-recent-tab')))});
-  for(const sel of HIDE){const el=document.querySelector(sel);if(el)el.style.display=on?'none':''}
+  const ext=window.__dtideExt=window.__dtideExt||{on:new Set()};
+  if(on)ext.on.add('recent');else ext.on.delete('recent');
+  // several tabs hide the same native blocks; a shared body class with !important keeps a
+  // stale module from un-hiding them when the board re-renders on a filter change
+  document.body.classList.toggle('dtide-ext-on',ext.on.size>0);
+  if(!ext.on.size)for(const sel of HIDE){const el=document.querySelector(sel);if(el&&el.style.display==='none')el.style.display=''}
   const title=$('dtideMatrixTitle');
   if(title){if(on){if(savedTitle==null&&title.textContent!==titleOf())savedTitle=title.textContent;title.textContent=titleOf()}else if(savedTitle!=null){title.textContent=savedTitle;savedTitle=null}}
   const host=$('dtideRecent');if(host)host.hidden=!on;
 }
 async function activate(){
   if(!$('dtideBattle')?.hidden)document.querySelector('[data-dtide-entity="character"]')?.click();
-  state.active=true;state.limit=100;apply();
-  const host=$('dtideRecent');if(host)host.innerHTML=`<div class="dtideEmpty">${ui('正在读取…','Loading…')}</div>`;
+  state.active=true;apply();
+  const host=$('dtideRecent');
+  // the table is still rendered from the last visit: keep it (and the player rows already expanded)
+  if(state.data&&host&&host.querySelector('table'))return;
+  state.limit=100;
+  if(host)host.innerHTML=`<div class="dtideEmpty">${ui('正在读取…','Loading…')}</div>`;
   await load();render();
 }
 function deactivate(restore){if(!state.active)return;state.active=false;apply();if(restore)$('dtideEntityType')?.dispatchEvent(new Event('change',{bubbles:true}))}
@@ -238,8 +327,35 @@ document.addEventListener('click',e=>{
   if(state.active&&t.closest('[data-dtide-entity],[data-dtide-battle-tab],[data-dtide-lowspec-tab]')){deactivate(!t.closest('[data-dtide-lowspec-tab]'));return}
   const host=$('dtideRecent');if(!host||!host.contains(t))return;
   const so=t.closest('[data-rc-sort]');if(so){const k=so.dataset.rcSort;if(state.sort===k)state.dir=-state.dir;else{state.sort=k;state.dir=(k==='avgScore'||k==='n')?-1:1}state.limit=100;render();return}
-  const row=t.closest('tr[data-rc-key]');if(row&&!t.closest('a,button')){const k=row.dataset.rcKey;if(state.open.has(k))state.open.delete(k);else state.open.add(k);render();return}
+  const row=t.closest('tr[data-rc-key]');if(row&&!t.closest('a,button')){
+    const k=row.dataset.rcKey;
+    // expand / collapse in place: re-rendering the whole table (100 rows + their cards) on every
+    // toggle costs several hundred ms, this only touches the two rows involved
+    if(state.open.has(k)){
+      state.open.delete(k);row.classList.remove('open');
+      const nx=row.nextElementSibling;if(nx&&nx.classList.contains('lsDetail'))nx.remove();
+      return;
+    }
+    state.open.add(k);row.classList.add('open');
+    const cols=(state.data&&state.data.seasons?state.data.seasons.length:0)+5;
+    const tr=document.createElement('tr');tr.className='lsDetail';
+    tr.innerHTML=`<td colspan="${cols}"><div data-rc-detail="${esc(k)}">${ui('正在读取队伍详情…','Loading lineups…')}</div></td>`;
+    row.after(tr);
+    fillDetail(k);
+    return;
+  }
   if(t.closest('[data-rc-more]')){state.limit+=100;render()}
+});
+// warm the shard as soon as the pointer rests on a row, so a click opens instantly
+let prefTimer=null;
+document.addEventListener('pointerover',e=>{
+  if(!state.active)return;
+  const row=e.target.closest&&e.target.closest('#dtideRecent tr[data-rc-key]');
+  if(!row)return;
+  const uid=row.dataset.rcKey;
+  if(!uid||state.open.has(uid))return;
+  clearTimeout(prefTimer);
+  prefTimer=setTimeout(()=>{loadShard(uid).catch(()=>{});loadRates()},200);
 });
 document.addEventListener('change',e=>{
   const host=$('dtideRecent');if(!host||!host.contains(e.target))return;

@@ -11,7 +11,10 @@ const zh=()=>localStorage.getItem('morimens.language')!=='en';
 const ui=(cn,en)=>zh()?cn:en;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const URLS={aw:'data/morimens/eremora/rates/aw.json',wheel:'data/morimens/eremora/rates/wheel.json'};
+// one file per difficulty: the board follows the difficulty select above the tabs
+const scopeOf=()=>{const v=$('dtideDifficulty')?.value||'all';return v==='all'?'all':v};
+const ratesUrl=(kind,scope)=>`data/morimens/eremora/rates/${kind}${scope==='all'?'':'-'+scope}.json`;
+const diffLabel=()=>{const sel=$('dtideDifficulty');const o=sel&&sel.selectedOptions&&sel.selectedOptions[0];return o?String(o.textContent||'').trim():ui('全部难度','All difficulties')};
 const TITLE={aw:['角色近期出场率','Awakener appearance rate'],wheel:['命轮近期出场率','Wheel appearance rate']};
 const TAB={aw:['角色近期出场率','Awakener rate'],wheel:['命轮近期出场率','Wheel rate']};
 const state={kind:null,data:{},loading:{},error:{},sort:'total',dir:-1,q:'',open:new Set(),limit:60};
@@ -101,18 +104,22 @@ function style(){
   document.head.appendChild(s);
 }
 function load(kind){
-  if(state.data[kind])return Promise.resolve(state.data[kind]);
-  if(state.loading[kind])return state.loading[kind];
+  const scope=scopeOf();
+  state.data[kind]=state.data[kind]||{};
+  state.loading[kind]=state.loading[kind]||{};
+  state.error[kind]=state.error[kind]||{};
+  if(state.data[kind][scope])return Promise.resolve(state.data[kind][scope]);
+  if(state.loading[kind][scope])return state.loading[kind][scope];
   const ctrl=typeof AbortController==='function'?new AbortController():null;
   const timer=ctrl?setTimeout(()=>ctrl.abort(),20000):null;
-  state.loading[kind]=fetch(URLS[kind],{cache:'no-cache',...(ctrl?{signal:ctrl.signal}:{})}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+  state.loading[kind][scope]=fetch(ratesUrl(kind,scope),ctrl?{signal:ctrl.signal}:{}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
     if(timer)clearTimeout(timer);
-    state.loading[kind]=null;state.data[kind]=d;state.error[kind]=!d;return d;
+    state.loading[kind][scope]=null;state.data[kind][scope]=d;state.error[kind][scope]=!d;return d;
   });
-  return state.loading[kind];
+  return state.loading[kind][scope];
 }
 function rowsOf(kind){
-  const d=state.data[kind];if(!d)return [];
+  const d=(state.data[kind]||{})[scopeOf()];if(!d)return [];
   const q=state.q.trim().toLowerCase();
   const rows=[];
   for(const r of d.rows){
@@ -215,8 +222,9 @@ function detailHtml(kind,row){
 }
 function render(){
   const host=$('dtideRates');if(!host||!state.kind)return;
-  const kind=state.kind,d=state.data[kind];
-  if(!d){host.innerHTML=`<div class="dtideEmpty">${state.error[kind]?ui('数据读取失败，请稍后刷新重试。','Failed to load the data, please refresh and retry.'):ui('正在读取…','Loading…')}</div>`;return}
+  const kind=state.kind,curScope=scopeOf(),d=(state.data[kind]||{})[curScope];
+  if(!d){host.innerHTML=`<div class="dtideEmpty">${(state.error[kind]||{})[curScope]?ui('数据读取失败，请稍后刷新重试。','Failed to load the data, please refresh and retry.'):ui('正在读取…','Loading…')}</div>`;return}
+  host.dataset.scope=curScope;
   const S=d.seasons,rows=rowsOf(kind),shown=rows.slice(0,state.limit);
   let maxRate=1;
   for(const x of rows)for(let i=0;i<S.length;i++){if(i<x.debut)continue;const v=pct(x.r.n[i]||0,S[i].players);if(v>maxRate)maxRate=v;}
@@ -239,10 +247,10 @@ function render(){
   }).join('');
   const totalPlayers=S.reduce((a,s)=>a+(s.players||0),0);
   const note=kind==='aw'
-    ?ui(`汇总第 ${S[0].id}–${S[S.length-1].id} 期共 ${S.length} 期融灾的配队明细（最多取最近 10 期）。出场率按“人次”算：该期用过该角色的玩家数 ÷ 该期玩家数，一名玩家无论上几支队、几个禁区都只算一次；助战率是其中以助战身份出场的玩家占比。合计列只统计该角色上线之后的期次，早于上线的期次显示“·”。点表头可按任一期排序，点行展开逐期 Top 10。`,
-        `Lineup breakdown of seasons ${S[0].id}–${S[S.length-1].id} (${S.length} seasons, at most the latest ten). The rate counts players: players who used the Awakener ÷ players of that season — a player counts once however many lineups or zones they played. The assist rate is the share of those who brought it as a borrowed Awakener. The total column only covers the seasons from the Awakener’s release on; earlier seasons show “·”. Click a header to sort by a season, click a row for the per-season Top 10.`)
-    :ui(`汇总第 ${S[0].id}–${S[S.length-1].id} 期共 ${S.length} 期融灾的命轮携带明细（最多取最近 10 期）。出场率按“人次”算：该期用过该命轮的玩家数 ÷ 该期玩家数，一名玩家只算一次；助战率是命轮挂在助战角色身上的玩家占比。合计列只统计该命轮上线之后的期次。点表头可按任一期排序，点行展开逐期 Top 10。`,
-        `Wheel usage across seasons ${S[0].id}–${S[S.length-1].id} (${S.length} seasons, at most the latest ten). The rate counts players: players carrying the wheel ÷ players of that season, once per player. The assist rate is the share of players carrying it on a borrowed Awakener. The total column only covers the seasons from the wheel’s release on. Click a header to sort by a season, click a row for the per-season Top 10.`);
+    ?ui(`${curScope==='all'?'':`【${diffLabel()}】`}汇总第 ${S[0].id}–${S[S.length-1].id} 期共 ${S.length} 期融灾的配队明细（最多取最近 10 期）。出场率按“人次”算：该期用过该角色的玩家数 ÷ 该期玩家数，一名玩家无论上几支队、几个禁区都只算一次；助战率是其中以助战身份出场的玩家占比。合计列只统计该角色上线之后的期次，早于上线的期次显示“·”。点表头可按任一期排序，点行展开逐期 Top 10。`,
+        `${curScope==='all'?'':`[${diffLabel()}] `}Lineup breakdown of seasons ${S[0].id}–${S[S.length-1].id} (${S.length} seasons, at most the latest ten). The rate counts players: players who used the Awakener ÷ players of that season — a player counts once however many lineups or zones they played. The assist rate is the share of those who brought it as a borrowed Awakener. The total column only covers the seasons from the Awakener’s release on; earlier seasons show “·”. Click a header to sort by a season, click a row for the per-season Top 10.`)
+    :ui(`${curScope==='all'?'':`【${diffLabel()}】`}汇总第 ${S[0].id}–${S[S.length-1].id} 期共 ${S.length} 期融灾的命轮携带明细（最多取最近 10 期）。出场率按“人次”算：该期用过该命轮的玩家数 ÷ 该期玩家数，一名玩家只算一次；助战率是命轮挂在助战角色身上的玩家占比。合计列只统计该命轮上线之后的期次。点表头可按任一期排序，点行展开逐期 Top 10。`,
+        `${curScope==='all'?'':`[${diffLabel()}] `}Wheel usage across seasons ${S[0].id}–${S[S.length-1].id} (${S.length} seasons, at most the latest ten). The rate counts players: players carrying the wheel ÷ players of that season, once per player. The assist rate is the share of players carrying it on a borrowed Awakener. The total column only covers the seasons from the wheel’s release on. Click a header to sort by a season, click a row for the per-season Top 10.`);
   const scope=kind==='aw'
     ?ui('展开明细已剔除各禁区初始造物、锈蚀钥匙、赛季戒指，以及除该角色自己以外的维度影像。','The breakdown drops each zone’s starting creations, the Rusted Key, the season rings and every other Awakener’s Dimensional Image.')
     :ui('展开明细已剔除各禁区初始造物、锈蚀钥匙、赛季戒指与全部维度影像。','The breakdown drops each zone’s starting creations, the Rusted Key, the season rings and all Dimensional Images.');
@@ -264,19 +272,35 @@ function apply(){
     if(mine)x.setAttribute('aria-selected',String(on&&mine===state.kind));
     else if(on)x.setAttribute('aria-selected','false');
   });
-  for(const sel of HIDE){const el=document.querySelector(sel);if(el)el.style.display=on?'none':''}
+  const ext=window.__dtideExt=window.__dtideExt||{on:new Set()};
+  if(on)ext.on.add('rates');else ext.on.delete('rates');
+  // several tabs hide the same native blocks; a shared body class with !important keeps a
+  // stale module from un-hiding them when the board re-renders on a filter change
+  document.body.classList.toggle('dtide-ext-on',ext.on.size>0);
+  if(!ext.on.size)for(const sel of HIDE){const el=document.querySelector(sel);if(el&&el.style.display==='none')el.style.display=''}
   for(const id of ['dtideLowspec','dtideBattle','dtideRecent']){const el=$(id);if(el&&on)el.hidden=true}
   const title=$('dtideMatrixTitle');
   if(title){if(on){if(savedTitle==null&&title.textContent!==titleOf())savedTitle=title.textContent;title.textContent=titleOf()}else if(savedTitle!=null){title.textContent=savedTitle;savedTitle=null}}
   const host=$('dtideRates');if(host)host.hidden=!on;
 }
-async function activate(kind){
+function activate(kind){
   if(!$('dtideBattle')?.hidden)document.querySelector('[data-dtide-entity="character"]')?.click();
-  state.kind=kind;state.sort='total';state.dir=-1;state.q='';state.open=new Set();state.limit=60;
+  const host=$('dtideRates');
+  // coming back to the same board with the same filters: the DOM is still there, just show it again
+  const reuse=state.kind===kind&&host&&host.dataset.scope===scopeOf()&&!!host.querySelector('table');
+  state.kind=kind;
+  if(!reuse){state.sort='total';state.dir=-1;state.q='';state.open=new Set();state.limit=60}
   apply();
-  const host=$('dtideRates');if(host)host.innerHTML=`<div class="dtideEmpty">${ui('正在读取…','Loading…')}</div>`;
-  await load(kind);
-  if(state.kind===kind)render();
+  if(reuse)return;
+  const cached=(state.data[kind]||{})[scopeOf()];
+  if(host&&!cached)host.innerHTML=`<div class="dtideEmpty">${ui('正在读取…','Loading…')}</div>`;
+  load(kind).then(()=>queueRender());
+}
+// rapid tab flipping used to queue one full table render per click; coalesce them
+let renderTimer=null;
+function queueRender(){
+  if(renderTimer)return;
+  renderTimer=setTimeout(()=>{renderTimer=null;if(state.kind)render()},50);
 }
 function deactivate(tab){
   if(!state.kind)return;
@@ -327,6 +351,15 @@ document.addEventListener('click',e=>{
   const row=t.closest('tr[data-rt-key]');
   if(row){const k=row.dataset.rtKey;if(state.open.has(k))state.open.delete(k);else state.open.add(k);render();return}
   if(t.closest('[data-rt-more]')){state.limit+=60;render()}
+});
+// the difficulty select above the tabs drives this board too: reload that scope's file
+document.addEventListener('change',e=>{
+  if(e.target.id!=='dtideDifficulty'||!state.kind)return;
+  const host=$('dtideRates');
+  state.open=new Set();state.limit=60;
+  const d=(state.data[state.kind]||{})[scopeOf()];
+  if(!d&&host)host.innerHTML=`<div class="dtideEmpty">${ui('正在读取…','Loading…')}</div>`;
+  load(state.kind).then(()=>{if(state.kind)render()});
 });
 document.addEventListener('input',e=>{
   const host=$('dtideRates');if(!host||!host.contains(e.target))return;

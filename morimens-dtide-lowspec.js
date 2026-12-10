@@ -188,7 +188,12 @@ let savedTitle=null;
 function apply(){
   const on=state.active;
   document.querySelectorAll('.dtideLeaderboardTab').forEach(x=>{if(on)x.setAttribute('aria-selected',String(x.hasAttribute('data-dtide-lowspec-tab')&&(x.dataset.dtideLowspecTab||'low')===state.mode))});
-  for(const sel of HIDE){const el=document.querySelector(sel);if(el)el.style.display=on?'none':''}
+  const ext=window.__dtideExt=window.__dtideExt||{on:new Set()};
+  if(on)ext.on.add('lowspec');else ext.on.delete('lowspec');
+  // several tabs hide the same native blocks; a shared body class with !important keeps a
+  // stale module from un-hiding them when the board re-renders on a filter change
+  document.body.classList.toggle('dtide-ext-on',ext.on.size>0);
+  if(!ext.on.size)for(const sel of HIDE){const el=document.querySelector(sel);if(el&&el.style.display==='none')el.style.display=''}
   const title=$('dtideMatrixTitle');
   if(title){if(on){if(savedTitle==null&&title.textContent!==ui('低配榜单','Low-investment Leaderboard')&&title.textContent!==ui('高配榜单','High-investment Leaderboard'))savedTitle=title.textContent;title.textContent=titleOf()}else if(savedTitle!=null){title.textContent=savedTitle;savedTitle=null}}
   const host=$('dtideLowspec');if(host)host.hidden=!on;
