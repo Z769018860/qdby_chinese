@@ -33,6 +33,21 @@ function avgRates(data,seasonIds){
   ratesCache={key,map};
   return map;
 }
+// 角色「实装」的那一期：aw.json 的 row.b 是该角色第一个有出场记录的期次下标（神王·图鲁 b=6 → 第74期）。
+// 个人出场率的分母只能是实装之后的期次——把实装前的空期也算进去，新角色的比例会被无谓地压低。
+let debutCache=null;
+function debutOf(data){
+  if(!data)return null;
+  if(debutCache&&debutCache.d===data)return debutCache.map;
+  const ss=data.seasons||[],map=new Map();
+  for(const row of data.rows||[]){
+    const it=(data.chars||[])[row.i];if(!it)continue;
+    const s=ss[row.b||0];if(!s)continue;
+    map.set(String(it[0]),s.id);
+  }
+  debutCache={d:data,map};
+  return map;
+}
 const heatOf=t=>`hsla(${Math.round(215-215*t)},78%,46%,${(.4*t).toFixed(2)})`;
 let rowsCache=null;
 const detailHtml=new Map(); // uid -> 展开后的成品 HTML
@@ -54,6 +69,7 @@ function style(){
   .dtideRecent .rcCmp.up{color:#ff9d8c;background:rgba(255,96,72,.16)}
   .dtideRecent .rcCmp.dn{color:#7fd6a2;background:rgba(72,196,132,.14)}
   .dtideRecent .rcCmp.eq{color:#93a3b6;background:rgba(148,163,184,.14)}
+  .dtideRecent .rcFrom{font-style:normal;font-size:9px;line-height:14px;margin-right:3px;padding:0 4px;border-radius:4px;background:rgba(227,179,65,.18);color:#e9c884;border:1px solid rgba(227,179,65,.32)}
   .dtideRecent .rcChar img{width:34px;height:34px;border-radius:7px;object-fit:cover;background:#0b1220}
   .dtideRecent .rcChar b{display:block;font-size:12px;color:#edf2f7;font-weight:600;line-height:1.35}
   .dtideRecent .rcChar b em{font-style:normal;font-size:9px;font-weight:400;color:#1b1406;background:#d7a85b;border-radius:4px;padding:0 3px;margin-left:3px}
@@ -175,8 +191,8 @@ function render(){
     return tr+detail;
   }).join('');
   const note=zh()
-    ?`汇总最近 ${S.length} 期的融灾 Top2000（仅统计第70期起，目前共 ${S.length} 期，满十期后只取最近十期）：显示每期排名与分数，平均分数 / 平均排名只统计该玩家上榜的期次（未上榜的期次不计入，所以建议配合“参与期数”筛选）。点击玩家行展开：顶部是该玩家的角色出场率（出场期次、占比与最常用启灵，颜色越暖启灵越高），下面是每一期出的队伍；点击表头可升序 / 降序。`
-    :`The latest ${S.length} seasons (up to ten, counted from Season 70 on) of the D-Zone Top 2000: rank and score per season. Average score / rank only count the seasons the player made the Top 2000 (use the seasons filter). Click a row to open the player’s Awakener appearance rate (seasons, share, most used enlightenment — warmer colour = higher) followed by the lineups of every season; click a header to sort.`;
+    ?`汇总最近 ${S.length} 期的融灾 Top2000（仅统计第70期起，目前共 ${S.length} 期，满十期后只取最近十期）：显示每期排名与分数，平均分数 / 平均排名只统计该玩家上榜的期次（未上榜的期次不计入，所以建议配合“参与期数”筛选）。点击玩家行展开：顶部是该玩家的角色出场率（出场期次、占比与最常用启灵，颜色越暖启灵越高，后续实装的角色只按实装后的期数算，如神王·图鲁按第74期起、薇薇安按第71期起），下面是每一期出的队伍；点击表头可升序 / 降序。`
+    :`The latest ${S.length} seasons (up to ten, counted from Season 70 on) of the D-Zone Top 2000: rank and score per season. Average score / rank only count the seasons the player made the Top 2000 (use the seasons filter). Click a row to open the player’s Awakener appearance rate (seasons, share, most used enlightenment — warmer colour = higher; late-shipped awakeners are rated from their release season, e.g. Tulu: Godking from S74 and Vivian from S71) followed by the lineups of every season; click a header to sort.`;
   host.innerHTML=`<div class="dtideLowspec dtideRecent">
     <div class="lsNote">${note}</div>
     <div class="lsBar"><label>${ui('参与期数','Seasons played')}<select data-rc-min>${minOpts}</select></label><label>${ui('搜索玩家 ID / UID','Search ID / UID')}<input type="search" class="rcInp" data-rc-q value="${esc(state.q)}" placeholder="${esc(ui('输入ID或UID','ID or UID'))}"></label><button type="button" class="dtideTableDownload" data-rc-download style="margin:0 0 0 auto">${ui('下载图片','Download Image')}</button></div>
@@ -190,27 +206,36 @@ function render(){
 const enlStyle=e=>{const t=Math.max(0,Math.min(15,Number(e)||0))/15,h=Math.round(210-165*t);return `background:hsl(${h},58%,23%);color:hsl(${h},86%,76%);border:1px solid hsl(${h},58%,40%)`};
 // characters the player used, aggregated over every season: seasons used, appearance rate,
 // enlightenment (colour only) and how it compares with the character's recent average
-function charBlock(list,denom,seasons,avg){
+// counted = the season ids this player was actually counted in (already used as the denominator).
+// A character that shipped later (薇薇安 S71, 神王·图鲁 S74) is rated only against the seasons
+// since it shipped; seasons before it existed would otherwise drag its rate down for free.
+function charBlock(list,counted,avg,debut){
   list.sort((a,b)=>b.ss.size-a.ss.size||b.enl.size-a.enl.size||String(a.zh||a.en).localeCompare(String(b.zh||b.en)));
+  const total=counted.length;
   const items=list.map(o=>{
-    const n=o.ss.size,rate=denom?n/denom*100:0;
+    const used=[...o.ss];
+    const from=debut?debut.get(String(o.id)):null;
+    const denom=from==null?total:(counted.filter(id=>id>=from).length||total);
+    const n=from==null?used.length:used.filter(id=>id>=from).length;
+    const rate=denom?n/denom*100:0;
     const enls=[...o.enl.entries()].sort((x,y)=>y[1]-x[1]||y[0]-x[0]);
     const main=enls[0][0],alt=enls.slice(1).map(e=>e[0]);
-    const ss=[...o.ss].sort((a,b)=>a-b).map(id=>`<i>${id}</i>`).join('');
+    const ss=used.sort((a,b)=>a-b).map(id=>`<i>${id}</i>`).join('');
+    const reshaped=from!=null&&denom<total;
+    const fromChip=reshaped?`<i class="rcFrom" title="${esc(ui(`该角色第 ${from} 期起实装，出场率只按实装后的 ${denom} 期计算`,'Shipped in S'+from+'; rated over the '+denom+' seasons since'))}">${ui('第'+from+'期起','S'+from)}</i>`:'';
     const altHtml=alt.length?`<div class="rcEnlAlt">${alt.slice(0,3).map(v=>`<i style="${enlStyle(v)}" title="${esc(ui('也用过启灵 '+v,'also used E'+v))}">${v}</i>`).join('')}</div>`:'';
     const g=avg.get(String(o.id));
     let cmp='',cmpTip='';
     if(g!=null){
       const dv=rate-g;
       const cls=Math.abs(dv)<0.5?'eq':(dv>0?'up':'dn');
-      const sign=dv>0?'+':'';
       cmp=`<em class="rcCmp ${cls}" title="${esc(ui(`本人 ${rate.toFixed(1)}% · 近期平均 ${g.toFixed(1)}%`,'player '+rate.toFixed(1)+'% · recent average '+g.toFixed(1)+'%'))}">${Math.abs(dv)<0.5?'≈':(dv>0?'↑':'↓')}${Math.abs(dv).toFixed(1)}</em>`;
       cmpTip=ui(`，近期平均 ${g.toFixed(1)}%`,' (recent average '+g.toFixed(1)+'%)');
     }
-    const tip=esc(ui(`出场 ${n}/${denom} 期，最常用启灵 ${main}`,'Used in '+n+'/'+denom+' seasons, most used enlightenment '+main)+cmpTip);
-    return `<div class="rcChar" style="--rc-h:${heatOf(Math.min(1,rate/100))}" title="${tip}"><img src="${esc(o.img)}" alt="" loading="lazy"><div><b>${esc(o.zh||o.en)}${o.assist?` <em>${ui('助','A')}</em>`:''}</b><small>${n}/${denom} ${ui('期','seasons')} · ${rate.toFixed(1)}%${cmp}</small><div class="rcSs">${ss}</div></div><div><span class="rcEnl" style="${enlStyle(main)}"><u>${ui('启灵','Enl')}</u>${main}</span>${altHtml}</div></div>`;
+    const tip=esc(ui(`出场 ${n}/${denom} 期，最常用启灵 ${main}`,'Used in '+n+'/'+denom+' seasons, most used enlightenment '+main)+cmpTip+(reshaped?ui(`（第 ${from} 期起实装，实装前的期次不计入分母）`,` (shipped in S${from}; earlier seasons are not counted) `):''));
+    return `<div class="rcChar" style="--rc-h:${heatOf(Math.min(1,rate/100))}" title="${tip}"><img src="${esc(o.img)}" alt="" loading="lazy"><div><b>${esc(o.zh||o.en)}${o.assist?` <em>${ui('助','A')}</em>`:''}</b><small>${n}/${denom} ${ui('期','seasons')} · ${rate.toFixed(1)}%${cmp}</small><div class="rcSs">${fromChip}${ss}</div></div><div><span class="rcEnl" style="${enlStyle(main)}"><u>${ui('启灵','Enl')}</u>${main}</span>${altHtml}</div></div>`;
   }).join('');
-  return `<div class="rcCharW" data-rc-chars><div class="rcCharHd">${ui('角色出场率','Awakener appearance rate')}<span>${ui('最近','latest')} ${seasons} ${ui('期 · ','seasons · ')}${list.length} ${ui('名角色 · 颜色=本人出场率，↑↓=与该角色近期平均的差值','Awakeners · colour = own rate, ↑↓ = gap to the character’s recent average')}</span></div><div class="rcChars">${items}</div></div>`;
+  return `<div class="rcCharW" data-rc-chars><div class="rcCharHd">${ui('角色出场率','Awakener appearance rate')}<span>${ui('最近','latest')} ${total} ${ui('期 · ','seasons · ')}${list.length} ${ui('名角色 · 颜色=本人出场率，↑↓=与该角色近期平均的差值；后续实装的角色只按实装后的期数计算','Awakeners · colour = own rate, ↑↓ = gap to the character’s recent average; late-shipped characters count only from their release season')}</span></div><div class="rcChars">${items}</div></div>`;
 }
 async function fillDetail(uid){
   const box=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"]`);if(!box)return;
@@ -219,7 +244,9 @@ async function fillDetail(uid){
   const cached=detailHtml.get(uid);
   if(cached){box.innerHTML=cached;return}
   const r=rowsOf().find(x=>x.uid===uid);if(!r)return;
-  const S=state.data.seasons,parts=[],chars=new Map();let seen=0;
+  const S=state.data.seasons,parts=[],chars=new Map();const counted=[];
+  // 实装期次在 aw.json 里：和取分片同时开跑，指针悬停时多半已经预热过，基本不额外等
+  const ratesP=loadRates();
   let shard=null;
   try{shard=await loadShard(uid)}catch{}
   const sh=shard&&shard.players?shard.players[uid]:null;
@@ -240,7 +267,7 @@ async function fillDetail(uid){
         if(pi!=null){d=f.d;teams=f.teams.get(pi)||[];prow=f.d.players[pi]}
       }
       if(d){
-        seen++;
+        counted.push(s.id);
         for(const t of teams)for(const m of (t[6]||[])){
           const a=d.aw[m[0]];if(!a)continue;
           const k=String(a[0]);let o=chars.get(k);
@@ -258,17 +285,20 @@ async function fillDetail(uid){
   const cur=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"]`);
   if(!cur)return;
   // the lineups are already in hand: paint them first and let the appearance-rate file arrive afterwards,
-  // instead of blocking the whole panel on a second request
+  // instead of blocking the whole panel on a second request. 但分母要按角色实装期次算（aw.json 的 row.b），
+  // 所以先给 aw.json 250ms——卡片拼装本身就要一两百毫秒，通常这时它已经到了；
+  // 真没到就先用「参与期数」画出来，等文件落地再整块替换（下面那条兜底）。
   if(chars.size){
-    const list=[...chars.values()];
-    cur.innerHTML=charBlock(list,seen,S.length,new Map())+(parts.join(''));
+    const list=[...chars.values()],ids=S.map(x=>x.id);
+    const rates=await Promise.race([ratesP,new Promise(r=>setTimeout(()=>r(null),250))]);
+    cur.innerHTML=charBlock(list,counted,rates?avgRates(rates,ids):new Map(),rates?debutOf(rates):null)+(parts.join(''));
     detailHtml.set(uid,cur.innerHTML);
-    loadRates().then(d=>{
+    if(!rates)ratesP.then(d=>{
       if(!d)return;
-      const avg=avgRates(d,S.map(x=>x.id));
+      const avg=avgRates(d,ids);
       if(!avg.size)return;
       const slot=document.querySelector(`#dtideRecent [data-rc-detail="${CSS.escape(uid)}"] [data-rc-chars]`);
-      if(slot){slot.outerHTML=charBlock(list,seen,S.length,avg);detailHtml.set(uid,cur.innerHTML)}
+      if(slot){slot.outerHTML=charBlock(list,counted,avg,debutOf(d));detailHtml.set(uid,cur.innerHTML)}
     }).catch(()=>{});
   }else{
     cur.innerHTML=parts.join('')||`<div class="lsNote">${ui('暂无数据','No data')}</div>`;
