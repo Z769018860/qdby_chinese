@@ -3,21 +3,21 @@
   "activityTid": 83325,
   "name": "第75期 融灾 · 混沌戒指",
   "date": "12.7-12.20",
-  "updatedAt": "2026-12-10 03:00",
+  "updatedAt": "2026-12-11 07:25",
   "source": "official live Rank.QueryRank response",
-  "sourceRetrievedAt": "2026-12-10T03:00:56.621914+08:00",
+  "sourceRetrievedAt": "2026-12-11T07:25:35.189941+08:00",
   "rankRange": [
     1,
     2000
   ],
   "teamRowsBySource": {
-    "teams_latest.jsonl": 9895
+    "teams_latest.jsonl": 9925
   },
   "skippedTailLines": 0,
   "duplicateRankRowsDropped": [],
   "recordCount": 2000,
   "playersWithTeamDetail": 2000,
-  "teamRows": 9895,
+  "teamRows": 9925,
   "stageGroupIds": [
     83409,
     83410,
@@ -64,7 +64,7 @@
       },
       {
         "file": "raw-teams/teams-008.jsonl.gz",
-        "lines": 295
+        "lines": 325
       }
     ],
     "rawArchive": "H:\\morimens_work\\archive\\dzone-raw-teams\\season75",
