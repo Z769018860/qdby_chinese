@@ -116,9 +116,14 @@ function extraPeakBlock(ctx,players,key,label,get,fmt){
 }
 
 function enhance(){
-  scheduled=false;installStyle();
-  document.querySelectorAll('.dtidePlayerTeams .dtideBattleBlocks').forEach(decorateExisting);   // expanded player rows share the peak-team card style
-  const h4=[...document.querySelectorAll('.dtideBattle h4, #dtideBattle h4, h4')].find(x=>/极值队伍\s*Top\s*5|Peak-stat teams/i.test(clean(x.textContent)));
+  scheduled=false;
+  // 这个 observer 挂在 documentElement 上，任何一处 DOM 变化都会进来一次；战斗榜没显示时直接退出，
+  // 免得每改一次别的榜单都要在这里全文档扫 h4（以前那个裸 `h4` 选择器会遍历整个页面）。
+  const host=document.getElementById('dtideBattle');
+  if(!host||host.hidden)return;
+  installStyle();
+  host.querySelectorAll('.dtidePlayerTeams .dtideBattleBlocks').forEach(decorateExisting);   // expanded player rows share the peak-team card style
+  const h4=[...host.querySelectorAll('h4')].find(x=>/极值队伍\s*Top\s*5|Peak-stat teams/i.test(clean(x.textContent)));
   const blocks=h4?.nextElementSibling;if(!blocks?.classList.contains('dtideBattleBlocks'))return;
   decorateExisting(blocks);
   if(!lastCtx)return;

@@ -263,16 +263,27 @@
   let savedTitle=null;
   function applyActive(){
     const on=state.active&&!!ctx&&hasBattle(ctx);
-    document.querySelectorAll('.dtideLeaderboardTab').forEach(x=>x.setAttribute('aria-selected',String(on?x.hasAttribute('data-dtide-battle-tab'):(!x.hasAttribute('data-dtide-battle-tab')&&x.getAttribute('aria-selected')==='true'))));
-    for(const sel of SWAP){const el=document.querySelector(sel);if(el)el.style.display=on?'none':''}
+    // 战斗榜也要在 __dtideExt.on 里登记：以前它只把 #dtideMatrix 等 style.display 设成 none，
+    // 从低配 / 出场率榜切过来时对方的 apply() 已经把 body.dtide-ext-on 摘掉，
+    // 结果矩阵和战斗榜两个面板同时可见（页签高亮也对不上）。
+    const ext=window.__dtideExt=window.__dtideExt||{on:new Set()};
+    if(on)ext.on.add('battle');else ext.on.delete('battle');
+    for(const id of ['dtideLowspec','dtideRecent','dtideRates']){const el=document.getElementById(id);if(el&&on)el.hidden=true}
+    document.body.classList.toggle('dtide-ext-on',ext.on.size>0);
+    if(!on&&!ext.on.size)for(const sel of SWAP){const el=document.querySelector(sel);if(el&&el.style.display==='none')el.style.display=''}
     const title=document.getElementById('dtideMatrixTitle');
     if(title){if(on){if(savedTitle==null)savedTitle=title.textContent;title.textContent=ui('战斗数据榜','Battle Stats Leaderboard')}else if(savedTitle!=null){title.textContent=savedTitle;savedTitle=null}}
+    window.MorimensDtideTabsSync?.();
   }
   const hasBattle=c=>!!(c&&(c.battlePath||(c.records||[]).some(r=>(r.waves||[]).some(w=>(w.teams||[]).some(t=>t.battle)))));
   // Per-battle statistics are a separate, lazily fetched payload (only needed once the tab is opened).
   const detail={path:null,promise:null,battles:null,error:null};
+  // detail.battles 是「某一期」的战斗明细。以前 ready() 只看有没有值、不看是哪一期的，
+  // 于是切期次后立刻判定就绪、拿上一期的数据画（0 行），新期次的数据集永远不会被请求 —— 表现就是战斗榜切期后空榜。
+  const detailReady=()=>!ctx?.battlePath||(!!detail.battles&&detail.path===ctx.battlePath);
   function attachDetail(){
     if(!detail.battles||!ctx)return;
+    if(ctx.battlePath&&detail.path!==ctx.battlePath)return;
     for(const rec of ctx.records||[])for(const w of rec.waves||[])for(const t of w.teams||[]){
       if(t.battle)continue;
       const d=detail.battles[t.battleUuid];if(!d)continue;
@@ -280,16 +291,18 @@
     }
   }
   function ensureDetail(){
-    if(!ctx?.battlePath||detail.battles&&detail.path===ctx.battlePath){attachDetail();return Promise.resolve()}
+    if(!ctx?.battlePath){attachDetail();return Promise.resolve()}
+    if(detail.battles&&detail.path===ctx.battlePath){attachDetail();return Promise.resolve()}
     if(detail.promise&&detail.path===ctx.battlePath)return detail.promise;
-    detail.path=ctx.battlePath;detail.error=null;
+    const path=ctx.battlePath;
+    detail.path=path;detail.battles=null;detail.error=null;
     const loader=window.MorimensDtideDataLoader;
-    detail.promise=(loader?.loadDataset?loader.loadDataset(ctx.battlePath):Promise.reject(new Error('loader unavailable')))
-      .then(d=>{detail.battles=d.battles||{};attachDetail()})
-      .catch(e=>{console.warn('battle detail unavailable',e);detail.error=e;detail.promise=null});
+    detail.promise=(loader?.loadDataset?loader.loadDataset(path):Promise.reject(new Error('loader unavailable')))
+      .then(d=>{if(detail.path===path)detail.battles=d.battles||{};attachDetail()})
+      .catch(e=>{console.warn('battle detail unavailable',e);if(detail.path===path){detail.error=e;detail.promise=null}});
     return detail.promise;
   }
-  const ready=()=>!ctx?.battlePath||!!detail.battles;
+  const ready=detailReady;
   function setActive(on){
     state.active=!!on;applyActive();
     if(!on){document.getElementById('dtideEntityType')?.dispatchEvent(new Event('change',{bubbles:true}));if(host)host.hidden=true;return}
