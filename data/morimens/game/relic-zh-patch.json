@@ -1,0 +1,231 @@
+{
+ "_note": "SKeyDB relic id → 官方中文名。只补 dzone-translations.json 里缺的条目；不猜名字，每条都记来源。构建脚本 build_morimens_tier_pool.mjs 会把它叠在 trans.relics 之上。",
+ "_source": "客户端造物表 RelicConfig（2.7.0 内存导出，H:/work/tmp/econ/relics270.json 681 条）＋ data/morimens/replay-relics.json（en↔ingameId）",
+ "_rule": "英文名与中文名一一对照时先按 replay-relics 精确匹配；图标相同（基础/强化/创构共用）时按描述文本与变体名核对，禁止按顺序猜。",
+ "relics": {
+  "relic-0067": {
+   "zh": "纯银的归途",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Sorrow 变体描述「获得力量、银钥能量上限+100%」对应「纯银的归途·悲泣」"
+  },
+  "relic-0082": {
+   "zh": "黄铜香炉",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_174 唯一"
+  },
+  "relic-0094": {
+   "zh": "时灵摆「积蓄」",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Buildup=积蓄（35137）"
+  },
+  "relic-0116": {
+   "zh": "时灵摆「往来」",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Reciprocate=往来（36823，描述「释放狂气爆发后抽 1 张牌」一致）"
+  },
+  "relic-0131": {
+   "zh": "时灵摆「羽翼」",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Wings=羽翼（13768）"
+  },
+  "relic-0134": {
+   "zh": "小煤球二世",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_177 唯一"
+  },
+  "relic-0135": {
+   "zh": "姨娘的派头",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_176 唯一"
+  },
+  "relic-0141": {
+   "zh": "命运纺轮",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_178 唯一"
+  },
+  "relic-0144": {
+   "zh": "维度灵摆-警戒",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Alert=警戒（140277）"
+  },
+  "relic-0145": {
+   "zh": "维度灵摆-惑乱",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Confuse=惑乱（140281）"
+  },
+  "relic-0146": {
+   "zh": "维度灵摆-决斗",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Duel=决斗（140280）"
+  },
+  "relic-0147": {
+   "zh": "维度灵摆-潜匿",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Lurk=潜匿（140282）"
+  },
+  "relic-0148": {
+   "zh": "维度灵摆-威吓",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Scare=威吓（140278）"
+  },
+  "relic-0149": {
+   "zh": "维度灵摆-诡咒",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Voodoo=诡咒（140279）"
+  },
+  "relic-0156": {
+   "zh": "彼世回声",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_175 唯一"
+  },
+  "relic-0194": {
+   "zh": "救世圣灯",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_173 唯一"
+  },
+  "relic-0200": {
+   "zh": "小「N」的完整相机",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；描述第二段 Transit Fatigue（战斗中治疗-50%）=「长途倦怠」，对应完整相机"
+  },
+  "relic-0209": {
+   "zh": "救难勋章",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；官方系列名为「救难勋章·青铜/白银/…」，基础版取系列名"
+  },
+  "relic-0228": {
+   "zh": "奥涯手记",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_179 唯一"
+  },
+  "relic-0233": {
+   "zh": "苍白之卵",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_168 唯一"
+  },
+  "relic-0243": {
+   "zh": "心灵剖析",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_172 唯一"
+  },
+  "relic-0244": {
+   "zh": "纯银之芯",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Sorrow 变体描述「觉醒所有唤醒体、置入追忆微光」对应「纯银之芯·悲泣」"
+  },
+  "relic-0265": {
+   "zh": "裂头蚴",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_004，基础版（70786）"
+  },
+  "relic-0266": {
+   "zh": "千面邀请函",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_163 唯一"
+  },
+  "relic-0282": {
+   "zh": "徒劳者的挣扎",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_180 唯一"
+  },
+  "relic-0284": {
+   "zh": "时间之虫",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_015，基础版（70767）"
+  },
+  "relic-0292": {
+   "zh": "异象调色盘",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_171 唯一"
+  },
+  "relic-0303": {
+   "zh": "弥萨格夺冠金杯",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；4 个变体同官方名（97344-97347）"
+  },
+  "relic-0313": {
+   "zh": "鲸骸之铠",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_181 唯一"
+  },
+  "relic-0316": {
+   "zh": "皇家玛丽巧克力",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_182 唯一"
+  },
+  "relic-0324": {
+   "zh": "深暗之焰",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_169 唯一"
+  },
+  "relic-0328": {
+   "zh": "警徽",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_185 唯一"
+  },
+  "relic-0329": {
+   "zh": "仪典马刺",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_184 唯一"
+  },
+  "relic-0330": {
+   "zh": "绽放时间",
+   "src": "replay-relics 156162（客户端 RelicConfig）"
+  },
+  "relic-0331": {
+   "zh": "沉没装置",
+   "src": "replay-relics 156163（客户端 RelicConfig）"
+  },
+  "relic-0332": {
+   "zh": "思维穿梭",
+   "src": "replay-relics 156164（客户端 RelicConfig）"
+  },
+  "relic-0333": {
+   "zh": "有效视野",
+   "src": "replay-relics 156165（客户端 RelicConfig）"
+  },
+  "relic-0334": {
+   "zh": "便携式信仰",
+   "src": "replay-relics 156166（客户端 RelicConfig）"
+  },
+  "relic-0335": {
+   "zh": "交错剪",
+   "src": "replay-relics 156168（客户端 RelicConfig）"
+  },
+  "relic-0336": {
+   "zh": "变迁史",
+   "src": "replay-relics 156169（客户端 RelicConfig）"
+  },
+  "relic-0337": {
+   "zh": "血腥荣耀",
+   "src": "replay-relics 156170（客户端 RelicConfig）"
+  },
+  "relic-0338": {
+   "zh": "航线折叠",
+   "src": "replay-relics 156171（客户端 RelicConfig）"
+  },
+  "relic-0339": {
+   "zh": "望远设备",
+   "src": "replay-relics 156174（客户端 RelicConfig）"
+  },
+  "relic-0340": {
+   "zh": "高维频谱",
+   "src": "replay-relics 156176（客户端 RelicConfig）"
+  },
+  "relic-0341": {
+   "zh": "捕鸟蛛",
+   "src": "replay-relics 156177（客户端 RelicConfig）"
+  },
+  "relic-0342": {
+   "zh": "罪恶熔炼",
+   "src": "replay-relics 156178（客户端 RelicConfig）"
+  },
+  "relic-0343": {
+   "zh": "机舱车钟",
+   "src": "replay-relics 156180（客户端 RelicConfig）"
+  },
+  "relic-0344": {
+   "zh": "善良的矿物",
+   "src": "replay-relics 156182（客户端 RelicConfig）"
+  },
+  "relic-0345": {
+   "zh": "高奏之声",
+   "src": "replay-relics 156183（客户端 RelicConfig）"
+  },
+  "relic-0346": {
+   "zh": "老朋友",
+   "src": "replay-relics 156184（客户端 RelicConfig）"
+  },
+  "relic-0347": {
+   "zh": "伊恩女士",
+   "src": "replay-relics 156188（客户端 RelicConfig）"
+  },
+  "relic-0348": {
+   "zh": "烛泪",
+   "src": "replay-relics 156189（客户端 RelicConfig）"
+  },
+  "relic-0349": {
+   "zh": "风向标",
+   "src": "replay-relics 156195（客户端 RelicConfig）"
+  },
+  "relic-0350": {
+   "zh": "因果关系",
+   "src": "replay-relics 156196（客户端 RelicConfig）"
+  },
+  "relic-0351": {
+   "zh": "匣中世界",
+   "src": "客户端造物表（relics270 / RelicConfig）按图标与描述核对；Icon_Creation_207 唯一"
+  },
+  "relic-0352": {
+   "zh": "维度影像·神王·图鲁",
+   "src": "replay-relics 153931（客户端 RelicConfig）"
+  }
+ }
+}

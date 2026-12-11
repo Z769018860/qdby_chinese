@@ -341,9 +341,14 @@
   function dimensionalImageName(clean){if(!zh())return clean;const english=clean.replace(/^Dimensional Image:\s*/i,'').trim(),rec=(window.MorimensData?.db?.records||[]).find(x=>String(x.name||'').toLowerCase()===english.toLowerCase()),name=rec?window.MorimensData?.localizedProfile?.(rec)?.name:english;return `维度影像：${name}`}
   // Chinese names from the game localization table (data/morimens/game/glossary.json) win over the older hand-written dictionaries below
   const gameNames=new Map();
+  // 造物官方中文按 ingameId 查：usage 里的 creation 自带客户端 id，比英文名可靠
+  // （Event / 时灵摆 / 维度灵摆 的英文名是社区译名，官方名与它并不同形）。
+  const relicZhById=new Map();
+  fetch('data/morimens/game/relic-zh-270.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{for(const [id,name] of Object.entries(d.relics||{}))relicZhById.set(String(id),name);window.dispatchEvent(new CustomEvent('morimens-initial-relics-ready',{detail:{relic270:true}}))}).catch(()=>{});
   fetch('data/morimens/game/glossary.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{for(const e of d.entries||[])if(e.zh&&e.s==='game'&&['relic','wheel','covenant'].includes(e.k))gameNames.set(e.en.replace(/^"|"$/g,'').toLowerCase(),e.zh);window.dispatchEvent(new CustomEvent('morimens-initial-relics-ready',{detail:{glossary:true}}))}).catch(()=>{});
   function itemName(x){const raw=String(x?.name||x?.canonicalName||x?.label||x?.id||x?.ingameId||x||(zh()?'未识别':'Unknown')),clean=raw.replace(/^"|"$/g,''),plus=/\+$/.test(clean),base=clean.replace(/\+$/,'');if(!zh())return clean;if(/^Dimensional Image:/i.test(clean))return dimensionalImageName(clean);const translated=gameNames.get(base.toLowerCase())||x?.zhName||x?.nameZh||creationZhOfficial[clean]||creationZhOfficial[base]||(plus&&creationZhOfficial[base]?`${creationZhOfficial[base]}+`:null)||creationZh[raw]||creationZh[clean]||zhGear[raw]||gearByName.get(clean)?.zhName;return translated?`${translated}${plus&&!String(translated).endsWith('+')?'+':''}`:raw}
   function covenantName(x){const en=String(x?.name||x?.canonicalName||x?.label||x?.id||x||'未识别').replace(/^"|"$/g,'').trim();return zh()?(covenantZh[en]||en):en}
+  function creationName(x){const id=x?.id??x?.ingameId;const byId=id!=null?relicZhById.get(String(id)):null;return byId||itemName(x)}
   const wikiUrl=name=>`https://morimens.huijiwiki.com/wiki/${encodeURIComponent(String(name||'').replace(/^「|」$/g,''))}`;
   function wheelName(x){return window.MorimensData?.localizedEntity?.('wheel',x)?.name||itemName(x)}
   const heatStyle=(rate,max=35)=>{const t=Math.max(0,Math.min(1,Number(rate||0)/max)),h=Math.round(215-215*t),a=(.08+.34*t).toFixed(2);return `--dtide-heat:hsla(${h},78%,46%,${a})`};
@@ -396,7 +401,7 @@
   window.MorimensInitialRelics=initialRelics;
   function creationGroup(rows){
     const map=new Map();
-    for(const {team} of rows){const seen=new Set();for(const creation of team.creations||[]){const key=String(creation.id??creation.name??'');if(!key||seen.has(key))continue;seen.add(key);const remote=creation.image||'',item=map.get(key)||{key,id:creation.id??null,name:itemName(creation),image:localGearImage('creation',remote,creation.name),fallbackImage:remote,count:0};item.count++;map.set(key,item)}}
+    for(const {team} of rows){const seen=new Set();for(const creation of team.creations||[]){const key=String(creation.id??creation.name??'');if(!key||seen.has(key))continue;seen.add(key);const remote=creation.image||'',item=map.get(key)||{key,id:creation.id??null,name:creationName(creation),image:localGearImage('creation',remote,creation.name),fallbackImage:remote,count:0};item.count++;map.set(key,item)}}
     const teamCount=rows.length||0,items=[...map.values()].map(x=>({...x,teamRatePct:teamCount?x.count/teamCount*100:0})).filter(x=>{if(!$('dtideCreationFilter')?.checked)return true;const name=String(x.name||'').replace(/^"|"$/g,'').trim();const waves=new Set(rows.map(r=>Number(r.wave?.wave)).filter(Boolean)),init=initialRelics.has(activeSeason,waves.size===1?[...waves][0]:null,name);return (init===null?x.teamRatePct<100:!init)&&!/^(?:维度影像|Dimensional Image)(?:\s*[:：]|$)/i.test(name)&&!/^(?:锈蚀钥匙|Rusted Key)$/i.test(name)}).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'zh-CN'));
     return {teamCount,items};
   }
@@ -445,7 +450,7 @@
   function characterDetails(key){
     const mateRows=scopedRows(),gearRows=filteredDetailRows(),fixedCreations=fixedCreationKeys(gearRows),mates=new Map(),wheels=new Map(),covenants=new Map(),tokens=new Map(),creations=new Map(),enlightment=new Map(),squads=new Map();
     let appearances=0,gearAppearances=0,completeSquadAppearances=0,profile=null;
-    const bump=(map,item,kind='')=>{const name=typeof item==='string'?item:(kind==='wheel'?wheelName(item):kind==='covenant'?covenantName(item):kind==='token'?tokenName(item):itemName(item));if(!name)return;const k=String(item?.id||item?.name||name),remote=item?.image||'',v=map.get(k)||{key:k,name,image:kind?localGearImage(kind,remote,(typeof item==='string'?item:(item?.name||item?.canonicalName||item?.label||item?.id||name))):remote,fallbackImage:kind?remote:'',count:0};v.count++;map.set(k,v)};
+    const bump=(map,item,kind='')=>{const name=typeof item==='string'?item:(kind==='wheel'?wheelName(item):kind==='covenant'?covenantName(item):kind==='token'?tokenName(item):kind==='creation'?creationName(item):itemName(item));if(!name)return;const k=String(item?.id||item?.name||name),remote=item?.image||'',v=map.get(k)||{key:k,name,image:kind?localGearImage(kind,remote,(typeof item==='string'?item:(item?.name||item?.canonicalName||item?.label||item?.id||name))):remote,fallbackImage:kind?remote:'',count:0};v.count++;map.set(k,v)};
     for(const {team} of mateRows){
       const members=team.members||[],target=members.find(m=>memberKey(m)===String(key));if(!target)continue;
       appearances++;
@@ -537,7 +542,7 @@
     $('dtideUsageEnlight')?.remove();
   }
   function renderZones(){window.MorimensDtideZones?.render({season:activeSeason,records:usage?.aggregateOnly?[]:(usage?.records||[])})}
-  function renderBattleStats(){const host=$('dtideBattle');if(!host||!window.MorimensDtideBattle)return;window.MorimensDtideBattle.render(host,{records:usage?.aggregateOnly?[]:(usage?.records||[]),rankOf,scoreOf,rankMatches,scoreMatches,rankCap:selectedRankCap(),difficulty:$('dtideDifficulty')?.value||'all',clearType:$('dtideClearType')?.value||'all',difficultyOf,memberKey,characterInfo,wheelName,covenantName,tokenName,creationName:itemName,battlePath:activeEntry?.battleDetailPath||null})}
+  function renderBattleStats(){const host=$('dtideBattle');if(!host||!window.MorimensDtideBattle)return;window.MorimensDtideBattle.render(host,{records:usage?.aggregateOnly?[]:(usage?.records||[]),rankOf,scoreOf,rankMatches,scoreMatches,rankCap:selectedRankCap(),difficulty:$('dtideDifficulty')?.value||'all',clearType:$('dtideClearType')?.value||'all',difficultyOf,memberKey,characterInfo,wheelName,covenantName,tokenName,creationName,battlePath:activeEntry?.battleDetailPath||null})}
   function renderAll(){if(!usage)return;queueMicrotask(()=>{renderCoverage();renderSummary();renderMatrix();renderUsage();renderComparisons();renderEnlight();renderBattleStats();renderZones()})}
 
   function fallbackStats(records){

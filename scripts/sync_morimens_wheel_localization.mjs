@@ -26,6 +26,13 @@ const overrides={
   'wheel-0186':'不朽之梦',
   'wheel-0187':'未抵之地'
 };
+// SKeyDB 有时会改英文名（route.slug 仍是旧名），而排行榜里用的是客户端旧英文名。
+// 中文名没变，所以把旧英文名登记成别名，让 byEnglishName 之外的 byAlias 也能命中。
+const ALIASES={
+  'wheel-0017':['Heart of a Knight'],
+  'wheel-0169':['Compass to False North'],
+  'wheel-0171':['The Living Cage']
+};
 
 const markdown=input
   ?await fs.readFile(path.resolve(input),'utf8')
@@ -49,6 +56,7 @@ function findChineseName(record){
 const records=catalog.records.map(record=>({
   skeydbId:record.id,
   englishName:record.name,
+  ...(ALIASES[record.id]?{englishAliases:ALIASES[record.id]}:{}),
   name:findChineseName(record),
   ownerAwakenerId:record.ownerAwakenerId||null,
   sourceUrl:`https://morimens.huijiwiki.com/wiki/${encodeURIComponent(findChineseName(record)||'命轮')}`
@@ -61,7 +69,8 @@ const output={
   count:records.length,
   records,
   bySkeydbId:Object.fromEntries(records.map(record=>[record.skeydbId,record])),
-  byEnglishName:Object.fromEntries(records.map(record=>[record.englishName,record]))
+  byEnglishName:Object.fromEntries(records.map(record=>[record.englishName,record])),
+  byAlias:Object.fromEntries(records.flatMap(record=>(record.englishAliases||[]).map(alias=>[alias,record])))
 };
 await fs.writeFile(OUTPUT,`${JSON.stringify(output,null,2)}\n`);
 console.log(`Wrote ${records.length} wheel translations to ${path.relative(ROOT,OUTPUT)}`);

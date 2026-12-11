@@ -74,7 +74,12 @@ for(const season of await readdir(`${D}/dzone`)){
     }
   }
 }
-kinds.relic=await fromCatalog('relics.json',{zh:trans.relics||{},tags:r=>{
+// 官方中文补丁：dzone-translations.json 只覆盖了 D-Zone 榜上出现过的造物，Event / 时灵摆 /
+// 维度灵摆 等 56 条一直是英文名。补丁由客户端 RelicConfig（2.7.0）逐条核对生成，
+// 见 data/morimens/game/relic-zh-patch.json 的 _note / _source / _rule。
+const relicPatch=(await readJsonOr(`${D}/game/relic-zh-patch.json`,{})).relics||{};
+const relicZh={...(trans.relics||{}),...Object.fromEntries(Object.entries(relicPatch).map(([id,v])=>[id,v.zh]))};
+kinds.relic=await fromCatalog('relics.json',{zh:relicZh,tags:r=>{
   const t=(r.categories||[]).map(c=>`src:${c}`);
   if(r.relicType==='Pendulum')t.push('src:PENDULUM');
   if(dzRelics.has(r.id)&&r.relicType!=='Dimensional Image')t.push('src:DZONE');

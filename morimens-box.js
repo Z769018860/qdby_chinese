@@ -111,7 +111,7 @@
       // 记录里的命轮只给英文名，要反查 id 才知道你 BOX 里有没有这张
       wheelIdByEn=new Map();
       wheelCatalog=rows.map(w=>{
-        const zh=md.wheelZhDb?.bySkeydbId?.[w.id]||md.wheelZhDb?.byEnglishName?.[w.name];
+        const zh=md.wheelZhDb?.bySkeydbId?.[w.id]||md.wheelZhDb?.byEnglishName?.[w.name]||md.wheelZhDb?.byAlias?.[w.name];
         const icon=artMap?.wheelIcon?.[w.id];
         return {id:w.id,name:zh?.name||w.name,en:w.name,realm:w.realm,rarity:w.rarity,owner:w.ownerAwakenerId,
           availability:w.availabilityType||'',
@@ -122,7 +122,7 @@
     renderAll();
   }
   function wheelNameByEn(en){
-    const zh=window.MorimensData?.wheelZhDb?.byEnglishName?.[en];
+    const zh=window.MorimensData?.wheelZhDb?.byEnglishName?.[en]||window.MorimensData?.wheelZhDb?.byAlias?.[en];
     return zh?.name||en;
   }
 
