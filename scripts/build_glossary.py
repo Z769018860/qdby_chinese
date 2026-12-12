@@ -164,6 +164,28 @@ for t, c in sorted(terms.items(), key=lambda x: -x[1]):
     else:
         add('term', t, '', 'ai')
 
+# 官方中文补丁：Source Sheets 只收了已翻译的 440 条 RelicConfig，Event / 时灵摆 / 维度灵摆 /
+# 2.7.0 新造物 等 56 条在游戏里有官方中文却没有英文对照行。补丁来自客户端 RelicConfig（2.7.0
+# 内存导出），按图标与描述逐条核对，见 data/morimens/game/relic-zh-patch.json 的 _note / _rule。
+patch = load('data/morimens/game/relic-zh-patch.json', {}) or {}
+by_id = {e['en'].lower(): e for e in entries if e['k'] == 'relic'}
+catalog = load('data/morimens/skeydb/public-v3/catalogs/relics.json', {}) or {}
+cat_name = {r['id']: r['name'] for r in catalog.get('records', [])}
+for rid, item in (patch.get('relics') or {}).items():
+    name = cat_name.get(rid)
+    if not name or name.lower().startswith('dimensional image:'):
+        continue  # 维度影像由 awakener 名派生，不走这张表
+    e = by_id.get(name.lower())
+    if e is None:
+        e = {'k': 'relic', 'en': name, 'zh': '', 's': 'game'}
+        entries.append(e)
+        by_id[name.lower()] = e
+    if not e.get('zh') or e.get('s') != 'game':
+        if e.get('zh') and e['zh'] != item['zh'] and [e['zh'], 'site'] not in e.setdefault('alt', []):
+            e['alt'].append([e['zh'], 'site'])
+        e['zh'] = item['zh']
+        e['s'] = 'game'
+
 dest = D / 'game/glossary.json'
 dest.write_text(json.dumps({'version': 1, 'generatedAt': __import__('datetime').datetime.utcnow().isoformat() + 'Z', 'entries': entries}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 import collections

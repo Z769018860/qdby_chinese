@@ -56,5 +56,27 @@ if ver_path.exists():
         out[tid] = {**out.get(tid, {}), **row}
         added += 1
 
+# 维度影像：中文名由「角色中文名」派生（官方格式「维度影像·<角色名>」），
+# 客户端 RelicConfig 里没有独立条目，这里按 awakener 中文名补。
+aw_zh = {e["en"].lower(): e["zh"] for e in json.load(open(D / "game" / "glossary.json", encoding="utf-8"))["entries"]
+         if e["k"] == "awakener" and e.get("zh")}
+# glossary 的 awakener 段比 SKeyDB 少（新角色没进词条表），再用 identity 的中文身份兜一层
+_ident = {r["skeydbId"]: r for r in json.load(open(D / "huiji" / "identity.zh-CN.json", encoding="utf-8"))["records"]}
+for _r in json.load(open(D / "skeydb" / "public-v3" / "catalogs" / "awakeners.json", encoding="utf-8"))["records"]:
+    _zh = (_ident.get(_r["id"]) or {}).get("name")
+    if _zh:
+        aw_zh.setdefault(_r["name"].lower(), _zh)
+for tid, v in out.items():
+    if v.get("zh"):
+        continue
+    m = re.match(r"Dimensional Image:\s*(.+)$", v.get("en") or "")
+    if not m:
+        continue
+    who = m.group(1).strip().strip('"')
+    zh = aw_zh.get(who.lower())
+    if zh:
+        # 数字角色名官方写成「24」，造物名因此是「维度影像·「24」」
+        v["zh"] = f"维度影像·「{zh}」" if zh.isdigit() else f"维度影像·{zh}"
+
 (D / "replay-relics.json").write_text(json.dumps({"version": 1, "relics": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print(len(out), "zh", sum(1 for v in out.values() if v.get("zh")), "icon", sum(1 for v in out.values() if v.get("icon")), "desc", sum(1 for v in out.values() if v.get("desc")), "| +2.7.0", added)

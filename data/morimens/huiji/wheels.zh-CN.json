@@ -120,10 +120,13 @@
     },
     {
       "skeydbId": "wheel-0017",
-      "englishName": "Heart of a Knight",
+      "englishName": "A Knight's Vow",
       "name": "骑士之心",
       "ownerAwakenerId": "awakener-0038",
-      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E9%AA%91%E5%A3%AB%E4%B9%8B%E5%BF%83"
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E9%AA%91%E5%A3%AB%E4%B9%8B%E5%BF%83",
+      "englishAliases": [
+        "Heart of a Knight"
+      ]
     },
     {
       "skeydbId": "wheel-0018",
@@ -946,10 +949,13 @@
     },
     {
       "skeydbId": "wheel-0169",
-      "englishName": "Compass to False North",
+      "englishName": "The Errant Compass",
       "name": "指向歧路的罗盘",
       "ownerAwakenerId": "awakener-0058",
-      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%8C%87%E5%90%91%E6%AD%A7%E8%B7%AF%E7%9A%84%E7%BD%97%E7%9B%98"
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%8C%87%E5%90%91%E6%AD%A7%E8%B7%AF%E7%9A%84%E7%BD%97%E7%9B%98",
+      "englishAliases": [
+        "Compass to False North"
+      ]
     },
     {
       "skeydbId": "wheel-0170",
@@ -960,10 +966,13 @@
     },
     {
       "skeydbId": "wheel-0171",
-      "englishName": "The Living Cage",
+      "englishName": "Living Cage",
       "name": "活囚笼",
       "ownerAwakenerId": "awakener-0058",
-      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%B4%BB%E5%9B%9A%E7%AC%BC"
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%B4%BB%E5%9B%9A%E7%AC%BC",
+      "englishAliases": [
+        "The Living Cage"
+      ]
     },
     {
       "skeydbId": "wheel-0172",
@@ -2264,12 +2273,15 @@
       "ownerAwakenerId": "awakener-0018",
       "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E5%9D%A0%E5%85%A5%E8%99%9A%E6%97%A0%E7%9A%84%E4%BA%BA%E5%81%B6"
     },
-    "Heart of a Knight": {
+    "A Knight's Vow": {
       "skeydbId": "wheel-0017",
-      "englishName": "Heart of a Knight",
+      "englishName": "A Knight's Vow",
       "name": "骑士之心",
       "ownerAwakenerId": "awakener-0038",
-      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E9%AA%91%E5%A3%AB%E4%B9%8B%E5%BF%83"
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E9%AA%91%E5%A3%AB%E4%B9%8B%E5%BF%83",
+      "englishAliases": [
+        "Heart of a Knight"
+      ]
     },
     "Celestial Beast": {
       "skeydbId": "wheel-0018",
@@ -3090,12 +3102,15 @@
       "ownerAwakenerId": "awakener-0057",
       "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%B7%A4%E6%B3%A5%E9%87%8C%E7%9A%84%E7%AB%A5%E8%AF%9D"
     },
-    "Compass to False North": {
+    "The Errant Compass": {
       "skeydbId": "wheel-0169",
-      "englishName": "Compass to False North",
+      "englishName": "The Errant Compass",
       "name": "指向歧路的罗盘",
       "ownerAwakenerId": "awakener-0058",
-      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%8C%87%E5%90%91%E6%AD%A7%E8%B7%AF%E7%9A%84%E7%BD%97%E7%9B%98"
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%8C%87%E5%90%91%E6%AD%A7%E8%B7%AF%E7%9A%84%E7%BD%97%E7%9B%98",
+      "englishAliases": [
+        "Compass to False North"
+      ]
     },
     "Dreaming of Wonderland": {
       "skeydbId": "wheel-0170",
@@ -3104,12 +3119,15 @@
       "ownerAwakenerId": "awakener-0029",
       "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%A2%A6%E6%B8%B8%E4%BB%99%E5%A2%83"
     },
-    "The Living Cage": {
+    "Living Cage": {
       "skeydbId": "wheel-0171",
-      "englishName": "The Living Cage",
+      "englishName": "Living Cage",
       "name": "活囚笼",
       "ownerAwakenerId": "awakener-0058",
-      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%B4%BB%E5%9B%9A%E7%AC%BC"
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%B4%BB%E5%9B%9A%E7%AC%BC",
+      "englishAliases": [
+        "The Living Cage"
+      ]
     },
     "Cetus Occasus": {
       "skeydbId": "wheel-0172",
@@ -3224,5 +3242,37 @@
       "sourceUrl": ""
     }
   },
-  "supplement": "Wheels released after the 2026-09-17 snapshot were appended by hand (names: official V2.6.2.0 announcement / the HuijiWiki wheel list); scripts/sync_morimens_wheel_localization.mjs carries the same names in its override table."
+  "supplement": "Wheels released after the 2026-09-17 snapshot were appended by hand (names: official V2.6.2.0 announcement / the HuijiWiki wheel list); scripts/sync_morimens_wheel_localization.mjs carries the same names in its override table.",
+  "byAlias": {
+    "Heart of a Knight": {
+      "skeydbId": "wheel-0017",
+      "englishName": "A Knight's Vow",
+      "name": "骑士之心",
+      "ownerAwakenerId": "awakener-0038",
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E9%AA%91%E5%A3%AB%E4%B9%8B%E5%BF%83",
+      "englishAliases": [
+        "Heart of a Knight"
+      ]
+    },
+    "Compass to False North": {
+      "skeydbId": "wheel-0169",
+      "englishName": "The Errant Compass",
+      "name": "指向歧路的罗盘",
+      "ownerAwakenerId": "awakener-0058",
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%8C%87%E5%90%91%E6%AD%A7%E8%B7%AF%E7%9A%84%E7%BD%97%E7%9B%98",
+      "englishAliases": [
+        "Compass to False North"
+      ]
+    },
+    "The Living Cage": {
+      "skeydbId": "wheel-0171",
+      "englishName": "Living Cage",
+      "name": "活囚笼",
+      "ownerAwakenerId": "awakener-0058",
+      "sourceUrl": "https://morimens.huijiwiki.com/wiki/%E6%B4%BB%E5%9B%9A%E7%AC%BC",
+      "englishAliases": [
+        "The Living Cage"
+      ]
+    }
+  }
 }

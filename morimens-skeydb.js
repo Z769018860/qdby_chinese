@@ -112,7 +112,7 @@
     if(!item)return {name:''};
     if(kind==='awakener')return {...item,...localizedProfile(item),englishName:item.name};
     if(kind==='wheel'){
-      const raw=String(item.name||item.englishName||item.label||''),row=wheelZhDb?.bySkeydbId?.[item.id]||wheelZhDb?.byEnglishName?.[raw]||wheelZhDb?.records?.find(x=>normalize(x.englishName)===normalize(raw));
+      const raw=String(item.name||item.englishName||item.label||''),row=wheelZhDb?.bySkeydbId?.[item.id]||wheelZhDb?.byEnglishName?.[raw]||wheelZhDb?.byAlias?.[raw]||wheelZhDb?.records?.find(x=>normalize(x.englishName)===normalize(raw));
       return {...item,name:isZh()?(row?.name||raw):(row?.englishName||raw),englishName:row?.englishName||raw,zhName:row?.name||null,localizationId:row?.skeydbId||null};
     }
     return {...item,name:String(item.name||item.label||item.id||'')};
