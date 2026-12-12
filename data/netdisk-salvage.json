@@ -241,8 +241,8 @@
         },
         {
           "plat": "quark",
-          "name": "恶魔之心：被诅咒的试炼 汉化补丁（补档版）.zip",
-          "fid": "0f54f58622db48d7aa35fe27f9bede0d",
+          "name": "恶魔之心：被诅咒的试炼 汉化补丁（补档版）(5).zip",
+          "fid": "de3c44f9ab3a4231819bddb8bd3365d3",
           "size": 32006384,
           "score": 1.0
         }
@@ -464,12 +464,12 @@
       "downloaded": 16644547,
       "md5_before": "c5ff338ee6bb0fbc5e190a0a04c8009b",
       "refit": "wrap",
-      "token": "30518bae4f4d9e0640f2975779e77f4e",
-      "md5_after": "fe6eb122b29c0524557dc438cd0dcc78",
+      "token": "bdbeddc3b3d69e97890ed81cbd79e1f1",
+      "md5_after": "f930c8331abc1e01797e903d3007cb31",
       "uploaded": "舌头上的动物园 汉化补丁（补档版）.zip",
       "shared": {
         "plat": "quark",
-        "url": "https://pan.quark.cn/s/4c166c9f93f7",
+        "url": "https://pan.quark.cn/s/249b0588d66c",
         "pwd": "qdby",
         "verified": true,
         "note": "status=1 audit=4 viol=0"
@@ -477,5 +477,5 @@
       "state": "done"
     }
   },
-  "ran_at": "2026-12-12 00:14"
+  "ran_at": "2026-12-13 00:15"
 }
