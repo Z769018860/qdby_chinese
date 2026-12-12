@@ -3,7 +3,7 @@
     "site": "Eremora",
     "url": "https://eremora.com/leaderboard/abyss",
     "detailEndpointTemplate": "https://eremora.com/u/{uid}/challenges/dzone/{season}/__data.json",
-    "syncedAt": "2026-12-11T07:25:00+08:00",
+    "syncedAt": "2026-12-13T02:28:00+08:00",
     "transport": "Eremora SvelteKit __data.json (server-load stream) via Jina Reader; leaderboard index via public rendered page"
   },
   "currentSeason": 75,
@@ -27,10 +27,10 @@
       "payloadEncoding": "table-pool-v2",
       "ringRealm": "Chaos",
       "ringRealmZh": "混沌",
-      "teamDetailRevision": "bb5362e5ba367ac77f327ef02986d1007e342ecd08349d027efd1eb55843b73c",
-      "battleDetailRevision": "1073682f698bb201fa97d380b69655d5c3d9ba1cb88ad4e4ff0c3ed1332940f6",
-      "dataUpdatedAt": "2026-12-11T07:25:00+08:00",
-      "revision": "bb5362e5ba367ac77f327ef02986d1007e342ecd08349d027efd1eb55843b73c"
+      "teamDetailRevision": "014732f817fd58bf23f6d8d3dcb849ec8b624676632a2166fb5b970e7b60f714",
+      "battleDetailRevision": "9423628e0b06665d85315834ea645553cc56ffb3753712db8f983989e3d36b9d",
+      "dataUpdatedAt": "2026-12-13T02:28:00+08:00",
+      "revision": "014732f817fd58bf23f6d8d3dcb849ec8b624676632a2166fb5b970e7b60f714"
     },
     {
       "seasonId": 74,
@@ -401,8 +401,8 @@
     "target": 2000,
     "count": 2000,
     "complete": false,
-    "syncedAt": "2026-12-11T07:25:00+08:00",
-    "revision": "s75-top2000-20261211-0725",
+    "syncedAt": "2026-12-13T02:28:00+08:00",
+    "revision": "s75-top2000-20261213-0228",
     "scorePolicy": "official-rank-score",
     "source": "official live Rank.QueryRank response",
     "activityTid": 83325
@@ -420,13 +420,13 @@
       "coveragePct": 100.0,
       "complete": true
     },
-    "syncedAt": "2026-12-11T07:25:00+08:00",
-    "revision": "bb5362e5ba367ac77f327ef02986d1007e342ecd08349d027efd1eb55843b73c",
+    "syncedAt": "2026-12-13T02:28:00+08:00",
+    "revision": "014732f817fd58bf23f6d8d3dcb849ec8b624676632a2166fb5b970e7b60f714",
     "format": "gzip-base64-chunked-v2",
     "chunks": 2,
     "chunkSize": 600000,
-    "chunkBytes": 927875,
-    "rawBytes": 4200574,
+    "chunkBytes": 937534,
+    "rawBytes": 4269466,
     "encoding": "table-pool-v2"
   },
   "rawTop1000Import": {
@@ -461,18 +461,18 @@
     ],
     "rankedPlayers": 2000,
     "parsedRecords": 2000,
-    "teamRows": 9925,
-    "battleRows": 17916,
+    "teamRows": 9930,
+    "battleRows": 18457,
     "ringRealm": "Chaos",
     "ringRealmZh": "混沌",
     "stageNaming": "Zone 1-5",
-    "updatedAt": "2026-12-11T07:25:00+08:00",
-    "revision": "bb5362e5ba367ac77f327ef02986d1007e342ecd08349d027efd1eb55843b73c",
+    "updatedAt": "2026-12-13T02:28:00+08:00",
+    "revision": "014732f817fd58bf23f6d8d3dcb849ec8b624676632a2166fb5b970e7b60f714",
     "battleArchive": "data/morimens/dzone/season75/meta.json",
     "battleDetail": "data/morimens/eremora/usage/75-battle-gzip/index.json",
-    "note": "Season 75 snapshot: Top 2000 rank snapshot 2026-12-11 07:25 + teams_latest.jsonl of the same capture; rows the capture lacks come from the older captures (--fallback-raw).",
+    "note": "Season 75 snapshot: Top 2000 rank snapshot 2026-12-13 02:28 + teams_latest.jsonl of the same capture; rows the capture lacks come from the older captures (--fallback-raw).",
     "teamRowsBySource": {
-      "teams_latest.jsonl": 9925
+      "teams_latest.jsonl": 9930
     },
     "payloadEncoding": "table-pool-v2"
   },
