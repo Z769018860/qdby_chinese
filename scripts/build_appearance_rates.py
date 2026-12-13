@@ -156,6 +156,12 @@ def main():
     cov_pool = {norm(i['en']): i for i in kinds['covenant']}
     posse_pool = {norm(i['en']): i for i in kinds['posse']}
     relic_pool = {norm(i['en']): i for i in kinds['relic']}
+    # the client RelicConfig (2.7.0) is the authoritative Chinese name of a creation, looked up by ingame id:
+    # the D-Zone English table still carries older names for the same id (150663 Crystal Globe -> 冰域晶核)
+    relic_zh_by_id = {}
+    rzp = D / 'game/relic-zh-270.json'
+    if rzp.exists():
+        relic_zh_by_id = {str(k): v for k, v in (json.loads(rzp.read_text(encoding='utf-8')).get('relics') or {}).items()}
 
     chars, char_idx = [], {}
     wheels, wheel_idx = [], {}
@@ -283,8 +289,8 @@ def main():
                         seen_c.add(key)
                         base = clean.rstrip('+').strip()
                         info = relic_pool.get(norm(base))
-                        zh = (info or {}).get('zh') or base
-                        if clean.endswith('+'):
+                        zh = relic_zh_by_id.get(key) or (info or {}).get('zh') or base
+                        if clean.endswith('+') and not zh.endswith('+'):
                             zh += '+'
                         raw_creas.append((key, nm, clean, zh, (info or {}).get('img') or ''))
                     # the wheel tab has no single owning Awakener: it drops every Dimensional Image
