@@ -138,7 +138,66 @@ const skMin=outBanners.reduce((m,b)=>b.start<m?b.start:m,'9999');
 const skDays=new Set(outBanners.filter(b=>['premium','combo','selector','daily'].includes(b.type)).map(b=>b.start.slice(0,10)));
 const wikiKeep=wikiBanners.filter(b=>['awaken','rerun'].includes(b.type)?b.start<skMin:(b.start<skMin||!(b.type==='walks'&&skDays.has(b.start.slice(0,10)))));
 const SUPPRESS=new Set(EXTRA.suppress||[]);
-const mergedBanners=[...outBanners,...wikiKeep,...(EXTRA.banners||[]).filter(b=>!outBanners.some(x=>x.id===b.id))].filter(b=>!SUPPRESS.has(b.id)).sort((a,b)=>b.start.localeCompare(a.start));
+let mergedBanners=[...outBanners,...wikiKeep,...(EXTRA.banners||[]).filter(b=>!outBanners.some(x=>x.id===b.id))].filter(b=>!SUPPRESS.has(b.id)).sort((a,b)=>b.start.localeCompare(a.start));
+const day8=iso=>{const t=Date.parse(iso);return Number.isFinite(t)?new Date(t+8*3600e3).toISOString().slice(0,10):''};
+// SKeyDB rerun banners carry no featured units, so "Triune Verdant"/"Sylvan Omen" used to show up as empty cards:
+// the wiki history has the three Awakeners / three wheels of every rerun, join it on the local day (UTC+8).
+{
+  const byDay=new Map();
+  for(const r of history0)if(/复刻/.test(r.tag)){const k=day8(r.start);if(!byDay.has(k))byDay.set(k,r)}
+  for(const b of mergedBanners){
+    if(b.type!=='rerun'||b.featured.some(f=>f.id))continue;
+    const r=byDay.get(day8(b.start));if(!r)continue;
+    const syl=/Sylvan|因果苗圃/.test(`${b.title.en} ${b.title.zh}`);
+    b.featured=(syl?r.wheels||[]:r.characters||[]).map(x=>refZh(x,syl?'wheel':'awakener')).filter(f=>f.id);
+  }
+}
+// the hand-maintained notice banners (calendar_extra) duplicate a dated SKeyDB banner: move their units onto it, drop the copy
+{
+  const folded=new Set();
+  for(const n of EXTRA.banners||[]){
+    if(n.src!=='notice'||!n.featured?.length)continue;
+    const host=mergedBanners.find(b=>b.id!==n.id&&b.type===n.type&&day8(b.start)===day8(n.start)&&!b.featured.some(f=>f.id));
+    if(!host)continue;
+    host.featured=n.featured;host.desc=n.desc||host.desc;folded.add(n.id);
+  }
+  if(folded.size)mergedBanners=mergedBanners.filter(b=>!folded.has(b.id));
+}
+// a Triune Verdant / Sylvan Omen pair starting the same day shares its three units: when only one side is known,
+// fill the other from the launch pairs (Awakener -> signature wheel)
+{
+  const byDayB=new Map();
+  for(const b of mergedBanners)if(b.type==='rerun'){const k=day8(b.start);(byDayB.get(k)||byDayB.set(k,[]).get(k)).push(b)}
+  for(const list of byDayB.values()){
+    if(list.length<2)continue;
+    const isSyl=b=>/Sylvan|因果苗圃/.test(`${b.title.en} ${b.title.zh}`);
+    const tri=list.find(b=>!isSyl(b)),syl=list.find(b=>isSyl(b));
+    if(!tri||!syl)continue;
+    if(!tri.featured.some(f=>f.id)&&syl.featured.length)
+      tri.featured=syl.featured.map(w=>{const p=launchPairs.find(p=>p.w===w.id);return p&&p.c?{k:'awakener',id:p.c,en:'',zh:p.cz}:null}).filter(Boolean);
+    if(!syl.featured.some(f=>f.id)&&tri.featured.length)
+      syl.featured=tri.featured.map(c=>{const p=launchPairs.find(p=>p.c===c.id);return p&&p.w?{k:'wheel',id:p.w,en:'',zh:p.wz}:null}).filter(Boolean);
+  }
+}
+// The wiki history module lags behind (last edit 2026-09-20). A banner that names its Awakeners still counts as an
+// appearance, otherwise a rerun that just closed would never reset the rerun-gap board (e.g. 2026-11-02 Triune Verdant).
+// Appearances already taken from the wiki history are kept as they are (same character / wheel, start within 2 days).
+{
+  const near=(c,w,ms)=>appearances.some(a=>((c&&a.c===c)||(!c&&w&&a.w===w))&&Math.abs(Date.parse(a.s)-ms)<2*DAYMS);
+  for(const b of mergedBanners){
+    if(!['awaken','rerun'].includes(b.type))continue;
+    const chars=b.featured.filter(f=>f.k==='awakener'&&f.id),wheels=b.featured.filter(f=>f.k==='wheel'&&f.id);
+    const n=Math.max(chars.length,wheels.length);if(!n)continue;
+    const s=Date.parse(b.start),e=Date.parse(b.end);
+    if(!Number.isFinite(s)||!Number.isFinite(e))continue;
+    for(let i=0;i<n;i++){
+      const c=chars[i]?.id||'',w=wheels[i]?.id||'';
+      if(!c&&!w)continue;
+      if(near(c,w,s))continue;
+      appearances.push({c,w,cz:chars[i]?.zh||'',wz:wheels[i]?.zh||'',s:new Date(s).toISOString(),e:new Date(e).toISOString(),r:b.type==='rerun'?1:0,id:b.id});
+    }
+  }
+}
 // character / wheel / skin events (story events of each character, wheel archives, skins)
 const outEvents=events.filter(e=>/^event-(story|skin|wheel|preorder)/.test(e.id)&&!/^event-preorder/.test(e.id)).map(e=>({
   id:e.id,kind:e.id.startsWith('event-story-rerun')?'story-rerun':e.id.startsWith('event-story')?'story':e.id.startsWith('event-skin')?'skin':'wheel',
