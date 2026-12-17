@@ -192,46 +192,67 @@
             `（组间最大差距只有 ${span.toFixed(2)}，统计上不显著）`);
         }
       }
+      const tw = typeof attr.titleWeight === "number" && attr.titleWeight > 0 ? attr.titleWeight : 1;
       dims.push({
         key: attr.key, label: attr.label, rows,
         hint: attr.hint || "",
         span: r3(span),
+        weight: tw,
+        importance: r3(span * tw),
         text: bits.join("，") + "。",
       });
     }
 
     const dimsSorted = dims.slice().sort((a, b) => b.span - a.span);
     out.dims = dims;
-    out.dim_rank = dimsSorted.map((d) => ({ label: d.label, span: d.span }));
+    /* 报告的维度重要性也按「跨度 × 称号权重」排：势力取值多、跨度天然大，
+       直接按跨度排会一直挂在第一，看起来像势力占了很大比重。 */
+    out.dim_rank = dims.slice()
+      .sort((a, b) => b.importance - a.importance || b.span - a.span)
+      .map((d) => ({ label: d.label, span: d.span, weight: d.weight, importance: d.importance }));
+    /* 称号候选按「效应 × 权重」排：势力取值多（11 组），组间跨度天然比 4 组的界域大，
+       直接按跨度排会长期霸占称号；权重写在数据集各维度的 titleWeight 里
+       （界域 / 发色 / 瞳色 / 性别 / 身高 / 体重等自身属性加权，势力大幅降权）。
+       各维度的原始 span 仍保留在 dims / dim_rank 里，可对照查看。 */
+    const titleDims = dims.map((d) => {
+      const meta = (attrs || []).find((a) => a.key === d.key);
+      const top = d.rows[0], bot = d.rows[d.rows.length - 1];
+      const w = d.weight;
+      const excl = Array.isArray(meta && meta.titleExclude) ? meta.titleExclude : [];
+      const minN = meta && typeof meta.titleMinN === "number" ? meta.titleMinN : 3;
+      /* 自身属性（权重 >= 1）门槛略放宽，避免小样本维度被排除后「杂食党」变多 */
+      const cut = meta && meta.titleWeight >= 1 ? 0.2 : 0.25;
+      const ok = (row, sign) => row.sig && row.n >= minN && excl.indexOf(row.v) < 0 &&
+        (sign > 0 ? row.eff > cut : row.eff < -cut);
+      const pos = ok(top, 1) ? top.eff * w : 0;
+      const neg = ok(bot, -1) ? -bot.eff * w : 0;
+      return { d, w, pos, neg, score: Math.max(pos, neg) };
+    }).sort((a, b) => b.score - a.score || b.d.span - a.d.span);
     /* 有明确方向的维度：最高或最低的那一组显著、且效应不太小。
        和下面每维的「偏爱 / 不太吃」文案保持同一口径。 */
-    const signalDims = dimsSorted.filter((d) => {
-      const top = d.rows[0], bot = d.rows[d.rows.length - 1];
-      return (top.sig && top.eff > 0.25) || (bot.sig && bot.eff < -0.25);
-    });
+    const signalDims = titleDims.filter((x) => x.pos > 0 || x.neg > 0).map((x) => x.d);
 
     /* ---------------- 称号 ---------------- */
-    const cands = [];
-    for (const d of dimsSorted) {
-      const top = d.rows[0];
-      if (top.sig && top.eff > 0.25) cands.push([d, top]);
-    }
+    const cands = titleDims
+      .filter((x) => x.pos > 0)
+      .sort((a, b) => b.pos - a.pos || b.d.span - a.d.span);
     let title, dom, domVal;
     const strong = cands.length > 0;
     if (strong) {
       /* 维度带 alias 的（如「出场率」→「强度党」）直接用称号，不再拼「X控」 */
-      const parts = cands.slice(0, 2).map(([d, t]) => {
+      const parts = cands.slice(0, 2).map(({ d }) => {
+        const t = d.rows[0];
         const meta = (attrs || []).find((a) => a.key === d.key);
         if (meta && meta.alias) return meta.alias;
         if (meta && meta.valueTitle && meta.valueTitle[t.v]) return `${meta.valueTitle[t.v]}控`;
         return `${t.v}控`;
       });
       title = parts.join("·");
-      dom = cands[0][0];
-      domVal = cands[0][1];
+      dom = cands[0].d;
+      domVal = cands[0].d.rows[0];
     } else {
       title = "杂食党";
-      dom = dimsSorted[0] || null;
+      dom = titleDims[0] ? titleDims[0].d : null;
       domVal = dom ? dom.rows[0] : null;
     }
 
@@ -256,7 +277,7 @@
     } else {
       lines.push("目前还没有哪个属性表现出显著偏好——这不一定是没口味，也可能只是排得还不够多。");
     }
-    const weak = dimsSorted.length ? dimsSorted[dimsSorted.length - 1] : null;
+    const weak = titleDims.length ? titleDims[titleDims.length - 1].d : null;
     if (weak && weak !== dom) {
       const weakHasSignal = weak.rows.some((r) => r.sig && Math.abs(r.eff) >= 0.25);
       if (weakHasSignal) {
@@ -309,7 +330,7 @@
     let s = "";
     if (signalDims.length) {
       s = `你在「${signalDims[0].label}」上最有讲究`;
-      const weakest = dimsSorted[dimsSorted.length - 1];
+      const weakest = titleDims.length ? titleDims[titleDims.length - 1].d : null;
       if (weakest && weakest !== signalDims[0]) s += `，在「${weakest.label}」上相对最不设限`;
       s += "。";
     } else if (dimsSorted.length) {

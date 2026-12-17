@@ -8,7 +8,8 @@
   const DATA = window.DATASET;
   const LA = window.LA;
   const Ranker = window.Ranker;
-  const Analysis = window.Analysis;
+  /* analysis.js 只在打开报告时才需要，openReport 里按需加载后赋值 */
+  let Analysis = window.Analysis;
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -37,6 +38,35 @@
   /* 声优（以及以后任何标了 noProfile 的维度）只用来筛范围，不进回归：
      40 多个取值大半只对应一位角色，塞进回归只会让「标签解释度」虚高。 */
   const PROFILE_ATTRS = DATA.attrs.filter((a) => !a.noProfile);
+
+  /* 分享长图 / 报告墙两个模块首屏用不到，点「生成分享图」或滚到报告墙时再加载。
+     版本查询串沿用 app.js 自己的 ?v=，改 index.html 的版本戳即可一起失效缓存。 */
+  const SCRIPT_QS = (() => {
+    try {
+      const el = (document.currentScript && document.currentScript.src)
+        ? document.currentScript
+        : document.querySelector('script[src*="app.js"]');
+      if (!el || !el.src) return "";
+      return new URL(el.src, location.href).search || "";
+    } catch (_) { return ""; }
+  })();
+  const lazyScripts = {};
+  function ensureScript(file, globalName) {
+    if (window[globalName]) return Promise.resolve(true);
+    if (lazyScripts[file]) return lazyScripts[file];
+    lazyScripts[file] = new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = "js/" + file + SCRIPT_QS;
+      s.async = true;
+      s.onload = () => resolve(!!window[globalName]);
+      s.onerror = () => { lazyScripts[file] = null; resolve(false); };
+      document.head.appendChild(s);
+    });
+    return lazyScripts[file];
+  }
+  const ensureAnalysis = () => ensureScript("analysis.js", "Analysis");
+  const ensureShare = () => ensureScript("share.js", "buildShareCard");
+  const ensureCommunity = () => ensureScript("community.js", "XPCommunity");
 
   /* ================= 小工具 ================= */
   const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
@@ -353,6 +383,7 @@
       cards.sort((a, b) => a.rank - b.rank || a.i - b.i);
       const tiers = [1, 2, 3, 4, 5].map((k) => cards.filter((c) => c.tier === k));
       const st = this.stats();
+      if (!Analysis && window.Analysis) Analysis = window.Analysis;
       const xp = Analysis.build(this.items, this.ranker.theta, this.ranker.Sigma, s.tier, PROFILE_ATTRS);
       return {
         n, mode: this.mode, answered: this.answers.length,
@@ -938,10 +969,15 @@
   }
 
   /* ================= 报告 ================= */
-  function openReport() {
+  async function openReport() {
     if (!session || !session.answers.length) {
       showToast("先答几题，报告才有东西可看");
       return;
+    }
+    if (!Analysis) {
+      const ok = await ensureAnalysis();
+      if (!ok || !window.Analysis) { showToast("报告模块加载失败，请稍后重试"); return; }
+      Analysis = window.Analysis;
     }
     let r;
     try {
@@ -1081,11 +1117,11 @@
         <p class="dnote">把每个角色还原成一个「喜好分」（问得越多越准），再看每个属性组的平均喜好分比全体高多少。正数 = 你更吃这一口。单位是比较噪声，<b>+0.6 大致等于「其他条件相同时，有 65% 概率选它」</b>。<br>
         <b>属性标签能解释你 ${r2pct}% 的偏好，剩下的 ${100 - r2pct}% 是「说不上来但就是喜欢」。</b></p>`);
       if (xp.dim_rank && xp.dim_rank.length > 1) {
-        H.push(`<div class="dimrank"><b>维度重要性</b>（跨度越大说明你在这上面越挑）：` +
-          xp.dim_rank.map((d, i) => `${i + 1}. ${esc(d.label)} <span>${d.span.toFixed(2)}</span>`).join(" · ") +
+        H.push(`<div class="dimrank"><b>维度重要性</b>（跨度 × 称号权重，角色自身属性优先）：` +
+          xp.dim_rank.map((d, i) => `${i + 1}. ${esc(d.label)} <span>${(d.importance !== undefined ? d.importance : d.span).toFixed(2)}</span>`).join(" · ") +
           `</div>`);
       }
-      const dims = xp.dims.slice().sort((a, b) => b.span - a.span);
+      const dims = xp.dims.slice().sort((a, b) => (b.importance !== undefined ? b.importance : b.span) - (a.importance !== undefined ? a.importance : a.span));
       const maxb = Math.max(0.4, ...dims.flatMap((d) => d.rows.map((x) => Math.abs(x.eff))));
       for (const d of dims) {
         H.push(`<div class="dimgroup">
@@ -1153,7 +1189,25 @@
     $("#rp-body").innerHTML = H.join("");
     bindReportTips(r);
     initUploadBox(r);
-    renderCrowdCompare(r, false);
+    scheduleCrowdCompare(r);
+  }
+
+  /* 报告很长，「和大众口味对比」在下面；等滚动到附近再去请求报告墙，打开报告不用等网络 */
+  let crowdIO = null;
+  function scheduleCrowdCompare(r) {
+    if (crowdIO) { try { crowdIO.disconnect(); } catch (_) {} crowdIO = null; }
+    const sec = $("#crowdSec");
+    if (!sec || !("IntersectionObserver" in window)) {
+      setTimeout(() => renderCrowdCompare(r, false), 120);
+      return;
+    }
+    crowdIO = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        if (crowdIO) { try { crowdIO.disconnect(); } catch (_) {} crowdIO = null; }
+        renderCrowdCompare(r, false);
+      }
+    }, { root: null, rootMargin: "240px" });
+    crowdIO.observe(sec);
   }
 
   function bindReportTips(r) {
@@ -1203,6 +1257,8 @@
       btn.textContent = "上传中…";
       if (msg) { msg.textContent = ""; msg.className = "uploadMsg"; }
       try {
+        const ok = await ensureCommunity();
+        if (!ok || !window.XPCommunity) throw new Error("报告墙模块尚未加载");
         const res = await XPCommunity.uploadReport(r, nick);
         r._uploaded = { nick: res.nick, id: res.id };
         showDone(res.nick);
@@ -1218,10 +1274,16 @@
 
   async function renderCrowdCompare(r, force) {
     const body = $("#crowdBody");
-    if (!body || !r || !window.XPCommunity) return;
+    if (!body || !r) return;
     r._crowdToken = (r._crowdToken || 0) + 1;
     const token = r._crowdToken;
     body.innerHTML = `<p class="dnote">正在读取大家的报告…</p>`;
+    const ok = await ensureCommunity();
+    if (r._crowdToken !== token) return;
+    if (!ok || !window.XPCommunity) {
+      body.innerHTML = `<p class="dnote">报告墙模块加载失败，稍后重新打开报告再试。</p>`;
+      return;
+    }
     try {
       const bundle = await XPCommunity.listReports(!!force);
       if (r._crowdToken !== token || !document.body.contains(body)) return;
@@ -1298,8 +1360,11 @@
     return H.join("");
   }
 
-  function openWall() {
-    if (!window.XPCommunity) { showToast("报告墙模块尚未加载"); return; }
+  async function openWall() {
+    if (!window.XPCommunity) {
+      const ok = await ensureCommunity();
+      if (!ok || !window.XPCommunity) { showToast("报告墙模块尚未加载"); return; }
+    }
     wallState.restore = {
       wizard: !$("#wizard").classList.contains("hidden"),
       game: !$("#game").classList.contains("hidden"),
@@ -1502,7 +1567,8 @@
     btn.disabled = true;
     btn.textContent = "生成中…";
     try {
-      if (typeof window.buildShareCard !== "function") throw new Error("分享图模块尚未加载");
+      const ok = await ensureShare();
+      if (!ok || typeof window.buildShareCard !== "function") throw new Error("分享图模块尚未加载");
       const canvas = await window.buildShareCard(lastResults, (done, total) => {
         if (total > 6) btn.textContent = `生成中 ${done}/${total}`;
       });

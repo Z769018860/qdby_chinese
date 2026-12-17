@@ -4,7 +4,7 @@
    · 首次点开标签时才给 iframe 赋 src（看报首屏已经有一堆数据和脚本，别跟着抢带宽）
    · 支持直接深链 #xp（看报初始化会把 hash 改写成 #dtide，所以优先读 MorimensInitialHash） */
 (() => {
-  const V = "20261217.4";
+  const V = "20261217.6";
   const PAGE = `morimens-xp/index.html?v=${V}`;
   let booted = false, tries = 0;
 
@@ -43,7 +43,7 @@
     panel.setAttribute("role", "tabpanel");
     if (!existingPanel) panel.hidden = true;
     panel.innerHTML = `<section class="panel morimensXpShell">
-        <p class="morimensXpHint">从「夯」到「拉」排出你的《忘却前夜》XP：63 位唤醒体 + 17 位剧情角色，21 个维度（界域 / 定位 / 稀有度 / 出场率 / 身高 / 三维 / 势力 / 克苏鲁原型 / 发色 / 瞳色 / 触手 / 断肢 / 异色皮 等）。答题给全身立绘、报告给头像，排完一键生成分享长图，也可以上传到「大家的报告」和大众口味对比。也可以<a href="${PAGE}" target="_blank" rel="noopener">在新页面打开 ↗</a></p>
+        <p class="morimensXpHint">从「夯」到「拉」排出你的《忘却前夜》XP：63 位唤醒体 + 17 位剧情角色，22 个维度（界域 / 发色 / 瞳色 / 性别 / 身高 / 体重 / 三维 / 定位 / 稀有度 / 出场率 / 势力 / 克苏鲁原型 / 触手 / 断肢 / 异色皮 等）。答题给全身立绘、报告给头像，排完一键生成分享长图，也可以上传到「大家的报告」和大众口味对比。也可以<a href="${PAGE}" target="_blank" rel="noopener">在新页面打开 ↗</a></p>
         <iframe class="morimensXpFrame" id="morimensXpFrame" title="忘却前夜 XP 排名鉴定" data-src="${PAGE}"></iframe>
       </section>`;
     panel.dataset.xpReady = "1";
@@ -52,6 +52,9 @@
       entry.tab.insertAdjacentHTML("beforeend", '<span class="morimensTabBeta">new</span>');
     }
     const frame = panel.querySelector("#morimensXpFrame");
+    /* 这个脚本只在用户点开 XP 标签（或直接深链 #xp）时才加载，所以创建面板后立刻开始载入子页，
+       不用再等面板显示 / 悬停事件。 */
+    loadFrame(frame);
     const openIt = (scroll) => {
       loadFrame(frame);
       // 看报的页头很高，标签栏到 iframe 之间还有一大截；点进来直接滚到面板顶部，让子页占满视口
