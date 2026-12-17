@@ -118,7 +118,7 @@ function setupMorimensReplayShell(){
   const TAB_NAMES=Object.keys(PANEL_OF);
 
   const modPromises=new Map();
-  const modVersion=m=>m==='morimens-replay-review-v2'?'20261217.5':assetVersion;
+  const modVersion=m=>m==='morimens-replay-review-v2'?'20261217.5':m==='morimens-xp'?'20261217.6':assetVersion;
   function preloadModules(list){
     for(const m of list){
       if(document.querySelector(`link[data-morimens-lazy="${m}"]`))continue;

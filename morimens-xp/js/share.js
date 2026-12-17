@@ -385,7 +385,8 @@
     });
 
     /* 口味画像 */
-    const dims = (xp.dims || []).slice().sort((a, b) => b.span - a.span);
+    const dims = (xp.dims || []).slice().sort((a, b) =>
+      (b.importance !== undefined ? b.importance : b.span) - (a.importance !== undefined ? a.importance : a.span));
     if (dims.length) {
       y += 6;
       sectionTitle(ctx, y, "你的口味画像");
@@ -402,7 +403,8 @@
       y += noteLines.length * 30 + 8;
       if (xp.dim_rank && xp.dim_rank.length > 1) {
         ctx.font = bodyFont(17);
-        const rankText = "维度重要性：" + xp.dim_rank.map((d, i) => `${i + 1}. ${d.label} ${d.span.toFixed(2)}`).join("  ·  ");
+        const rankText = "维度重要性（跨度 × 权重）：" + xp.dim_rank.map((d, i) =>
+          `${i + 1}. ${d.label} ${(d.importance !== undefined ? d.importance : d.span).toFixed(2)}`).join("  ·  ");
         const lines = wrapLines(ctx, rankText, CW);
         if (!dry) {
           ctx.fillStyle = GOLD_DP;
