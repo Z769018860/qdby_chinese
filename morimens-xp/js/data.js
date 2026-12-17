@@ -1,5 +1,5 @@
 /* 忘忘看报 · 忘却前夜 XP 排名鉴定 —— 数据集（由 scripts/gen_morimens_xp_data.py 生成，别手改）
-   唤醒体 63 位 + 剧情角色 18 位；界域 / 定位 / 稀有度 / 性别 / 身高 / 三维 / 势力 / 克苏鲁原型 / 声优。 */
+   唤醒体 63 位 + 剧情角色 17 位；界域 / 定位 / 稀有度 / 出场率 / 性别 / 身高 / 三维 / 势力 / 克苏鲁原型 / 发色 / 瞳色 / 外观要素 / 声优。 */
 (function (root) {
   root.DATASET = {
   "id": "morimens",
@@ -8,8 +8,8 @@
   "shortTitle": "位",
   "unit": "位",
   "datasetLabel": "选角色范围",
-  "intro": "63 位《忘却前夜》唤醒体，加上 18 位剧情角色与守密人——从界域、三维、势力、声优一路细到克苏鲁原型，只看你更愿意把谁留在身边。",
-  "credit": "数据来自 SKeyDB（dansa，CC-BY-NC-SA-4.0）与忘却前夜中文维基；克苏鲁原型考据参考社区讨论 · 爱好者制作的非官方工具",
+  "intro": "63 位《忘却前夜》唤醒体，加上 17 位剧情角色——从界域、三维、势力、声优，到来历、强度出场率、发色瞳色与触手断肢异色皮，只看你更愿意把谁留在身边。",
+  "credit": "数据来自 SKeyDB（dansa，CC-BY-NC-SA-4.0）、忘却前夜中文维基与融灾出场率数据；克苏鲁原型考据参考社区讨论 · 外观要素按立绘标注 · 爱好者制作的非官方工具",
   "attrs": [
     {
       "key": "realm",
@@ -38,9 +38,26 @@
       "label": "稀有度",
       "code": "Q",
       "values": [
-        "SSR",
+        "星辰篇限定SSR",
+        "忘却篇限定SSR",
+        "常驻SSR",
         "SR",
-        "本源"
+        "本源形态",
+        "NPC"
+      ]
+    },
+    {
+      "key": "usage",
+      "label": "出场率",
+      "code": "U",
+      "alias": "强度党",
+      "hint": "按第 75 期融灾 Top 2000 的队伍出场率分档（≥10% 顶流 · 5–10% 热门 · 3–5% 常驻 · 1.5–3% 小众 · <1.5% 冷门），仅唤醒体有数据",
+      "values": [
+        "顶流",
+        "热门",
+        "常驻",
+        "小众",
+        "冷门"
       ]
     },
     {
@@ -124,6 +141,121 @@
         "旧神",
         "人类·无原型"
       ]
+    },
+    {
+      "key": "hair",
+      "label": "发色",
+      "code": "I",
+      "values": [
+        "白发",
+        "黑发",
+        "金发",
+        "红发",
+        "蓝发",
+        "绿发",
+        "粉发",
+        "棕发",
+        "其他"
+      ]
+    },
+    {
+      "key": "eye",
+      "label": "瞳色",
+      "code": "E",
+      "values": [
+        "红瞳",
+        "金瞳",
+        "蓝瞳",
+        "绿瞳",
+        "紫瞳",
+        "黑瞳",
+        "异色瞳",
+        "无瞳"
+      ]
+    },
+    {
+      "key": "tentacle",
+      "label": "触手",
+      "code": "T",
+      "values": [
+        "无触手",
+        "有触手"
+      ],
+      "valueTitle": {
+        "有触手": "触手"
+      }
+    },
+    {
+      "key": "amputation",
+      "label": "断肢",
+      "code": "A",
+      "values": [
+        "无断肢",
+        "有断肢"
+      ],
+      "valueTitle": {
+        "有断肢": "断肢"
+      }
+    },
+    {
+      "key": "oddskin",
+      "label": "异色皮",
+      "code": "O",
+      "values": [
+        "普通肤色",
+        "异色皮"
+      ],
+      "valueTitle": {
+        "异色皮": "异色皮"
+      }
+    },
+    {
+      "key": "monster",
+      "label": "非人形态",
+      "code": "M",
+      "values": [
+        "人形",
+        "非人形态"
+      ],
+      "valueTitle": {
+        "非人形态": "人外"
+      }
+    },
+    {
+      "key": "beast",
+      "label": "兽化",
+      "code": "B",
+      "values": [
+        "无兽化",
+        "兽化特征"
+      ],
+      "valueTitle": {
+        "兽化特征": "兽化"
+      }
+    },
+    {
+      "key": "cover",
+      "label": "遮蔽",
+      "code": "C",
+      "values": [
+        "露脸",
+        "遮蔽"
+      ],
+      "valueTitle": {
+        "遮蔽": "遮蔽"
+      }
+    },
+    {
+      "key": "markings",
+      "label": "纹身印记",
+      "code": "M",
+      "values": [
+        "无纹身",
+        "纹身印记"
+      ],
+      "valueTitle": {
+        "纹身印记": "纹身"
+      }
     },
     {
       "key": "voice",
@@ -210,7 +342,8 @@
       "en": "\"24\"",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/mason.webp",
-      "meta": "混沌 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/mason.webp",
+      "meta": "混沌 · 伤害型 · 忘却篇限定SSR",
       "proto": "阿布霍斯（Abhoth）",
       "heightCm": 167.6,
       "heightText": "5'6''",
@@ -219,11 +352,13 @@
         "ATK": 45,
         "DEF": 20
       },
+      "usageRate": 9.98,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "高挑",
         "con": "铁人",
@@ -231,7 +366,16 @@
         "def": "玻璃",
         "faction": "混血者",
         "mythos": "外神",
-        "voice": "伊藤纱月"
+        "hair": "棕发",
+        "eye": "金瞳",
+        "voice": "伊藤纱月",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -240,7 +384,8 @@
       "en": "Agrippa",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/agrippa.webp",
-      "meta": "血肉 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/agrippa.webp",
+      "meta": "血肉 · 防御型 · 常驻SSR",
       "proto": "艾霍特（Eihort）",
       "heightCm": 157.5,
       "heightText": "5'2''",
@@ -249,11 +394,13 @@
         "ATK": 30,
         "DEF": 36
       },
+      "usageRate": 1.61,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "小众",
         "gender": "女",
         "height": "适中",
         "con": "铁人",
@@ -261,7 +408,16 @@
         "def": "金刚",
         "faction": "界外者",
         "mythos": "旧日支配者",
-        "voice": "石川明日菜"
+        "hair": "白发",
+        "eye": "紫瞳",
+        "voice": "石川明日菜",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "兽化特征",
+        "cover": "露脸",
+        "markings": "纹身印记"
       }
     },
     {
@@ -270,7 +426,8 @@
       "en": "Aigis",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/aigis.webp",
-      "meta": "血肉 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/aigis.webp",
+      "meta": "血肉 · 辅助型 · 常驻SSR",
       "proto": "加塔诺托亚（Ghatanothoa）",
       "heightCm": 137.2,
       "heightText": "4'6''",
@@ -279,11 +436,13 @@
         "ATK": 32,
         "DEF": 29
       },
+      "usageRate": 6.88,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "娇小",
         "con": "脆皮",
@@ -291,7 +450,16 @@
         "def": "中庸",
         "faction": "混血者",
         "mythos": "旧日支配者",
-        "voice": "山本彩乃"
+        "hair": "蓝发",
+        "eye": "无瞳",
+        "voice": "山本彩乃",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -300,7 +468,8 @@
       "en": "Alva",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/alva.webp",
-      "meta": "混沌 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/alva.webp",
+      "meta": "混沌 · 防御型 · 常驻SSR",
       "proto": "巴尔塞偃月刀（武器拟人）",
       "heightCm": 172.7,
       "heightText": "5'8''",
@@ -309,11 +478,13 @@
         "ATK": 34,
         "DEF": 37
       },
+      "usageRate": 2.39,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "小众",
         "gender": "女",
         "height": "高挑",
         "con": "常人",
@@ -321,7 +492,16 @@
         "def": "金刚",
         "faction": "界外者",
         "mythos": "人类·无原型",
-        "voice": "二宫雪乃"
+        "hair": "金发",
+        "eye": "金瞳",
+        "voice": "二宫雪乃",
+        "tentacle": "无触手",
+        "amputation": "有断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -330,7 +510,8 @@
       "en": "Aurita",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/aurita.webp",
-      "meta": "深海 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/aurita.webp",
+      "meta": "深海 · 伤害型 · 常驻SSR",
       "proto": "海月水母，非克苏鲁原型",
       "heightCm": 179.1,
       "heightText": "5'10.5''",
@@ -339,11 +520,13 @@
         "ATK": 28,
         "DEF": 25
       },
+      "usageRate": 3.19,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "常驻",
         "gender": "女",
         "height": "高挑",
         "con": "脆皮",
@@ -351,7 +534,16 @@
         "def": "玻璃",
         "faction": "愚者",
         "mythos": "人类·无原型",
-        "voice": "田村由加莉"
+        "hair": "白发",
+        "eye": "蓝瞳",
+        "voice": "田村由加莉",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -360,7 +552,8 @@
       "en": "Caecus",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/caecus.webp",
-      "meta": "深海 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/caecus.webp",
+      "meta": "深海 · 防御型 · 常驻SSR",
       "proto": "深潜者（Deep One）",
       "heightCm": 165.1,
       "heightText": "5'5''",
@@ -369,11 +562,13 @@
         "ATK": 33,
         "DEF": 36
       },
+      "usageRate": 3.72,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "常驻",
         "gender": "男",
         "height": "高挑",
         "con": "铁人",
@@ -381,7 +576,16 @@
         "def": "金刚",
         "faction": "混血者",
         "mythos": "神话生物",
-        "voice": "星乃圭吾"
+        "hair": "粉发",
+        "eye": "蓝瞳",
+        "voice": "星乃圭吾",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -390,7 +594,8 @@
       "en": "Casiah",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/casiah.webp",
-      "meta": "超维 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/casiah.webp",
+      "meta": "超维 · 辅助型 · 常驻SSR",
       "proto": "奈亚拉托提普化身（推测）",
       "heightCm": 152.4,
       "heightText": "4'12''",
@@ -399,11 +604,13 @@
         "ATK": 30,
         "DEF": 26
       },
+      "usageRate": 2.21,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "小众",
         "gender": "女",
         "height": "适中",
         "con": "脆皮",
@@ -411,7 +618,16 @@
         "def": "玻璃",
         "faction": "不可知者",
         "mythos": "外神",
-        "voice": "七绪凛"
+        "hair": "棕发",
+        "eye": "绿瞳",
+        "voice": "七绪凛",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -420,7 +636,8 @@
       "en": "Castor",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/castor.webp",
-      "meta": "超维 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/castor.webp",
+      "meta": "超维 · 防御型 · 星辰篇限定SSR",
       "proto": "双子座·卡斯托尔",
       "heightCm": 183.6,
       "heightText": "6'0.3''\n(wingspan 9'9.8'')",
@@ -429,11 +646,13 @@
         "ATK": 32,
         "DEF": 37
       },
+      "usageRate": 8.4,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "热门",
         "gender": "男",
         "height": "高大",
         "con": "铁人",
@@ -441,7 +660,16 @@
         "def": "金刚",
         "faction": "愚者",
         "mythos": "人类·无原型",
-        "voice": "加藤慎也"
+        "hair": "白发",
+        "eye": "蓝瞳",
+        "voice": "加藤慎也",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -450,7 +678,8 @@
       "en": "Celeste",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/celeste.webp",
-      "meta": "深海 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/celeste.webp",
+      "meta": "深海 · 辅助型 · 常驻SSR",
       "proto": "《白船》",
       "heightCm": 165.1,
       "heightText": "5'5''",
@@ -459,11 +688,13 @@
         "ATK": 20,
         "DEF": 21
       },
+      "usageRate": 5.47,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "高挑",
         "con": "脆皮",
@@ -471,7 +702,16 @@
         "def": "玻璃",
         "faction": "界外者",
         "mythos": "旧神",
-        "voice": "藤崎桃子"
+        "hair": "粉发",
+        "eye": "无瞳",
+        "voice": "藤崎桃子",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -480,7 +720,8 @@
       "en": "Clementine",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/clementine.webp",
-      "meta": "超维 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/clementine.webp",
+      "meta": "超维 · 辅助型 · 星辰篇限定SSR",
       "proto": "夏盖虫族",
       "heightCm": 166.9,
       "heightText": "5'5.7''",
@@ -489,11 +730,13 @@
         "ATK": 35,
         "DEF": 29
       },
+      "usageRate": 7.86,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "高挑",
         "con": "常人",
@@ -501,7 +744,16 @@
         "def": "中庸",
         "faction": "不可知者",
         "mythos": "神话生物",
-        "voice": "国実久留子"
+        "hair": "蓝发",
+        "eye": "金瞳",
+        "voice": "国実久留子",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -510,7 +762,8 @@
       "en": "Corposant",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/corposant.webp",
-      "meta": "深海 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/corposant.webp",
+      "meta": "深海 · 防御型 · 星辰篇限定SSR",
       "proto": "圣艾尔摩之火",
       "heightCm": 175.3,
       "heightText": "5'9''",
@@ -519,11 +772,13 @@
         "ATK": 30,
         "DEF": 35
       },
+      "usageRate": 4.78,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "常驻",
         "gender": "女",
         "height": "高挑",
         "con": "铁人",
@@ -531,7 +786,16 @@
         "def": "金刚",
         "faction": "愚者",
         "mythos": "旧神",
-        "voice": "真瑠奈"
+        "hair": "白发",
+        "eye": "蓝瞳",
+        "voice": "真瑠奈",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -540,7 +804,8 @@
       "en": "Daffodil",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/daffodil.webp",
-      "meta": "超维 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/daffodil.webp",
+      "meta": "超维 · 伤害型 · 忘却篇限定SSR",
       "proto": "外神海德拉（Hydra）",
       "heightCm": 172.0,
       "heightText": "5'7.7''",
@@ -549,11 +814,13 @@
         "ATK": 41,
         "DEF": 31
       },
+      "usageRate": 0.79,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "冷门",
         "gender": "女",
         "height": "高挑",
         "con": "常人",
@@ -561,7 +828,16 @@
         "def": "中庸",
         "faction": "不可知者",
         "mythos": "外神",
-        "voice": "小清水亚美"
+        "hair": "白发",
+        "eye": "紫瞳",
+        "voice": "小清水亚美",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -570,6 +846,7 @@
       "en": "Doll",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/doll.webp",
+      "card": "../assets/morimens/cards/doll.webp",
       "meta": "混沌 · 辅助型 · SR",
       "proto": "米·戈（Mi-go）",
       "heightCm": 157.5,
@@ -579,11 +856,13 @@
         "ATK": 19,
         "DEF": 26
       },
+      "usageRate": 4.64,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "辅助型",
         "rarity": "SR",
+        "usage": "常驻",
         "gender": "女",
         "height": "适中",
         "con": "脆皮",
@@ -591,7 +870,16 @@
         "def": "玻璃",
         "faction": "星之间",
         "mythos": "神话生物",
-        "voice": "鱼谷佳代"
+        "hair": "粉发",
+        "eye": "红瞳",
+        "voice": "鱼谷佳代",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -600,7 +888,8 @@
       "en": "Doresain",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/doresain.webp",
-      "meta": "血肉 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/doresain.webp",
+      "meta": "血肉 · 伤害型 · 星辰篇限定SSR",
       "proto": "莫尔迪基安（Mordiggian）",
       "heightCm": 187.2,
       "heightText": "6'1.7''",
@@ -609,11 +898,13 @@
         "ATK": 37,
         "DEF": 31
       },
+      "usageRate": 2.63,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "小众",
         "gender": "男",
         "height": "高大",
         "con": "铁人",
@@ -621,7 +912,16 @@
         "def": "中庸",
         "faction": "万古之外",
         "mythos": "旧日支配者",
-        "voice": "子安武人"
+        "hair": "黑发",
+        "eye": "无瞳",
+        "voice": "子安武人",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -630,7 +930,8 @@
       "en": "Erica",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/erica.webp",
-      "meta": "超维 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/erica.webp",
+      "meta": "超维 · 防御型 · 常驻SSR",
       "proto": "滴答人，奈亚拉托提普化身",
       "heightCm": 169.9,
       "heightText": "5'6.9''",
@@ -639,11 +940,13 @@
         "ATK": 38,
         "DEF": 38
       },
+      "usageRate": 1.16,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "冷门",
         "gender": "女",
         "height": "高挑",
         "con": "铁人",
@@ -651,7 +954,16 @@
         "def": "金刚",
         "faction": "混血者",
         "mythos": "外神",
-        "voice": "三浦小季"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "三浦小季",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -660,7 +972,8 @@
       "en": "Faint",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/faint.webp",
-      "meta": "血肉 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/faint.webp",
+      "meta": "血肉 · 防御型 · 常驻SSR",
       "proto": "星之彩（Colour out of Space）",
       "heightCm": 137.2,
       "heightText": "4'6''",
@@ -669,11 +982,13 @@
         "ATK": 21,
         "DEF": 33
       },
+      "usageRate": 5.67,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "娇小",
         "con": "脆皮",
@@ -681,7 +996,16 @@
         "def": "金刚",
         "faction": "星之间",
         "mythos": "神话生物",
-        "voice": "伊藤纱月"
+        "hair": "白发",
+        "eye": "蓝瞳",
+        "voice": "伊藤纱月",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -690,7 +1014,8 @@
       "en": "Faros",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/faros.webp",
-      "meta": "深海 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/faros.webp",
+      "meta": "深海 · 辅助型 · 常驻SSR",
       "proto": "灯塔",
       "heightCm": 166.9,
       "heightText": "5'5.7''",
@@ -699,11 +1024,13 @@
         "ATK": 28,
         "DEF": 32
       },
+      "usageRate": 2.3,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "小众",
         "gender": "女",
         "height": "高挑",
         "con": "脆皮",
@@ -711,7 +1038,16 @@
         "def": "金刚",
         "faction": "愚者",
         "mythos": "人类·无原型",
-        "voice": "藤崎桃子"
+        "hair": "其他",
+        "eye": "无瞳",
+        "voice": "藤崎桃子",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -720,7 +1056,8 @@
       "en": "Doll: Inferno",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/doll-inferno.webp",
-      "meta": "混沌 · 辅助型 · 本源",
+      "card": "../assets/morimens/cards/doll-inferno.webp",
+      "meta": "混沌 · 辅助型 · 本源形态",
       "proto": "米·戈（Mi-go）",
       "heightCm": 157.5,
       "heightText": "5'2''",
@@ -729,11 +1066,13 @@
         "ATK": 19,
         "DEF": 26
       },
+      "usageRate": 12.04,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "辅助型",
-        "rarity": "本源",
+        "rarity": "本源形态",
+        "usage": "顶流",
         "gender": "女",
         "height": "适中",
         "con": "脆皮",
@@ -741,7 +1080,16 @@
         "def": "玻璃",
         "faction": "星之间",
         "mythos": "神话生物",
-        "voice": "鱼谷佳代"
+        "hair": "红发",
+        "eye": "红瞳",
+        "voice": "鱼谷佳代",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -750,7 +1098,8 @@
       "en": "Helot: Catena",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/helot-catena.webp",
-      "meta": "血肉 · 伤害型 · 本源",
+      "card": "../assets/morimens/cards/helot-catena.webp",
+      "meta": "血肉 · 伤害型 · 本源形态",
       "proto": "修格斯（Shoggoth）",
       "heightCm": null,
       "heightText": "1.07bēma",
@@ -759,11 +1108,13 @@
         "ATK": 36,
         "DEF": 27
       },
+      "usageRate": 3.13,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "伤害型",
-        "rarity": "本源",
+        "rarity": "本源形态",
+        "usage": "常驻",
         "gender": "女",
         "height": "",
         "con": "铁人",
@@ -771,7 +1122,16 @@
         "def": "玻璃",
         "faction": "愚者",
         "mythos": "神话生物",
-        "voice": "国実久留子"
+        "hair": "蓝发",
+        "eye": "红瞳",
+        "voice": "国実久留子",
+        "tentacle": "有触手",
+        "amputation": "有断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -780,7 +1140,8 @@
       "en": "Ramona: Timeworn",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/ramona-timeworn.webp",
-      "meta": "混沌 · 辅助型 · 本源",
+      "card": "../assets/morimens/cards/ramona-timeworn.webp",
+      "meta": "混沌 · 辅助型 · 本源形态",
       "proto": "犹格·索托斯",
       "heightCm": 165.1,
       "heightText": "5'5''",
@@ -789,11 +1150,13 @@
         "ATK": 32,
         "DEF": 32
       },
+      "usageRate": 3.21,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "辅助型",
-        "rarity": "本源",
+        "rarity": "本源形态",
+        "usage": "常驻",
         "gender": "女",
         "height": "高挑",
         "con": "常人",
@@ -801,7 +1164,16 @@
         "def": "金刚",
         "faction": "不可知者",
         "mythos": "外神",
-        "voice": "山本亚衣"
+        "hair": "白发",
+        "eye": "无瞳",
+        "voice": "山本亚衣",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "遮蔽",
+        "markings": "无纹身"
       }
     },
     {
@@ -810,7 +1182,8 @@
       "en": "Goliath",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/goliath.webp",
-      "meta": "深海 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/goliath.webp",
+      "meta": "深海 · 伤害型 · 常驻SSR",
       "proto": "群鲨之父 / 达贡",
       "heightCm": 285.0,
       "heightText": "9'4.2''",
@@ -819,11 +1192,13 @@
         "ATK": 42,
         "DEF": 35
       },
+      "usageRate": 3.44,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "常驻",
         "gender": "男",
         "height": "巨躯",
         "con": "铁人",
@@ -831,7 +1206,16 @@
         "def": "金刚",
         "faction": "愚者",
         "mythos": "旧日支配者",
-        "voice": "木下章嗣"
+        "hair": "白发",
+        "eye": "蓝瞳",
+        "voice": "木下章嗣",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -840,7 +1224,8 @@
       "en": "Hameln",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/hameln.webp",
-      "meta": "混沌 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/hameln.webp",
+      "meta": "混沌 · 辅助型 · 忘却篇限定SSR",
       "proto": "特鲁宁布拉（Tru'nembra）",
       "heightCm": 177.8,
       "heightText": "5'10''",
@@ -849,11 +1234,13 @@
         "ATK": 33,
         "DEF": 31
       },
+      "usageRate": 6.3,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "热门",
         "gender": "男",
         "height": "高挑",
         "con": "常人",
@@ -861,7 +1248,16 @@
         "def": "中庸",
         "faction": "不可知者",
         "mythos": "旧日支配者",
-        "voice": "野宫一范"
+        "hair": "白发",
+        "eye": "无瞳",
+        "voice": "野宫一范",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -870,7 +1266,8 @@
       "en": "Helot",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/helot.webp",
-      "meta": "血肉 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/helot.webp",
+      "meta": "血肉 · 伤害型 · 常驻SSR",
       "proto": "修格斯（Shoggoth）",
       "heightCm": null,
       "heightText": "1.07bēma",
@@ -879,11 +1276,13 @@
         "ATK": 36,
         "DEF": 27
       },
+      "usageRate": 4.57,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "常驻",
         "gender": "女",
         "height": "",
         "con": "铁人",
@@ -891,7 +1290,16 @@
         "def": "玻璃",
         "faction": "愚者",
         "mythos": "神话生物",
-        "voice": "国実久留子"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "国実久留子",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -900,7 +1308,8 @@
       "en": "Horla",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/horla.webp",
-      "meta": "超维 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/horla.webp",
+      "meta": "超维 · 辅助型 · 忘却篇限定SSR",
       "proto": "莫泊桑《奥尔拉》（存疑）",
       "heightCm": 163.1,
       "heightText": "5'4.2''",
@@ -909,11 +1318,13 @@
         "ATK": 26,
         "DEF": 23
       },
+      "usageRate": 11.45,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "顶流",
         "gender": "女",
         "height": "适中",
         "con": "脆皮",
@@ -921,7 +1332,16 @@
         "def": "玻璃",
         "faction": "界外者",
         "mythos": "人类·无原型",
-        "voice": "橘由纪"
+        "hair": "白发",
+        "eye": "金瞳",
+        "voice": "橘由纪",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -930,7 +1350,8 @@
       "en": "Jenkin",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/jenkin.webp",
-      "meta": "超维 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/jenkin.webp",
+      "meta": "超维 · 伤害型 · 常驻SSR",
       "proto": "魔女屋中之梦（奈亚相关）",
       "heightCm": 133.1,
       "heightText": "4'4.4''",
@@ -939,11 +1360,13 @@
         "ATK": 37,
         "DEF": 28
       },
+      "usageRate": 1.2,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "冷门",
         "gender": "女",
         "height": "娇小",
         "con": "脆皮",
@@ -951,7 +1374,16 @@
         "def": "玻璃",
         "faction": "愚者",
         "mythos": "外神",
-        "voice": "真瑠奈"
+        "hair": "绿发",
+        "eye": "无瞳",
+        "voice": "真瑠奈",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "兽化特征",
+        "cover": "露脸",
+        "markings": "纹身印记"
       }
     },
     {
@@ -960,7 +1392,8 @@
       "en": "Karen",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/karen.webp",
-      "meta": "混沌 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/karen.webp",
+      "meta": "混沌 · 辅助型 · 常驻SSR",
       "proto": "格拉基的奴仆",
       "heightCm": 154.9,
       "heightText": "5'1''",
@@ -969,11 +1402,13 @@
         "ATK": 26,
         "DEF": 29
       },
+      "usageRate": 5.54,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "适中",
         "con": "常人",
@@ -981,7 +1416,16 @@
         "def": "中庸",
         "faction": "界外者",
         "mythos": "神话生物",
-        "voice": "二宫雪乃"
+        "hair": "蓝发",
+        "eye": "红瞳",
+        "voice": "二宫雪乃",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -990,7 +1434,8 @@
       "en": "Kathigu-Ra",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/kathigu-ra.webp",
-      "meta": "混沌 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/kathigu-ra.webp",
+      "meta": "混沌 · 伤害型 · 星辰篇限定SSR",
       "proto": "克图格亚（Cthugha）",
       "heightCm": 182.9,
       "heightText": "6'0''",
@@ -999,11 +1444,13 @@
         "ATK": 39,
         "DEF": 30
       },
+      "usageRate": 4.63,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "常驻",
         "gender": "女",
         "height": "高大",
         "con": "常人",
@@ -1011,7 +1458,16 @@
         "def": "中庸",
         "faction": "星之间",
         "mythos": "旧日支配者",
-        "voice": "鸟羽优好"
+        "hair": "金发",
+        "eye": "金瞳",
+        "voice": "鸟羽优好",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1020,7 +1476,8 @@
       "en": "Leigh",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/leigh.webp",
-      "meta": "血肉 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/leigh.webp",
+      "meta": "血肉 · 辅助型 · 常驻SSR",
       "proto": "冷原人 + 星之精 + 乌素姆",
       "heightCm": 160.0,
       "heightText": "5'3''",
@@ -1029,11 +1486,13 @@
         "ATK": 19,
         "DEF": 19
       },
+      "usageRate": 1.41,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "冷门",
         "gender": "女",
         "height": "适中",
         "con": "脆皮",
@@ -1041,7 +1500,16 @@
         "def": "玻璃",
         "faction": "混血者",
         "mythos": "神话生物",
-        "voice": "小坂帆夏"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "小坂帆夏",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1050,7 +1518,8 @@
       "en": "Lily",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/lily.webp",
-      "meta": "混沌 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/lily.webp",
+      "meta": "混沌 · 防御型 · 忘却篇限定SSR",
       "proto": "修格斯（Shoggoth）",
       "heightCm": 132.6,
       "heightText": "4'4.2''",
@@ -1059,11 +1528,13 @@
         "ATK": 28,
         "DEF": 38
       },
+      "usageRate": 6.3,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "娇小",
         "con": "铁人",
@@ -1071,7 +1542,16 @@
         "def": "金刚",
         "faction": "混血者",
         "mythos": "神话生物",
-        "voice": "盛惠里花"
+        "hair": "黑发",
+        "eye": "金瞳",
+        "voice": "盛惠里花",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1080,7 +1560,8 @@
       "en": "Liz",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/liz.webp",
-      "meta": "超维 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/liz.webp",
+      "meta": "超维 · 伤害型 · 常驻SSR",
       "proto": "图尔兹查（Tulzscha）",
       "heightCm": 165.1,
       "heightText": "5'5''",
@@ -1089,11 +1570,13 @@
         "ATK": 39,
         "DEF": 31
       },
+      "usageRate": 0.65,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "冷门",
         "gender": "女",
         "height": "高挑",
         "con": "脆皮",
@@ -1101,7 +1584,16 @@
         "def": "中庸",
         "faction": "愚者",
         "mythos": "旧日支配者",
-        "voice": "青池优花"
+        "hair": "白发",
+        "eye": "蓝瞳",
+        "voice": "青池优花",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1110,6 +1602,7 @@
       "en": "Lotan",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/lotan.webp",
+      "card": "../assets/morimens/cards/lotan.webp",
       "meta": "混沌 · 伤害型 · SR",
       "proto": "利维坦（圣经巨兽）",
       "heightCm": 167.6,
@@ -1119,11 +1612,13 @@
         "ATK": 35,
         "DEF": 30
       },
+      "usageRate": 2.39,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "伤害型",
         "rarity": "SR",
+        "usage": "小众",
         "gender": "女",
         "height": "高挑",
         "con": "铁人",
@@ -1131,7 +1626,16 @@
         "def": "中庸",
         "faction": "万古之外",
         "mythos": "人类·无原型",
-        "voice": "宫园美海"
+        "hair": "蓝发",
+        "eye": "金瞳",
+        "voice": "宫园美海",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1140,7 +1644,8 @@
       "en": "Miryam",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/miryam.webp",
-      "meta": "深海 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/miryam.webp",
+      "meta": "深海 · 辅助型 · 忘却篇限定SSR",
       "proto": "深潜者母神海德拉",
       "heightCm": 170.2,
       "heightText": "5'7''",
@@ -1149,11 +1654,13 @@
         "ATK": 35,
         "DEF": 19
       },
+      "usageRate": 15.64,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "顶流",
         "gender": "女",
         "height": "高挑",
         "con": "脆皮",
@@ -1161,7 +1668,16 @@
         "def": "玻璃",
         "faction": "万古之外",
         "mythos": "外神",
-        "voice": "北崎瞳"
+        "hair": "黑发",
+        "eye": "红瞳",
+        "voice": "北崎瞳",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1170,7 +1686,8 @@
       "en": "Mouchette",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/mouchette.webp",
-      "meta": "混沌 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/mouchette.webp",
+      "meta": "混沌 · 伤害型 · 星辰篇限定SSR",
       "proto": "联动《雾境序列》",
       "heightCm": 164.1,
       "heightText": "5'4.6''",
@@ -1179,11 +1696,13 @@
         "ATK": 35,
         "DEF": 30
       },
+      "usageRate": 12.5,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "顶流",
         "gender": "女",
         "height": "适中",
         "con": "常人",
@@ -1191,7 +1710,16 @@
         "def": "中庸",
         "faction": "界外者",
         "mythos": "人类·无原型",
-        "voice": "长谷川育美"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "长谷川育美",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1200,7 +1728,8 @@
       "en": "Murphy",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/murphy.webp",
-      "meta": "深海 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/murphy.webp",
+      "meta": "深海 · 防御型 · 忘却篇限定SSR",
       "proto": "克希拉（Cthylla）",
       "heightCm": 144.0,
       "heightText": "4'8.7''",
@@ -1209,11 +1738,13 @@
         "ATK": 33,
         "DEF": 37
       },
+      "usageRate": 10.39,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "顶流",
         "gender": "女",
         "height": "娇小",
         "con": "常人",
@@ -1221,7 +1752,16 @@
         "def": "金刚",
         "faction": "混血者",
         "mythos": "旧日支配者",
-        "voice": "大内茜"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "大内茜",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1230,7 +1770,8 @@
       "en": "Murphy: Fauxborn",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/murphy-fauxborn.webp",
-      "meta": "深海 · 辅助型 · 本源",
+      "card": "../assets/morimens/cards/murphy-fauxborn.webp",
+      "meta": "深海 · 辅助型 · 本源形态",
       "proto": "克希拉（Cthylla）+ 波瑟芬妮",
       "heightCm": 144.0,
       "heightText": "4'8.7''",
@@ -1239,11 +1780,13 @@
         "ATK": 29,
         "DEF": 28
       },
+      "usageRate": 16.78,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "辅助型",
-        "rarity": "本源",
+        "rarity": "本源形态",
+        "usage": "顶流",
         "gender": "女",
         "height": "娇小",
         "con": "脆皮",
@@ -1251,7 +1794,16 @@
         "def": "玻璃",
         "faction": "万古之外",
         "mythos": "旧日支配者",
-        "voice": "能登麻美子"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "能登麻美子",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1260,7 +1812,8 @@
       "en": "Nautila",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/nautila.webp",
-      "meta": "混沌 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/nautila.webp",
+      "meta": "混沌 · 防御型 · 常驻SSR",
       "proto": "鹦鹉螺号",
       "heightCm": 157.5,
       "heightText": "5'2''",
@@ -1269,11 +1822,13 @@
         "ATK": 25,
         "DEF": 42
       },
+      "usageRate": 5.75,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "适中",
         "con": "铁人",
@@ -1281,7 +1836,16 @@
         "def": "金刚",
         "faction": "愚者",
         "mythos": "人类·无原型",
-        "voice": "国実久留子"
+        "hair": "红发",
+        "eye": "金瞳",
+        "voice": "国実久留子",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1290,7 +1854,8 @@
       "en": "Nymphaea",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/nymphaea.webp",
-      "meta": "混沌 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/nymphaea.webp",
+      "meta": "混沌 · 伤害型 · 常驻SSR",
       "proto": "奥菲莉亚",
       "heightCm": 154.9,
       "heightText": "5'1''",
@@ -1299,11 +1864,13 @@
         "ATK": 32,
         "DEF": 21
       },
+      "usageRate": 4.29,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "常驻",
         "gender": "女",
         "height": "适中",
         "con": "脆皮",
@@ -1311,7 +1878,16 @@
         "def": "玻璃",
         "faction": "界外者",
         "mythos": "人类·无原型",
-        "voice": "东海林亚祐"
+        "hair": "黑发",
+        "eye": "无瞳",
+        "voice": "东海林亚祐",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1320,6 +1896,7 @@
       "en": "Ogier",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/ogier.webp",
+      "card": "../assets/morimens/cards/ogier.webp",
       "meta": "混沌 · 防御型 · SR",
       "proto": "无形之子（Formless Spawn）",
       "heightCm": 152.4,
@@ -1329,11 +1906,13 @@
         "ATK": 31,
         "DEF": 39
       },
+      "usageRate": 9.38,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "防御型",
         "rarity": "SR",
+        "usage": "热门",
         "gender": "男",
         "height": "适中",
         "con": "铁人",
@@ -1341,7 +1920,16 @@
         "def": "金刚",
         "faction": "愚者",
         "mythos": "神话生物",
-        "voice": "音羽里奏"
+        "hair": "金发",
+        "eye": "蓝瞳",
+        "voice": "音羽里奏",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1350,7 +1938,8 @@
       "en": "Pandia",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/pandia.webp",
-      "meta": "混沌 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/pandia.webp",
+      "meta": "混沌 · 伤害型 · 常驻SSR",
       "proto": "月兽（Moon-Beast）",
       "heightCm": 147.1,
       "heightText": "4'9.9''",
@@ -1359,11 +1948,13 @@
         "ATK": 37,
         "DEF": 33
       },
+      "usageRate": 1.78,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "小众",
         "gender": "女",
         "height": "娇小",
         "con": "常人",
@@ -1371,7 +1962,16 @@
         "def": "金刚",
         "faction": "界外者",
         "mythos": "神话生物",
-        "voice": "橘由纪"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "橘由纪",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1380,7 +1980,8 @@
       "en": "Pickman",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/pickman.webp",
-      "meta": "血肉 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/pickman.webp",
+      "meta": "血肉 · 辅助型 · 星辰篇限定SSR",
       "proto": "理查德·厄普顿·皮克曼",
       "heightCm": 183.1,
       "heightText": "6'0.1''",
@@ -1389,11 +1990,13 @@
         "ATK": 31,
         "DEF": 34
       },
+      "usageRate": 3.51,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "常驻",
         "gender": "男",
         "height": "高大",
         "con": "铁人",
@@ -1401,7 +2004,16 @@
         "def": "金刚",
         "faction": "愚者",
         "mythos": "人类·无原型",
-        "voice": "野田卓見"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "野田卓見",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1410,7 +2022,8 @@
       "en": "Pollux",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/pollux.webp",
-      "meta": "超维 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/pollux.webp",
+      "meta": "超维 · 伤害型 · 星辰篇限定SSR",
       "proto": "双子座·波吕克斯",
       "heightCm": 172.7,
       "heightText": "5'8''",
@@ -1419,11 +2032,13 @@
         "ATK": 37,
         "DEF": 32
       },
+      "usageRate": 6.26,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "热门",
         "gender": "男",
         "height": "高挑",
         "con": "常人",
@@ -1431,7 +2046,16 @@
         "def": "金刚",
         "faction": "混血者",
         "mythos": "人类·无原型",
-        "voice": "逢沢光明"
+        "hair": "黑发",
+        "eye": "无瞳",
+        "voice": "逢沢光明",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "纹身印记"
       }
     },
     {
@@ -1440,6 +2064,7 @@
       "en": "Ramona",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/ramona.webp",
+      "card": "../assets/morimens/cards/ramona.webp",
       "meta": "混沌 · 辅助型 · SR",
       "proto": "犹格·索托斯",
       "heightCm": 165.1,
@@ -1449,11 +2074,13 @@
         "ATK": 32,
         "DEF": 32
       },
+      "usageRate": 5.91,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "辅助型",
         "rarity": "SR",
+        "usage": "热门",
         "gender": "女",
         "height": "高挑",
         "con": "常人",
@@ -1461,7 +2088,16 @@
         "def": "金刚",
         "faction": "不可知者",
         "mythos": "外神",
-        "voice": "山本亚衣"
+        "hair": "白发",
+        "eye": "金瞳",
+        "voice": "山本亚衣",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1470,7 +2106,8 @@
       "en": "Ryker",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/ryker.webp",
-      "meta": "混沌 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/ryker.webp",
+      "meta": "混沌 · 辅助型 · 忘却篇限定SSR",
       "proto": "无明确原型（与奈亚相关）",
       "heightCm": null,
       "heightText": "?",
@@ -1479,11 +2116,13 @@
         "ATK": 35,
         "DEF": 34
       },
+      "usageRate": 5.34,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "热门",
         "gender": "男",
         "height": "",
         "con": "铁人",
@@ -1491,7 +2130,16 @@
         "def": "金刚",
         "faction": "愚者",
         "mythos": "人类·无原型",
-        "voice": "高仲佑星"
+        "hair": "其他",
+        "eye": "金瞳",
+        "voice": "高仲佑星",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "兽化特征",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1500,7 +2148,8 @@
       "en": "Salvador",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/salvador.webp",
-      "meta": "血肉 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/salvador.webp",
+      "meta": "血肉 · 防御型 · 忘却篇限定SSR",
       "proto": "耶稣 / 摩西十诫",
       "heightCm": 186.9,
       "heightText": "6'1.6''",
@@ -1509,11 +2158,13 @@
         "ATK": 29,
         "DEF": 45
       },
+      "usageRate": 6.84,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "热门",
         "gender": "男",
         "height": "高大",
         "con": "铁人",
@@ -1521,7 +2172,16 @@
         "def": "金刚",
         "faction": "万古之外",
         "mythos": "人类·无原型",
-        "voice": "楠大典"
+        "hair": "白发",
+        "eye": "无瞳",
+        "voice": "楠大典",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "遮蔽",
+        "markings": "无纹身"
       }
     },
     {
@@ -1530,7 +2190,8 @@
       "en": "Sanga",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/sanga.webp",
-      "meta": "深海 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/sanga.webp",
+      "meta": "深海 · 防御型 · 常驻SSR",
       "proto": "受克苏鲁影响者",
       "heightCm": 165.1,
       "heightText": "5'5''",
@@ -1539,11 +2200,13 @@
         "ATK": 27,
         "DEF": 40
       },
+      "usageRate": 2.64,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "小众",
         "gender": "女",
         "height": "高挑",
         "con": "铁人",
@@ -1551,7 +2214,16 @@
         "def": "金刚",
         "faction": "界外者",
         "mythos": "旧日支配者",
-        "voice": "音羽里奏"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "音羽里奏",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1560,7 +2232,8 @@
       "en": "Sorel",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/sorel.webp",
-      "meta": "血肉 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/sorel.webp",
+      "meta": "血肉 · 伤害型 · 忘却篇限定SSR",
       "proto": "红衣女皇，奈亚拉托提普化身",
       "heightCm": 170.2,
       "heightText": "5'7''",
@@ -1569,11 +2242,13 @@
         "ATK": 44,
         "DEF": 23
       },
+      "usageRate": 0.8,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "冷门",
         "gender": "女",
         "height": "高挑",
         "con": "常人",
@@ -1581,7 +2256,16 @@
         "def": "玻璃",
         "faction": "界外者",
         "mythos": "外神",
-        "voice": "田村由加莉"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "田村由加莉",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1590,7 +2274,8 @@
       "en": "Tawil",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/tawil.webp",
-      "meta": "混沌 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/tawil.webp",
+      "meta": "混沌 · 辅助型 · 忘却篇限定SSR",
       "proto": "犹格·索托斯",
       "heightCm": 165.1,
       "heightText": "5'5''",
@@ -1599,11 +2284,13 @@
         "ATK": 32,
         "DEF": 32
       },
+      "usageRate": 10.02,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "顶流",
         "gender": "女",
         "height": "高挑",
         "con": "常人",
@@ -1611,7 +2298,16 @@
         "def": "金刚",
         "faction": "门",
         "mythos": "外神",
-        "voice": "山本亚衣"
+        "hair": "白发",
+        "eye": "无瞳",
+        "voice": "山本亚衣",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1620,7 +2316,8 @@
       "en": "Thais",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/thais.webp",
-      "meta": "血肉 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/thais.webp",
+      "meta": "血肉 · 辅助型 · 忘却篇限定SSR",
       "proto": "莎布·尼古拉丝",
       "heightCm": 175.3,
       "heightText": "5'9''",
@@ -1629,11 +2326,13 @@
         "ATK": 32,
         "DEF": 30
       },
+      "usageRate": 11.49,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "顶流",
         "gender": "女",
         "height": "高挑",
         "con": "常人",
@@ -1641,7 +2340,16 @@
         "def": "中庸",
         "faction": "万古之外",
         "mythos": "外神",
-        "voice": "山本亚衣"
+        "hair": "金发",
+        "eye": "红瞳",
+        "voice": "山本亚衣",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "遮蔽",
+        "markings": "无纹身"
       }
     },
     {
@@ -1650,7 +2358,8 @@
       "en": "Tinct",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/tinct.webp",
-      "meta": "超维 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/tinct.webp",
+      "meta": "超维 · 辅助型 · 常驻SSR",
       "proto": "星之彩 + 格赫罗斯",
       "heightCm": 162.6,
       "heightText": "5'4''",
@@ -1659,11 +2368,13 @@
         "ATK": 26,
         "DEF": 27
       },
+      "usageRate": 0.6,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "冷门",
         "gender": "女",
         "height": "适中",
         "con": "脆皮",
@@ -1671,7 +2382,16 @@
         "def": "玻璃",
         "faction": "星之间",
         "mythos": "神话生物",
-        "voice": "冈本美歌"
+        "hair": "白发",
+        "eye": "无瞳",
+        "voice": "冈本美歌",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1680,7 +2400,8 @@
       "en": "Tulu",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/tulu.webp",
-      "meta": "深海 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/tulu.webp",
+      "meta": "深海 · 伤害型 · 忘却篇限定SSR",
       "proto": "克苏鲁",
       "heightCm": 251.5,
       "heightText": "8'3''",
@@ -1689,11 +2410,13 @@
         "ATK": 40,
         "DEF": 32
       },
+      "usageRate": 16.16,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "顶流",
         "gender": "男",
         "height": "巨躯",
         "con": "铁人",
@@ -1701,7 +2424,16 @@
         "def": "金刚",
         "faction": "万古之外",
         "mythos": "旧日支配者",
-        "voice": "宫园美海"
+        "hair": "金发",
+        "eye": "无瞳",
+        "voice": "宫园美海",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1710,7 +2442,8 @@
       "en": "Uvhash",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/uvhash.webp",
-      "meta": "血肉 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/uvhash.webp",
+      "meta": "血肉 · 伤害型 · 常驻SSR",
       "proto": "乌维哈希（Uvhash）",
       "heightCm": 188.0,
       "heightText": "6'2''",
@@ -1719,11 +2452,13 @@
         "ATK": 36,
         "DEF": 32
       },
+      "usageRate": 0.21,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "冷门",
         "gender": "男",
         "height": "高大",
         "con": "铁人",
@@ -1731,7 +2466,16 @@
         "def": "金刚",
         "faction": "界外者",
         "mythos": "旧日支配者",
-        "voice": "森田绘音"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "森田绘音",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1740,7 +2484,8 @@
       "en": "Wanda",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/wanda.webp",
-      "meta": "超维 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/wanda.webp",
+      "meta": "超维 · 防御型 · 忘却篇限定SSR",
       "proto": "格拉基（Gla'aki）",
       "heightCm": 170.2,
       "heightText": "5'7''",
@@ -1749,11 +2494,13 @@
         "ATK": 24,
         "DEF": 44
       },
+      "usageRate": 1.45,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "忘却篇限定SSR",
+        "usage": "冷门",
         "gender": "女",
         "height": "高挑",
         "con": "铁人",
@@ -1761,7 +2508,16 @@
         "def": "金刚",
         "faction": "星之间",
         "mythos": "旧日支配者",
-        "voice": "本多真梨子"
+        "hair": "白发",
+        "eye": "无瞳",
+        "voice": "本多真梨子",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "兽化特征",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1770,7 +2526,8 @@
       "en": "Winkle",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/winkle.webp",
-      "meta": "超维 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/winkle.webp",
+      "meta": "超维 · 防御型 · 常驻SSR",
       "proto": "伊斯之伟大种族",
       "heightCm": 167.6,
       "heightText": "5'6''",
@@ -1779,11 +2536,13 @@
         "ATK": 27,
         "DEF": 34
       },
+      "usageRate": 2.11,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "常驻SSR",
+        "usage": "小众",
         "gender": "女",
         "height": "高挑",
         "con": "常人",
@@ -1791,7 +2550,16 @@
         "def": "金刚",
         "faction": "星之间",
         "mythos": "神话生物",
-        "voice": "七绪凛"
+        "hair": "红发",
+        "eye": "金瞳",
+        "voice": "七绪凛",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1800,7 +2568,8 @@
       "en": "Xu",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/xu.webp",
-      "meta": "血肉 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/xu.webp",
+      "meta": "血肉 · 辅助型 · 星辰篇限定SSR",
       "proto": "肿胀之女，奈亚拉托提普化身",
       "heightCm": 165.6,
       "heightText": "?+5'5.2''",
@@ -1809,11 +2578,13 @@
         "ATK": 29,
         "DEF": 27
       },
+      "usageRate": 10.65,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "顶流",
         "gender": "女",
         "height": "高挑",
         "con": "铁人",
@@ -1821,7 +2592,16 @@
         "def": "玻璃",
         "faction": "不可知者",
         "mythos": "外神",
-        "voice": "田中理惠"
+        "hair": "黑发",
+        "eye": "无瞳",
+        "voice": "田中理惠",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1830,7 +2610,8 @@
       "en": "Vortice",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/vortice.webp",
-      "meta": "深海 · 伤害型 · SSR",
+      "card": "../assets/morimens/cards/vortice.webp",
+      "meta": "深海 · 伤害型 · 星辰篇限定SSR",
       "proto": "莫斯肯漩涡（存疑）",
       "heightCm": 188.0,
       "heightText": "6' 2''",
@@ -1839,11 +2620,13 @@
         "ATK": 42,
         "DEF": 29
       },
+      "usageRate": 8.11,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "伤害型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "高大",
         "con": "铁人",
@@ -1851,7 +2634,16 @@
         "def": "中庸",
         "faction": "愚者",
         "mythos": "人类·无原型",
-        "voice": "松元菜菜海"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "松元菜菜海",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1860,7 +2652,8 @@
       "en": "Arachne",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/arachne.webp",
-      "meta": "超维 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/arachne.webp",
+      "meta": "超维 · 辅助型 · 星辰篇限定SSR",
       "proto": "阿特拉克·纳卡 + 命运三女神",
       "heightCm": 172.7,
       "heightText": "5'8''",
@@ -1869,11 +2662,13 @@
         "ATK": 25,
         "DEF": 33
       },
+      "usageRate": 13.84,
       "birthday": "",
       "attrs": {
         "realm": "超维",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "顶流",
         "gender": "女",
         "height": "高挑",
         "con": "铁人",
@@ -1881,7 +2676,16 @@
         "def": "金刚",
         "faction": "不可知者",
         "mythos": "旧日支配者",
-        "voice": "大西沙织"
+        "hair": "粉发",
+        "eye": "无瞳",
+        "voice": "大西沙织",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1890,7 +2694,8 @@
       "en": "Saya",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/saya.webp",
-      "meta": "血肉 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/saya.webp",
+      "meta": "血肉 · 辅助型 · 星辰篇限定SSR",
       "proto": "黑山羊幼崽（疑似）",
       "heightCm": null,
       "heightText": "?",
@@ -1899,11 +2704,13 @@
         "ATK": 25,
         "DEF": 24
       },
+      "usageRate": 14.71,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "顶流",
         "gender": "女",
         "height": "",
         "con": "脆皮",
@@ -1911,7 +2718,16 @@
         "def": "玻璃",
         "faction": "星之间",
         "mythos": "神话生物",
-        "voice": "川村绿"
+        "hair": "绿发",
+        "eye": "绿瞳",
+        "voice": "川村绿",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1920,7 +2736,8 @@
       "en": "Pontos",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/pontos.webp",
-      "meta": "深海 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/pontos.webp",
+      "meta": "深海 · 防御型 · 星辰篇限定SSR",
       "proto": "诺登斯（Nodens）",
       "heightCm": 185.4,
       "heightText": "6'1''",
@@ -1929,11 +2746,13 @@
         "ATK": 31,
         "DEF": 41
       },
+      "usageRate": 4.11,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "常驻",
         "gender": "男",
         "height": "高大",
         "con": "铁人",
@@ -1941,7 +2760,16 @@
         "def": "金刚",
         "faction": "万古之外",
         "mythos": "旧神",
-        "voice": "诹访部顺一"
+        "hair": "白发",
+        "eye": "无瞳",
+        "voice": "诹访部顺一",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1950,7 +2778,8 @@
       "en": "Lotan: Cetarchon",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/lotan-cetarchon.webp",
-      "meta": "混沌 · 伤害型 · 本源",
+      "card": "../assets/morimens/cards/lotan-cetarchon.webp",
+      "meta": "混沌 · 伤害型 · 本源形态",
       "proto": "利维坦（圣经巨兽）",
       "heightCm": 167.6,
       "heightText": "5'6''",
@@ -1959,11 +2788,13 @@
         "ATK": 48,
         "DEF": 29
       },
+      "usageRate": 10.66,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "伤害型",
-        "rarity": "本源",
+        "rarity": "本源形态",
+        "usage": "顶流",
         "gender": "女",
         "height": "高挑",
         "con": "脆皮",
@@ -1971,7 +2802,16 @@
         "def": "中庸",
         "faction": "万古之外",
         "mythos": "人类·无原型",
-        "voice": "宫园美海"
+        "hair": "红发",
+        "eye": "蓝瞳",
+        "voice": "宫园美海",
+        "tentacle": "无触手",
+        "amputation": "有断肢",
+        "oddskin": "普通肤色",
+        "monster": "非人形态",
+        "beast": "兽化特征",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -1980,7 +2820,8 @@
       "en": "Caraboo",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/caraboo.webp",
-      "meta": "血肉 · 防御型 · SSR",
+      "card": "../assets/morimens/cards/caraboo.webp",
+      "meta": "血肉 · 防御型 · 星辰篇限定SSR",
       "proto": "克拉克·阿什顿·史密斯（疑似）",
       "heightCm": 141.2,
       "heightText": "4' 7.6''",
@@ -1989,11 +2830,13 @@
         "ATK": 26,
         "DEF": 35
       },
+      "usageRate": 9.17,
       "birthday": "",
       "attrs": {
         "realm": "血肉",
         "role": "防御型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "娇小",
         "con": "脆皮",
@@ -2001,7 +2844,16 @@
         "def": "金刚",
         "faction": "混血者",
         "mythos": "人类·无原型",
-        "voice": "钉宫理惠"
+        "hair": "金发",
+        "eye": "红瞳",
+        "voice": "钉宫理惠",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "兽化特征",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2010,7 +2862,8 @@
       "en": "Ogier: Oathbound",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/ogier-oathbound.webp",
-      "meta": "混沌 · 防御型 · 本源",
+      "card": "../assets/morimens/cards/ogier-oathbound.webp",
+      "meta": "混沌 · 防御型 · 本源形态",
       "proto": "无形之子（Formless Spawn）",
       "heightCm": 142.2,
       "heightText": "4'8\"",
@@ -2019,11 +2872,13 @@
         "ATK": 40,
         "DEF": 34
       },
+      "usageRate": 8.9,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "防御型",
-        "rarity": "本源",
+        "rarity": "本源形态",
+        "usage": "热门",
         "gender": "男",
         "height": "娇小",
         "con": "常人",
@@ -2031,7 +2886,16 @@
         "def": "金刚",
         "faction": "愚者",
         "mythos": "神话生物",
-        "voice": "音羽里奏"
+        "hair": "金发",
+        "eye": "蓝瞳",
+        "voice": "音羽里奏",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2040,7 +2904,8 @@
       "en": "Vivian",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/vivian.webp",
-      "meta": "混沌 · 辅助型 · SSR",
+      "card": "../assets/morimens/cards/vivian.webp",
+      "meta": "混沌 · 辅助型 · 星辰篇限定SSR",
       "proto": "暂无明确原型",
       "heightCm": 200.7,
       "heightText": "6'7''",
@@ -2049,11 +2914,13 @@
         "ATK": 23,
         "DEF": 25
       },
+      "usageRate": 9.99,
       "birthday": "",
       "attrs": {
         "realm": "混沌",
         "role": "辅助型",
-        "rarity": "SSR",
+        "rarity": "星辰篇限定SSR",
+        "usage": "热门",
         "gender": "女",
         "height": "巨躯",
         "con": "铁人",
@@ -2061,7 +2928,16 @@
         "def": "玻璃",
         "faction": "愚者",
         "mythos": "人类·无原型",
-        "voice": "优月和香"
+        "hair": "黑发",
+        "eye": "无瞳",
+        "voice": "优月和香",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2070,7 +2946,8 @@
       "en": "Tulu: Godking",
       "kind": "awakener",
       "img": "../assets/morimens/portraits/tulu-godking.webp",
-      "meta": "深海 · 伤害型 · 本源",
+      "card": "../assets/morimens/cards/tulu-godking.webp",
+      "meta": "深海 · 伤害型 · 本源形态",
       "proto": "克苏鲁",
       "heightCm": 250.4,
       "heightText": "8'2.6''/10'8.3''",
@@ -2079,11 +2956,13 @@
         "ATK": 46,
         "DEF": 26
       },
+      "usageRate": 20.1,
       "birthday": "",
       "attrs": {
         "realm": "深海",
         "role": "伤害型",
-        "rarity": "本源",
+        "rarity": "本源形态",
+        "usage": "顶流",
         "gender": "男",
         "height": "巨躯",
         "con": "铁人",
@@ -2091,7 +2970,16 @@
         "def": "玻璃",
         "faction": "万古之外",
         "mythos": "旧日支配者",
-        "voice": "关智一&宫园美海"
+        "hair": "白发",
+        "eye": "无瞳",
+        "voice": "关智一&宫园美海",
+        "tentacle": "有触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2100,13 +2988,16 @@
       "en": "William Drapur",
       "kind": "npc",
       "img": "../assets/morimens/xp/william.webp",
+      "card": "",
       "meta": "剧情角色 · 弥萨格大学",
       "proto": "《墙中之鼠》（H.P.洛夫克拉夫特）",
       "note": "弥萨格大学资深调查员，守密人的学长",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "男",
         "height": "",
         "con": "",
@@ -2114,7 +3005,16 @@
         "def": "",
         "faction": "弥萨格大学",
         "mythos": "人类·无原型",
-        "voice": "逢沢光明"
+        "hair": "金发",
+        "eye": "蓝瞳",
+        "voice": "逢沢光明",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2123,13 +3023,16 @@
       "en": "N",
       "kind": "npc",
       "img": "../assets/morimens/xp/n.webp",
+      "card": "",
       "meta": "剧情角色 · 未定",
       "proto": "奈亚拉托提普",
       "note": "黑礼帽与红玫瑰的黑影",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "不明",
         "height": "",
         "con": "",
@@ -2137,30 +3040,16 @@
         "def": "",
         "faction": "",
         "mythos": "外神",
-        "voice": ""
-      }
-    },
-    {
-      "id": "npc-keeper",
-      "name": "守密人",
-      "en": "The Keeper",
-      "kind": "npc",
-      "img": "../assets/morimens/xp/keeper.webp",
-      "meta": "剧情角色 · 弥萨格大学",
-      "proto": "",
-      "note": "玩家本人：弥萨格大学的调查员",
-      "attrs": {
-        "realm": "",
-        "role": "剧情角色",
-        "rarity": "",
-        "gender": "不明",
-        "height": "",
-        "con": "",
-        "atk": "",
-        "def": "",
-        "faction": "弥萨格大学",
-        "mythos": "",
-        "voice": ""
+        "hair": "其他",
+        "eye": "无瞳",
+        "voice": "",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2169,13 +3058,16 @@
       "en": "Coalball",
       "kind": "npc",
       "img": "../assets/morimens/xp/coalball.webp",
+      "card": "",
       "meta": "剧情角色 · 弥萨格大学",
       "proto": "",
       "note": "弥萨格大学的黑色小使魔",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "不明",
         "height": "",
         "con": "",
@@ -2183,7 +3075,16 @@
         "def": "",
         "faction": "弥萨格大学",
         "mythos": "",
-        "voice": ""
+        "hair": "其他",
+        "eye": "黑瞳",
+        "voice": "",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "异色皮",
+        "monster": "非人形态",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2192,13 +3093,16 @@
       "en": "Leonora",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-20.webp",
+      "card": "",
       "meta": "剧情角色 · 弥萨格大学",
       "proto": "",
       "note": "主角团",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "女",
         "height": "",
         "con": "",
@@ -2206,7 +3110,16 @@
         "def": "",
         "faction": "弥萨格大学",
         "mythos": "",
-        "voice": "谷鹿未来"
+        "hair": "绿发",
+        "eye": "绿瞳",
+        "voice": "谷鹿未来",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2215,13 +3128,16 @@
       "en": "Sylvester",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-21.webp",
+      "card": "",
       "meta": "剧情角色 · 弥萨格大学",
       "proto": "",
       "note": "主角团",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "男",
         "height": "",
         "con": "",
@@ -2229,7 +3145,16 @@
         "def": "",
         "faction": "弥萨格大学",
         "mythos": "",
-        "voice": "森坪郁弥"
+        "hair": "白发",
+        "eye": "绿瞳",
+        "voice": "森坪郁弥",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2238,13 +3163,16 @@
       "en": "Dexter",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-11.webp",
+      "card": "",
       "meta": "剧情角色 · 弥萨格大学",
       "proto": "",
       "note": "序章「入学日」",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "男",
         "height": "",
         "con": "",
@@ -2252,7 +3180,16 @@
         "def": "",
         "faction": "弥萨格大学",
         "mythos": "",
-        "voice": "高仲佑星"
+        "hair": "棕发",
+        "eye": "黑瞳",
+        "voice": "高仲佑星",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2261,13 +3198,16 @@
       "en": "Crozt",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-22.webp",
+      "card": "",
       "meta": "剧情角色 · 弥萨格大学",
       "proto": "",
       "note": "弥萨格大学",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "女",
         "height": "",
         "con": "",
@@ -2275,7 +3215,16 @@
         "def": "",
         "faction": "弥萨格大学",
         "mythos": "",
-        "voice": "三浦小季"
+        "hair": "白发",
+        "eye": "黑瞳",
+        "voice": "三浦小季",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2284,13 +3233,16 @@
       "en": "Nefraea",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-14.webp",
+      "card": "",
       "meta": "剧情角色 · 未定",
       "proto": "",
       "note": "渊狱之蛛的主人",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "女",
         "height": "",
         "con": "",
@@ -2298,7 +3250,16 @@
         "def": "",
         "faction": "",
         "mythos": "",
-        "voice": "大西沙织"
+        "hair": "白发",
+        "eye": "红瞳",
+        "voice": "大西沙织",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2307,13 +3268,16 @@
       "en": "Juliette",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-00.webp",
+      "card": "",
       "meta": "剧情角色 · 提灯教会",
       "proto": "",
       "note": "调查行动第7章「欲河」",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "女",
         "height": "",
         "con": "",
@@ -2321,7 +3285,16 @@
         "def": "",
         "faction": "提灯教会",
         "mythos": "",
-        "voice": "福尾美佳"
+        "hair": "白发",
+        "eye": "蓝瞳",
+        "voice": "福尾美佳",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2330,13 +3303,16 @@
       "en": "Sophia Chastain",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-15.webp",
+      "card": "",
       "meta": "剧情角色 · 提灯教会",
       "proto": "",
       "note": "原生命教廷，后暗中加入提灯教会",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "女",
         "height": "",
         "con": "",
@@ -2344,7 +3320,16 @@
         "def": "",
         "faction": "提灯教会",
         "mythos": "",
-        "voice": ""
+        "hair": "黑发",
+        "eye": "黑瞳",
+        "voice": "",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2353,13 +3338,16 @@
       "en": "Albino",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-25.webp",
+      "card": "",
       "meta": "剧情角色 · 提灯教会",
       "proto": "",
       "note": "后外派到雕塑家协会",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "男",
         "height": "",
         "con": "",
@@ -2367,7 +3355,16 @@
         "def": "",
         "faction": "提灯教会",
         "mythos": "",
-        "voice": ""
+        "hair": "金发",
+        "eye": "黑瞳",
+        "voice": "",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2376,13 +3373,16 @@
       "en": "George Rogers",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-17.webp",
+      "card": "",
       "meta": "剧情角色 · 雕塑家协会",
       "proto": "",
       "note": "愚痴者",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "男",
         "height": "",
         "con": "",
@@ -2390,7 +3390,16 @@
         "def": "",
         "faction": "雕塑家协会",
         "mythos": "",
-        "voice": ""
+        "hair": "金发",
+        "eye": "无瞳",
+        "voice": "",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "遮蔽",
+        "markings": "无纹身"
       }
     },
     {
@@ -2399,13 +3408,16 @@
       "en": "Francis Oswald",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-10.webp",
+      "card": "",
       "meta": "剧情角色 · 雕塑家协会",
       "proto": "",
       "note": "调查行动第4章「于无声处」",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "女",
         "height": "",
         "con": "",
@@ -2413,7 +3425,16 @@
         "def": "",
         "faction": "雕塑家协会",
         "mythos": "",
-        "voice": ""
+        "hair": "黑发",
+        "eye": "黑瞳",
+        "voice": "",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "遮蔽",
+        "markings": "无纹身"
       }
     },
     {
@@ -2422,13 +3443,16 @@
       "en": "Herbert Rosenthal",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-23.webp",
+      "card": "",
       "meta": "剧情角色 · 雕塑家协会",
       "proto": "",
       "note": "雕塑家协会",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "男",
         "height": "",
         "con": "",
@@ -2436,7 +3460,16 @@
         "def": "",
         "faction": "雕塑家协会",
         "mythos": "",
-        "voice": ""
+        "hair": "白发",
+        "eye": "异色瞳",
+        "voice": "",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "纹身印记"
       }
     },
     {
@@ -2445,13 +3478,16 @@
       "en": "Elsa",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-18.webp",
+      "card": "",
       "meta": "剧情角色 · 弥萨格大学",
       "proto": "",
       "note": "弥萨格大学",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "女",
         "height": "",
         "con": "",
@@ -2459,7 +3495,16 @@
         "def": "",
         "faction": "弥萨格大学",
         "mythos": "",
-        "voice": ""
+        "hair": "粉发",
+        "eye": "绿瞳",
+        "voice": "",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2468,13 +3513,16 @@
       "en": "Sylvia",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-19.webp",
+      "card": "",
       "meta": "剧情角色 · 弥萨格大学",
       "proto": "",
       "note": "弥萨格大学",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "女",
         "height": "",
         "con": "",
@@ -2482,7 +3530,16 @@
         "def": "",
         "faction": "弥萨格大学",
         "mythos": "",
-        "voice": ""
+        "hair": "白发",
+        "eye": "无瞳",
+        "voice": "",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     },
     {
@@ -2491,13 +3548,16 @@
       "en": "Deborah",
       "kind": "npc",
       "img": "../assets/morimens/xp/npc-26.webp",
+      "card": "",
       "meta": "剧情角色 · 利莫里亚",
       "proto": "",
       "note": "万年前出身利莫里亚",
+      "usageRate": null,
       "attrs": {
         "realm": "",
         "role": "剧情角色",
-        "rarity": "",
+        "rarity": "NPC",
+        "usage": "",
         "gender": "女",
         "height": "",
         "con": "",
@@ -2505,7 +3565,16 @@
         "def": "",
         "faction": "利莫里亚",
         "mythos": "",
-        "voice": ""
+        "hair": "黑发",
+        "eye": "紫瞳",
+        "voice": "",
+        "tentacle": "无触手",
+        "amputation": "无断肢",
+        "oddskin": "普通肤色",
+        "monster": "人形",
+        "beast": "无兽化",
+        "cover": "露脸",
+        "markings": "无纹身"
       }
     }
   ]

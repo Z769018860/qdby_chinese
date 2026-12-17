@@ -194,6 +194,7 @@
       }
       dims.push({
         key: attr.key, label: attr.label, rows,
+        hint: attr.hint || "",
         span: r3(span),
         text: bits.join("，") + "。",
       });
@@ -218,8 +219,14 @@
     let title, dom, domVal;
     const strong = cands.length > 0;
     if (strong) {
-      const parts = cands.slice(0, 2).map(([, t]) => t.v);
-      title = parts.join("·") + "控";
+      /* 维度带 alias 的（如「出场率」→「强度党」）直接用称号，不再拼「X控」 */
+      const parts = cands.slice(0, 2).map(([d, t]) => {
+        const meta = (attrs || []).find((a) => a.key === d.key);
+        if (meta && meta.alias) return meta.alias;
+        if (meta && meta.valueTitle && meta.valueTitle[t.v]) return `${meta.valueTitle[t.v]}控`;
+        return `${t.v}控`;
+      });
+      title = parts.join("·");
       dom = cands[0][0];
       domVal = cands[0][1];
     } else {

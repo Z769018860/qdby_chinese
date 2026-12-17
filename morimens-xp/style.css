@@ -344,7 +344,7 @@ kbd{
   padding:0; cursor:pointer; transition:transform .2s cubic-bezier(.2,.8,.3,1);
 }
 .pick .frame{
-  position:relative; width:min(37vh,330px); aspect-ratio:1; overflow:hidden;
+  position:relative; width:min(25vh,225px); aspect-ratio:2/5; overflow:hidden;
   border-radius:2px; background:var(--panel);
   border:1px solid var(--line2);
   box-shadow:0 0 0 5px rgba(6,10,18,.92), 0 0 0 6px rgba(216,189,132,.13),
@@ -420,11 +420,11 @@ kbd{
 .qtitle b{color:var(--gold); font-weight:600}
 .rankrow{display:flex; gap:clamp(8px,1.4vw,18px); justify-content:center; flex-wrap:wrap; width:100%}
 .rcard{
-  position:relative; width:min(26vh,220px); border-radius:2px; overflow:hidden;
+  position:relative; width:min(21vh,185px); border-radius:2px; overflow:hidden;
   border:1px solid var(--line2); background:var(--panel); cursor:pointer; padding:0;
   transition:.18s cubic-bezier(.2,.8,.3,1); text-align:center; color:var(--text);
 }
-.rcard .tile{width:100%; aspect-ratio:1}
+.rcard .tile{width:100%; aspect-ratio:2/5}
 .rcard .rn{
   font-size:12px; padding:7px 4px 6px; color:var(--text); white-space:nowrap;
   overflow:hidden; text-overflow:ellipsis; border-top:2px solid var(--el,var(--gold));
@@ -625,6 +625,7 @@ kbd{
 .dimrank b{color:var(--gold); letter-spacing:.06em}
 .dimrank span{color:var(--dim2); font-variant-numeric:tabular-nums}
 .dimgroup{margin-bottom:26px}
+.dhint{font-size:11px; color:var(--dim2); line-height:1.8; margin:-6px 0 10px; letter-spacing:.02em}
 .dname{
   font-family:var(--serif); font-size:14px; color:var(--cream);
   margin-bottom:6px; letter-spacing:.14em; display:flex; align-items:center; gap:10px;
@@ -697,6 +698,26 @@ kbd{
 .tip .tip-dim{color:var(--dim2)}
 
 /* ---- 图片通用 ---- */
+/* 答题卡里的全身立绘；剧情角色没有立绘，用方形头像 + 同一张图虚化垫底 */
+.tile.art.face{background:#0b111c}
+.tile.art.face .bg{
+  position:absolute; inset:-14%; width:128%; height:128%; max-width:none;
+  object-fit:cover; filter:blur(20px) brightness(.5) saturate(.85); transform:scale(1.08);
+}
+.tile.art.face .fg{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:contain; object-position:center 42%;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));
+}
+.pick .frame .tile.art.face .bg, .rcard .tile.art.face .bg{
+  position:absolute; inset:-14%; width:128%; height:128%; max-width:none;
+  object-fit:cover; filter:blur(20px) brightness(.5) saturate(.85);
+}
+.pick .frame .tile.art.face .fg, .rcard .tile.art.face .fg{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:contain; object-position:center 42%;
+}
+.pick:hover .frame .tile.art.face img{transform:none}
 .tile{
   position:relative; overflow:hidden;
   background:
@@ -782,7 +803,7 @@ kbd{
 /* ============ 平板 ============ */
 @media (max-width:900px){
   .modes{grid-template-columns:repeat(2,1fr)}
-  .pick .frame{width:min(30vh,240px)}
+  .pick .frame{width:min(23vh,200px)}
   .baractions .ghost{padding:7px 10px; font-size:12px; letter-spacing:0}
   .wiz{padding:32px 24px 28px}
   .rp{padding:20px 18px 90px}
@@ -814,7 +835,7 @@ kbd{
   #pick-right{grid-area:r}
   .mid{grid-area:m; flex-direction:row; justify-content:center; gap:10px; padding:2px 0 0}
   .vs{display:none}
-  .pick .frame{width:100%; max-width:none}
+  .pick .frame{width:100%; max-width:210px}
   .pick .pname{font-size:14.5px; letter-spacing:.04em}
   .pick .pmeta{font-size:10px; margin-top:-5px}
   .tie{flex:1; max-width:300px; padding:11px 0; font-size:13px; letter-spacing:.14em}
@@ -823,9 +844,10 @@ kbd{
   .qtitle{font-size:12.5px; gap:9px; letter-spacing:.03em}
   .qtitle::before,.qtitle::after{width:20px}
   .rankrow{gap:8px; align-items:flex-start}
-  .rcard{width:calc((100% - 16px)/3)}
-  .rankrow[data-k="4"] .rcard{width:calc((100% - 8px)/2)}
-  .rankrow[data-k="2"] .rcard{width:calc((100% - 8px)/2)}
+  .rcard{width:calc((100% - 16px)/3); max-width:130px}
+  .rankrow[data-k="4"] .rcard{width:calc((100% - 24px)/4); max-width:none}
+  .rankrow[data-k="5"] .rcard{width:calc((100% - 16px)/3); max-width:104px}
+  .rankrow[data-k="2"] .rcard{width:calc((100% - 8px)/2); max-width:190px}
   .rcard .rn{font-size:11px; padding:5px 3px; letter-spacing:0}
   .rcard .badge{width:22px; height:22px; font-size:11px; top:6px; left:6px}
   .rankhint{font-size:11.5px; letter-spacing:.03em}

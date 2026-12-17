@@ -73,13 +73,30 @@
 
   function imgMarkup(item, lazy) {
     if (item && item.img) {
-      return `<img src="${esc(item.img)}" alt="${esc(item.name || "")}"${lazy ? ' loading="lazy"' : ""} draggable="false">`;
+      return `<img src="${esc(item.img)}" alt="${esc(item.name || "")}" decoding="async"${lazy ? ' loading="lazy"' : ""} draggable="false">`;
     }
     return `<span class="emoji">${esc(item && item.emoji ? item.emoji : "✦")}</span>`;
   }
 
   function tileHTML(item, lazy) {
     return `<div class="tile" style="${styleVars(item)}">${imgMarkup(item, lazy !== false)}</div>`;
+  }
+
+  /* 答题界面用全身立绘（卡片图 240×600）；剧情角色没有立绘，用方形头像 + 虚化背景撑满同一张卡 */
+  function artImgs(item, lazy) {
+    const card = item && item.card;
+    const src = card || (item && item.img);
+    if (!src) return `<span class="emoji">${esc(item && item.emoji ? item.emoji : "✦")}</span>`;
+    if (card) {
+      return `<img src="${esc(card)}" alt="${esc(item.name || "")}" width="240" height="600" decoding="async"${lazy ? ' loading="lazy"' : ""} fetchpriority="high" draggable="false">`;
+    }
+    return `<img class="bg" src="${esc(src)}" alt="" aria-hidden="true" draggable="false">` +
+      `<img class="fg" src="${esc(src)}" alt="${esc(item.name || "")}" decoding="async"${lazy ? ' loading="lazy"' : ""} draggable="false">`;
+  }
+
+  function artTileHTML(item, lazy) {
+    const cls = "tile art" + (item && item.card ? "" : " face");
+    return `<div class="${cls}" style="${styleVars(item)}">${artImgs(item, lazy !== false)}</div>`;
   }
 
   /* 卡牌副标题：界域 · 定位 · 稀有度；数据里已经按角色类型算好（剧情角色是「剧情角色 · 势力」） */
@@ -130,7 +147,7 @@
 
     card(i) {
       const it = this.items[i];
-      return { i, id: it.id, name: it.name, img: it.img, attrs: it.attrs };
+      return { i, id: it.id, name: it.name, img: it.img, card: it.card, meta: it.meta, attrs: it.attrs };
     }
 
     makeQuestion() {
@@ -744,7 +761,8 @@
   /* ================= 游戏界面 ================= */
   function fillPick(btn, card) {
     const tile = btn.querySelector(".tile");
-    tile.innerHTML = imgMarkup(card, false);
+    tile.className = "tile art" + (card.card ? "" : " face");
+    tile.innerHTML = artImgs(card, false);
     for (const key of ["--el", "--glow", "--c1", "--c2"]) btn.style.removeProperty(key);
     const st = styleOf(card);
     btn.style.setProperty("--el", st.el);
@@ -767,7 +785,7 @@
       b.className = "rcard";
       b.dataset.i = String(c.i);
       b.style.cssText = styleVars(c);
-      b.innerHTML = `<span class="badge"></span>${tileHTML(c, false)}<div class="rn">${esc(c.name)}</div>`;
+      b.innerHTML = `<span class="badge"></span>${artTileHTML(c, false)}<div class="rn">${esc(c.name)}</div>`;
       b.onclick = () => pickRank(c.i);
       row.appendChild(b);
     });
@@ -851,7 +869,13 @@
     }
     const toPreload = is1v1 ? [q.left, q.right] : q.items;
     for (const c of toPreload) {
-      if (c.img) { const im = new Image(); im.src = c.img; }
+      const src = c.card || c.img;
+      if (src) {
+        const im = new Image();
+        im.decoding = "async";
+        im.fetchPriority = "high";
+        im.src = src;
+      }
     }
     saveSession();
   }
@@ -959,7 +983,6 @@
     const H = [];
     const modeTxt = MODE_LABEL[r.mode] || `${r.mode} 模式`;
     const r2pct = Math.round((xp.r2 || 0) * 100);
-    const draws = (window.ENGINE_CONST && window.ENGINE_CONST.N_DRAWS) || 240;
 
     H.push(`<header class="rp-head">
       <h1>${esc(DATA.reportTitle)}</h1>
@@ -1057,6 +1080,7 @@
         H.push(`<div class="dimgroup">
           <div class="dname">${esc(d.label)}<span class="dspan">跨度 ${d.span.toFixed(2)}</span></div>
           <p class="dtext">${md(d.text)}</p>`);
+        if (d.hint) H.push(`<p class="dhint">${esc(d.hint)}</p>`);
         for (const row of d.rows) {
           const w = (Math.abs(row.eff) / maxb) * 50;
           H.push(`<div class="brow">
@@ -1109,19 +1133,6 @@
       H.push(`<div class="qcell ${cls}"><b>${esc(v)}</b><i>${esc(k)}</i></div>`);
     });
     H.push(`</div></section>`);
-
-    /* ---- 说明 ---- */
-    H.push(`<section><h2>怎么读这份报告</h2><ul class="note-list">
-      <li><b>五档怎么切</b>：按人数比例强制分配（目标 5% / 15% / 30% / 30% / 20%；每档至少 1 位，角色少于 12 位时会退化成尽量均分），所以「档」表示排名位置，不是绝对分数；名单上标注的百分比按当前范围的实际人数计算。</li>
-      <li><b>τ（tau）是什么</b>：从后验里抽 ${draws} 次排名，看它们和眼前这份排名的平均一致度。τ = 0.85 意味着「随便抽一对角色，约有 92% 的概率模型会把它们排成同一个顺序」。它不是准确率——真实偏好本来就没有唯一答案。</li>
-      <li><b>虚线框的 ?</b>：这个角色落在当前档位的概率还没过 60%，很可能在相邻两档之间摇摆。想让它确定下来，就继续排。</li>
-      <li><b>口味权重的符号</b>：正数表示你比基线更偏爱这个属性值。数字的单位是「比较噪声」，所以 +0.8 大致等于「在其他条件相同时，你有 69% 的概率选它」。</li>
-      <li><b>为什么只有 ${r2pct}% 能被解释</b>：角色标签是粗颗粒的。两个属性完全相同的角色，你也可能有天壤之别的喜好——那部分就是个人的私货，任何标签模型都测不出来。</li>
-      <li><b>声优不算进口味画像</b>：声优一共 40 多个取值，大半只对应一位角色，放进回归只会把解释度虚高，所以它只用来筛范围，另外单独在「前排声优」里列出来。</li>
-      <li><b>剧情角色缺的维度</b>：威廉、N 这些剧情 NPC 没有界域 / 三维 / 身高 / 稀有度，这些维度里会直接跳过他们，不会被塞进「未知」组凑数。</li>
-      <li><b>这份报告的边界</b>：它描述的是「你此刻的偏好快照」，不是权威排名，也不是对角色的评价。隔一周重排，相邻名次通常会翻动不少——这是人的正常波动，不是算法出错。</li>
-      <li><b>数据存哪</b>：所有答案和报告都只在你的浏览器本地计算、保存在这台设备上，没有上传任何服务器。</li>
-    </ul></section>`);
 
     H.push(`<div class="rp-foot">${esc(DATA.credit || "")}<br>${esc(DATA.reportTitle)} · ${new Date().toLocaleDateString("zh-CN")} · 本地生成</div>`);
 
@@ -1236,15 +1247,6 @@
       const title = b.querySelector("b");
       if (title) title.textContent = mode === "1v1" ? "1v1" : `${MODE_K[mode]} ${UNIT}排序`;
     });
-  }
-
-  function preloadAllImages() {
-    for (const it of DATA.items) {
-      if (!it.img) continue;
-      const im = new Image();
-      im.decoding = "async";
-      im.src = it.img;
-    }
   }
 
   function bindEvents() {
@@ -1382,7 +1384,6 @@
       }
     }
     if (!session) showWizard(null, "r4");
-    setTimeout(preloadAllImages, 800);
   }
 
   /* 调试 / 自动化钩子 */

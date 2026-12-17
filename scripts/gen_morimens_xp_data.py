@@ -11,7 +11,11 @@
   · 三维分三档（按 63 位唤醒体的数值分布取最均衡的分界，见 CON/ATK/DEF_CUTS）。
   · 身高换算成厘米后分五档；「bēma」「?」这类给不出数字的留空，统计时自动跳过。
   · 克苏鲁原型（mythos）按社区考据（巴哈姆特讨论串）归类，只在有明确出处时才写；存疑归「人类·无原型」。
-  · 剧情 NPC 没有界域 / 三维 / 身高 / 稀有度，这些维度留空，不硬凑。
+  · 出场率（usage）取自 data/morimens/xp/usage.json（scripts/gen_morimens_xp_usage.mjs 生成，
+    最新一期融灾 Top 2000 的队伍出场率），按 ≥10 / 5 / 3 / 1.5 / <1.5 分五档；剧情 NPC 没有该项。
+  · 外观 XP 要素（发色 / 瞳色 / 触手 / 断肢 / 异色皮 / 非人形态 / 兽化 / 遮蔽 / 纹身印记）逐张看立绘标注，
+    以立绘上能看清的为准；「无」也显式写出来，方便当二值维度进回归。
+  · 剧情 NPC 没有界域 / 三维 / 身高，这些维度留空，不硬凑；稀有度统一记为「NPC」。
   · 声优 46 个取值里大多数只对应 1 位角色，直接进回归会把 R² 拉虚，所以 attrs 里标 noProfile，
     只当筛选用，不参与「口味画像」的回归。
 
@@ -24,6 +28,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SK = os.path.join(ROOT, "data", "morimens", "skeydb", "awakeners.json")
 ZH = os.path.join(ROOT, "data", "morimens", "huiji", "zh-CN.json")
+USAGE = os.path.join(ROOT, "data", "morimens", "xp", "usage.json")
 OUT = os.path.join(ROOT, "morimens-xp", "js", "data.js")
 
 REALM_ZH = {
@@ -34,8 +39,129 @@ ROLE_ZH = {"ASSAULT": "伤害型", "WARDEN": "防御型", "CHORUS": "辅助型"}
 ROLE_ORDER = ["伤害型", "防御型", "辅助型", "剧情角色"]
 FACTION_ORDER = ["愚者", "界外者", "混血者", "不可知者", "星之间", "万古之外", "门",
                  "弥萨格大学", "提灯教会", "雕塑家协会", "利莫里亚"]
-RARITY_ZH = {"SSR": "SSR", "SR": "SR", "Genesis": "本源"}
-RARITY_ORDER = ["SSR", "SR", "本源"]
+# 稀有度细分：SKeyDB 的 rarity 只有 SSR / SR / Genesis，限定与否在 availabilityType 里
+#   LIMITED_ASTRAL_REIGN = 星辰篇限定，LIMITED_FADED_LEGACY = 忘却篇限定，
+#   PERMANENT / WELFARE = 常驻（WELFARE 的 SSR 也归常驻池；本源形态单独一档）
+RARITY_ORDER = ["星辰篇限定SSR", "忘却篇限定SSR", "常驻SSR", "SR", "本源形态", "NPC"]
+
+
+def rarity_label(rec):
+    rarity = rec.get("rarity")
+    if rarity == "Genesis":
+        return "本源形态"
+    if rarity == "SR":
+        return "SR"
+    av = rec.get("availabilityType")
+    if av == "LIMITED_ASTRAL_REIGN":
+        return "星辰篇限定SSR"
+    if av == "LIMITED_FADED_LEGACY":
+        return "忘却篇限定SSR"
+    return "常驻SSR"
+
+# 出场率分档（百分比，闭区间下界）
+USAGE_CUTS = (1.5, 3.0, 5.0, 10.0)
+USAGE_WORDS = ["冷门", "小众", "常驻", "热门", "顶流"]
+
+# 外观 XP 要素
+HAIR_ORDER = ["白发", "黑发", "金发", "红发", "蓝发", "绿发", "粉发", "紫发", "棕发", "其他"]
+EYE_ORDER = ["红瞳", "金瞳", "蓝瞳", "绿瞳", "紫瞳", "黑瞳", "异色瞳", "无瞳"]
+# (key, 维度名, 无这一侧的取值, 有这一侧的取值, 称号用词)
+FEATURE_DIMS = [
+    ("tentacle", "触手", "无触手", "有触手", "触手"),
+    ("amputation", "断肢", "无断肢", "有断肢", "断肢"),
+    ("oddskin", "异色皮", "普通肤色", "异色皮", "异色皮"),
+    ("monster", "非人形态", "人形", "非人形态", "人外"),
+    ("beast", "兽化", "无兽化", "兽化特征", "兽化"),
+    ("cover", "遮蔽", "露脸", "遮蔽", "遮蔽"),
+    ("markings", "纹身印记", "无纹身", "纹身印记", "纹身"),
+]
+YES, NO = "有", "无"
+
+# 逐张立绘目测标注：slug -> (发色, 瞳色, 特殊要素集合)
+# 特殊要素集合取自 FEATURE_DIMS 的 key；看不清 / 不算就写空集合。
+XP_TAGS = {
+    "24": ("棕发", "金瞳", set()),
+    "agrippa": ("白发", "紫瞳", {"beast", "markings"}),
+    "aigis": ("蓝发", "无瞳", set()),
+    "alva": ("金发", "金瞳", {"amputation"}),
+    "aurita": ("白发", "蓝瞳", set()),
+    "caecus": ("粉发", "蓝瞳", {"oddskin"}),
+    "casiah": ("棕发", "绿瞳", set()),
+    "castor": ("白发", "蓝瞳", set()),
+    "celeste": ("粉发", "无瞳", set()),
+    "clementine": ("蓝发", "金瞳", set()),
+    "corposant": ("白发", "蓝瞳", set()),
+    "daffodil": ("白发", "紫瞳", set()),
+    "doll": ("粉发", "红瞳", set()),
+    "doresain": ("黑发", "无瞳", {"oddskin", "monster"}),
+    "erica": ("白发", "红瞳", set()),
+    "faint": ("白发", "蓝瞳", set()),
+    "faros": ("其他", "无瞳", {"monster"}),
+    "doll-inferno": ("红发", "红瞳", set()),
+    "helot-catena": ("蓝发", "红瞳", {"tentacle", "amputation", "oddskin", "monster"}),
+    "ramona-timeworn": ("白发", "无瞳", {"cover"}),
+    "goliath": ("白发", "蓝瞳", {"oddskin", "monster"}),
+    "hameln": ("白发", "无瞳", set()),
+    "helot": ("白发", "红瞳", {"tentacle", "oddskin", "monster"}),
+    "horla": ("白发", "金瞳", {"tentacle"}),
+    "jenkin": ("绿发", "无瞳", {"beast", "markings"}),
+    "karen": ("蓝发", "红瞳", set()),
+    "kathigu-ra": ("金发", "金瞳", set()),
+    "leigh": ("白发", "红瞳", {"tentacle", "oddskin"}),
+    "lily": ("黑发", "金瞳", {"tentacle", "oddskin", "monster"}),
+    "liz": ("白发", "蓝瞳", set()),
+    "lotan": ("蓝发", "金瞳", set()),
+    "miryam": ("黑发", "红瞳", set()),
+    "mouchette": ("白发", "红瞳", set()),
+    "murphy": ("白发", "红瞳", {"tentacle"}),
+    "murphy-fauxborn": ("白发", "红瞳", {"tentacle", "monster"}),
+    "nautila": ("红发", "金瞳", set()),
+    "nymphaea": ("黑发", "无瞳", {"oddskin", "monster"}),
+    "ogier": ("金发", "蓝瞳", {"tentacle", "monster"}),
+    "pandia": ("白发", "红瞳", set()),
+    "pickman": ("白发", "红瞳", set()),
+    "pollux": ("黑发", "无瞳", {"markings"}),
+    "ramona": ("白发", "金瞳", set()),
+    "ryker": ("其他", "金瞳", {"oddskin", "monster", "beast"}),
+    "salvador": ("白发", "无瞳", {"cover"}),
+    "sanga": ("白发", "红瞳", {"tentacle", "oddskin"}),
+    "sorel": ("白发", "红瞳", set()),
+    "tawil": ("白发", "无瞳", set()),
+    "thais": ("金发", "红瞳", {"cover"}),
+    "tinct": ("白发", "无瞳", {"oddskin", "monster"}),
+    "tulu": ("金发", "无瞳", set()),
+    "uvhash": ("白发", "红瞳", {"oddskin", "monster"}),
+    "wanda": ("白发", "无瞳", {"oddskin", "monster", "beast"}),
+    "winkle": ("红发", "金瞳", set()),
+    "xu": ("黑发", "无瞳", set()),
+    "vortice": ("白发", "红瞳", {"tentacle", "oddskin"}),
+    "arachne": ("粉发", "无瞳", set()),
+    "saya": ("绿发", "绿瞳", set()),
+    "pontos": ("白发", "无瞳", set()),
+    "lotan-cetarchon": ("红发", "蓝瞳", {"amputation", "monster", "beast"}),
+    "caraboo": ("金发", "红瞳", {"beast"}),
+    "ogier-oathbound": ("金发", "蓝瞳", {"tentacle", "monster"}),
+    "vivian": ("黑发", "无瞳", set()),
+    "tulu-godking": ("白发", "无瞳", {"tentacle", "oddskin", "monster"}),
+    # 剧情 NPC
+    "npc-william": ("金发", "蓝瞳", set()),
+    "npc-n": ("其他", "无瞳", {"oddskin", "monster"}),
+    "npc-coalball": ("其他", "黑瞳", {"oddskin", "monster"}),
+    "npc-leonora": ("绿发", "绿瞳", set()),
+    "npc-sylvester": ("白发", "绿瞳", set()),
+    "npc-dexter": ("棕发", "黑瞳", set()),
+    "npc-crozt": ("白发", "黑瞳", set()),
+    "npc-nefraea": ("白发", "红瞳", set()),
+    "npc-juliette": ("白发", "蓝瞳", set()),
+    "npc-sophia": ("黑发", "黑瞳", set()),
+    "npc-albino": ("金发", "黑瞳", set()),
+    "npc-george": ("金发", "无瞳", {"cover"}),
+    "npc-francis": ("黑发", "黑瞳", {"cover"}),
+    "npc-herbert": ("白发", "异色瞳", {"markings"}),
+    "npc-elsa": ("粉发", "绿瞳", set()),
+    "npc-sylvia": ("白发", "无瞳", set()),
+    "npc-deborah": ("黑发", "紫瞳", set()),
+}
 FACTION_ZH = {
     "The Fools": "愚者",
     "Outlanders": "界外者",
@@ -181,7 +307,6 @@ NPCS = [
     ("william", "威廉·德拉普尔", "William Drapur", "男", "弥萨格大学", "逢沢光明", "william.webp",
      ("人类·无原型", "《墙中之鼠》（H.P.洛夫克拉夫特）"), "弥萨格大学资深调查员，守密人的学长"),
     ("n", "N", "N", "不明", "", "", "n.webp", ("外神", "奈亚拉托提普"), "黑礼帽与红玫瑰的黑影"),
-    ("keeper", "守密人", "The Keeper", "不明", "弥萨格大学", "", "keeper.webp", None, "玩家本人：弥萨格大学的调查员"),
     ("coalball", "小煤球", "Coalball", "不明", "弥萨格大学", "", "coalball.webp", None, "弥萨格大学的黑色小使魔"),
     ("leonora", "莉奥诺拉", "Leonora", "女", "弥萨格大学", "谷鹿未来", "npc-20.webp", None, "主角团"),
     ("sylvester", "西维斯特", "Sylvester", "男", "弥萨格大学", "森坪郁弥", "npc-21.webp", None, "主角团"),
@@ -241,10 +366,27 @@ def stat_word(v, cuts, words):
     return words[2]
 
 
+def usage_word(rate):
+    if rate is None:
+        return ""
+    cuts = USAGE_CUTS
+    if rate < cuts[0]:
+        return USAGE_WORDS[0]
+    if rate < cuts[1]:
+        return USAGE_WORDS[1]
+    if rate < cuts[2]:
+        return USAGE_WORDS[2]
+    if rate < cuts[3]:
+        return USAGE_WORDS[3]
+    return USAGE_WORDS[4]
+
+
 def main():
     sk = json.load(open(SK, encoding="utf-8"))["records"]
     zh_recs = json.load(open(ZH, encoding="utf-8"))["records"]
     zh_by_slug = {r["slug"]: r["name"] for r in zh_recs}
+    usage = json.load(open(USAGE, encoding="utf-8"))
+    usage_rates = usage.get("rates") or {}
 
     items = []
     for r in sk:
@@ -253,7 +395,7 @@ def main():
         st = r.get("baseStatsLv1") or {}
         realm = REALM_ZH.get(r["realm"], "")
         role = ROLE_ZH.get(r["type"], "")
-        rarity = RARITY_ZH.get(r["rarity"], "")
+        rarity = rarity_label(r)
         faction = FACTION_ZH.get(r["faction"], "")
         gender = {"Male": "男", "Female": "女"}.get(prof.get("gender"), "")
         hcm = parse_height(prof.get("height"))
@@ -261,10 +403,13 @@ def main():
         con, atk, de = st.get("CON"), st.get("ATK"), st.get("DEF")
         va = CV_ZH.get(prof.get("voiceActor") or "", "")
         my = MYTHOS.get(slug)
+        rate = usage_rates.get(slug)
+        hair, eye, feats = XP_TAGS.get(slug, ("", "", set()))
         attrs = {
             "realm": realm,
             "role": role,
             "rarity": rarity,
+            "usage": usage_word(rate),
             "gender": gender,
             "height": hb,
             "con": stat_word(con, CON_CUTS, CON_WORDS) if con is not None else "",
@@ -272,8 +417,12 @@ def main():
             "def": stat_word(de, DEF_CUTS, DEF_WORDS) if de is not None else "",
             "faction": faction,
             "mythos": my[0] if my else "",
+            "hair": hair,
+            "eye": eye,
             "voice": va,
         }
+        for key, _label, no_w, yes_w, _tw in FEATURE_DIMS:
+            attrs[key] = yes_w if key in feats else no_w
         fname = PORTRAIT_FILE.get(slug, slug)
         items.append({
             "id": slug,
@@ -281,30 +430,40 @@ def main():
             "en": r.get("name") or "",
             "kind": "awakener",
             "img": f"../assets/morimens/portraits/{fname}.webp",
+            "card": f"../assets/morimens/cards/{fname}.webp",
             "meta": " · ".join(x for x in [realm, role, rarity] if x),
             "proto": my[1] if my else "",
             "heightCm": hcm,
             "heightText": (prof.get("height") or "").strip(),
             "stats": {"CON": con, "ATK": atk, "DEF": de},
+            "usageRate": rate,
             "birthday": "",
             "attrs": attrs,
         })
 
     for (nid, name, en, gender, faction, cv, img, my, note) in NPCS:
+        iid = "npc-" + nid
+        hair, eye, feats = XP_TAGS.get(iid, ("", "", set()))
+        attrs = {
+            "realm": "", "role": "剧情角色", "rarity": "NPC", "usage": "", "gender": gender,
+            "height": "", "con": "", "atk": "", "def": "",
+            "faction": faction, "mythos": my[0] if my else "",
+            "hair": hair, "eye": eye, "voice": cv,
+        }
+        for key, _label, no_w, yes_w, _tw in FEATURE_DIMS:
+            attrs[key] = yes_w if key in feats else no_w
         items.append({
-            "id": "npc-" + nid,
+            "id": iid,
             "name": name,
             "en": en,
             "kind": "npc",
             "img": f"../assets/morimens/xp/{img}",
+            "card": "",
             "meta": " · ".join(["剧情角色", faction or "未定"]),
             "proto": my[1] if my else "",
             "note": note,
-            "attrs": {
-                "realm": "", "role": "剧情角色", "rarity": "", "gender": gender,
-                "height": "", "con": "", "atk": "", "def": "",
-                "faction": faction, "mythos": my[0] if my else "", "voice": cv,
-            },
+            "usageRate": None,
+            "attrs": attrs,
         })
 
     # 取值顺序：先按预设顺序，再补全集里出现但预设没有的（按出现次数降序）
@@ -319,10 +478,16 @@ def main():
         rest.sort(key=lambda v: (-cnt[v], v))
         return out + rest
 
+    hint_usage = (
+        "按第 %d 期融灾 Top 2000 的队伍出场率分档（≥10%% 顶流 · 5–10%% 热门 · 3–5%% 常驻 · "
+        "1.5–3%% 小众 · <1.5%% 冷门），仅唤醒体有数据" % usage.get("season", 75)
+    )
     attrs_meta = [
         {"key": "realm", "label": "界域", "code": "R", "values": values_for("realm", REALM_ORDER)},
         {"key": "role", "label": "定位", "code": "O", "values": values_for("role", ROLE_ORDER)},
         {"key": "rarity", "label": "稀有度", "code": "Q", "values": values_for("rarity", RARITY_ORDER)},
+        {"key": "usage", "label": "出场率", "code": "U", "alias": "强度党", "hint": hint_usage,
+         "values": values_for("usage", USAGE_WORDS[::-1])},
         {"key": "gender", "label": "性别", "code": "G", "values": values_for("gender", ["女", "男", "不明"])},
         {"key": "height", "label": "身高", "code": "H", "values": values_for("height", ["娇小", "适中", "高挑", "高大", "巨躯"])},
         {"key": "con", "label": "体质", "code": "C", "values": values_for("con", CON_WORDS)},
@@ -330,9 +495,20 @@ def main():
         {"key": "def", "label": "防御", "code": "D", "values": values_for("def", DEF_WORDS)},
         {"key": "faction", "label": "势力", "code": "F", "values": values_for("faction", FACTION_ORDER)},
         {"key": "mythos", "label": "克苏鲁原型", "code": "M", "values": values_for("mythos", MYTHOS_ORDER)},
-        {"key": "voice", "label": "声优", "code": "V", "noProfile": True, "values": values_for("voice", [])},
+        {"key": "hair", "label": "发色", "code": "I", "values": values_for("hair", HAIR_ORDER)},
+        {"key": "eye", "label": "瞳色", "code": "E", "values": values_for("eye", EYE_ORDER)},
     ]
+    for key, label, no_w, yes_w, tw in FEATURE_DIMS:
+        attrs_meta.append({
+            "key": key, "label": label, "code": key[0].upper(),
+            "values": [no_w, yes_w], "valueTitle": {yes_w: tw},
+        })
+    attrs_meta.append(
+        {"key": "voice", "label": "声优", "code": "V", "noProfile": True, "values": values_for("voice", [])}
+    )
 
+    n_aw = sum(1 for i in items if i["kind"] == "awakener")
+    n_npc = sum(1 for i in items if i["kind"] == "npc")
     dataset = {
         "id": "morimens",
         "title": "忘却前夜",
@@ -340,8 +516,10 @@ def main():
         "shortTitle": "位",
         "unit": "位",
         "datasetLabel": "选角色范围",
-        "intro": "63 位《忘却前夜》唤醒体，加上 18 位剧情角色与守密人——从界域、三维、势力、声优一路细到克苏鲁原型，只看你更愿意把谁留在身边。",
-        "credit": "数据来自 SKeyDB（dansa，CC-BY-NC-SA-4.0）与忘却前夜中文维基；克苏鲁原型考据参考社区讨论 · 爱好者制作的非官方工具",
+        "intro": f"{n_aw} 位《忘却前夜》唤醒体，加上 {n_npc} 位剧情角色——从界域、三维、势力、声优，"
+                 "到来历、强度出场率、发色瞳色与触手断肢异色皮，只看你更愿意把谁留在身边。",
+        "credit": "数据来自 SKeyDB（dansa，CC-BY-NC-SA-4.0）、忘却前夜中文维基与融灾出场率数据；"
+                  "克苏鲁原型考据参考社区讨论 · 外观要素按立绘标注 · 爱好者制作的非官方工具",
         "attrs": attrs_meta,
         "tierNames": ["夯", "顶级", "人上人", "一般", "拉完了"],
         "tierSubs": ["前 5%", "前 20%", "中上", "中下", "后 20%"],
@@ -351,8 +529,9 @@ def main():
 
     js = (
         "/* 忘忘看报 · 忘却前夜 XP 排名鉴定 —— 数据集（由 scripts/gen_morimens_xp_data.py 生成，别手改）\n"
-        "   唤醒体 %d 位 + 剧情角色 %d 位；界域 / 定位 / 稀有度 / 性别 / 身高 / 三维 / 势力 / 克苏鲁原型 / 声优。 */\n"
-        % (sum(1 for i in items if i["kind"] == "awakener"), sum(1 for i in items if i["kind"] == "npc"))
+        "   唤醒体 %d 位 + 剧情角色 %d 位；界域 / 定位 / 稀有度 / 出场率 / 性别 / 身高 / 三维 / 势力 / "
+        "克苏鲁原型 / 发色 / 瞳色 / 外观要素 / 声优。 */\n"
+        % (n_aw, n_npc)
         + "(function (root) {\n  root.DATASET = "
         + json.dumps(dataset, ensure_ascii=False, indent=2)
         + ";\n})(typeof window !== \"undefined\" ? window : globalThis);\n"
