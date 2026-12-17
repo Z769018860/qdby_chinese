@@ -1026,6 +1026,17 @@
       <div class="hstat"><b>${q.contradiction !== null && q.contradiction !== undefined ? pct(q.contradiction) : "—"}</b><i>作答矛盾率</i></div>
     </div>`);
 
+    /* ---- 上传到报告墙 ---- */
+    H.push(`<section class="uploadBox" id="uploadBox">
+      <h2>把这份报告放上墙</h2>
+      <p class="dnote">上传后会出现在「大家的报告」里，别人能看到你的昵称、称号、五档名单和口味画像；也会汇总进「大众口味」，用来和其他人的报告对比。只上传称号、名次顺序与维度效应，不含答题过程。不上传也完全可以，报告依然只存在本地。</p>
+      <div class="uploadRow">
+        <input id="upload-nick" class="nickInput" type="text" maxlength="16" placeholder="填个昵称（最多 16 字）" autocomplete="off" aria-label="昵称">
+        <button class="ghost accent" id="btn-upload" type="button">上传这份报告</button>
+      </div>
+      <div class="uploadMsg" id="uploadMsg"></div>
+    </section>`);
+
     /* ---- 五档 ---- */
     H.push(`<section><h2>五档名单</h2>`);
     const tierSubs = tierSubLabels(r.sizes, r.n);
@@ -1096,6 +1107,9 @@
       H.push(`<section><h2>你的口味画像</h2><p class="dnote">当前范围的角色属性比较单一，暂时算不出系统偏好。</p></section>`);
     }
 
+    /* ---- 和大众口味对比 ---- */
+    H.push(`<section id="crowdSec"><h2>和大众口味对比</h2><div id="crowdBody"><p class="dnote">正在读取大家的报告…</p></div></section>`);
+
     /* ---- 例外 ---- */
     if ((xp.loved && xp.loved.length) || (xp.hated && xp.hated.length)) {
       H.push(`<section><h2>说不清的部分</h2>
@@ -1138,6 +1152,8 @@
 
     $("#rp-body").innerHTML = H.join("");
     bindReportTips(r);
+    initUploadBox(r);
+    renderCrowdCompare(r, false);
   }
 
   function bindReportTips(r) {
@@ -1148,6 +1164,307 @@
       node.addEventListener("mouseenter", (ev) => showTip(ev, c));
       node.addEventListener("mousemove", moveTip);
       node.addEventListener("mouseleave", hideTip);
+    });
+  }
+
+  /* ================= 报告墙 & 大众口味 ================= */
+  const ATTR_LABEL = new Map(DATA.attrs.map((a) => [a.key, a.label]));
+  const wallState = { restore: null, reports: [] };
+
+  function fmtTime(ms) {
+    if (!ms) return "";
+    const d = new Date(ms);
+    const p = (x) => String(x).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+
+  function initUploadBox(r) {
+    const box = $("#uploadBox");
+    if (!box || !window.XPCommunity) return;
+    const input = $("#upload-nick");
+    const btn = $("#btn-upload");
+    const msg = $("#uploadMsg");
+    if (input) input.value = (r._uploaded && r._uploaded.nick) || XPCommunity.getNick();
+    const showDone = (nick) => {
+      btn.textContent = "重新上传";
+      if (input) input.value = nick;
+      if (msg) { msg.textContent = `已上传 ✓ 已出现在「大家的报告」里（昵称：${nick}）`; msg.className = "uploadMsg ok"; }
+    };
+    if (r._uploaded) showDone(r._uploaded.nick);
+    btn.onclick = async () => {
+      if (btn.disabled) return;
+      const nick = (input && input.value ? input.value : "").trim();
+      if (!nick) {
+        if (msg) { msg.textContent = "先填一个昵称（最多 16 字）。"; msg.className = "uploadMsg err"; }
+        if (input) input.focus();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "上传中…";
+      if (msg) { msg.textContent = ""; msg.className = "uploadMsg"; }
+      try {
+        const res = await XPCommunity.uploadReport(r, nick);
+        r._uploaded = { nick: res.nick, id: res.id };
+        showDone(res.nick);
+        renderCrowdCompare(r, true);
+      } catch (e) {
+        btn.textContent = r._uploaded ? "重新上传" : "上传这份报告";
+        if (msg) { msg.textContent = "上传失败：" + (e && e.message ? e.message : e); msg.className = "uploadMsg err"; }
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  }
+
+  async function renderCrowdCompare(r, force) {
+    const body = $("#crowdBody");
+    if (!body || !r || !window.XPCommunity) return;
+    r._crowdToken = (r._crowdToken || 0) + 1;
+    const token = r._crowdToken;
+    body.innerHTML = `<p class="dnote">正在读取大家的报告…</p>`;
+    try {
+      const bundle = await XPCommunity.listReports(!!force);
+      if (r._crowdToken !== token || !document.body.contains(body)) return;
+      const reports = bundle.reports || [];
+      if (!reports.length) {
+        body.innerHTML = `<p class="dnote">还没有人上传报告。点上面的「上传这份报告」，你就是第一位——之后再来就能看到和大众的对比。</p>`;
+        return;
+      }
+      const crowd = XPCommunity.aggregate(reports, { exclude: XPCommunity.getMine() });
+      if (!crowd.n) {
+        body.innerHTML = `<p class="dnote">目前报告墙上只有你自己上传的报告（共 ${reports.length} 份）。等更多人上传后，这里会显示和大众的对比。</p>`;
+        return;
+      }
+      const cmp = XPCommunity.compare(r, crowd);
+      body.innerHTML = crowdHtml(r, cmp, crowd);
+    } catch (e) {
+      if (r._crowdToken !== token) return;
+      body.innerHTML = `<p class="dnote">读取大家的报告失败（${esc(e && e.message ? e.message : e)}）。稍后重新打开报告再试。</p>`;
+    }
+  }
+
+  function crowdHtml(r, cmp, crowd) {
+    const H = [];
+    const phiTxt = cmp.phi === null ? "—" : cmp.phi.toFixed(2);
+    const samePct = cmp.sameTitle ? Math.round(cmp.sameTitle.pct * 100) : 0;
+    const topTitle = crowd.titles[0] ? crowd.titles[0].title : "—";
+    const topTitlePct = crowd.titles[0] ? Math.round(crowd.titles[0].pct * 100) : 0;
+    const top1 = crowd.items.find((x) => ITEM_BY_ID.has(x.id));
+    const top1Item = top1 ? ITEM_BY_ID.get(top1.id) : null;
+
+    H.push(`<p class="dnote">对比的是报告墙上 <b>${crowd.n}</b> 份别人上传的报告（不含你自己上传的），覆盖 ${crowd.itemCount} 位角色。样本还不多时数字会晃，仅供参考。</p>`);
+    H.push(`<div class="hstats crowdStats">
+      <div class="hstat"><b>${phiTxt}</b><i>相似度 φ（${cmp.compared} 位重合）</i></div>
+      <div class="hstat"><b>${samePct}%</b><i>和你同称号「${esc(cmp.myTitle)}」</i></div>
+      <div class="hstat"><b>${esc(topTitle)}</b><i>大众最常见称号 ${topTitlePct}%</i></div>
+      <div class="hstat"><b>${top1Item ? esc(top1Item.name) : "—"}</b><i>大众最爱</i></div>
+    </div>`);
+
+    const diffBlock = (list, label, note) => {
+      if (!list.length) return "";
+      const html = list.map((x) => {
+        const it = ITEM_BY_ID.get(x.id);
+        if (!it) return "";
+        return `<div class="cdItem">${tileHTML(it, true)}<div class="cdTxt"><b>${esc(it.name)}</b><span>你的前 ${Math.max(1, Math.round(x.pUser * 100))}% · 大众前 ${Math.max(1, Math.round(x.pCrowd * 100))}%</span></div></div>`;
+      }).join("");
+      return `<div class="crowdBlock"><div class="exlabel">${esc(label)}</div>${note ? `<p class="dnote cdSub">${esc(note)}</p>` : ""}<div class="crowdRow">${html}</div></div>`;
+    };
+    const diffHtml = diffBlock(cmp.more, "你比大众更爱的人", "") +
+      diffBlock(cmp.less, "大众比你更爱的人", "");
+    if (diffHtml) H.push(diffHtml);
+    else H.push(`<p class="dnote cdSub">你的排序和大众基本一致，几乎没有明显的反差角色。</p>`);
+
+    const top = crowd.items.filter((x) => ITEM_BY_ID.has(x.id)).slice(0, 5);
+    if (top.length) {
+      H.push(`<div class="crowdBand"><div class="exlabel">大众心中的 TOP 5</div><div class="herotop">` +
+        top.map((x, i) => {
+          const it = ITEM_BY_ID.get(x.id);
+          return `<div class="ht" title="${esc(it.name)}">${tileHTML(it, true)}<span><em>${i + 1}</em>${esc(it.name)}</span></div>`;
+        }).join("") + `</div></div>`);
+    }
+
+    const dims = cmp.dimRows.slice(0, 10);
+    if (dims.length) {
+      H.push(`<div class="crowdBlock"><div class="exlabel">口味维度对照（各自最吃的那一档）</div><div class="cdDims">`);
+      for (const d of dims) {
+        H.push(`<div class="cdDim${d.match ? " match" : ""}">
+          <span class="cdName">${esc(d.label)}</span>
+          <span class="cdYou">你 <b>${esc(d.uVal)}</b> <em>${d.uEff >= 0 ? "+" : ""}${d.uEff.toFixed(2)}</em></span>
+          <span class="cdAll">大众 <b>${esc(d.cVal)}</b> <em>${d.cEff >= 0 ? "+" : ""}${d.cEff.toFixed(2)}</em></span>
+        </div>`);
+      }
+      H.push(`</div><p class="dnote cdNote">「大众」列是各份报告在该维度效应的平均值，不是统计检验结论；两边最吃同一档的维度用亮色标出。</p></div>`);
+    }
+    return H.join("");
+  }
+
+  function openWall() {
+    if (!window.XPCommunity) { showToast("报告墙模块尚未加载"); return; }
+    wallState.restore = {
+      wizard: !$("#wizard").classList.contains("hidden"),
+      game: !$("#game").classList.contains("hidden"),
+      report: !$("#report").classList.contains("hidden"),
+    };
+    $("#wizard").classList.add("hidden");
+    $("#game").classList.add("hidden");
+    $("#report").classList.add("hidden");
+    hideTip();
+    $("#wall").classList.remove("hidden");
+    $("#wall").scrollTop = 0;
+    loadWall(false);
+  }
+
+  function closeWall() {
+    $("#wall").classList.add("hidden");
+    const s = wallState.restore;
+    wallState.restore = null;
+    if (s && s.report) $("#report").classList.remove("hidden");
+    else if (s && s.game) $("#game").classList.remove("hidden");
+    else $("#wizard").classList.remove("hidden");
+  }
+
+  async function loadWall(force) {
+    const sub = $("#wall-sub");
+    if (!sub) return;
+    if (!wallState.reports.length) sub.textContent = "正在读取…";
+    else sub.textContent = "正在刷新…";
+    try {
+      const bundle = await XPCommunity.listReports(!!force);
+      wallState.reports = bundle.reports || [];
+      renderWall(wallState.reports);
+    } catch (e) {
+      sub.textContent = "读取失败：" + (e && e.message ? e.message : e);
+    }
+  }
+
+  function reportItemIds(rep) {
+    const out = [];
+    for (const id of rep.order || []) {
+      const it = ITEM_BY_ID.get(id);
+      if (it) out.push(it);
+    }
+    return out;
+  }
+
+  function wallCardHtml(rep, idx) {
+    const items = reportItemIds(rep);
+    const top = items.slice(0, 5);
+    return `<div class="wcard" data-idx="${idx}">
+      <div class="whead">
+        <b class="wnick">${esc(rep.nick)}</b>
+        <span class="wtag">${esc(rep.title)} · ${esc(rep.code)}</span>
+        <span class="wtime">${esc(fmtTime(rep.time))}</span>
+      </div>
+      ${rep.summary ? `<p class="wsum">${esc(rep.summary)}</p>` : ""}
+      <div class="wmeta">τ ${rep.tau.toFixed(2)} · 标签解释 ${Math.round(rep.r2 * 100)}% · ${rep.n} 位 · 答 ${rep.answered} 题 · 置信度越高越稳</div>
+      <div class="wtop">${top.map((it) => `<span class="wav" title="${esc(it.name)}">${tileHTML(it, true)}<i>${esc(it.name)}</i></span>`).join("")}</div>
+      <button class="ghost tiny wmore" type="button">展开五档与口味 →</button>
+      <div class="wdetail hidden"></div>
+    </div>`;
+  }
+
+  function wallDetailHtml(rep) {
+    const items = reportItemIds(rep);
+    const H = [];
+    let sizes = rep.sizes;
+    if (!Array.isArray(sizes) || sizes.length !== 5 || sizes.reduce((a, b) => a + b, 0) !== items.length) {
+      const props = DATA.tierProps || TIER_PROPS;
+      sizes = typeof window.tierSizes === "function" ? window.tierSizes(items.length, props) : [];
+    }
+    if (sizes.length === 5) {
+      let at = 0;
+      H.push(`<div class="wtiers">`);
+      for (let k = 0; k < 5; k++) {
+        const slice = items.slice(at, at + sizes[k]);
+        at += sizes[k];
+        H.push(`<div class="wtier tier-${k + 1}"><b>${esc(TIER_WORDS[k])}</b><div class="wtItems">` +
+          (slice.length ? slice.map((it) => `<span class="wchip" title="${esc(it.name)}">${imgMarkup(it, true)}<i>${esc(it.name)}</i></span>`).join("") : `<span class="tempty">空</span>`) +
+          `</div></div>`);
+      }
+      H.push(`</div>`);
+    }
+    const dimRows = [];
+    for (const key of Object.keys(rep.dims || {})) {
+      const label = ATTR_LABEL.get(key);
+      if (!label) continue;
+      const rows = rep.dims[key].slice().sort((a, b) => b[1] - a[1]);
+      const span = rows[0][1] - rows[rows.length - 1][1];
+      dimRows.push({ label, top: rows[0], span });
+    }
+    dimRows.sort((a, b) => b.span - a.span);
+    if (dimRows.length) {
+      H.push(`<div class="wdims">` + dimRows.slice(0, 4).map((d) =>
+        `<span class="wdim"><b>${esc(d.label)}</b> 最吃 ${esc(d.top[0])} <em>${d.top[1] >= 0 ? "+" : ""}${d.top[1].toFixed(2)}</em></span>`
+      ).join("") + `</div>`);
+    }
+    return H.join("");
+  }
+
+  function wallCrowdDims(crowd) {
+    const rows = [];
+    for (const key of Object.keys(crowd.dims || {})) {
+      const label = ATTR_LABEL.get(key);
+      if (!label) continue;
+      const d = crowd.dims[key];
+      rows.push({ label, top: d.rows[0], span: d.span });
+    }
+    rows.sort((a, b) => b.span - a.span);
+    return rows.slice(0, 6);
+  }
+
+  function renderWall(reports) {
+    const sub = $("#wall-sub");
+    const crowdEl = $("#wall-crowd");
+    const listEl = $("#wall-list");
+    if (!reports.length) {
+      sub.textContent = "还没有人上传报告";
+      crowdEl.innerHTML = "";
+      listEl.innerHTML = `<p class="dnote">完成一套排序后，在报告页点「上传这份报告」，就会出现在这里。</p>`;
+      return;
+    }
+    const crowd = XPCommunity.aggregate(reports);
+    const latest = reports.reduce((m, x) => Math.max(m, x.time || 0), 0);
+    const newest = reports[0];
+    sub.textContent = `共 ${reports.length} 份报告 · 最新一份 ${fmtTime(latest)}（${newest ? newest.nick : ""}） · 只公开称号、五档名单与口味画像，不含答题明细`;
+
+    const H = [];
+    H.push(`<section class="wallCrowd"><h2>大众口味</h2>
+      <p class="dnote">把每份报告里的名次换成百分位后平均，得到大众对每位角色的相对偏好；共 ${crowd.n} 份报告、${crowd.itemCount} 位角色被评价过。</p>`);
+    const top = crowd.items.filter((x) => ITEM_BY_ID.has(x.id)).slice(0, 5);
+    if (top.length) {
+      H.push(`<div class="exlabel">大众心中的 TOP 5</div><div class="herotop">` +
+        top.map((x, i) => {
+          const it = ITEM_BY_ID.get(x.id);
+          return `<div class="ht" title="${esc(it.name)}">${tileHTML(it, true)}<span><em>${i + 1}</em>${esc(it.name)}</span></div>`;
+        }).join("") + `</div>`);
+    }
+    if (crowd.titles.length) {
+      H.push(`<div class="exlabel">最常见的称号</div><div class="vaRow">` +
+        crowd.titles.slice(0, 8).map((t) => `<span class="vaChip"><b>${esc(t.title)}</b> ×${t.cnt}</span>`).join("") + `</div>`);
+    }
+    const dims = wallCrowdDims(crowd);
+    if (dims.length) {
+      H.push(`<div class="exlabel">大众最吃的口味维度</div><div class="cdDims">` +
+        dims.map((d) => `<div class="cdDim"><span class="cdName">${esc(d.label)}</span><span class="cdAll">最吃 <b>${esc(d.top.v)}</b> <em>${d.top.eff >= 0 ? "+" : ""}${d.top.eff.toFixed(2)}</em>（n=${d.top.n}）</span></div>`).join("") +
+        `</div>`);
+    }
+    H.push(`</section>`);
+    crowdEl.innerHTML = H.join("");
+
+    listEl.innerHTML = `<section><h2>报告墙</h2>` + reports.map((rep, idx) => wallCardHtml(rep, idx)).join("") + `</section>`;
+    $$("#wall-list .wcard").forEach((node) => {
+      const btn = node.querySelector(".wmore");
+      const detail = node.querySelector(".wdetail");
+      if (!btn || !detail) return;
+      btn.addEventListener("click", () => {
+        if (!detail.dataset.built) {
+          detail.innerHTML = wallDetailHtml(wallState.reports[Number(node.dataset.idx)]);
+          detail.dataset.built = "1";
+        }
+        const willShow = detail.classList.contains("hidden");
+        detail.classList.toggle("hidden", !willShow);
+        btn.textContent = willShow ? "收起 ↑" : "展开五档与口味 →";
+      });
     });
   }
 
@@ -1240,7 +1557,7 @@
     $("#step-dataset-label").textContent = DATA.datasetLabel || `选${DATA.shortTitle || ""}范围`;
     const foot = $("#wiz-foot");
     if (foot) {
-      foot.innerHTML = `${esc(DATA.credit || "")}${DATA.credit ? "<br>" : ""}全部计算与存档都只在这台设备的浏览器里完成。`;
+      foot.innerHTML = `${esc(DATA.credit || "")}${DATA.credit ? "<br>" : ""}全部计算与存档都在这台设备的浏览器里完成；上传报告完全由你主动决定。`;
     }
     $$("#modes .mode").forEach((b) => {
       const mode = b.dataset.mode;
@@ -1291,6 +1608,10 @@
     $("#btn-back").onclick = closeReport;
     $("#btn-restart").onclick = openWizardForNew;
     $("#btn-share").onclick = generateShare;
+    $("#btn-wall").onclick = openWall;
+    $("#btn-wall-wizard").onclick = openWall;
+    $("#wall-back").onclick = closeWall;
+    $("#wall-refresh").onclick = () => loadWall(true);
 
     $("#dlg-report").onclick = () => {
       $("#basicdlg").classList.add("hidden");
@@ -1315,19 +1636,21 @@
       if (e.key === "Escape") {
         if (shareOpen) { closeShare(); return; }
         if (dlgOpen) { $("#basicdlg").classList.add("hidden"); return; }
+        if (!$("#wall").classList.contains("hidden")) { closeWall(); return; }
         if (!$("#report").classList.contains("hidden")) { closeReport(); return; }
         return;
       }
       if (shareOpen || dlgOpen) return;
+      if (!$("#wall").classList.contains("hidden")) return;
       if (!$("#report").classList.contains("hidden")) return;
       if ($("#game").classList.contains("hidden")) return;
+      const tag0 = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag0 === "INPUT" || tag0 === "TEXTAREA" || tag0 === "SELECT") return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
         e.preventDefault();
         undo();
         return;
       }
-      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (currentQ && currentQ.kind === "1v1") {
         if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A" || e.key === "1") {
           e.preventDefault(); answer1v1UI("left");
@@ -1403,6 +1726,10 @@
     openReport,
     closeReport,
     closeShare,
+    openWall,
+    renderCrowdCompare,
+    closeWall,
+    get wallReports() { return wallState.reports; },
     showWizard: () => showWizard(null, "r4"),
   };
 
