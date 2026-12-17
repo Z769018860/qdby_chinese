@@ -248,8 +248,14 @@ function mount(){
   if(state.mounted)return true;
   const tabs=$('morimensTabs'),main=document.querySelector('main.wrap');if(!tabs||!main)return false;
   style();
-  if(!$(TAB_ID)){const b=document.createElement('button');b.type='button';b.className='morimensTab';b.id=TAB_ID;b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.setAttribute('aria-controls',PANEL_ID);b.textContent=ui('主线困难榜单','Hard Main-story');const z=$('morimensZonesTab');if(z&&z.nextSibling)tabs.insertBefore(b,z.nextSibling);else tabs.appendChild(b);b.addEventListener('click',open)}
-  if(!$(PANEL_ID)){const p=document.createElement('div');p.id=PANEL_ID;p.setAttribute('role','tabpanel');p.hidden=true;p.innerHTML=shell();const a=$('morimensZonesPanel');if(a&&a.parentNode)a.parentNode.insertBefore(p,a.nextSibling);else main.appendChild(p)}
+  /* 页签 / 面板现在由 morimens-dtide.js 静态预建；这里兼容旧路径（单独加载本模块时仍可自建） */
+  let mhTab=$(TAB_ID);
+  if(!mhTab){const b=document.createElement('button');b.type='button';b.className='morimensTab';b.id=TAB_ID;b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.setAttribute('aria-controls',PANEL_ID);b.textContent=ui('主线困难榜单','Hard Main-story');const z=$('morimensZonesTab');if(z&&z.nextSibling)tabs.insertBefore(b,z.nextSibling);else tabs.appendChild(b);mhTab=b}
+  if(mhTab&&!mhTab.dataset.mhClick){mhTab.dataset.mhClick='1';mhTab.addEventListener('click',open)}
+  let mhPanel=$(PANEL_ID);
+  if(!mhPanel){const p=document.createElement('div');p.id=PANEL_ID;p.setAttribute('role','tabpanel');p.hidden=true;const a=$('morimensZonesPanel');if(a&&a.parentNode)a.parentNode.insertBefore(p,a.nextSibling);else main.appendChild(p);mhPanel=p}
+  if(mhPanel&&!mhPanel.querySelector('.mh'))mhPanel.innerHTML=shell();
+
   tabs.addEventListener('click',e=>{const hit=e.target.closest?.('.morimensTab');if(hit&&hit.id!==TAB_ID){const p=$(PANEL_ID);if(p)p.hidden=true;$(TAB_ID)?.setAttribute('aria-selected','false')}},true);
   const panel=$(PANEL_ID);
   panel.addEventListener('click',e=>{
@@ -263,8 +269,8 @@ function mount(){
     const tr=e.target.closest('tr[data-mh-row]');if(tr){const k=tr.dataset.mhRow,had=state.open.has(k);state.open.clear();if(!had)state.open.add(k);render();if(k.startsWith('c'))loadGear().then(()=>render());return}
   });
   state.mounted=true;
-  if(location.hash===HASH)open();
+  if(location.hash===HASH||(panel&&!panel.hidden))setTimeout(open,0);
   return true;
 }
-let tries=0;const iv=setInterval(()=>{if(mount()||++tries>120)clearInterval(iv)},500);
+let tries=0;if(!mount()){const iv=setInterval(()=>{if(mount()||++tries>120)clearInterval(iv)},150)}
 })();

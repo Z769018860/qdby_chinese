@@ -26,7 +26,7 @@
   const TIER_NAMES = DATA.tierNames || ["夯", "顶级", "人上人", "普通", "拉完了"];
   const UNIT = DATA.unit || "位";
   const REALM_COLORS = {
-    血肉: "#e8695f", 深海: "#5fe0d0", 混沌: "#b06bd9", 超维: "#e3b341",
+    血肉: "#ff7180", 深海: "#5cb8ff", 混沌: "#e7b65c", 超维: "#b98cff",
   };
   const NPC_COLOR = "#9fb6d6";
 
