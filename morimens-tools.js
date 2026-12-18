@@ -91,7 +91,7 @@ function setupMorimensReplayShell(){
 /* 忘忘看报 · 标签懒加载：首页只显示标签卡片，点进标签后才按需加载该标签的模块与数据 */
 (()=>{
   'use strict';
-  const assetVersion="20261218.3";
+  const assetVersion="20261218.4";
   const $=id=>document.getElementById(id);
   const isEn=()=>{try{return localStorage.getItem('morimens.language')==='en'}catch{return false}};
   const ui=(zh,en)=>isEn()?en:zh;
@@ -102,7 +102,7 @@ function setupMorimensReplayShell(){
     {tab:'zones',zh:'地图怪物总览',en:'Map & Monster Overview',descZh:'各期禁区地图、关卡怪物、行动意图与技能数值，以及客户端全部地图总览。',descEn:'Zone maps by season, monsters, intents and skill values, plus every map from the client data.',tagsZh:['地图','怪物'],tagsEn:['Maps','Monsters']},
     {tab:'replay',zh:'战斗回放复盘',en:'Replay Review',descZh:'输入 battleUuid 或完整回放码，在本地解码回放，查看时间线、配队与评分。',descEn:'Enter a battleUuid or replay code to decode a replay locally with timeline, lineup and scoring.',tagsZh:['回放','复盘'],tagsEn:['Replay','Review']},
     {tab:'mainhard',zh:'主线困难榜单',en:'Hard Main-story',descZh:'主线困难关卡的通关回放统计、速通榜与常用配队。',descEn:'Clear-replay statistics, speed ranks and common teams for hard main-story stages.',tagsZh:['主线','回放'],tagsEn:['Story','Clears']},
-    {tab:'tier',zh:'自定义T表',en:'Custom Tier List',descZh:'唤醒体 / 命轮 / 造物 / 密契等图片池，拖拽排出自己的 T 表并导出分享图。',descEn:'Drag awakeners, wheels, creations and covenants from the pool into your own tier list and export it.',tagsZh:['T表','分享'],tagsEn:['Tier list','Share']},
+    {tab:'tier',zh:'自定义T表',en:'Custom Tier List',descZh:'唤醒体 / 命轮 / 造物 / 好感度戒指 / 密契等图片池，拖拽排出自己的 T 表并导出分享图。',descEn:'Drag awakeners, wheels, creations, affinity rings and covenants from the pool into your own tier list and export it.',tagsZh:['T表','分享'],tagsEn:['Tier list','Share']},
     {tab:'assist',zh:'互助助战列表',en:'Assist List',descZh:'玩家互助助战登记与查询，按赛季查看可借用的助战。',descEn:'Community assist registrations and lookups by season.',tagsZh:['互助','助战'],tagsEn:['Assist','Community']},
     {tab:'calc',zh:'伤害计算器',en:'Damage Calculator',descZh:'基于 SKeyDB 数据的技能 / 事件伤害计算，支持命轮、密契、启灵与专属状态。',descEn:'Skill and event damage calculator built on SKeyDB data, with wheels, covenants, enlightenment and signature states.',tagsZh:['计算器','配装'],tagsEn:['Calculator','Builds']},
     {tab:'summon',zh:'卡池活动复刻日历',en:'Banner & Rerun Calendar',descZh:'卡池、复刻与角色活动日历，含「银河闪耀时」逐日换池日程。',descEn:'Banners, reruns and character events, including the daily galaxy awaken schedule.',tagsZh:['卡池','日历'],tagsEn:['Banners','Calendar']},
