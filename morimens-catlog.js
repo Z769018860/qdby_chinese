@@ -295,8 +295,10 @@
     const main = document.querySelector('main.wrap');
     if (!tabs || !main) return false;
 
-    if (!$(TAB_ID)) {
-      const btn = document.createElement('button');
+    /* 页签 / 面板现在由 morimens-dtide.js 静态预建；这里兼容旧路径（单独加载本模块时仍可自建） */
+    let btn = $(TAB_ID);
+    if (!btn) {
+      btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'morimensTab';
       btn.id = TAB_ID;
@@ -307,18 +309,25 @@
       const love = $('morimensLoveTab');
       if (love && love.nextSibling) tabs.insertBefore(btn, love.nextSibling);
       else tabs.appendChild(btn);
+    }
+    if (btn && !btn.dataset.catlogClick) {
+      btn.dataset.catlogClick = '1';
       btn.addEventListener('click', () => { open(); });
     }
 
-    if (!$(PANEL_ID)) {
-      const panel = document.createElement('div');
+    let panel = $(PANEL_ID);
+    if (!panel) {
+      panel = document.createElement('div');
       panel.id = PANEL_ID;
       panel.setAttribute('role', 'tabpanel');
       panel.hidden = true;
-      panel.innerHTML = shellHtml();
       const anchor = $('morimensLovePanel') || $('morimensCommentsPanel') || null;
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(panel, anchor.nextSibling);
       else main.appendChild(panel);
+    }
+    if (panel && !panel.querySelector('.catlogShell')) {
+      panel.innerHTML = shellHtml();
+      panel.dataset.catlogReady = '1';
     }
 
     bindUi();
@@ -962,10 +971,15 @@
       let tries = 0;
       const timer = setInterval(() => {
         tries += 1;
-        if (mount() || tries > 500) clearInterval(timer);   // 最多等 60s，等榜单面板把标签栏建出来
+        if (mount()) {
+          clearInterval(timer);
+          const panel = $(PANEL_ID);
+          if (location.hash === HASH || (panel && !panel.hidden)) setTimeout(open, 0);
+        } else if (tries > 500) clearInterval(timer);   // 最多等 60s，等榜单面板把标签栏建出来
       }, 120);
     }
-    if (location.hash === HASH) setTimeout(open, 0);
+    const bootPanel = $(PANEL_ID);
+    if (location.hash === HASH || (bootPanel && !bootPanel.hidden)) setTimeout(open, 0);
     window.addEventListener('morimens-language-change', () => {
       if (!state.mounted) return;
       const btn = $(TAB_ID);

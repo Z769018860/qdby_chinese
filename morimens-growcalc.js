@@ -52,27 +52,35 @@
     return location.hash;
   }
 
-  let tries = 0;
+  let tries = 0, booted = false;
   function boot() {
+    if (booted) return;
     if (!window.MorimensTabs) {                     // 等 dtide 把标签系统搭好
       if (tries++ < 60) setTimeout(boot, 250);
       return;
     }
-    if ($('morimensGrowPanel')) return;
+    const existingPanel = $('morimensGrowPanel');
+    if (existingPanel && existingPanel.dataset.growReady === '1') { booted = true; return; }
+    booted = true;
     ensureStyle();
-    const panel = document.createElement('div');
+    const panel = existingPanel || document.createElement('div');
     panel.id = 'morimensGrowPanel';
     panel.setAttribute('role', 'tabpanel');
-    panel.hidden = true;
+    if (!existingPanel) panel.hidden = true;
     panel.innerHTML = panelHtml();
+    panel.dataset.growReady = '1';
     const ui = window.MorimensTabs.ui || (zh => zh);
     const entry = window.MorimensTabs.add({ name: 'growcalc', label: ui('培养计算器', 'Growth Calc'), panel });
     const frame = $('growFrame');
     const load = () => { if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src); };
-    if (entry && entry.tab) entry.tab.addEventListener('click', load);
+    if (entry && entry.tab) {
+      entry.tab.addEventListener('pointerenter', load);
+      entry.tab.addEventListener('touchstart', load, { passive: true });
+      entry.tab.addEventListener('click', load);
+    }
     const reload = $('growReload');
     if (reload) reload.addEventListener('click', () => { if (frame) frame.setAttribute('src', SRC + '&t=' + Date.now()); });
-    if (initialHash() === '#growcalc') { load(); window.MorimensTabs.activate('growcalc'); }
+    if (initialHash() === '#growcalc' || location.hash === '#growcalc' || !panel.hidden) { load(); window.MorimensTabs.activate('growcalc'); }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 0));

@@ -6,13 +6,14 @@
   const ui=(cn,en)=>zh()?cn:en;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const STORE='morimens.tierlist.v1';
-  const KINDS=[['awakener','唤醒体','Awakeners'],['wheel','命轮','Wheels'],['relic','造物','Creations'],['relicset','造物套装','Creation sets'],['posse','钥令','Key Tokens'],['covenant','密契','Covenants'],['avatar','头像','Avatars'],['emoji','表情包','Emojis'],['monster','怪物','Monsters']];
+  const KINDS=[['awakener','唤醒体','Awakeners'],['wheel','命轮','Wheels'],['relic','造物','Creations'],['relicset','造物套装','Creation sets'],['ring','好感度戒指','Affinity Rings'],['posse','钥令','Key Tokens'],['covenant','密契','Covenants'],['avatar','头像','Avatars'],['emoji','表情包','Emojis'],['monster','怪物','Monsters']];
   // pool filters: per kind, facet groups of [tag, 中文, English]; items carry tags in `t` (scripts/build_morimens_tier_pool.mjs)
   const REALMS=[['realm:CHAOS','混沌','Chaos'],['realm:CARO','血肉','Caro'],['realm:AEQUOR','深海','Aequor'],['realm:ULTRA','超维','Ultra']];
   const FACETS={
     awakener:[['类型','Type',[['type:ASSAULT','伤害型','Assault'],['type:CHORUS','辅助型','Chorus'],['type:WARDEN','防御型','Warden']]],['界域','Realm',REALMS]],
     wheel:[['主属性','Main stat',[['stat:CRIT_RATE','暴击率','Crit Rate'],['stat:CRIT_DMG','暴击伤害','Crit DMG'],['stat:DMG_AMP','伤害强效','DMG Amp'],['stat:REALM_MASTERY','界域精通','Realm Mastery'],['stat:DEATH_RESISTANCE','死亡抵抗','Death Resistance'],['stat:ALIEMUS_REGEN','狂气回充','Aliemus Regen'],['stat:KEYFLARE_REGEN','银钥充能','Keyflare Regen'],['stat:SIGIL_YIELD','黑印掉落','Sigil Yield']]],['界域','Realm',[...REALMS,['realm:NEUTRAL','中立','Neutral']]]],
     relic:[['来源','Source',[['src:FADED_LEGACY','忘却篇造物','Faded Legacy'],['src:ASTRAL_REIGN','星辰篇造物','Astral Reign'],['src:DZONE','融灾造物','D-Zone'],['src:PENDULUM','时灵摆（列车）','Chrono Pendulum'],['src:DIMENSIONAL_IMAGE','维度影像','Dimensional Image'],['src:EVENT','活动造物','Event'],['src:OTHER','其他','Other']]]],
+    ring:[['系列','Series',[['fam:B','B 系','Series B'],['fam:C','C 系','Series C'],['fam:D','D 系','Series D'],['fam:O','O 系','Series O']]]],
     posse:[['界域','Realm',[...REALMS,['realm:FADED_LEGACY','忘却篇','Faded Legacy'],['realm:OTHER','其他','Other']]]],
     emoji:[['类型','Type',[['cat:char','角色表情','Character'],['cat:myturn','回合提示','My turn'],['cat:sy','系统表情','System']]],['获取方式','How to get',[['get:core','核心课题奖励','Core Quest reward'],['get:season','赛季奖励','Season reward'],['get:invite','无形者的请柬','Invitation'],['get:shop','商店 / 兑换','Shop / exchange'],['get:event','活动奖励','Event reward'],['get:other','其他','Other']]]],
     monster:[['阶级','Rank',[['rank:Boss','首领','Boss'],['rank:Elite','精英','Elite'],['rank:Normal','普通','Normal']]],['特性','Trait',[['trait:Humanoid','人型','Humanoid'],['trait:Departed','亡灵','Departed'],['trait:Beast','野兽','Beast'],['trait:Insectoid','虫族','Insectoid'],['trait:Plant','植物','Plant'],['trait:Mutant','异变体','Mutant'],['trait:Empty Shell','空壳','Empty Shell'],['trait:Kynde','眷族','Kynde'],['trait:Dominion','主宰','Dominion'],['trait:Awakener','唤醒体','Awakener'],['trait:Sculptors','雕塑家协会','Sculptors'],['trait:Lightbearers','提灯教会','Lightbearers'],['trait:Committee','审查会','Committee'],['trait:Snowfield','雪原','Snowfield'],['trait:Primordial Shadow','原初投影','Primordial Shadow'],['trait:Caro','血肉','Caro'],['trait:Aequor','深海','Aequor'],['trait:Ultra','超维','Ultra'],['trait:Unknown','未知','Unknown']]]]
@@ -86,9 +87,10 @@
       .tlCard{display:flex;gap:8px;background:#10161f;border:1px solid #2a3446;border-radius:8px;padding:8px;font-size:12px;line-height:1.55;color:#cbd5e1;min-width:0}
       .tlCard img{width:40px;height:40px;object-fit:cover;border-radius:6px;flex:none;background:#0b0f16}
       .tlCard b{color:#f1d69f;font-size:14px}.tlCard .tlMeta{color:#8fa2bd}.tlCard .tlLine b{font-size:12px;color:#e8c987}
-      .tlTip{position:fixed;z-index:9999;max-width:min(380px,92vw);max-height:80vh;overflow:hidden;pointer-events:none;background:#0f1520;border:1px solid #f1d69f;border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.55);font-size:12.5px;line-height:1.6;color:#d6deea}
+      .tlTip{position:fixed;z-index:9999;max-width:min(440px,94vw);max-height:88vh;overflow:hidden;pointer-events:none;background:#0f1520;border:1px solid #f1d69f;border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.55);font-size:12.5px;line-height:1.6;color:#d6deea}
+      .tlTip .tlLine,.tlCard .tlLine{white-space:pre-wrap}
       .tlTip b.tlName{color:#f1d69f;font-size:15px}.tlTip .tlAlt{color:#8290a2;margin-left:6px}.tlTip .tlMeta{color:#8fa2bd;margin:2px 0 4px}.tlTip .tlLine{margin-top:4px}.tlTip .tlLine b{color:#e8c987}
-      @media(max-width:640px){.tlRow{grid-template-columns:78px 1fr 30px}.tlItem{width:60px;height:60px}.tlLabel textarea{font-size:16px}}`;
+      @media(max-width:640px){.tlTip{font-size:12px;line-height:1.55;padding:8px 10px}.tlRow{grid-template-columns:78px 1fr 30px}.tlItem{width:60px;height:60px}.tlLabel textarea{font-size:16px}}`;
     document.head.appendChild(s);
   }
 
@@ -120,6 +122,25 @@
         }
       }
       if(opts.length&&!(FACETS.relic||[]).some(g=>g[0]==='套装'))FACETS.relic.push(['套装','Set',opts]);
+    }catch{}
+    // 好感度戒指：1.0.43 起每位唤醒体满好感（Lv.20）时由邮件附赠的专属戒指，数据来自解密后的 Item/Mail/AwakerFavorability
+    // 悬浮时显示：编号 · 唤醒体 · 好感等级，戒指文字，以及该枚戒指对应的好感度邮件全文
+    try{
+      const rings=(await (await fetch('data/morimens/game/tier-rings.json',{cache:'no-cache'})).json()).rings||[];
+      for(const r of rings){
+        const k=key('ring',r.id);
+        if(!catalog.has(k))catalog.set(k,{id:r.id,en:r.en||r.zh,zh:r.zh,img:r.img,kind:'ring',t:r.t||[]});
+        details[k]={
+          m:[
+            `${r.code} · ${r.awaker}${r.awakerEn?`（${r.awakerEn}）`:''} · 好感 Lv.${r.lv} · 戒指 ${r.ringId} / 邮件 ${r.mailId}`,
+            `${r.code} · ${r.awakerEn||r.awaker} · Affinity Lv.${r.lv} · Ring ${r.ringId} / Mail ${r.mailId}`
+          ],
+          x:[
+            {h:['戒指文字','Ring text'],t:[r.desc,r.desc]},
+            {h:[`好感度邮件《${r.mailName}》`,`Affinity mail “${r.mailName}”`],t:[r.mail,r.mail]}
+          ]
+        };
+      }
     }catch{}
     try{await import('./morimens-term-270.js?v=270')}catch{}
   }
