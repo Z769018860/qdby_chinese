@@ -91,7 +91,7 @@ function setupMorimensReplayShell(){
 /* 忘忘看报 · 标签懒加载：首页只显示标签卡片，点进标签后才按需加载该标签的模块与数据 */
 (()=>{
   'use strict';
-  const assetVersion="20261218.1";
+  const assetVersion="20261218.2";
   const $=id=>document.getElementById(id);
   const isEn=()=>{try{return localStorage.getItem('morimens.language')==='en'}catch{return false}};
   const ui=(zh,en)=>isEn()?en:zh;
