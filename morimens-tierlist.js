@@ -6,7 +6,10 @@
   const ui=(cn,en)=>zh()?cn:en;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const STORE='morimens.tierlist.v1';
-  const KINDS=[['awakener','唤醒体','Awakeners'],['wheel','命轮','Wheels'],['relic','造物','Creations'],['relicset','造物套装','Creation sets'],['ring','好感度戒指','Affinity Rings'],['posse','钥令','Key Tokens'],['covenant','密契','Covenants'],['avatar','头像','Avatars'],['emoji','表情包','Emojis'],['monster','怪物','Monsters']];
+  // 好感度戒指分类暂缓上线：到 RING_RELEASE_AT 自动回到图片池（此刻之前既不显示标签也不请求 tier-rings.json）
+  const RING_RELEASE_AT=Date.parse('2026-12-25T12:30:00+08:00');
+  const ringReleased=()=>Date.now()>=RING_RELEASE_AT;
+  const KINDS=[['awakener','唤醒体','Awakeners'],['wheel','命轮','Wheels'],['relic','造物','Creations'],['relicset','造物套装','Creation sets'],...(ringReleased()?[['ring','好感度戒指','Affinity Rings']]:[]),['posse','钥令','Key Tokens'],['covenant','密契','Covenants'],['avatar','头像','Avatars'],['emoji','表情包','Emojis'],['monster','怪物','Monsters']];
   // pool filters: per kind, facet groups of [tag, 中文, English]; items carry tags in `t` (scripts/build_morimens_tier_pool.mjs)
   const REALMS=[['realm:CHAOS','混沌','Chaos'],['realm:CARO','血肉','Caro'],['realm:AEQUOR','深海','Aequor'],['realm:ULTRA','超维','Ultra']];
   const FACETS={
@@ -125,6 +128,7 @@
     }catch{}
     // 好感度戒指：1.0.43 起每位唤醒体满好感（Lv.20）时由邮件附赠的专属戒指，数据来自解密后的 Item/Mail/AwakerFavorability
     // 悬浮时显示：编号 · 唤醒体 · 好感等级，戒指文字，以及该枚戒指对应的好感度邮件全文
+    if(ringReleased()){
     try{
       const rings=(await (await fetch('data/morimens/game/tier-rings.json',{cache:'no-cache'})).json()).rings||[];
       for(const r of rings){
@@ -142,6 +146,7 @@
         };
       }
     }catch{}
+    }
     try{await import('./morimens-term-270.js?v=270')}catch{}
   }
   const zones=()=>window.MorimensDtideZones;
