@@ -489,7 +489,7 @@ assets/morimens/
 - 翻译表尚未收录的新赛季条目（技能 / 状态 / 条件文本、部分怪物名与介绍）由 AI 辅助翻译，维护在 `scripts/data/dzone_ko_*.py`、`scripts/data/dzone_monsters_zh.py`，译名并非官方，翻译表更新后会被官方文本自动覆盖。
 
 ## 自定义 T 表
-`morimens-tierlist.js`：拖放式 T 表，图标池来自 `data/morimens/game/tier-pool.json`（由 `scripts/build_morimens_tier_pool.mjs` 生成，含唤醒体 / 命轮 / 造物 / 钥令 / 密契 / 头像 / 怪物，中英文名与本地图片路径），另有 `tier-relicsets.json`（造物套装）与 `tier-rings.json`（好感度戒指：64 枚，对应 64 位唤醒体满好感 Lv.20 的专属戒指邮件；图标在 `assets/morimens/rings/`，由 `scripts/build_tier_rings.py <ring_table.json> <图标目录>` 生成；悬浮图标显示编号、唤醒体、好感等级、戒指文字与完整好感度邮件）。支持导出 / 导入结构化 JSON（`format: morimens-tierlist`）与下载分享图片；数据只保存在访问者浏览器本地。
+`morimens-tierlist.js`：拖放式 T 表，图标池来自 `data/morimens/game/tier-pool.json`（由 `scripts/build_morimens_tier_pool.mjs` 生成，含唤醒体 / 命轮 / 造物 / 钥令 / 密契 / 头像 / 怪物，中英文名与本地图片路径），另有 `tier-relicsets.json`（造物套装）与 `tier-rings.json`（好感度戒指：63 枚，对应唤醒体满好感 Lv.20 的专属戒指邮件；**暮星·汀克特（D03EX 咫尺光年）的戒指按站主要求不收录**；图标在 `assets/morimens/rings/`，由 `scripts/build_tier_rings.py <ring_table.json> <图标目录>` 生成；悬浮图标显示编号、唤醒体、好感等级、戒指文字与完整好感度邮件）。支持导出 / 导入结构化 JSON（`format: morimens-tierlist`）与下载分享图片；数据只保存在访问者浏览器本地。
 
 怪物行动意图（英文）补充自 Kaiden.gg（`scripts/sync_kaiden_monsters.mjs` → `data/morimens/kaiden/intents.json`，317 个怪物），仅在没有 Morimens.Info.kr 数据时使用，页面内标注来源；其版权归 Kaiden.gg / 游戏方所有。
 

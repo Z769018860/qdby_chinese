@@ -36,6 +36,8 @@ SORT_FAM = {'B': 0, 'C': 1, 'D': 2, 'O': 3}
 
 # SKeyDB ingameId differences
 CODE_ALIAS = {'O01EX': 'O01EX01'}
+# 按站主要求不收录：暮星·汀克特（D03EX 咫尺光年）的戒指
+EXCLUDED_CODES = {'D03EX'}
 
 PLACEHOLDERS = (
     ('%player%', '守密人'),
@@ -88,8 +90,15 @@ def main():
     rows.sort(key=lambda r: sort_key(r['code']))
     rings = []
     written = 0
+    for code in sorted(EXCLUDED_CODES):
+        stale = OUT_ICONS / ('Icon_Ring_%s.webp' % code)
+        if stale.exists():
+            stale.unlink()
+            print('removed excluded icon:', stale.name)
     for r in rows:
         code = r['code']
+        if code in EXCLUDED_CODES:
+            continue
         src = icon_dir / ('Icon_Ring_%s.png' % code)
         if not src.exists():
             raise SystemExit('missing icon: %s' % src)
@@ -140,9 +149,10 @@ def main():
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
     # sanity checks
-    assert len(rings) == 64, len(rings)
-    assert len({x['id'] for x in rings}) == 64
-    assert len({x['code'] for x in rings}) == 64
+    expected = sum(1 for r in rows if r['code'] not in EXCLUDED_CODES)
+    assert len(rings) == expected, (len(rings), expected)
+    assert len({x['id'] for x in rings}) == expected
+    assert len({x['code'] for x in rings}) == expected
     assert all(x['mail'] for x in rings)
     total_icon = sum((OUT_ICONS / ('Icon_Ring_%s.webp' % x['code'])).stat().st_size for x in rings)
     print('rings=%d  json=%.1f KB  icons=%d (%.2f MB, %d rewritten)' % (
