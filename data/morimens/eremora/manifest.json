@@ -3,11 +3,35 @@
     "site": "Eremora",
     "url": "https://eremora.com/leaderboard/abyss",
     "detailEndpointTemplate": "https://eremora.com/u/{uid}/challenges/dzone/{season}/__data.json",
-    "syncedAt": "2026-12-13T02:28:00+08:00",
+    "syncedAt": "2026-12-21T18:19:00+08:00",
     "transport": "Eremora SvelteKit __data.json (server-load stream) via Jina Reader; leaderboard index via public rendered page"
   },
-  "currentSeason": 75,
+  "currentSeason": 76,
   "availableSeasons": [
+    {
+      "seasonId": 76,
+      "labelEn": "Season 76 · Caro Ring",
+      "period": "2026-12-21 – 2027-01-03",
+      "periodShort": "12.21–1.3",
+      "labelZh": "第76期 融灾 · 血肉戒指",
+      "recordCount": 999,
+      "leaderboardEntryCount": 999,
+      "complete": false,
+      "coverageMode": "official-rank-top1000",
+      "path": "data/morimens/eremora/usage/76-local-gzip/index.json",
+      "statsPath": "data/morimens/eremora/stats/76.json",
+      "rankPath": "data/morimens/eremora/rank-index/76.json",
+      "battleArchivePath": "data/morimens/dzone/season76/meta.json",
+      "battleDetailPath": "data/morimens/eremora/usage/76-battle-gzip/index.json",
+      "lowspecPath": "data/morimens/eremora/lowspec/76.json",
+      "payloadEncoding": "table-pool-v2",
+      "ringRealm": "Caro",
+      "ringRealmZh": "血肉",
+      "dataUpdatedAt": "2026-12-21T18:19:00+08:00",
+      "teamDetailRevision": "d9b0e2aacaf3d2ad8320137b8fb70fb3b00e0c03459b3395af26e7374c07ee93",
+      "battleDetailRevision": "ac2a6e1d27b644bd96ae88abeebed9ed81df24cdcfff12616cb64b7765512139",
+      "revision": "d9b0e2aacaf3d2ad8320137b8fb70fb3b00e0c03459b3395af26e7374c07ee93"
+    },
     {
       "seasonId": 75,
       "labelEn": "Season 75 · Chaos Ring",
@@ -16,8 +40,8 @@
       "labelZh": "第75期 融灾 · 混沌戒指",
       "recordCount": 2000,
       "leaderboardEntryCount": 2000,
-      "complete": false,
-      "coverageMode": "official-rank-top2000",
+      "complete": true,
+      "coverageMode": "official-rank-top2000-final",
       "path": "data/morimens/eremora/usage/75-local-gzip/index.json",
       "statsPath": "data/morimens/eremora/stats/75.json",
       "rankPath": "data/morimens/eremora/rank-index/75.json",
@@ -27,10 +51,10 @@
       "payloadEncoding": "table-pool-v2",
       "ringRealm": "Chaos",
       "ringRealmZh": "混沌",
-      "teamDetailRevision": "014732f817fd58bf23f6d8d3dcb849ec8b624676632a2166fb5b970e7b60f714",
-      "battleDetailRevision": "9423628e0b06665d85315834ea645553cc56ffb3753712db8f983989e3d36b9d",
-      "dataUpdatedAt": "2026-12-13T02:28:00+08:00",
-      "revision": "014732f817fd58bf23f6d8d3dcb849ec8b624676632a2166fb5b970e7b60f714"
+      "teamDetailRevision": "c3629ace8b11aca06ddbb685868c691b26bdf43b3c026ed1cd787d0280d1a25c",
+      "battleDetailRevision": "3c7acf5fee33562799377de35673776dcf56c164fe82b8595239587b3ca7c9a3",
+      "dataUpdatedAt": "2026-12-21T17:37:00+08:00",
+      "revision": "c3629ace8b11aca06ddbb685868c691b26bdf43b3c026ed1cd787d0280d1a25c"
     },
     {
       "seasonId": 74,
@@ -264,6 +288,7 @@
     }
   ],
   "discoveredSeasonIds": [
+    76,
     75,
     74,
     73,
@@ -279,6 +304,7 @@
     63
   ],
   "pendingBackfillSeasonIds": [
+    76,
     75,
     74,
     73,
@@ -294,8 +320,8 @@
     63
   ],
   "current": {
-    "leaderboardEntries": 2000,
-    "records": 2000,
+    "leaderboardEntries": 999,
+    "records": 999,
     "complete": true,
     "failures": 0
   },
@@ -396,38 +422,38 @@
     ]
   },
   "rankIndex": {
-    "seasonId": 75,
-    "path": "data/morimens/eremora/rank-index/75.json",
-    "target": 2000,
-    "count": 2000,
+    "seasonId": 76,
+    "path": "data/morimens/eremora/rank-index/76.json",
+    "target": 999,
+    "count": 999,
     "complete": false,
-    "syncedAt": "2026-12-13T02:28:00+08:00",
-    "revision": "s75-top2000-20261213-0228",
+    "syncedAt": "2026-12-21T18:19:00+08:00",
+    "revision": "s76-top1000-20261221-1819",
     "scorePolicy": "official-rank-score",
     "source": "official live Rank.QueryRank response",
-    "activityTid": 83325
+    "activityTid": 83310
   },
   "usageIndex": {
-    "seasonId": 75,
-    "path": "data/morimens/eremora/usage/75-local-gzip/index.json",
-    "statsPath": "data/morimens/eremora/stats/75.json",
-    "target": 2000,
-    "rankIndexCount": 2000,
-    "recordCount": 2000,
+    "seasonId": 76,
+    "path": "data/morimens/eremora/usage/76-local-gzip/index.json",
+    "statsPath": "data/morimens/eremora/stats/76.json",
+    "target": 999,
+    "rankIndexCount": 999,
+    "recordCount": 999,
     "coverage": {
-      "expected": 2000,
-      "covered": 2000,
+      "expected": 999,
+      "covered": 999,
       "coveragePct": 100.0,
       "complete": true
     },
-    "syncedAt": "2026-12-13T02:28:00+08:00",
-    "revision": "014732f817fd58bf23f6d8d3dcb849ec8b624676632a2166fb5b970e7b60f714",
+    "syncedAt": "2026-12-21T18:19:00+08:00",
     "format": "gzip-base64-chunked-v2",
-    "chunks": 2,
+    "encoding": "table-pool-v2",
+    "revision": "d9b0e2aacaf3d2ad8320137b8fb70fb3b00e0c03459b3395af26e7374c07ee93",
+    "chunks": 1,
     "chunkSize": 600000,
-    "chunkBytes": 937534,
-    "rawBytes": 4269466,
-    "encoding": "table-pool-v2"
+    "chunkBytes": 362329,
+    "rawBytes": 1591121
   },
   "rawTop1000Import": {
     "seasonId": 69,
@@ -446,35 +472,35 @@
     "updatedAt": "2026-09-22T01:00:00+08:00"
   },
   "seasonRing": {
-    "seasonId": 75,
-    "realm": "Chaos",
-    "nameZh": "混沌戒指",
-    "nameEn": "Chaos Ring"
+    "seasonId": 76,
+    "realm": "Caro",
+    "nameZh": "血肉戒指",
+    "nameEn": "Caro Ring"
   },
   "latestLocalImport": {
-    "seasonId": 75,
-    "archive": "season_83325",
-    "activityTid": 83325,
+    "seasonId": 76,
+    "archive": "season_83310",
+    "activityTid": 83310,
     "rankRange": [
       1,
-      2000
+      1000
     ],
-    "rankedPlayers": 2000,
-    "parsedRecords": 2000,
-    "teamRows": 9930,
-    "battleRows": 18457,
-    "ringRealm": "Chaos",
-    "ringRealmZh": "混沌",
+    "rankedPlayers": 999,
+    "parsedRecords": 999,
+    "teamRows": 3902,
+    "battleRows": 7020,
+    "ringRealm": "Caro",
+    "ringRealmZh": "血肉",
     "stageNaming": "Zone 1-5",
-    "updatedAt": "2026-12-13T02:28:00+08:00",
-    "revision": "014732f817fd58bf23f6d8d3dcb849ec8b624676632a2166fb5b970e7b60f714",
-    "battleArchive": "data/morimens/dzone/season75/meta.json",
-    "battleDetail": "data/morimens/eremora/usage/75-battle-gzip/index.json",
-    "note": "Season 75 snapshot: Top 2000 rank snapshot 2026-12-13 02:28 + teams_latest.jsonl of the same capture; rows the capture lacks come from the older captures (--fallback-raw).",
+    "updatedAt": "2026-12-21T18:19:00+08:00",
+    "battleArchive": "data/morimens/dzone/season76/meta.json",
+    "battleDetail": "data/morimens/eremora/usage/76-battle-gzip/index.json",
+    "note": "Season 76 snapshot: Top 1000 rank snapshot 2026-12-21 18:19 + teams_latest.jsonl of the same capture; rows the capture lacks come from the older captures (--fallback-raw).",
     "teamRowsBySource": {
-      "teams_latest.jsonl": 9930
+      "teams_latest.jsonl": 3902
     },
-    "payloadEncoding": "table-pool-v2"
+    "payloadEncoding": "table-pool-v2",
+    "revision": "d9b0e2aacaf3d2ad8320137b8fb70fb3b00e0c03459b3395af26e7374c07ee93"
   },
   "postbug69Import": {
     "seasonId": 69,

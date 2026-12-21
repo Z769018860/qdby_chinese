@@ -1,0 +1,15 @@
+{
+  "format": "gzip-base64-chunked-v2",
+  "seasonId": 76,
+  "recordCount": 999,
+  "battleCount": 0,
+  "source": "local detailed __data.json import",
+  "revision": "d9b0e2aacaf3d2ad8320137b8fb70fb3b00e0c03459b3395af26e7374c07ee93",
+  "generatedAt": "2026-12-21T18:19:00+08:00",
+  "chunks": [
+    "data/morimens/eremora/usage/76-local-gzip/chunk-000.b64"
+  ],
+  "chunkSize": 600000,
+  "compressedBytes": 362329,
+  "rawBytes": 1591121
+}
