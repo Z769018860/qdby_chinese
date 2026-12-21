@@ -2,15 +2,15 @@
   "source": {
     "repository": "dansa/SKeyDB",
     "ref": "main",
-    "commit": "a2a8289fda1cd11a47236cfa023ff96e49480872",
-    "syncedAt": "2026-12-20T09:34:58.950Z",
+    "commit": "299ed705c2945bb8a625a5dfb70ffa6077da7142",
+    "syncedAt": "2026-12-21T10:54:58.128Z",
     "license": "CC-BY-NC-SA-4.0 for SKeyDB-original data; game-owned art/text excluded"
   },
   "counts": {
     "awakeners": 63,
     "portraits": 64,
     "cards": 64,
-    "publicV3Records": 2202
+    "publicV3Records": 2206
   },
   "scopes": {
     "awakeners": {
@@ -29,7 +29,7 @@
       "kind": "relic",
       "catalog": "catalogs/relics.json",
       "recordPattern": "records/relics/{id}.json",
-      "count": 335
+      "count": 338
     },
     "orisons": {
       "kind": "orison",
@@ -59,7 +59,7 @@
       "kind": "derivedSkill",
       "catalog": "catalogs/derived-skills.json",
       "recordPattern": "records/derived-skills/{id}.json",
-      "count": 273
+      "count": 274
     },
     "talents": {
       "kind": "talent",
