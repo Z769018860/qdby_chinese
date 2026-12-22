@@ -2,8 +2,8 @@
   "source": {
     "repository": "dansa/SKeyDB",
     "ref": "main",
-    "commit": "a2a8289fda1cd11a47236cfa023ff96e49480872",
-    "syncedAt": "2026-12-20T09:34:58.950Z",
+    "commit": "299ed705c2945bb8a625a5dfb70ffa6077da7142",
+    "syncedAt": "2026-12-21T10:54:58.128Z",
     "license": "CC-BY-NC-SA-4.0 for SKeyDB-original data; game-owned art/text excluded"
   },
   "count": 63,
@@ -7811,7 +7811,7 @@
           {
             "id": "voice-56386",
             "title": "Over-Exalt",
-            "content": "Current input complete. Emitting current."
+            "content": "Current input complete. Emitting current. MAX CHARGE—"
           },
           {
             "id": "traphase-99743",

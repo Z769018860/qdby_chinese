@@ -1,0 +1,83 @@
+{
+  "season": 76,
+  "activityTid": 83310,
+  "name": "第76期 融灾 · 血肉戒指",
+  "date": "12.21-1.3",
+  "updatedAt": "2026-12-21 18:19",
+  "source": "official live Rank.QueryRank response",
+  "sourceRetrievedAt": "2026-12-21T18:19:48.226594+08:00",
+  "rankRange": [
+    1,
+    1000
+  ],
+  "teamRowsBySource": {
+    "teams_latest.jsonl": 3902
+  },
+  "skippedTailLines": 0,
+  "duplicateRankRowsDropped": [
+    {
+      "uid": 100201972,
+      "rank": 621,
+      "score": 295
+    }
+  ],
+  "recordCount": 999,
+  "playersWithTeamDetail": 999,
+  "teamRows": 3902,
+  "stageGroupIds": [
+    83404,
+    83405,
+    83406,
+    83407,
+    83408
+  ],
+  "files": {
+    "ranking": "ranking.json.gz",
+    "rankingPrevious": "ranking-previous.json.gz",
+    "battleSummary": "battle-summary.jsonl.gz",
+    "rawTeams": [
+      {
+        "file": "raw-teams/teams-000.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-001.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-002.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-003.jsonl.gz",
+        "lines": 302
+      }
+    ],
+    "rawArchive": "H:\\morimens_work\\archive\\dzone-raw-teams\\season76",
+    "uids": "uids.csv",
+    "teamErrors": "team-errors.jsonl",
+    "pendingQueries": "pending-queries.jsonl.gz",
+    "idNames": "id-names.json",
+    "scores": "scores.json",
+    "statistics": "statistics.json"
+  },
+  "battleFields": [
+    "stageRoundCount",
+    "bossBattleRoundCount",
+    "deathResistCount",
+    "respawnedNum",
+    "totalUseCard",
+    "totalEnergyCost",
+    "maxBoutUseCard",
+    "maxBoutEnergyCost",
+    "maxBoutDamage",
+    "maxCounterAtt",
+    "maxTentacleDamage",
+    "maxStrength",
+    "maxPosion",
+    "maxHp",
+    "leftHp",
+    "playerLevel",
+    "recordTime"
+  ]
+}
