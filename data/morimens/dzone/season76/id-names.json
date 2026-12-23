@@ -440,7 +440,9 @@
     "156197": "Candle Tears+",
     "156198": "Sunken Artifact+",
     "100399": "Gilded Reverie+",
-    "100401": "Rusted Saw+"
+    "100401": "Rusted Saw+",
+    "100405": "Malignant Child",
+    "100410": "Filigree Agate+"
   },
   "token": {
     "9518": "Warded Injection",
@@ -1126,6 +1128,8 @@
     "156744": "三周年限定命轮：客户端 CnID=道具@3周年限定命轮、Name=未抵之地；2.7.0 新增命轮里只有 SKeyDB wheel-0187 A Shore Unreached（未抵之地）尚未入表。",
     "83511": "Season 73 ring creation (Ultra Ring); SKeyDB lists relic-0293 Ultra Ring as the zones' initial ring, 83510 = Caro Ring (S72), 83512 = Chaos Ring (S71)",
     "creation-2.7.0": "造物 156160-156198 等 45 条：id 与中文名取自客户端 RelicConfig（snap270），英文名按中文名对齐 SKeyDB relic 记录（relic-0330..0352 及更早批次），强化版（中文名带 +）沿用基础名加 +。四件「创构的…+」（100400/100408/100409/100411）与普通版同英文名（SKeyDB 里也是同名 variant），仅 id 不同。",
-    "152378": "钥令 152378：客户端 Item.json CnID=道具@神王·图鲁钥令（Type KeeperSkill，SpIcon KeyToken_Skill_60），Name/Desc 仍是临时文本；SKeyDB posses.json 里钥匙 0064 已对上 75 期的 151695 Nightborn Evil，0065 = The Unfallen Throne，ownerAwakenerName = Tulu: Godking（对应「神王·图鲁」）；152378 是本季唯一的新钥令 id，故定为 The Unfallen Throne（英文名取 SKeyDB；中文名未确认，不编造）。"
+    "152378": "钥令 152378：客户端 Item.json CnID=道具@神王·图鲁钥令（Type KeeperSkill，SpIcon KeyToken_Skill_60），Name/Desc 仍是临时文本；SKeyDB posses.json 里钥匙 0064 已对上 75 期的 151695 Nightborn Evil，0065 = The Unfallen Throne，ownerAwakenerName = Tulu: Godking（对应「神王·图鲁」）；152378 是本季唯一的新钥令 id，故定为 The Unfallen Throne（英文名取 SKeyDB；中文名未确认，不编造）。",
+    "100405": "创构造物：客户端 RelicConfig 100405 Name=创构的恶童（Quality White，Icon_Creation_066）、同组 70759 Malignant Child；基础图鉴名取同组已命名 id 的英文名 Malignant Child。",
+    "100410": "创构造物：客户端 RelicConfig 100410 Name=创构的缠丝玛瑙+（Quality Forged，Icon_Creation_039）、同组 70755 Filigree Agate+ / 100407 创构的缠丝玛瑙；英文名取同组已命名 id 的 Filigree Agate+。"
   }
 }

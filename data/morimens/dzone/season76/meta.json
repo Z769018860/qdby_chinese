@@ -3,27 +3,32 @@
   "activityTid": 83310,
   "name": "第76期 融灾 · 血肉戒指",
   "date": "12.21-1.3",
-  "updatedAt": "2026-12-21 18:19",
+  "updatedAt": "2026-12-22 20:09",
   "source": "official live Rank.QueryRank response",
-  "sourceRetrievedAt": "2026-12-21T18:19:48.226594+08:00",
+  "sourceRetrievedAt": "2026-12-22T20:09:43.189653+08:00",
   "rankRange": [
     1,
-    1000
+    2000
   ],
   "teamRowsBySource": {
-    "teams_latest.jsonl": 3902
+    "teams_latest.jsonl": 8834
   },
   "skippedTailLines": 0,
   "duplicateRankRowsDropped": [
     {
-      "uid": 100201972,
-      "rank": 621,
-      "score": 295
+      "uid": 100863376,
+      "rank": 141,
+      "score": 470
+    },
+    {
+      "uid": 102141320,
+      "rank": 1761,
+      "score": 300
     }
   ],
-  "recordCount": 999,
-  "playersWithTeamDetail": 999,
-  "teamRows": 3902,
+  "recordCount": 1998,
+  "playersWithTeamDetail": 1998,
+  "teamRows": 8834,
   "stageGroupIds": [
     83404,
     83405,
@@ -50,7 +55,23 @@
       },
       {
         "file": "raw-teams/teams-003.jsonl.gz",
-        "lines": 302
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-004.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-005.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-006.jsonl.gz",
+        "lines": 1200
+      },
+      {
+        "file": "raw-teams/teams-007.jsonl.gz",
+        "lines": 434
       }
     ],
     "rawArchive": "H:\\morimens_work\\archive\\dzone-raw-teams\\season76",
