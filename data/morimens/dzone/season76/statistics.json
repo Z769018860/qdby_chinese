@@ -1,16 +1,16 @@
 {
   "season": 76,
-  "updatedAt": "2026-12-22 20:09",
-  "rankCount": 1998,
-  "playersWithTeamDetail": 1998,
-  "teamRows": 8834,
-  "battleRows": 15015,
+  "updatedAt": "2026-12-25 01:23",
+  "rankCount": 1999,
+  "playersWithTeamDetail": 1999,
+  "teamRows": 9724,
+  "battleRows": 17368,
   "clearBattleTotals": {
-    "deathResistCount": 7370,
-    "stageRoundCount": 145745,
-    "bossBattleRoundCount": 68305,
-    "totalUseCard": 961505,
-    "totalEnergyCost": 981777
+    "deathResistCount": 9236,
+    "stageRoundCount": 171080,
+    "bossBattleRoundCount": 78932,
+    "totalUseCard": 1158791,
+    "totalEnergyCost": 1164920
   },
   "note": "死扛触发次数(deathResistCount)、回合数(stageRoundCount/bossBattleRoundCount)等字段尚未计入榜单统计，已逐场保存在 battle-summary.jsonl.gz 中（原始行归档在仓库外的 dzone-raw-teams/season<N>/）。"
 }
