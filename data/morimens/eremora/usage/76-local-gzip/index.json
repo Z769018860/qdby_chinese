@@ -1,16 +1,16 @@
 {
   "format": "gzip-base64-chunked-v2",
   "seasonId": 76,
-  "recordCount": 1998,
+  "recordCount": 1999,
   "battleCount": 0,
   "source": "local detailed __data.json import",
-  "revision": "b51409566146df485c8b7a74563d6d6b807e4993f78c2d18e0fc733f68ea387e",
-  "generatedAt": "2026-12-22T20:09:00+08:00",
+  "revision": "dd5c11b4b58452779016bb3625a79d45315576826fb456454b32422ad7dc9e27",
+  "generatedAt": "2026-12-25T01:23:00+08:00",
   "chunks": [
     "data/morimens/eremora/usage/76-local-gzip/chunk-000.b64",
     "data/morimens/eremora/usage/76-local-gzip/chunk-001.b64"
   ],
   "chunkSize": 600000,
-  "compressedBytes": 811067,
-  "rawBytes": 3620001
+  "compressedBytes": 902416,
+  "rawBytes": 4050794
 }
