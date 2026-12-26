@@ -85,6 +85,23 @@ kinds.relic=await fromCatalog('relics.json',{zh:relicZh,tags:r=>{
   if(dzRelics.has(r.id)&&r.relicType!=='Dimensional Image')t.push('src:DZONE');
   return [...new Set(t)];
 }});
+// 客户端 2.7.x 补充造物（强化版 + / 受祝 / 负罪 / 异化 / 时灵摆·深渊秘宝 / 疾驰的欢愉专列 / 星辰篇 Pro / 活动造物…）：
+// SKeyDB catalog 一条记录只有基础造物，补充数据见 scripts/build_tier_relic_extras.py 生成的 tier-relic-extras.json：
+//   patch: 给已有条目补标签（26 件星辰篇首领战特殊造物 src:SPECIAL_ASTRAL、列车相机 src:RAIL + rail:*）
+//   items: 追加独立条目（relic-0358 起，img 必须存在，避免图库空块）
+const relicExtras=await readJsonOr(`${D}/game/tier-relic-extras.json`,{});
+const relicExtraPatch=relicExtras.patch||{};
+for(const it of kinds.relic){
+  const p=relicExtraPatch[it.id];if(!p)continue;
+  if(Array.isArray(p.t)&&p.t.length)it.t=[...new Set([...(it.t||[]),...p.t])];
+  if(p.zh&&!it.zh)it.zh=p.zh;
+}
+const relicIds=new Set(kinds.relic.map(it=>it.id));
+for(const it of (Array.isArray(relicExtras.items)?relicExtras.items:Object.values(relicExtras.items||{}))){
+  if(!it||!it.id||relicIds.has(it.id)||!it.img||!await exists(it.img))continue;
+  kinds.relic.push({id:it.id,en:strip(it.en),zh:strip(it.zh||it.en),img:it.img,t:Array.isArray(it.t)?it.t:[]});
+  relicIds.add(it.id);
+}
 kinds.posse=await fromCatalog('posses.json',{tags:r=>[`realm:${r.realm}`]});
 kinds.covenant=await fromCatalog('covenants.json',{zh:covenantZh});
 

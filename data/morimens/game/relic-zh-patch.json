@@ -1,6 +1,6 @@
 {
  "_note": "SKeyDB relic id → 官方中文名。只补 dzone-translations.json 里缺的条目；不猜名字，每条都记来源。构建脚本 build_morimens_tier_pool.mjs 会把它叠在 trans.relics 之上。",
- "_source": "客户端造物表 RelicConfig（2.7.0 内存导出，H:/work/tmp/econ/relics270.json 681 条）＋ data/morimens/replay-relics.json（en↔ingameId）",
+ "_source": "客户端造物表 RelicConfig（2.7.0 内存导出，H:/work/tmp/econ/relics270.json 681 条）＋ data/morimens/replay-relics.json（en↔ingameId）；另含 2.7.0/2.7.1 空中文条目 relic-0183/0184/0257/0295（四制剂）与 relic-0353…0357（残损碑刻、奥尔拉的笔与墨、名家打字机、乳香制剂）",
  "_rule": "英文名与中文名一一对照时先按 replay-relics 精确匹配；图标相同（基础/强化/创构共用）时按描述文本与变体名核对，禁止按顺序猜。",
  "relics": {
   "relic-0067": {
@@ -226,6 +226,42 @@
   "relic-0352": {
    "zh": "维度影像·神王·图鲁",
    "src": "replay-relics 153931（客户端 RelicConfig）"
+  },
+  "relic-0183": {
+   "zh": "超弦海渊制剂",
+   "src": "replay-relics Ultra Aequor Serum；客户端 89647（造物@一半周年活动造物深海超维，Icon_Creation_139）描述一致「每回合第 1 张指令卡额外生效 1 次…」"
+  },
+  "relic-0184": {
+   "zh": "超弦腐血制剂",
+   "src": "replay-relics Ultra Caro Serum；客户端 89645（造物@一半周年活动造物血肉超维）描述一致「手牌上限 +2，释放狂气爆发后…」"
+  },
+  "relic-0257": {
+   "zh": "腐血海渊制剂",
+   "src": "replay-relics Caro Aequor Serum；客户端 89648（造物@一半周年活动造物深海血肉）描述一致「界域精通提高 200 点…」"
+  },
+  "relic-0295": {
+   "zh": "统合衍化制剂",
+   "src": "replay-relics Unified Evolution Serum；客户端 89646（造物@一半周年活动造物综合大考）描述一致「回合开始时获得 250 点银钥能量…」"
+  },
+  "relic-0353": {
+   "zh": "残损碑刻·过去",
+   "src": "客户端 159569（造物@3周年活动造物@过去，Icon_Creation_208）；Damaged Stele: Past 描述一致"
+  },
+  "relic-0354": {
+   "zh": "奥尔拉的笔与墨",
+   "src": "客户端 55874/56355/56356（造物@奥尔拉共鸣造物，Icon_Creation_129）；Horla=奥尔拉"
+  },
+  "relic-0355": {
+   "zh": "残损碑刻·未来",
+   "src": "客户端 159570（造物@3周年活动造物@未来，Icon_Creation_208）；Damaged Stele: Future 描述一致"
+  },
+  "relic-0356": {
+   "zh": "☆名家打字机☆",
+   "src": "客户端 13766（造物@名家打字机未完成，Icon_Creation_143）；Classic Typist=名家打字机"
+  },
+  "relic-0357": {
+   "zh": "☆乳香制剂☆",
+   "src": "客户端 13820（造物@乳香制剂，Icon_Creation_139）；Resin Compound=乳香制剂"
   }
  }
 }
