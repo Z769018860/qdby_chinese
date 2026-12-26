@@ -464,12 +464,12 @@
       "downloaded": 16644547,
       "md5_before": "c5ff338ee6bb0fbc5e190a0a04c8009b",
       "refit": "wrap",
-      "token": "3b9dfb5e53e88fa189b9e81681c93d7f",
-      "md5_after": "153b43f263646661782dd29c84d112bf",
+      "token": "5c972fe8d3485b5def3b2347164a966a",
+      "md5_after": "14aefc67890a2da6ab7441a71c1b8094",
       "uploaded": "舌头上的动物园 汉化补丁（补档版）.zip",
       "shared": {
         "plat": "quark",
-        "url": "https://pan.quark.cn/s/9017a1a34985",
+        "url": "https://pan.quark.cn/s/fcfea3a0844a",
         "pwd": "qdby",
         "verified": true,
         "note": "status=1 audit=4 viol=0"
@@ -477,5 +477,5 @@
       "state": "done"
     }
   },
-  "ran_at": "2026-12-26 00:13"
+  "ran_at": "2026-12-27 00:14"
 }
