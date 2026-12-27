@@ -3,7 +3,10 @@
 
 daily_check.py 只负责判死活，补档这一步交给这里，串起来是：
 
-  判死 → 在云端找同名资源 → 重新建分享 → 核验 → 把新链接发到视频置顶评论下 → 回写
+  判死 → 在云端找同名资源 → 重新建分享 → 核验 → 回写
+
+新链接只写回 data/netdisk-reshare.json，由网页的「网页补档」弹层直接给出，
+默认不再往 B 站视频评论区发/改评论（想要旧行为可显式加 --comment）。
 
 「有问题」= 台账里有一条明确失效的链接，或者之前补档出来的链接自己也失效了。
 前者补回那个盘，后者说明分享被取消了，重新建一次。
@@ -16,6 +19,7 @@ daily_check.py 只负责判死活，补档这一步交给这里，串起来是�
   python scripts/netdisk/auto_reshare.py            # 全自动
   python scripts/netdisk/auto_reshare.py --dry     # 只看会做什么，不动云端
   python scripts/netdisk/auto_reshare.py --only 冬鸦 # 只处理名字里含这串的
+  python scripts/netdisk/auto_reshare.py --comment  # 旧行为：把新链接发到视频置顶评论下
 """
 from __future__ import annotations
 
@@ -188,7 +192,9 @@ def main():
     ap = argparse.ArgumentParser(description='失效资源自动补档')
     ap.add_argument('--dry', action='store_true', help='只打印要做什么')
     ap.add_argument('--only', default='', help='只处理名字里含这串的作品')
-    ap.add_argument('--no-comment', action='store_true', help='建完分享不发评论')
+    ap.add_argument('--comment', action='store_true',
+                    help='旧行为：把新链接发到视频置顶评论下（默认不发，链接只放在网页补档里）')
+    ap.add_argument('--no-comment', action='store_true', help='兼容旧参数，已默认不发评论')
     ap.add_argument('--node', default=os.environ.get('NODE_BIN') or 'node')
     args = ap.parse_args()
 
@@ -308,8 +314,9 @@ def main():
     json.dump(rs, open(RESHARE, 'w', encoding='utf-8', newline='\n'),
               ensure_ascii=False, indent=1)
 
-    # 4. 把新链接发到视频置顶评论下（先改写旧的，再补发没发过的）
-    if not args.no_comment and report['reshared']:
+    # 4. 新链接只放在网页补档里（netdisk-reshare.json → 站点弹层直接给地址），
+    #    默认不再往视频评论区发/改评论；只有显式 --comment 才走旧流程。
+    if args.comment and not args.no_comment and report['reshared']:
         for name in sorted(report['reshared']):
             code, out = run([PY, os.path.join('scripts', 'netdisk', 'post_comments.py'),
                              '--only', name, '--exact', '--reformat'], timeout=300)
