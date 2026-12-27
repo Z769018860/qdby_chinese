@@ -282,6 +282,10 @@ body.spoiler-off::after{content:"剧透已隐藏 · 点右下角按钮显示答�
 }
 @media(max-width:720px){body.spoiler-off::after{display:none}}
 
+/* 侧栏底部：制作者署名 */
+aside{display:flex;flex-direction:column}
+aside .credit{margin-top:auto;padding-top:12px;border-top:1.6px dashed rgba(246,234,208,.32);text-align:center;font-size:12px;letter-spacing:.8px;color:#e8d9ae;font-style:italic}
+
 /* ===== 关系示意图（手记风格） ===== */
 .relbox{margin:16px 0 26px;border:2.5px solid #2a1c10;border-radius:14px;background:#f7ecd3;overflow:hidden;box-shadow:0 10px 26px rgba(20,10,4,.35), inset 0 0 60px rgba(160,120,60,.18)}
 .relhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:2px dashed #b79a6a;background:rgba(238,222,188,.75);flex-wrap:wrap}
@@ -408,6 +412,7 @@ body.spoiler-off::after{content:"剧透已隐藏 · 点右下角按钮显示答�
 <a href="#people">人物关系总表</a>
 </nav>
  <div class="sub" style="margin-top:20px">含完整剧透<br>建议通关后查阅</div>
+ <div class="credit">制作者by青灯不弈</div>
 </aside>
 <main id="top">
 <header><h1>《太阳的葬礼》分章肖像推理全攻略</h1>
