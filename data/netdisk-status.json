@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-28 00:15",
+ "checked_at": "2026-12-28 18:52",
  "note": "网盘链接有效性检查结果，详情见 data/netdisk-links.md",
  "summary": {
-  "ok": 96,
-  "dead": 83,
+  "ok": 112,
+  "dead": 95,
   "unknown": 0
  },
  "games": {
@@ -30,7 +30,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "可怕的怪物": {
    "total": 2,
@@ -55,7 +55,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "缝缝补补的幸福": {
    "total": 1,
@@ -72,24 +72,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
-  },
-  "Dear Virgin": {
-   "total": 1,
-   "ok": 1,
-   "dead": 0,
-   "unknown": 0,
-   "platforms": [
-    {
-     "key": "baidu",
-     "name": "百度网盘",
-     "ok": 1,
-     "dead": 0,
-     "unknown": 0,
-     "total": 1
-    }
-   ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "強伽羅学園": {
    "total": 1,
@@ -106,7 +89,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "戏剧之爱·安乐死": {
    "total": 3,
@@ -131,7 +114,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "十二条船全抛": {
    "total": 1,
@@ -148,7 +131,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "对鲸号的记录": {
    "total": 1,
@@ -165,7 +148,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "人格修理师": {
    "total": 1,
@@ -182,7 +165,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "对AI的审问": {
    "total": 1,
@@ -199,7 +182,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "NENE": {
    "total": 2,
@@ -216,7 +199,7 @@
      "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "自恋囚笼": {
    "total": 7,
@@ -273,64 +256,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
-  },
-  "君かアオイロ。（or君青）": {
-   "total": 7,
-   "ok": 3,
-   "dead": 4,
-   "unknown": 0,
-   "platforms": [
-    {
-     "key": "baidu",
-     "name": "百度网盘",
-     "ok": 0,
-     "dead": 1,
-     "unknown": 0,
-     "total": 1
-    },
-    {
-     "key": "quark",
-     "name": "夸克网盘",
-     "ok": 0,
-     "dead": 2,
-     "unknown": 0,
-     "total": 2
-    },
-    {
-     "key": "xunlei",
-     "name": "迅雷云盘",
-     "ok": 1,
-     "dead": 0,
-     "unknown": 0,
-     "total": 1
-    },
-    {
-     "key": "uc",
-     "name": "UC网盘",
-     "ok": 1,
-     "dead": 0,
-     "unknown": 0,
-     "total": 1
-    },
-    {
-     "key": "ctfile",
-     "name": "城通网盘",
-     "ok": 1,
-     "dead": 0,
-     "unknown": 0,
-     "total": 1
-    },
-    {
-     "key": "123pan",
-     "name": "123云盘",
-     "ok": 0,
-     "dead": 1,
-     "unknown": 0,
-     "total": 1
-    }
-   ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "COLOR☆COLLAR": {
    "total": 5,
@@ -371,7 +297,7 @@
      "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "不要抛下我!!": {
    "total": 6,
@@ -412,21 +338,21 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "神隐新娘（花嫁隐）": {
-   "total": 6,
-   "ok": 4,
+   "total": 7,
+   "ok": 5,
    "dead": 2,
    "unknown": 0,
    "platforms": [
     {
      "key": "baidu",
      "name": "百度网盘",
-     "ok": 3,
+     "ok": 4,
      "dead": 1,
      "unknown": 0,
-     "total": 4
+     "total": 5
     },
     {
      "key": "quark",
@@ -445,7 +371,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "trapped with jester": {
    "total": 2,
@@ -462,7 +388,7 @@
      "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "sweetest Valentine": {
    "total": 1,
@@ -479,7 +405,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "魔王是我的": {
    "total": 1,
@@ -496,7 +422,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "我此生已逝": {
    "total": 1,
@@ -513,7 +439,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "CLASSMATES": {
    "total": 1,
@@ -530,7 +456,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "Dark Nights": {
    "total": 2,
@@ -547,7 +473,7 @@
      "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "dead plate": {
    "total": 1,
@@ -564,7 +490,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "Elevator Hitch": {
    "total": 1,
@@ -581,7 +507,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "Cold Front": {
    "total": 1,
@@ -598,7 +524,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "Eloquent Countenance": {
    "total": 1,
@@ -615,7 +541,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "meet her there": {
    "total": 2,
@@ -640,7 +566,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "Line 88": {
    "total": 1,
@@ -657,12 +583,12 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "灰姑娘现象": {
-   "total": 2,
+   "total": 4,
    "ok": 1,
-   "dead": 1,
+   "dead": 3,
    "unknown": 0,
    "platforms": [
     {
@@ -677,17 +603,17 @@
      "key": "quark",
      "name": "夸克网盘",
      "ok": 0,
-     "dead": 1,
+     "dead": 3,
      "unknown": 0,
-     "total": 1
+     "total": 3
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "灰姑娘现象FD永远": {
-   "total": 3,
+   "total": 5,
    "ok": 2,
-   "dead": 1,
+   "dead": 3,
    "unknown": 0,
    "platforms": [
     {
@@ -701,21 +627,13 @@
     {
      "key": "quark",
      "name": "夸克网盘",
-     "ok": 0,
-     "dead": 1,
-     "unknown": 0,
-     "total": 1
-    },
-    {
-     "key": "xunlei",
-     "name": "迅雷云盘",
      "ok": 1,
-     "dead": 0,
+     "dead": 3,
      "unknown": 0,
-     "total": 1
+     "total": 4
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "人类保管库": {
    "total": 4,
@@ -756,7 +674,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "细思极恐的恐怖游戏": {
    "total": 4,
@@ -797,7 +715,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "并非兄妹的热病": {
    "total": 4,
@@ -838,21 +756,21 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "关于埋葬某人的梦": {
-   "total": 5,
+   "total": 6,
    "ok": 1,
-   "dead": 4,
+   "dead": 5,
    "unknown": 0,
    "platforms": [
     {
      "key": "quark",
      "name": "夸克网盘",
      "ok": 0,
-     "dead": 2,
+     "dead": 3,
      "unknown": 0,
-     "total": 2
+     "total": 3
     },
     {
      "key": "ctfile",
@@ -879,29 +797,29 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "舌头上的动物园": {
-   "total": 6,
-   "ok": 1,
-   "dead": 5,
+   "total": 8,
+   "ok": 4,
+   "dead": 4,
    "unknown": 0,
    "platforms": [
     {
      "key": "baidu",
      "name": "百度网盘",
      "ok": 0,
-     "dead": 3,
+     "dead": 2,
      "unknown": 0,
-     "total": 3
+     "total": 2
     },
     {
      "key": "quark",
      "name": "夸克网盘",
-     "ok": 0,
+     "ok": 3,
      "dead": 1,
      "unknown": 0,
-     "total": 1
+     "total": 4
     },
     {
      "key": "xunlei",
@@ -920,11 +838,11 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "暴走族怪谈大会 再归": {
-   "total": 7,
-   "ok": 5,
+   "total": 8,
+   "ok": 6,
    "dead": 2,
    "unknown": 0,
    "platforms": [
@@ -939,10 +857,10 @@
     {
      "key": "quark",
      "name": "夸克网盘",
-     "ok": 0,
+     "ok": 1,
      "dead": 2,
      "unknown": 0,
-     "total": 2
+     "total": 3
     },
     {
      "key": "xunlei",
@@ -953,7 +871,7 @@
      "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "Lost Friends1-DisappeardName-": {
    "total": 1,
@@ -970,11 +888,11 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "Lost Friends 2": {
-   "total": 2,
-   "ok": 1,
+   "total": 3,
+   "ok": 2,
    "dead": 1,
    "unknown": 0,
    "platforms": [
@@ -989,13 +907,13 @@
     {
      "key": "quark",
      "name": "夸克网盘",
-     "ok": 0,
+     "ok": 1,
      "dead": 1,
      "unknown": 0,
-     "total": 1
+     "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "相反的理想主义": {
    "total": 1,
@@ -1012,11 +930,11 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "深海的勿忘草": {
-   "total": 2,
-   "ok": 1,
+   "total": 3,
+   "ok": 2,
    "dead": 1,
    "unknown": 0,
    "platforms": [
@@ -1031,18 +949,18 @@
     {
      "key": "quark",
      "name": "夸克网盘",
-     "ok": 0,
+     "ok": 1,
      "dead": 1,
      "unknown": 0,
-     "total": 1
+     "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "水手服与命中注定之人": {
-   "total": 2,
+   "total": 3,
    "ok": 1,
-   "dead": 1,
+   "dead": 2,
    "unknown": 0,
    "platforms": [
     {
@@ -1057,12 +975,12 @@
      "key": "quark",
      "name": "夸克网盘",
      "ok": 0,
-     "dead": 1,
+     "dead": 2,
      "unknown": 0,
-     "total": 1
+     "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "爱情寄生虫": {
    "total": 2,
@@ -1087,7 +1005,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "对，现在骂人是犯规……惩罚之吻……要来咯（笑）": {
    "total": 6,
@@ -1136,21 +1054,21 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "HIKEBACK": {
-   "total": 3,
-   "ok": 1,
+   "total": 4,
+   "ok": 2,
    "dead": 2,
    "unknown": 0,
    "platforms": [
     {
      "key": "baidu",
      "name": "百度网盘",
-     "ok": 0,
+     "ok": 1,
      "dead": 1,
      "unknown": 0,
-     "total": 1
+     "total": 2
     },
     {
      "key": "quark",
@@ -1169,7 +1087,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "seekL": {
    "total": 1,
@@ -1186,11 +1104,11 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "恶魔之心": {
-   "total": 2,
-   "ok": 1,
+   "total": 3,
+   "ok": 2,
    "dead": 1,
    "unknown": 0,
    "platforms": [
@@ -1203,6 +1121,14 @@
      "total": 1
     },
     {
+     "key": "quark",
+     "name": "夸克网盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    },
+    {
      "key": "lanzou",
      "name": "蓝奏云",
      "ok": 1,
@@ -1211,7 +1137,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "恶魔之心：猎人": {
    "total": 2,
@@ -1236,7 +1162,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "不速之死": {
    "total": 1,
@@ -1253,12 +1179,12 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "Magical Otoge Ciel": {
-   "total": 3,
+   "total": 4,
    "ok": 2,
-   "dead": 1,
+   "dead": 2,
    "unknown": 0,
    "platforms": [
     {
@@ -1273,12 +1199,12 @@
      "key": "quark",
      "name": "夸克网盘",
      "ok": 0,
-     "dead": 1,
+     "dead": 2,
      "unknown": 0,
-     "total": 1
+     "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "Birla_NNN": {
    "total": 1,
@@ -1295,32 +1221,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
-  },
-  "与死神的约会": {
-   "total": 4,
-   "ok": 2,
-   "dead": 2,
-   "unknown": 0,
-   "platforms": [
-    {
-     "key": "quark",
-     "name": "夸克网盘",
-     "ok": 0,
-     "dead": 2,
-     "unknown": 0,
-     "total": 2
-    },
-    {
-     "key": "xunlei",
-     "name": "迅雷云盘",
-     "ok": 2,
-     "dead": 0,
-     "unknown": 0,
-     "total": 2
-    }
-   ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "冬鸦何处去": {
    "total": 3,
@@ -1345,7 +1246,7 @@
      "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "杀死公主": {
    "total": 1,
@@ -1362,29 +1263,29 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "销魂罪人": {
-   "total": 1,
-   "ok": 0,
+   "total": 2,
+   "ok": 1,
    "dead": 1,
    "unknown": 0,
    "platforms": [
     {
      "key": "baidu",
      "name": "百度网盘",
-     "ok": 0,
+     "ok": 1,
      "dead": 1,
      "unknown": 0,
-     "total": 1
+     "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "MAMIYA": {
-   "total": 2,
+   "total": 3,
    "ok": 1,
-   "dead": 1,
+   "dead": 2,
    "unknown": 0,
    "platforms": [
     {
@@ -1399,26 +1300,26 @@
      "key": "quark",
      "name": "夸克网盘",
      "ok": 0,
-     "dead": 1,
+     "dead": 2,
      "unknown": 0,
-     "total": 1
+     "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "别吃收银员！": {
-   "total": 6,
+   "total": 7,
    "ok": 2,
-   "dead": 4,
+   "dead": 5,
    "unknown": 0,
    "platforms": [
     {
      "key": "quark",
      "name": "夸克网盘",
      "ok": 1,
-     "dead": 1,
+     "dead": 2,
      "unknown": 0,
-     "total": 2
+     "total": 3
     },
     {
      "key": "ctfile",
@@ -1437,24 +1338,7 @@
      "total": 2
     }
    ],
-   "checked_at": "2026-12-28 00:15"
-  },
-  "BUSTAFELLOWS": {
-   "total": 1,
-   "ok": 1,
-   "dead": 0,
-   "unknown": 0,
-   "platforms": [
-    {
-     "key": "baidu",
-     "name": "百度网盘",
-     "ok": 1,
-     "dead": 0,
-     "unknown": 0,
-     "total": 1
-    }
-   ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "汝，当爱休息区的他": {
    "total": 3,
@@ -1487,11 +1371,11 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "恶魔之心：被诅咒的试炼": {
-   "total": 4,
-   "ok": 1,
+   "total": 7,
+   "ok": 4,
    "dead": 3,
    "unknown": 0,
    "platforms": [
@@ -1506,10 +1390,10 @@
     {
      "key": "quark",
      "name": "夸克网盘",
-     "ok": 0,
+     "ok": 3,
      "dead": 1,
      "unknown": 0,
-     "total": 1
+     "total": 4
     },
     {
      "key": "xunlei",
@@ -1528,21 +1412,21 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "粉碎梦之门与病娇的按钮": {
-   "total": 9,
-   "ok": 5,
+   "total": 10,
+   "ok": 6,
    "dead": 4,
    "unknown": 0,
    "platforms": [
     {
      "key": "baidu",
      "name": "百度网盘",
-     "ok": 2,
+     "ok": 3,
      "dead": 1,
      "unknown": 0,
-     "total": 3
+     "total": 4
     },
     {
      "key": "quark",
@@ -1569,29 +1453,29 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "~把最棒的巧克力送给你 这份心意就是全部哦~": {
-   "total": 4,
-   "ok": 3,
-   "dead": 1,
+   "total": 7,
+   "ok": 4,
+   "dead": 3,
    "unknown": 0,
    "platforms": [
     {
      "key": "baidu",
      "name": "百度网盘",
-     "ok": 1,
+     "ok": 2,
      "dead": 0,
      "unknown": 0,
-     "total": 1
+     "total": 2
     },
     {
      "key": "quark",
      "name": "夸克网盘",
      "ok": 1,
-     "dead": 0,
+     "dead": 2,
      "unknown": 0,
-     "total": 1
+     "total": 3
     },
     {
      "key": "xunlei",
@@ -1610,52 +1494,11 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "替身谎言~one night liar": {
-   "total": 4,
+   "total": 6,
    "ok": 3,
-   "dead": 1,
-   "unknown": 0,
-   "platforms": [
-    {
-     "key": "baidu",
-     "name": "百度网盘",
-     "ok": 0,
-     "dead": 1,
-     "unknown": 0,
-     "total": 1
-    },
-    {
-     "key": "quark",
-     "name": "夸克网盘",
-     "ok": 1,
-     "dead": 0,
-     "unknown": 0,
-     "total": 1
-    },
-    {
-     "key": "xunlei",
-     "name": "迅雷云盘",
-     "ok": 1,
-     "dead": 0,
-     "unknown": 0,
-     "total": 1
-    },
-    {
-     "key": "uc",
-     "name": "UC网盘",
-     "ok": 1,
-     "dead": 0,
-     "unknown": 0,
-     "total": 1
-    }
-   ],
-   "checked_at": "2026-12-28 00:15"
-  },
-  "拍卖开始的五分钟后": {
-   "total": 5,
-   "ok": 2,
    "dead": 3,
    "unknown": 0,
    "platforms": [
@@ -1663,17 +1506,58 @@
      "key": "baidu",
      "name": "百度网盘",
      "ok": 0,
-     "dead": 1,
+     "dead": 3,
+     "unknown": 0,
+     "total": 3
+    },
+    {
+     "key": "quark",
+     "name": "夸克网盘",
+     "ok": 1,
+     "dead": 0,
      "unknown": 0,
      "total": 1
+    },
+    {
+     "key": "xunlei",
+     "name": "迅雷云盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    },
+    {
+     "key": "uc",
+     "name": "UC网盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    }
+   ],
+   "checked_at": "2026-12-28 18:52"
+  },
+  "拍卖开始的五分钟后": {
+   "total": 10,
+   "ok": 2,
+   "dead": 8,
+   "unknown": 0,
+   "platforms": [
+    {
+     "key": "baidu",
+     "name": "百度网盘",
+     "ok": 0,
+     "dead": 2,
+     "unknown": 0,
+     "total": 2
     },
     {
      "key": "quark",
      "name": "夸克网盘",
      "ok": 0,
-     "dead": 1,
+     "dead": 5,
      "unknown": 0,
-     "total": 1
+     "total": 5
     },
     {
      "key": "xunlei",
@@ -1700,7 +1584,7 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
   },
   "死刑前的心理咨询": {
    "total": 5,
@@ -1749,7 +1633,106 @@
      "total": 1
     }
    ],
-   "checked_at": "2026-12-28 00:15"
+   "checked_at": "2026-12-28 18:52"
+  },
+  "Area-X": {
+   "total": 3,
+   "ok": 3,
+   "dead": 0,
+   "unknown": 0,
+   "platforms": [
+    {
+     "key": "baidu",
+     "name": "百度网盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    },
+    {
+     "key": "quark",
+     "name": "夸克网盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    },
+    {
+     "key": "xunlei",
+     "name": "迅雷云盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    }
+   ],
+   "checked_at": "2026-12-28 18:52"
+  },
+  "X-note": {
+   "total": 3,
+   "ok": 3,
+   "dead": 0,
+   "unknown": 0,
+   "platforms": [
+    {
+     "key": "baidu",
+     "name": "百度网盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    },
+    {
+     "key": "quark",
+     "name": "夸克网盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    },
+    {
+     "key": "xunlei",
+     "name": "迅雷云盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    }
+   ],
+   "checked_at": "2026-12-28 18:52"
+  },
+  "三个愿望": {
+   "total": 3,
+   "ok": 2,
+   "dead": 1,
+   "unknown": 0,
+   "platforms": [
+    {
+     "key": "baidu",
+     "name": "百度网盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    },
+    {
+     "key": "quark",
+     "name": "夸克网盘",
+     "ok": 0,
+     "dead": 1,
+     "unknown": 0,
+     "total": 1
+    },
+    {
+     "key": "xunlei",
+     "name": "迅雷云盘",
+     "ok": 1,
+     "dead": 0,
+     "unknown": 0,
+     "total": 1
+    }
+   ],
+   "checked_at": "2026-12-28 18:52"
   }
  }
 }
