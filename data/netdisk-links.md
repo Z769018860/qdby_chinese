@@ -4,7 +4,7 @@
 
 > 仅供维护使用，**不在汉化主页上展示**。
 
-- 生成时间：2026-12-28 18:52
+- 生成时间：2026-12-29 00:10
 - 收录游戏 67 个，网盘链接 207 条（去重 201 条）
 - 状态：有效 112 ／ 失效 95 ／ 待确认 0
 
@@ -265,10 +265,10 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/1OF25L4HEX00_JHZaXZdq_A?pwd=2gcy | 2gcy | 视频简介 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/a227dde020c2?pwd=bwyd | bwyd | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOk8azICB36-iaIVxsQ9CsshA1# | t4kv | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOk8azICB36-iaIVxsQ9CsshA1# | t4kv | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜不要抛下我 汉化补丁.zip 16MB 2026-02-01 20:13 |
 | 4 | UC网盘 | https://drive.uc.cn/s/7a1ca4a8e4804 | bXRu | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 5 | 夸克网盘 | https://pan.quark.cn/s/e445d3ad3c0f?pwd=6u1V | 6u1V | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 6 | 迅雷云盘 | https://pan.xunlei.com/s/VOkO99MFKyO9IeyiAjA0x1RjA1# | hbs4 | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 6 | 迅雷云盘 | https://pan.xunlei.com/s/VOkO99MFKyO9IeyiAjA0x1RjA1# | hbs4 | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜不要抛下我 汉化备份.zip 187.5MB 2026-02-20 16:00 |
 
 ### 神隐新娘（花嫁隐）
 
@@ -279,7 +279,7 @@ _未提取到网盘链接。_
 | 1 | 百度网盘 | https://pan.baidu.com/s/1MvF9BvKN0J9Q0BsosmdXXA?pwd=ycd4 | ycd4 | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 2 | 百度网盘 | https://pan.baidu.com/s/1398Th72qKWRtKV3w_sk3fQ?pwd=anxt | anxt | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 3 | 夸克网盘 | https://pan.quark.cn/s/e477f65feaa8?pwd=RGSm | RGSm | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 4 | 迅雷云盘 | https://pan.xunlei.com/s/VOlu3IiBSu2p7ajUopKT6tRWA1# | bw9a | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 4 | 迅雷云盘 | https://pan.xunlei.com/s/VOlu3IiBSu2p7ajUopKT6tRWA1# | bw9a | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜花嫁隐 汉化补丁备份（密码见视频简介）.zip 265.6MB 2026-02-20 16:01 |
 | 5 | 百度网盘 | https://pan.baidu.com/s/19A5I7Dk-hzY8xZD-Js-41Q?pwd=458t | 458t | 置顶评论 | ✅ 有效 | 分享有效（需提取码） |
 | 6 | 百度网盘 | https://pan.baidu.com/s/10aV7oN1zITo4Q5g4LJP9GA?pwd=3w4c | 3w4c | 置顶评论 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 7 | 百度网盘 | https://pan.baidu.com/s/1A_vhXoeYj8meHcq27zz2Ag | qdby | UP主评论区补充 | ✅ 有效 | 分享有效（需提取码） |
@@ -468,7 +468,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/19hK8KkVXFLy3IfY70pw_eg?pwd=tjck | tjck | 视频简介 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/246f4d295926?pwd=XiEz | XiEz | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOiITcGJud8b9aFLSLFdI1nRA1# | cejm | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOiITcGJud8b9aFLSLFdI1nRA1# | cejm | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜舌头上的动物园 汉化补丁1.0.zip 15.9MB 2026-01-06 21:23 |
 | 4 | UC网盘 | https://drive.uc.cn/s/d05786e3dbc84 | 4xEq | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 5 | 百度网盘 | https://pan.baidu.com/s/1oDNRBPmxr_KjnppmdGX4Og?pwd=5mkx | 5mkx | 置顶评论 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 6 | 夸克网盘 | https://pan.quark.cn/s/eb883bd35774 | qdby | UP主评论区补充 | ✅ 有效 | 分享有效｜舌头上的动物园 汉化补丁1.0.zip |
@@ -723,10 +723,10 @@ _未提取到网盘链接。_
 | 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOwqPQU1hyfxAii1mCw0LVNTA1# | ypz5 | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 4 | 百度网盘 | https://pan.baidu.com/s/1viVsipJI6GcrsUR_kb6jvQ?pwd=vu7q | vu7q | 置顶评论 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 5 | 夸克网盘 | https://pan.quark.cn/s/d727e34ead20?pwd=RSW6 | RSW6 | 置顶评论 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 6 | 迅雷云盘 | https://pan.xunlei.com/s/VOsG4aIEXvegNNo9MQgXuNthA1# | pdu5 | 置顶评论 | ✅ 有效 | 分享有效（需提取码） |
+| 6 | 迅雷云盘 | https://pan.xunlei.com/s/VOsG4aIEXvegNNo9MQgXuNthA1# | pdu5 | 置顶评论 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜梦之门（冬弥雪） 汉化补丁by青灯不弈.zip 43.9MB 2026-05-10 16:50 |
 | 7 | UC网盘 | https://drive.uc.cn/s/874242a1ffa44 | CC5B | 置顶评论 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 8 | 百度网盘 | https://pan.baidu.com/s/1Sk67xbjZbziK63wRPFIMCQ?pwd=ry7r | ry7r | 置顶评论 | ✅ 有效 | 分享有效（需提取码） |
-| 9 | 迅雷云盘 | https://pan.xunlei.com/s/VOsG37JWLGwjOcLEBy26L1yHA1# | upat | 置顶评论 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜梦之门 汉化备份.zip 340.9MB 2026-05-10 16:45 |
+| 9 | 迅雷云盘 | https://pan.xunlei.com/s/VOsG37JWLGwjOcLEBy26L1yHA1# | upat | 置顶评论 | ✅ 有效 | 分享有效（需提取码） |
 | 10 | 百度网盘 | https://pan.baidu.com/s/1ecJeOtd23AT6TT7SfPwd2A | qdby | UP主评论区补充 | ✅ 有效 | 分享有效（需提取码） |
 
 ### ~把最棒的巧克力送给你 这份心意就是全部哦~
@@ -737,7 +737,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/1g8qMG1nAzMjVSfUMMMqaqQ?pwd=4stn | 4stn | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/47eec60af621 | 43u2 | 视频简介 | ✅ 有效 | 分享有效｜冬弥雪短篇 |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOusVbmPXRqKqPVGD4QF6Jw_A1# | 43u2 | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOusVbmPXRqKqPVGD4QF6Jw_A1# | 43u2 | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜情人节巧克力短篇 汉化补丁by青灯不弈.zip 119.9MB 2026-06-12 05:05 |
 | 4 | UC网盘 | https://drive.uc.cn/s/a15712f77ccf4 | GpRv | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 5 | 夸克网盘 | https://pan.quark.cn/s/99b23c1a429e | qdby | UP主评论区补充 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 6 | 夸克网盘 | https://pan.quark.cn/s/9a3b6d6f5df2 | qdby | UP主评论区补充 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
@@ -751,7 +751,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/1DYCaJZQl-aUs2063qBxm4w?pwd=mwix | mwix | 视频简介 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/782fc8938454 | r83W | 视频简介 | ✅ 有效 | 分享有效｜替身谎言 |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOyriyR9yyRk8XQqXaSHwtK1A1# | kpvq | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOyriyR9yyRk8XQqXaSHwtK1A1# | kpvq | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜替身谎言 3项 2026-07-31 18:29 |
 | 4 | UC网盘 | https://drive.uc.cn/s/e818987ce1474 | bFaJ | 视频简介 | ✅ 有效 | 分享有效｜替身谎言 |
 | 5 | 百度网盘 | https://pan.baidu.com/s/19olYNulAid4ZWPwhl8Ztow | qdby | UP主评论区补充 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 6 | 百度网盘 | https://pan.baidu.com/s/1E8d2AqnSEPFmLk6YiIfTIg | qdby | UP主评论区补充 | ❌ 失效 | 来晚啦，该分享已被取消 |
@@ -781,7 +781,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/1SS04HchS9uVIc5t-cqCDuA?pwd=n2b8 | n2b8 | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/499e10eefe3d | K3rm | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP4Ds50puFl_80nT5rSiBG9WA1# | estz | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP4Ds50puFl_80nT5rSiBG9WA1# | estz | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜死刑前的心理咨询 汉化补丁v1.01.zip 81.7MB 2026-10-18 19:58 |
 | 4 | UC网盘 | https://drive.uc.cn/s/6a8f0cac8f604 | s6Uh | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 5 | 蓝奏云 | https://wwanu.lanzoue.com/iFdGG4cg9hnc | 4s6x | 视频简介 | ✅ 有效 | 分享有效｜81.7 M |
 
@@ -795,7 +795,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/18eVetb-MQsGEzim2EHtTlg?pwd=gv2x | gv2x | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/6f91f9f3bb83 | 4WJF | 视频简介 | ✅ 有效 | 分享有效｜areax&xnote |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP9RP7b5tV0v4u0mhvhiUhddA1?pwd=zs68 | zs68 | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP9RP7b5tV0v4u0mhvhiUhddA1?pwd=zs68 | zs68 | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜areax&xnote 2项 2026-12-22 14:20 |
 
 ### X-note
 
@@ -807,7 +807,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/18eVetb-MQsGEzim2EHtTlg?pwd=gv2x | gv2x | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/6f91f9f3bb83 | 4WJF | 视频简介 | ✅ 有效 | 分享有效｜areax&xnote |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP9RP7b5tV0v4u0mhvhiUhddA1?pwd=zs68 | zs68 | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP9RP7b5tV0v4u0mhvhiUhddA1?pwd=zs68 | zs68 | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜areax&xnote 2项 2026-12-22 14:20 |
 
 ### 三个愿望
 
