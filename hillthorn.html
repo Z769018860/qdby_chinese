@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《Hillthorn》全结局 · 全成就 · 完整流程与最佳路线攻略 | 青灯不弈</title>
+<meta name="description" content="《Hillthorn》完整中文攻略：8 个结局（不在办公室、傲慢、逃离、契约完成、最新成员、结束循环、完美、悖论）、18 项成就、逐地点流程、全部密码与森林路线、全成就最省周目的通关顺序。">
+<style>
+:root{
+  --bg:#0c110e;
+  --bg2:#111813;
+  --panel:#141c16;
+  --panel2:#19231c;
+  --line:#273329;
+  --line2:#364738;
+  --ink:#e9e3d2;
+  --dim:#9ca898;
+  --dim2:#6f7c70;
+  --gold:#cfa966;
+  --gold2:#e8cd92;
+  --moss:#8fbf8f;
+  --moss2:#b9dcb9;
+  --blood:#c26a5e;
+  --wine:#8e3a43;
+  --paper:#e8dfc8;
+  --paperink:#2a2319;
+  --shadow:0 14px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  background:
+    radial-gradient(1100px 550px at 88% -10%, rgba(143,191,143,.10), transparent 62%),
+    radial-gradient(900px 520px at 0% 8%, rgba(194,106,94,.07), transparent 60%),
+    radial-gradient(700px 500px at 50% 100%, rgba(207,169,102,.05), transparent 65%),
+    var(--bg);
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.85;
+}
+::selection{background:rgba(207,169,102,.3)}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:262px minmax(0,1fr);gap:28px;max-width:1320px;margin:0 auto;padding:24px 22px 80px}
+aside.side{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:linear-gradient(180deg,#151d17,#111712);border:1px solid var(--line);border-radius:16px;padding:16px 14px 18px;box-shadow:var(--shadow)}
+.side .back{display:inline-block;font-size:12.5px;color:var(--gold);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;margin-bottom:14px}
+.side .back:hover{border-color:var(--gold);text-decoration:none;background:rgba(207,169,102,.08)}
+.side .brand{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:17px;letter-spacing:.4px;color:var(--gold2);margin:0 0 2px}
+.side .sub{font-size:11.5px;color:var(--dim2);letter-spacing:.6px;margin-bottom:14px}
+.side nav a{display:block;padding:6px 10px;border-left:2px solid transparent;border-radius:0 8px 8px 0;color:#b7c2b4;font-size:13px;line-height:1.5}
+.side nav a:hover{background:rgba(143,191,143,.08);color:var(--moss2);border-left-color:var(--moss);text-decoration:none}
+.side nav a b{color:var(--gold);font-weight:600;margin-right:7px;font-family:Georgia,serif;font-size:11.5px}
+.side .sideNote{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--dim2);line-height:1.75}
+
+main{min-width:0}
+.hero{background:
+  linear-gradient(180deg, rgba(20,28,22,.92), rgba(13,18,15,.96)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%232b3a2d' stroke-width='.7' opacity='.5'%3E%3Cpath d='M0 60h120M60 0v120'/%3E%3Ccircle cx='60' cy='60' r='34'/%3E%3C/g%3E%3C/svg%3E");
+  border:1px solid var(--line);border-radius:20px;padding:34px 36px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(207,169,102,.16),transparent 65%);pointer-events:none}
+.kicker{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:600;font-size:34px;line-height:1.3;margin:0 0 12px;color:#f3ecd9;letter-spacing:.4px}
+h1 span{color:var(--gold2)}
+.lede{font-size:14.5px;color:#c3ccbe;max-width:820px;margin:0 0 18px;line-height:1.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);background:rgba(16,23,17,.7);color:#c3ccbe}
+.chip b{color:var(--gold2);font-weight:600;margin-left:3px}
+.warnbox{margin:18px 0 0;padding:12px 15px;border-radius:12px;border:1px solid rgba(194,106,94,.4);background:rgba(142,58,67,.16);color:#f0d6d1;font-size:13px;line-height:1.8}
+.warnbox b{color:#f2b1a6}
+
+section{margin-top:26px;background:linear-gradient(180deg,#131a15,#101611);border:1px solid var(--line);border-radius:18px;padding:28px 32px 30px;box-shadow:0 8px 26px rgba(0,0,0,.25)}
+h2{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:25px;margin:0 0 6px;color:#f0e7d1;letter-spacing:.4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:Georgia,serif;font-size:13px;color:var(--gold);letter-spacing:1.4px;font-weight:400}
+.secSub{color:var(--dim);font-size:13px;margin:0 0 18px;line-height:1.8}
+h3{font-size:17.5px;margin:26px 0 9px;color:var(--gold2);letter-spacing:.2px;font-weight:600;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:3px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--gold),var(--wine))}
+h4{font-size:14.5px;margin:16px 0 6px;color:var(--moss2);font-weight:600}
+p{margin:8px 0}
+ul,ol{padding-left:1.35em;margin:8px 0}
+li{margin:4px 0}
+strong{color:#f3ead0;font-weight:600}
+em{color:var(--gold2);font-style:normal;border-bottom:1px dotted rgba(207,169,102,.4)}
+code,.card{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.88em;background:#1c271e;border:1px solid var(--line);color:var(--moss2);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.card.sep{background:transparent;border:0;color:var(--dim);padding:0 2px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tag.end{border-color:rgba(207,169,102,.45);color:var(--gold2);background:rgba(207,169,102,.08)}
+.tag.warn{border-color:rgba(194,106,94,.45);color:#eab3a9;background:rgba(142,58,67,.15)}
+.tag.ok{border-color:rgba(143,191,143,.45);color:var(--moss2);background:rgba(143,191,143,.08)}
+
+.note{padding:12px 15px;border-radius:12px;border:1px solid var(--line);background:rgba(143,191,143,.06);font-size:13.2px;line-height:1.85;margin:12px 0;color:#c8d2c4}
+.note.warn{border-color:rgba(194,106,94,.35);background:rgba(142,58,67,.12);color:#efd3ce}
+.note.gold{border-color:rgba(207,169,102,.35);background:rgba(207,169,102,.07);color:#e9dfc6}
+.note b{color:#fff2d6}
+
+.tw{overflow-x:auto;margin:12px 0 4px;border:1px solid var(--line);border-radius:14px;background:#0f1511}
+table{border-collapse:collapse;width:100%;font-size:13.2px;line-height:1.7;min-width:680px}
+th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(39,51,41,.85)}
+th{background:#19241b;color:var(--gold2);font-weight:600;white-space:nowrap;font-size:12.6px;letter-spacing:.3px}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.014)}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;color:#f3ead0;font-weight:600}
+td.c{white-space:nowrap}
+.tblNote{font-size:12px;color:var(--dim2);margin:6px 0 0;line-height:1.75}
+
+.steps{counter-reset:st;list-style:none;padding:0;margin:10px 0}
+.steps>li{counter-increment:st;position:relative;padding:6px 0 6px 34px;border-bottom:1px dashed rgba(39,51,41,.65);font-size:13.6px;line-height:1.85}
+.steps>li:last-child{border-bottom:0}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:#1b261d;border:1px solid var(--line2);color:var(--gold);font-size:11.5px;text-align:center;line-height:20px;font-family:Georgia,serif}
+.steps>li b{color:#f3ead0}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.mini{background:#141d16;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mini h4{margin:0 0 4px;color:var(--gold2);font-size:13.5px}
+.mini p{margin:0;font-size:12.7px;color:#bac4b7;line-height:1.8}
+.mini .big{font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;color:var(--moss2);word-break:break-word;line-height:1.8}
+
+.routeBox{background:#0f1511;border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;font-size:13px;line-height:1.9}
+.routeBox b{color:var(--gold2)}
+.routeBox .arrow{color:var(--dim2);margin:0 4px}
+.dir{display:inline-block;font-family:"Cascadia Mono",Consolas,monospace;font-size:12px;background:#1a261c;border:1px solid var(--line2);color:var(--moss2);border-radius:6px;padding:2px 7px;margin:2px 3px 2px 0;white-space:nowrap}
+
+.cycle{position:relative;margin:14px 0 0;padding-left:28px}
+.cycle::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--gold),rgba(143,191,143,.35),transparent)}
+.cyc{position:relative;margin:0 0 16px;background:#121a14;border:1px solid var(--line);border-radius:13px;padding:12px 15px 12px 16px}
+.cyc::before{content:"";position:absolute;left:-25px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(207,169,102,.12)}
+.cyc h4{margin:0 0 4px;font-size:14.5px;color:#f4edd9;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cyc h4 span{font-size:11px;color:var(--gold2);border:1px solid rgba(207,169,102,.35);border-radius:999px;padding:1px 8px;font-weight:400}
+.cyc p{margin:4px 0;font-size:13px;color:#bfc9bb;line-height:1.8}
+.cyc .gains{font-size:12.3px;color:var(--moss2);margin-top:5px}
+.cyc .gains b{color:#e7f4e0}
+
+.finale{margin-top:22px;padding:18px 20px;border-radius:16px;border:1px solid rgba(207,169,102,.36);background:linear-gradient(135deg,rgba(142,58,67,.18),rgba(207,169,102,.08));}
+.finale h3{margin-top:0;color:#f6e5c4}
+.finale p{margin:6px 0;font-size:13.6px;color:#e9ddc5}
+
+footer{max-width:1320px;margin:26px auto 0;padding:0 22px;font-size:12px;color:var(--dim2);line-height:1.9}
+footer a{color:var(--dim)}
+
+@media (max-width:980px){
+  .wrap{grid-template-columns:1fr;padding:14px 12px 60px;gap:14px}
+  aside.side{position:static;max-height:none;padding:13px 12px}
+  aside.side nav{display:flex;flex-wrap:wrap;gap:4px}
+  aside.side nav a{border-left:0;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px}
+  aside.side nav a b{display:none}
+  .side .sideNote{display:none}
+  .hero{padding:24px 20px}
+  h1{font-size:26px}
+  section{padding:22px 17px 24px;border-radius:15px}
+  h2{font-size:21px}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <a class="back" href="guides.html">← 返回攻略站</a>
+    <div class="brand">HILLTHORN</div>
+    <div class="sub">全结局 · 全成就 · 流程与最佳路线</div>
+    <nav>
+      <a href="#s1"><b>01</b>核心机制与提醒</a>
+      <a href="#s2"><b>02</b>全部结局</a>
+      <a href="#s3"><b>03</b>全部成就</a>
+      <a href="#s4"><b>04</b>完整流程</a>
+      <a href="#s5"><b>05</b>密码 · 路线 · 道具速查</a>
+      <a href="#s6"><b>06</b>最佳通关路线</a>
+      <a href="#s7"><b>07</b>真结局详解：悖论</a>
+      <a href="#s8"><b>08</b>死亡条件与操作技巧</a>
+    </nav>
+    <div class="sideNote">
+      依据游戏简体中文文本包、Steam 成就数据与多份全成就流程对账整理。含全部剧透。<br><br>
+      卡牌、道具、地名均用游戏内官方简中译名：希尔索恩山、杰里迈亚、奥莉薇娅、阿比盖尔、护林员、客栈老板、酩酊酒客／微醺酒客／酣然酒客、富豪、紧张的孩子、母亲。
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="kicker">Fool Moon × Finnegan Motors · Raw Fury · 2026-11-10</div>
+      <h1>《<span>Hillthorn</span>》全结局 · 全成就<br>完整流程与最佳通关路线</h1>
+      <p class="lede">没有一句对白的卡牌侦探游戏：母亲阿比盖尔委托你寻找在希尔索恩山失踪的女儿奥莉薇娅与女婿杰里迈亚，而这座山上的小社区，藏着邪教、面具与一条停在午夜的循环。你每天只有从下午 2 点到午夜的 10 个小时；时间不够，就再来一天。</p>
+      <div class="chips">
+        <span class="chip">主结局<b>7 个</b></span>
+        <span class="chip">序章结局<b>1 个</b></span>
+        <span class="chip">Steam 成就<b>18 项</b></span>
+        <span class="chip">全结局时长<b>约 4–5 小时</b></span>
+        <span class="chip">可错过成就<b>1 个</b></span>
+        <span class="chip">支持<b>中文</b></span>
+      </div>
+      <div class="warnbox"><b>剧透警告：</b>下文包含全部结局、关键剧情与谜题答案。第一次玩建议至少卡关时再看对应小节；只想拿无剧透提示，可以只读「核心机制与提醒」和「密码 · 路线速查」。</div>
+    </header>
+
+    <!-- 01 -->
+    <section id="s1">
+      <h2><span class="no">01</span>核心机制与提醒</h2>
+      <p class="secSub">先搞懂这 6 件事，能少走很多弯路。</p>
+      <div class="grid2">
+        <div class="mini">
+          <h4>1. 一天 10 小时，午夜强制重来</h4>
+          <p>每天从 14:00 开始，行动会消耗时间，到 0:00 直接重置回「蜿蜒小径」。无论你在哪、在做什么，都会在午夜醒来。重置本身不惩罚，是通关核心机制。</p>
+        </div>
+        <div class="mini">
+          <h4>2. 脑子里记得的，不会丢</h4>
+          <p>跨循环保留：所有「知识」——人物对应关系、密码、森林路线、对话过的认知、已解锁的捷径、任务笔记与记忆卡。</p>
+        </div>
+        <div class="mini">
+          <h4>3. 手里的实物，每轮要重新拿</h4>
+          <p>每轮会清掉或要重新获得：钥匙、斧头、邀请函、面具、项链、火柴、解药、麻痹剂、啤酒等。路线捷径（通往村庄／教堂／采石场／地窖的捷径）不用再走一次。</p>
+        </div>
+        <div class="mini">
+          <h4>4. 只有 1 个成就可错过</h4>
+          <p><b>Out of Office</b> 在序章办公室触发，必须先做。若已进山也不至于删档：更新版中可在任意「尾声」的办公室重复同样操作补拿。</p>
+        </div>
+        <div class="mini">
+          <h4>5. Perfection 必须「开局第一站」</h4>
+          <p>救杰里迈亚要求新一轮开始后<b>先去杰里迈亚家</b>，访问任何其他地点都会锁死该结局。前置是上一轮已拿到熊面具（Bear）。</p>
+        </div>
+        <div class="mini">
+          <h4>6. 卡牌操作</h4>
+          <p>双击卡片可直接送进行动槽；按 <code>R</code> 或点回形针按类型整理卡片；<strong>情境卡</strong>不能放行动槽，只是提示。五种行动卡：调查、探索、交谈、倾听、突袭。</p>
+        </div>
+      </div>
+
+      <h3>四张记忆（主菜单）与真结局门槛</h3>
+      <ul>
+        <li><b>濒死的记忆</b>：完成 Hubris 结局。</li>
+        <li><b>无尽的记忆</b>：完成 Newest Member 结局。</li>
+        <li><b>杀戮的记忆</b>：完成 End the Cycle 结局。</li>
+        <li><b>救赎的记忆</b>：完成 Rescue 或 Perfection 结局。</li>
+      </ul>
+      <p>集齐后在主菜单会拼出前往<b>烧毁的房屋</b>的路线，这是 Paradox 真结局的第一步。</p>
+    </section>
+
+    <!-- 02 -->
+    <section id="s2">
+      <h2><span class="no">02</span>全部结局（7 主结局 + 1 序章结局）</h2>
+      <p class="secSub">Steam 的结局成就有 7 个，另有 1 个可错过的序章结局「不在办公室」。游戏内没有官方命名「最好结局」，但从生还人数看，<b>Perfection（完美）</b>是最圆满的结局；<b>Paradox（悖论）</b>是揭开循环真相的真结局。</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>结局</th><th>对应成就</th><th>性质</th><th>关键条件</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Out of Office<br>不在办公室</td>
+              <td class="c">Out of Office</td>
+              <td>序章结局<span class="tag warn">可错过</span></td>
+              <td>序章办公室拿怀表，跳过 17:00 的赴约，无视敲门，调查门缝塞进来的纸条。之后开始新游戏正常赴约。尾声也可补。</td>
+            </tr>
+            <tr>
+              <td>Hubris<br>傲慢</td>
+              <td class="c">Hubris</td>
+              <td>死亡结局</td>
+              <td>不处理邪教就硬带奥莉薇娅出洞被围杀；或没有「面具的记忆」就在杰里迈亚家直面熊（调查熊！？直到致命伤）；或在客栈客房直接睡觉。给「濒死的记忆」。</td>
+            </tr>
+            <tr>
+              <td>Escape<br>逃离</td>
+              <td class="c">Escape</td>
+              <td>独自逃生</td>
+              <td>瓦解邪教（毒酒或烧教堂／至少不让邪教堵在洞口）→ 进祭坛后选择<b>独自离开</b>，不救奥莉薇娅 → 离开希尔索恩 → 找护林员求助 → 上车，车开到一半坦白。</td>
+            </tr>
+            <tr>
+              <td>Rescue<br>契约完成</td>
+              <td class="c">Rescue</td>
+              <td>任务结局</td>
+              <td>麻痹剂毒倒邪教（或烧教堂）→ 击败首领公牛 → 对昏迷的奥莉薇娅使用<b>解药</b> → 抱走 → 上车 → 尾声见阿比盖尔。给「救赎的记忆」。</td>
+            </tr>
+            <tr>
+              <td>Newest Member<br>最新成员</td>
+              <td class="c">Newest Member</td>
+              <td>加入邪教</td>
+              <td>集齐两半项链（小木屋 + 杰里迈亚家桌上）→ <b>不要烧教堂</b>、公牛活着 → 在祭坛与公牛交谈，出示项链 → 机会 → 加入社区 → 接受；献祭仪式上把装满的杯子调查到空。给「无尽的记忆」。</td>
+            </tr>
+            <tr>
+              <td>End the Cycle<br>结束循环</td>
+              <td class="c">End the Cycle</td>
+              <td>弑奥莉薇娅</td>
+              <td>需先完成 Rescue 与 Newest Member；击败公牛后用<b>斧头杀奥莉薇娅</b>（杀了奥莉薇娅 → 真的要杀奥莉薇娅 → 独自离开）→ 离开 → 车旁是护林员尸体 → 拿车钥匙 → 后备箱取<b>熊面具</b>（顺手解 Bear）→ 手套箱合同 → 忘记 → 开车。给「杀戮的记忆」。</td>
+            </tr>
+            <tr>
+              <td>Perfection<br>完美</td>
+              <td class="c">Perfection</td>
+              <td>最圆满结局</td>
+              <td>先拿到熊面具（Bear）→ 新一轮<b>开局第一站直奔杰里迈亚家</b>，用「面具的记忆」识破熊是玩偶服，救下杰里迈亚 → 再走 Rescue 流程（毒酒／火烧 + 解药抱走奥莉薇娅）→ 出口见到杰里迈亚、孩子与护林员，向孩子拿毛绒玩具 → 上车 → 尾声。</td>
+            </tr>
+            <tr>
+              <td>Paradox<br>悖论</td>
+              <td class="c">Paradox</td>
+              <td>真结局</td>
+              <td>四张记忆集齐 → 烧毁的房屋取得<b>猎鹰面具</b> → 同一轮制造 3 个悖论（面具／啤酒／公牛）并救走奥莉薇娅 → 下一轮走「悖论入口」→ 用火把探洞找到四块心脏，逐一突袭摧毁。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tblNote">注：所有结局最后都要走到护林员的车并「上车」才算完成；Perfection 与 Paradox 触发后都会有办公室尾声或结算画面。</p>
+    </section>
+
+    <!-- 03 -->
+    <section id="s3">
+      <h2><span class="no">03</span>全部 18 项成就</h2>
+      <p class="secSub">按 Steam 全球解锁率从低到高排列；带<span class="tag end">结局</span>的 7 项与上面的主结局对应。</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>成就</th><th>英文描述</th><th>怎么拿</th></tr></thead>
+          <tbody>
+            <tr><td>Out of Office<br>不在办公室</td><td>Maybe it's better this way.<br><span class="tag warn">唯一可错过</span></td><td>序章办公室调查出怀表，跳过 17:00 赴约并无视敲门，直到门缝出现纸条；调查纸条并读「算了吧」。已进山可在尾声办公室补。</td></tr>
+            <tr><td>Paradox<br>悖论 <span class="tag end">结局</span></td><td>Master the time loop.</td><td>完成四记忆、三悖论与悖论入口，毁掉心脏。</td></tr>
+            <tr><td>Memories<br>记忆</td><td>Find a secret place.</td><td>集齐四张记忆后，在蜿蜒小径走 <span class="dir">前</span><span class="dir">左</span><span class="dir">后</span><span class="dir">后</span><span class="dir">左</span><span class="dir">前</span>，进入烧毁的房屋。</td></tr>
+            <tr><td>Perfection<br>完美 <span class="tag end">结局</span></td><td>No one left behind.</td><td>按 Perfection 路线救下杰里迈亚与奥莉薇娅，并在出口向紧张的孩子拿到毛绒玩具。</td></tr>
+            <tr><td>Bear<br>熊</td><td>Truth laid bare.</td><td>斧杀奥莉薇娅后离开，调查护林员尸体拿车钥匙，打开汽车后备箱发现熊面具。</td></tr>
+            <tr><td>End the Cycle<br>结束循环 <span class="tag end">结局</span></td><td>At what cost?</td><td>拿熊面具后调查手套箱合同，选「忘记」→「继续驾驶」。</td></tr>
+            <tr><td>Newest Member<br>最新成员 <span class="tag end">结局</span></td><td>Accept a Deal.</td><td>带合成项链在祭坛与公牛交谈并接受交易，走完献祭仪式。</td></tr>
+            <tr><td>Ashes to Ashes<br>灰烬</td><td>Burn It All.</td><td>18:00–21:00 布道期间，用斧头堵住教堂正门，从后门进并用火柴点燃木桶，把全体会众烧死。建议别灌醉酒客（否则他不在教堂）。</td></tr>
+            <tr><td>Rescue<br>救援 <span class="tag end">结局</span></td><td>Contract Fulfilled.</td><td>用解药救奥莉薇娅并带她上车、走完尾声。</td></tr>
+            <tr><td>Escape<br>逃离 <span class="tag end">结局</span></td><td>Something is missing.</td><td>瓦解邪教后独自离开，选「独自离开」，不带走奥莉薇娅。</td></tr>
+            <tr><td>The Masquerade<br>假面舞会</td><td>All identities are filled in correctly.</td><td>打开庄园地窖门：<code>山羊 → 狼 → 猫头鹰 → 狮子 → 渡鸦 → 公牛</code>。</td></tr>
+            <tr><td>Hubris<br>傲慢 <span class="tag end">结局</span></td><td>Bite off more than you can chew.</td><td>不处理邪教就带奥莉薇娅出洞被围杀；或无「面具的记忆」时在杰里迈亚家被熊杀；或客房睡觉。</td></tr>
+            <tr><td>Lost &amp; Found<br>失物招领</td><td>Find the Mask.</td><td>用斧头破开杰里迈亚家的脆弱的门，调查上吊的尸体 → 戴面具的脸，拿山羊面具。</td></tr>
+            <tr><td>Troublemaker<br>捣蛋鬼</td><td>Away from prying eyes.</td><td>18:00 后母亲去教堂时，在学校单独与孩子谈杰里迈亚 → 朋友。</td></tr>
+            <tr><td>Trapped<br>逃离陷阱</td><td>Find a way out.</td><td>在采石场小木屋被伏击后逃出（地下室密码锁 <code>2-8-4</code>）。</td></tr>
+            <tr><td>Running in Circles<br>兜圈子</td><td>Again and Again...</td><td>经历 5 次午夜重置（正常通关自然会拿到）。</td></tr>
+            <tr><td>Preached<br>布道</td><td>Listen to the sermon.</td><td>18:00–21:00 在教堂对母亲连续使用倾听四次，听完完整布道。</td></tr>
+            <tr><td>New Client<br>新客户</td><td>A Mystery begins.</td><td>序章接受阿比盖尔委托，并进入希尔索恩山（探索希尔索恩山）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section id="s4">
+      <h2><span class="no">04</span>完整流程：从序章到祭坛</h2>
+      <p class="secSub">按「地点线索顺序」整理。多周目不需要每次把全部对话重聊一遍，只要拿到对应道具与线索即可。</p>
+
+      <h3>4.1 序章：积灰的办公室</h3>
+      <ol class="steps">
+        <li>调查 <span class="card">熟悉的走廊</span> → <span class="card">积灰的办公室</span> → <span class="card">工作区</span> → <span class="card">办公桌</span> → <span class="card">书桌抽屉</span> → <b>怀表</b>。</li>
+        <li><b>先做可错过成就：</b>点击或使用怀表推进时间，跳过 17:00 的约；门被敲响也<b>不要理</b>，继续跳到约 21:00，门缝出现 <span class="card">纸条</span>。</li>
+        <li>调查 <span class="card">纸条</span> → 读 <span class="card">“算了吧”</span> → 解锁成就 <b>Out of Office</b>，序章结束。</li>
+        <li>开始新的一局（新案件），这次在 17:00 选择开门（调查 <span class="card">敲门声</span> → 阿比盖尔）。</li>
+        <li>与阿比盖尔对话推进：<code>失踪 → 奥莉薇娅 → 杰里迈亚 → 爱</code>，把能问的都问到，核心是拿到 <span class="card">徒步</span> 与 <b>希尔索恩山</b>。探索希尔索恩山 → 成就 <b>New Client</b>。</li>
+      </ol>
+      <div class="note"><b>错过了 Out of Office？</b>不需要删档：任意 Rescue / Perfection 结局的办公室尾声里，阿比盖尔会来敲门；这次不理会、把时间跳过，也会出现纸条，调查即可补拿。</div>
+
+      <h3>4.2 山脚与入口</h3>
+      <ol class="steps">
+        <li>调查 <span class="card">周围环境</span> → 护林员、汽车；调查汽车 → 汽车后备箱（锁着）。</li>
+        <li>与<b>护林员</b>交谈：聊杰里迈亚 → 社区 → 拿到 <b>蜿蜒小径</b> 与去往村庄的路；聊失踪 → 警告 → 夜晚 等能多拿背景（非必需）。</li>
+        <li>探索蜿蜒小径 → 调查 <span class="card">前路</span> → <span class="card">界线</span> → <span class="card">门槛</span> → <span class="card">跨过门槛</span> → 探索进入山区。</li>
+        <li>第一次沿 <b>去往村庄的路</b> 走：<span class="dir">前</span><span class="dir">左</span><span class="dir">右</span><span class="dir">前</span><span class="dir">左</span> 到村庄。调查村庄入口解锁 <b>客栈／孤宅／庄园／学校</b>。</li>
+      </ol>
+
+      <h3>4.3 第一轮村庄：客栈、学校、教堂、孤宅</h3>
+      <h4>客栈 —— 酒客与钥匙</h4>
+      <ol class="steps">
+        <li>探索客栈 → 调查 <span class="card">柜子</span> → 得到 <b>硬币</b>；找客栈老板交谈解锁 <span class="card">空房间</span>。</li>
+        <li>探索空房间 → 调查 <span class="card">床头柜</span> → 再得 <b>硬币</b>（还有《启蒙之书》，可以顺便看页）。</li>
+        <li>回客栈，对客栈老板用两次硬币买两杯 <b>啤酒</b>；把第一杯给酣然酒客 → 变成微醺酒客；第二杯给他 → 酩酊酒客 + <b>掉落的钥匙</b>（开孤宅的钥匙）。</li>
+      </ol>
+      <div class="note warn"><b>想拿 Ashes to Ashes 的注意：</b>把酒客灌醉后，他不会出现在布道现场。更稳妥的做法是<b>不灌醉他</b>：斧头改从采石场小木屋逃出后的「闪光的东西 → 掉落的钥匙」拿，或后面直接在孤宅强行破门；进客栈只买啤酒或拿硬币，不动酒客。</div>
+
+      <h4>学校 —— 母亲、孩子与教堂路线</h4>
+      <ol class="steps">
+        <li><b>18:00 前</b>进学校（或 18:00 前进入并留到点）：调查母亲 → 与母亲交谈 → 聊 <code>虔诚</code> → 拿到 <b>去往教堂的路</b>（<span class="dir">前</span><span class="dir">后</span><span class="dir">左</span><span class="dir">右</span>）。</li>
+        <li>18:00 母亲动身去教堂，留下紧张的孩子（变成孩子）。与孩子谈 <code>杰里迈亚 → 朋友 → 去往房子的路</code>，解锁成就 <b>Troublemaker</b>。</li>
+        <li>18:00–21:00 学校显示「关闭的学校」；不在这段时间，21:00 后会重新开放。若你 18:00 后直接去学校，会进不去，需等 21:00。</li>
+      </ol>
+
+      <h4>教堂 —— 布道、密码与后门</h4>
+      <ol class="steps">
+        <li>18:00–21:00 走路线 <span class="dir">前</span><span class="dir">后</span><span class="dir">左</span><span class="dir">右</span> 到教堂。探索教堂前 → 调查敞开的入口 → 对母亲（前排人群 → 母亲）连续<b>倾听四次</b> → 成就 <b>Preached</b>，同时记下四个符号的顺序：<b>献祭 → 仪式 → 交换 → 时间</b>。</li>
+        <li>探索教堂后 → 调查后门 → <b>奇怪的锁</b>，按上面顺序放入四个符号 → 后门解锁。</li>
+        <li>进后门：调查桌子 → <b>碎纸片</b>（第一张）；调查补给品 → 木桶（可燃）。</li>
+      </ol>
+      <div class="note">非布道时间（21:00–次日 18:00）教堂也可以进前门和后面，后门那把奇怪的锁依然可以开，但拿不到布道符号就得靠试。第一次务必在布道时段来。</div>
+
+      <h4>孤宅 —— 斧头</h4>
+      <ol class="steps">
+        <li>探索孤宅；用掉落的钥匙开 <span class="card">上锁的门</span> → 出现 长凳／桌子／床。</li>
+        <li>调查长凳 → <b>斧头</b>；调查桌子 → 第二张 <b>碎纸片</b>。两张拼成拼凑的纸片，显示去采石场的完整路线。</li>
+      </ol>
+
+      <h3>4.4 采石场小木屋 —— 被伏击与逃脱</h3>
+      <p>走采石场路线：<span class="dir">右</span><span class="dir">前</span><span class="dir">左</span><span class="dir">后</span><span class="dir">左</span><span class="dir">后</span> 到采石场。调查采石场 → 出现洞穴与小木屋。<b>探索小木屋</b>会触发伏击，被关进小木屋（这是拿 Trapped 与半截项链 O 的必经剧情）。</p>
+      <ol class="steps">
+        <li>调查房间 → 天花板、地板、墙壁；天花板 → 得到「灯亮着」→ 再调查「灯亮着」取得 <b>灯泡</b>。</li>
+        <li>墙壁 → 铁栅栏窗户 → 标记；地板 → 地毯、床；床 → <b>半截项链（O）</b>、夜壶。</li>
+        <li>用 <b>夜壶 + 标记 → 钥匙</b>；调查地毯 → 暗门；暗门 + 钥匙 → 解锁 <b>地下室</b>。</li>
+        <li>探索地下室（带着灯泡）：调查地下室 → 缺少光源、工作台、盖着布的家具；把 <b>灯泡 + 缺少光源</b> → 灯亮着。</li>
+        <li>调查工作台 → <b>纸条</b>、灯泡（包括坏灯泡）、书；调查盖着布的家具 → 架子；架子 → 刮痕；<b>架子 + 刮痕 → 密码锁</b>。</li>
+        <li>调查密码锁输入 <b>2-8-4</b>：钟 2 个、书 8 本、灯泡 4 只（坏灯泡也算，书要数全工作台上的）→ 解锁未上锁的门 → 探索 → 成就 <b>Trapped</b>。</li>
+        <li>逃出后探索采石场 → 出现 <b>闪光的东西</b> → 掉落的钥匙。以后从蜿蜒小径可直接走 <b>通往外面的捷径</b> 跳过整段密室；小木屋本身同时给 <b>邀请函</b> 与半截项链 O（床／架子／铁栅栏窗户 + 斧头）。</li>
+      </ol>
+
+      <h3>4.5 杰里迈亚家 —— 山羊面具与半截项链 J</h3>
+      <ol class="steps">
+        <li>带斧头在蜿蜒小径走：<span class="dir">前</span><span class="dir">前</span><span class="dir">前</span>（经过有刻痕的树）→ <span class="dir">左</span><span class="dir">左</span>（到分叉树）→ <span class="dir">右</span> 到杰里迈亚家。</li>
+        <li>调查前门 → 脆弱的门、桌子；调查桌子 → <b>半截项链（J）</b>。</li>
+        <li>用 <b>脆弱的门 + 斧头 → 破损的门</b>；探索破损的门 → 调查上吊的尸体 → 戴面具的脸 → 取得 <b>面具（山羊）</b>，解锁成就 <b>Lost &amp; Found</b>。</li>
+        <li>把两半项链合成 <b>项链</b>，留给 Newest Member 结局线。</li>
+      </ol>
+      <div class="note warn"><b>警告：</b>调查完面具后不要继续追「身后的声音 → 熊！？」，除非你正是要拿 Hubris。没有「面具的记忆」时调查熊！？会被熊杀死；想安全离开就先用斧头开路探索完房屋，直接返回蜿蜒小径。</div>
+
+      <h3>4.6 潜入庄园 —— 毒药、火柴、地窖六位密码</h3>
+      <ol class="steps">
+        <li>需要 <b>面具 + 邀请函</b>：探索庄园 → 调查庄园入口 → 大门；<b>大门 + 面具 + 邀请函 → 敞开的大门</b>，探索进入（庄园内部不耗时间）。</li>
+        <li>调查房间 → 厨房；探索厨房 → 调查柜台 → <b>开启的瓶子</b>、酒杯；调查桌子 → 狮子、公牛。</li>
+        <li><b>投毒：</b>开启的瓶子 + <b>麻痹剂</b> → 下了药的瓶子；下了药的瓶子 + 酒杯 → <b>下了药的酒杯</b>（邪教徒会喝，首领公牛不喝，要另打）。</li>
+        <li>探索走廊 → 调查走廊 → 卧室、地窖、猫头鹰；探索卧室 → 调查左侧桌子 → <b>火柴</b>；右侧桌子 → 验孕棒（说明某人不喝酒的原因）。</li>
+        <li>回到走廊 → 探索厨房 → 探索门厅：调查房间 → 休息室、壁炉；休息室 → 阳台；探索阳台 → 狼（给他火柴可点烟）；门厅调查壁炉 → 渡鸦。可以在这里多聊几句，确认「狼 = 设陷阱的护林员、渡鸦 = 富豪、狮子 = 母亲、公牛 = 女人」。</li>
+        <li><b>地窖：</b>回到走廊 → 探索地窖 → 调查地窖 → 木桶、装置、地窖门；调查木桶 → <b>地窖门密码</b>（1 杰里迈亚、2 酒客、3 客栈老板、4 母亲、5 男人、6 女人）；调查地窖门 → 六种动物 猫头鹰、渡鸦、山羊、狮子、狼、公牛。</li>
+        <li>把人物对应到面具：<b>杰里迈亚 = 山羊、酒客 = 狼、客栈老板 = 猫头鹰、母亲 = 狮子、富豪 = 渡鸦、女人 = 公牛</b>，再按 1–6 顺序输入 <b>山羊 → 狼 → 猫头鹰 → 狮子 → 渡鸦 → 公牛</b> → 打开隐藏房间，成就 <b>The Masquerade</b>。</li>
+        <li>调查隐藏房间 → 得到方向？与地窖门；探索地窖门 → 解锁 <b>通往地窖的捷径</b>。以后每轮可直接从庄园侧面进地窖拿火柴（火柴也会出现在这里）。</li>
+        <li>离开：回到大厅 → 前出口 → 村庄。</li>
+      </ol>
+
+      <h3>4.7 可疑地点与洞穴 —— 解药、火把与祭坛</h3>
+      <ol class="steps">
+        <li>去 <b>可疑地点</b>（路线 <span class="dir">左</span><span class="dir">前</span><span class="dir">右</span><span class="dir">前</span><span class="dir">左</span><span class="dir">前</span>，首次也可沿地窖门指示走）：调查洞口 → 藏匿处、昏暗灯光；调查藏匿处 → 包裹；调查包裹 → <b>解药</b> + <b>麻痹剂</b>。洞口 + 火柴还可看到石雕（公牛悖论提示）。</li>
+        <li>回采石场：探索洞穴 → 调查未点燃的火把 + <b>火柴</b> → <b>点燃的火把</b>；探索黑暗小径 + 点燃的火把进入洞穴内部。</li>
+        <li><b>拖动点燃的火把</b>在画面上移动，照亮并显形隐藏的绿色地点卡；逐段探索（经过开口等）直到祭坛。</li>
+        <li>调查顺序：密室 → 祭坛；祭坛 → 戴面具的头；戴面具的头 → <b>昏迷的奥莉薇娅</b>；调查昏迷的奥莉薇娅 → 身后的声音／背起来？；身后的声音 → <b>公牛</b>（首领）。</li>
+        <li>要打首领：<b>公牛 + 斧头</b> 进入遭遇，获得突袭；对移动的 <span class="card">首领</span> 卡连续使用突袭：首领 → 受伤的首领 → <b>首领的尸体</b>。打完后按你的路线选：解药 + 抱走／独自离开／斧头杀奥莉薇娅／与公牛交谈交项链。后续见 4.8 与第 07 节。</li>
+      </ol>
+
+      <h3>4.8 结局分支步骤（祭坛之后）</h3>
+      <h4>Rescue「契约完成」—— 带解药救走奥莉薇娅</h4>
+      <ol class="steps">
+        <li>先让邪教失去行动力（毒酒）或直接烧死（教堂火攻）；否则出洞会被围杀。</li>
+        <li>到祭坛后击败公牛（<b>公牛 + 斧头</b>，突袭打首领 → 受伤的首领）。</li>
+        <li>调查 <b>昏迷的奥莉薇娅 + 解药</b> → 背起来？；再调查 <b>昏迷的奥莉薇娅 + 背起来？</b> → 背着奥莉薇娅离开，探索抱她离开。</li>
+        <li>回采石场 → 调查采石场 → 空荡的采石场 → 离开希尔索恩 → 探索；周围环境出现 <b>汽车 + 护林员</b>。</li>
+        <li>与护林员交谈 → 进去 → 探索汽车 + 进去；车上对话：干得好 → 明天见 → 现在安全了 → 打瞌睡 → 再交谈打瞌睡。</li>
+        <li>看片尾字幕进入办公室尾声：把时间推到 15:00 → 调查敲门声 → 阿比盖尔；交谈：感谢 → 疑问 → 告别 → 结束谈话 → 叹息；调查叹息，完成 Rescue。</li>
+      </ol>
+
+      <h4>Escape「逃离」—— 活着离开但没带奥莉薇娅</h4>
+      <ol class="steps">
+        <li>同样先瓦解邪教（毒酒或火烧），进祭坛并击败公牛；也可以不救奥莉薇娅，直接做下一步。</li>
+        <li>调查昏迷的奥莉薇娅 → 背起来？；这次选 <b>独自离开</b>，探索独自离开。</li>
+        <li>通往采石场的出口 → 采石场 → 空荡的采石场 → 离开希尔索恩 → 调查周围环境 → 找护林员。</li>
+        <li>与护林员交谈 → 请求帮助 → 绑架！（或被袭击了！）→ 上车 → 探索汽车 + 上车。</li>
+        <li>车上对话：奥莉薇娅在哪儿？ → 麻痹状态 → 找到解药 → 庄园里的线索？ → 现在安全了 → 打瞌睡 → 交谈打瞌睡，完成 Escape。</li>
+      </ol>
+
+      <h4>Newest Member「最新成员」—— 把项链交给首领，入会</h4>
+      <ol class="steps">
+        <li>身上有合成后的 <b>项链</b>（O 在小木屋、J 在杰里迈亚家桌上）；<b>不能烧教堂</b>，必须让公牛活着。</li>
+        <li>到祭坛，身后的声音引出公牛；选择<b>交谈</b>而不是攻击：与公牛交谈 → 项链 → 机会 → 加入社区 → 接受。</li>
+        <li>进入献祭仪式：调查兜帽人影；与首领交谈 → 你的面具 → 空白项链 → 得到装满的杯子。</li>
+        <li>连续调查装满的杯子：装满的杯子 → 半杯 → 空杯子；调查周围环境出现人影？，连续调查人影四次辨认出护林员，再按提示对护林员使用刀等相关卡，完成 Newest Member。</li>
+      </ol>
+
+      <h4>End the Cycle「结束循环」—— 杀奥莉薇娅、发现护林员的秘密</h4>
+      <ol class="steps">
+        <li>需要之前已完成过 Rescue 与 Newest Member；本轮带上 <b>斧头</b> 与 <b>火柴</b>（麻痹剂可选）。</li>
+        <li>瓦解邪教并击败公牛，然后对 <b>昏迷的奥莉薇娅 + 斧头</b> → 杀了奥莉薇娅 → 确认 <b>真的要杀奥莉薇娅</b> → 选独自离开，探索离开。</li>
+        <li>通往采石场的出口 → 采石场 → 死去的人影 → 离开希尔索恩 → 周围环境出现汽车、护林员（死亡）、汽车后备箱。</li>
+        <li>调查护林员（死亡）→ 得到 <b>车钥匙</b>；调查 <b>汽车后备箱 + 车钥匙</b> → 取得 <b>熊面具</b>，解锁成就 <b>Bear</b>。</li>
+        <li>探索汽车 + 车钥匙 → 调查手套箱 → 得到合同；调查合同 → 选 <b>忘记</b> → 再调查忘记 → 继续驾驶 → 调查继续驾驶，完成 End the Cycle，获得「杀戮的记忆」。</li>
+      </ol>
+
+      <h4>Perfection「完美」—— 救下杰里迈亚 + 奥莉薇娅 + 孩子</h4>
+      <ol class="steps">
+        <li><b>前置：</b>上一轮已拿到 Bear 成就（认识熊面具）。本轮<b>开局第一站直接去杰里迈亚家</b>，不能先去任何其他地方。</li>
+        <li>调查前门 → 杰里迈亚；与杰里迈亚谈到奥莉薇娅／失踪 → 抱歉；再谈抱歉 → 身后的声音。</li>
+        <li>调查身后的声音 → 出现熊！？与 <b>面具的记忆</b>；用 <b>熊！？ + 面具的记忆</b> → 认出这是 <b>熊玩偶服</b>（护林员扮的熊）。</li>
+        <li>对熊玩偶服使用交谈，直到出现 <b>熊离开了</b>、<b>杰里迈亚离开了</b> 与 <b>杰里迈亚的房间</b>；探索杰里迈亚的房间 → 调查床头柜 → 取得 <b>面具（山羊）</b>，再探索未上锁的门离开。</li>
+        <li>之后按 Rescue 流程走：拿邀请函 + 解药 + 麻痹剂 → 庄园配药毒倒邪教（或教堂烧）→ 拿火柴 → 洞穴 → 击败公牛 → <b>昏迷的奥莉薇娅 + 解药</b> → 背起来？ → 抱走（背着奥莉薇娅离开）。</li>
+        <li>离开希尔索恩后调查周围环境：车旁出现 <b>杰里迈亚、紧张的孩子、护林员</b>。先和紧张的孩子对话拿到 <b>毛绒玩具</b>，成就 <b>Perfection</b> 解锁；再与护林员交谈 → 进去 → 车上对话（干得好 → 明天见 → 现在安全了 → 打瞌睡）→ 看尾声。</li>
+      </ol>
+
+      <h4>Hubris「傲慢」—— 最容易漏掉的死亡结局</h4>
+      <ul>
+        <li><b>路线一（熊）：</b>拿斧头去杰里迈亚家破门，在还没获得「面具的记忆」时一路追问到熊！？，调查熊！？反复几次：抓痕 → 割伤 → 伤口 → 撕裂伤 → 致命伤，被熊杀死。</li>
+        <li><b>路线二（邪教）：</b>不毒酒也不烧教堂，硬闯进祭坛，打掉公牛、抱起奥莉薇娅出洞，被洞外邪教徒围杀。</li>
+        <li><b>路线三（睡觉）：</b>在客栈空房间调查床 → 睡觉 → 确定要睡觉吗？，也会死。</li>
+        <li>完成 Hubris 后主菜单会多出「濒死的记忆」。</li>
+      </ul>
+    </section>
+
+    <!-- 05 -->
+    <section id="s5">
+      <h2><span class="no">05</span>密码 · 路线 · 关键道具速查</h2>
+      <p class="secSub">卡关时看这里；首次探索后都会变成蜿蜒小径上的永久捷径。</p>
+
+      <h3>森林路线（蜿蜒小径）</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>目的地</th><th>方向序列</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>村庄</td><td><span class="dir">前</span><span class="dir">左</span><span class="dir">右</span><span class="dir">前</span><span class="dir">左</span></td><td>护林员给的去往村庄的路 + 途中爪印确认。</td></tr>
+            <tr><td>教堂</td><td><span class="dir">前</span><span class="dir">后</span><span class="dir">左</span><span class="dir">右</span></td><td>母亲给的去往教堂的路；布道只在 18:00–21:00。</td></tr>
+            <tr><td>采石场</td><td><span class="dir">右</span><span class="dir">前</span><span class="dir">左</span><span class="dir">后</span><span class="dir">左</span><span class="dir">后</span></td><td>两张碎纸片拼合后的路线。</td></tr>
+            <tr><td>杰里迈亚家</td><td><span class="dir">前</span><span class="dir">前</span><span class="dir">前</span><span class="dir">左</span><span class="dir">左</span><span class="dir">右</span></td><td>孩子给的去往房子的路；前 3 步经过有刻痕的树，左 2 步到分叉树。</td></tr>
+            <tr><td>可疑地点</td><td><span class="dir">左</span><span class="dir">前</span><span class="dir">右</span><span class="dir">前</span><span class="dir">左</span><span class="dir">前</span></td><td>解药、麻痹剂、公牛石雕。</td></tr>
+            <tr><td>烧毁的房屋</td><td><span class="dir">前</span><span class="dir">左</span><span class="dir">后</span><span class="dir">后</span><span class="dir">左</span><span class="dir">前</span></td><td>需四张记忆；路线形状像「∞」（无限符号）。进去即解锁 Memories。</td></tr>
+            <tr><td>隐藏刻痕（支线提示）</td><td>分叉树：<span class="dir">前</span><span class="dir">前</span><span class="dir">前</span><span class="dir">左</span><span class="dir">左</span>；<br>客栈的床／可疑地点洞口：用火柴调查</td><td>分别对应面具／啤酒／公牛三个悖论的刻痕，非必需但有剧情提示。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tblNote">方向说明：「前／后／左／右」以游戏内箭头卡为准（「后退」即 后）。每次走完整路线后，捷径会自动出现在蜿蜒小径，无需再走迷宫。</p>
+
+      <h3>三大谜题密码</h3>
+      <div class="grid3">
+        <div class="mini"><h4>小木屋地下室锁</h4><p class="big">2 – 8 – 4</p><p>钟 2、书 8、灯泡 4（含坏灯泡）。界面上依次拨入 2、8、4。</p></div>
+        <div class="mini"><h4>庄园地窖门</h4><p class="big">山羊 · 狼 · 猫头鹰 · 狮子 · 渡鸦 · 公牛</p><p>按 1–6 的人物顺序输入。</p></div>
+        <div class="mini"><h4>教堂后门奇怪的锁</h4><p class="big">献祭 → 仪式 → 交换 → 时间</p><p>布道中出现的四个符号。</p></div>
+      </div>
+
+      <h3>地窖密码的对应逻辑</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>代码顺序</th><th>人物</th><th>面具</th><th>判断依据</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>杰里迈亚</td><td>山羊</td><td>你从他家拿到的就是山羊面具。</td></tr>
+            <tr><td>2</td><td>酣然酒客</td><td>狼</td><td>只爱喝啤酒；二楼阳台的狼有啤酒瓶。</td></tr>
+            <tr><td>3</td><td>客栈老板</td><td>猫头鹰</td><td>手臂／身上有猫头鹰纹身。</td></tr>
+            <tr><td>4</td><td>母亲</td><td>狮子</td><td>随身带酒瓶；教堂里代表狮子。</td></tr>
+            <tr><td>5</td><td>富豪</td><td>渡鸦</td><td>教堂带雪茄盒；庄园壁炉旁的渡鸦。</td></tr>
+            <tr><td>6</td><td>女人</td><td>公牛</td><td>卧室有公牛、乌鸦模型底座；怀孕所以只喝水。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>关键道具在哪里</h3>
+      <div class="grid2">
+        <div class="mini"><h4>斧头</h4><p>孤宅长凳（需掉落的钥匙：灌醉酒客／小木屋逃出后的闪光的东西／后期强行破门）。</p></div>
+        <div class="mini"><h4>邀请函</h4><p>采石场小木屋：铁栅栏窗户 + 斧头，或被移动过的架子；逃脱剧情必得一张。</p></div>
+        <div class="mini"><h4>面具（山羊）</h4><p>杰里迈亚家破损的门内：上吊的尸体 → 戴面具的脸 → 面具；Perfection 线则在家里的床头柜。</p></div>
+        <div class="mini"><h4>火柴</h4><p>庄园卧室左侧桌子；打开地窖后可从通往地窖的捷径直接拿。</p></div>
+        <div class="mini"><h4>解药与麻痹剂</h4><p>可疑地点 → 洞口 → 藏匿处 → 包裹。</p></div>
+        <div class="mini"><h4>项链</h4><p>两半：采石场小木屋（O）+ 杰里迈亚家桌上（J），合成后可用。</p></div>
+        <div class="mini"><h4>熊面具</h4><p>End the Cycle 线：斧杀奥莉薇娅后离开，护林员尸体的车钥匙开汽车后备箱。</p></div>
+        <div class="mini"><h4>猎鹰面具</h4><p>四记忆后在烧毁的房屋：客厅？ → 关闭的壁炉 → 打开的壁炉。</p></div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section id="s6">
+      <h2><span class="no">06</span>最佳通关路线</h2>
+      <p class="secSub">分两种理解：如果你只想要剧情上最好的结局，直接看下面「最圆满结局」；如果要全成就 + 真结局，按后面的周目顺序走最省时间。</p>
+
+      <div class="finale">
+        <h3>单看剧情：最圆满的结局是 Perfection「完美」</h3>
+        <p>杰里迈亚被救下（揭穿熊只是护林员穿的玩偶服）、奥莉薇娅被解药救回、孩子也安全离开并送你毛绒玩具。但它没有解释循环本身；想弄明白「为什么会有午夜重置」，要再走 Paradox 真结局，把心脏毁掉。</p>
+        <p><b>所以剧情上的最佳顺序：</b>先走 Perfection 让所有人活着离开，再开新循环完成 Paradox 揭穿循环真相。</p>
+      </div>
+
+      <h3>全 18 成就的省周目顺序（新档开始）</h3>
+      <p>关键原则：<b>把能顺路拿的成就塞进结局周目</b>，不要在没做结局的「空转轮」里浪费整轮。以下 8 个阶段覆盖全部结局与成就；总计约 4–5 小时（熟悉后 1–2 小时）。</p>
+      <div class="cycle">
+        <div class="cyc">
+          <h4>序章：Out of Office <span>第 0 轮</span></h4>
+          <p>办公室拿怀表 → 跳过 17:00 → 无视敲门 → 看纸条。然后重开新局，正常开门接委托。</p>
+          <div class="gains"><b>拿：</b>Out of Office、New Client（新局进山时）</div>
+        </div>
+        <div class="cyc">
+          <h4>第 1 轮：开图 + Hubris（死于熊） <span>拿濒死的记忆</span></h4>
+          <p>进村：客栈拿钥匙 → 学校 18:00 前找母亲拿去往教堂的路、18:00 后与孩子谈（<b>Troublemaker</b>）→ 教堂听布道 4 次（<b>Preached</b>）并开奇怪的锁 → 孤宅拿斧头 → 杰里迈亚家破门，拿面具（<b>Lost &amp; Found</b>）、桌上半截项链（J）→ 继续追问直到熊出现，调查到致命伤被杀。</p>
+          <div class="gains"><b>拿：</b>Hubris、濒死的记忆、Troublemaker、Preached、Lost &amp; Found（按时间顺路；听布道可在后续轮补）</div>
+        </div>
+        <div class="cyc">
+          <h4>第 2 轮：Rescue「契约完成」 <span>拿救赎的记忆</span></h4>
+          <p>优先做采石场小木屋逃脱（<b>Trapped</b>，2-8-4）拿邀请函 + 半截项链（O）+ 闪光的东西钥匙；进庄园开地窖（<b>The Masquerade</b>，山羊-狼-猫头鹰-狮子-渡鸦-公牛）拿火柴、配麻痹药酒；去可疑地点拿解药与麻痹剂；洞穴火把探路 → 打首领公牛 → 解药给奥莉薇娅 → 抱走 → 上车 → 完整体验办公室尾声。</p>
+          <div class="gains"><b>拿：</b>Rescue、救赎的记忆、Trapped、The Masquerade</div>
+        </div>
+        <div class="cyc">
+          <h4>第 3 轮：Newest Member「最新成员」 <span>拿无尽的记忆</span></h4>
+          <p>重拿小木屋邀请函／半截项链（O）、杰里迈亚家半截项链（J）、合成项链；<b>不要烧教堂</b>、不要杀公牛；拿火柴进洞；到祭坛 <b>与公牛交谈 → 出示项链 → 机会 → 加入社区 → 接受</b>，走完献祭仪式（装满的杯子调查到空）。</p>
+          <div class="gains"><b>拿：</b>Newest Member、无尽的记忆；这轮不必再拿斧头，能省时间</div>
+        </div>
+        <div class="cyc">
+          <h4>第 4 轮：End the Cycle + Bear <span>拿杀戮的记忆</span></h4>
+          <p>需要先完成过 Rescue 与 Newest Member。拿斧头、火柴、解药／麻痹剂（可选毒酒），击败公牛 → 用<b>斧头杀奥莉薇娅</b>（杀了奥莉薇娅 → 真的要杀奥莉薇娅）；离开 → 车旁护林员尸体 → 车钥匙 → 汽车后备箱拿 <b>熊面具</b>（<b>Bear</b>）→ 手套箱合同选忘记 → 开车。</p>
+          <div class="gains"><b>拿：</b>Bear、End the Cycle、杀戮的记忆</div>
+        </div>
+        <div class="cyc">
+          <h4>第 5 轮：Perfection「完美」 <span>最圆满结局</span></h4>
+          <p><b>开局第一站直接去杰里迈亚家</b>（不要先去别处）。与杰里迈亚谈到抱歉 → 身后的声音 → 熊！？，用 <b>面具的记忆</b> 调查熊！？ → 熊玩偶服 → 与熊玩偶服交谈，杰里迈亚与熊离开；进杰里迈亚的房间 → 床头柜拿面具 → 离开。然后按 Rescue 流程：毒酒／教堂火攻、击败公牛、解药救奥莉薇娅并抱走；出口找紧张的孩子拿毛绒玩具，再上车、走尾声。</p>
+          <div class="gains"><b>拿：</b>Perfection（若前面某轮已拿过 Bear，则本条不再重复）</div>
+        </div>
+        <div class="cyc">
+          <h4>第 6 轮：Escape + Ashes to Ashes（可合并） <span>收尾</span></h4>
+          <p>若还没拿 Ashes to Ashes：按 18:00 布道时段在教堂后门用火柴点木桶，先回教堂前用斧头堵门（有个主意 → 给门堵上？），把会众与首领一起烧死（<b>Ashes to Ashes</b>）；再到祭坛不救奥莉薇娅（独自离开），离开、找护林员求助、上车（<b>Escape</b>）。若你已经用别的轮拿了 Ashes to Ashes，这轮就只走普通 Escape 路线。</p>
+          <div class="gains"><b>拿：</b>Escape、Ashes to Ashes</div>
+        </div>
+        <div class="cyc">
+          <h4>第 7 轮：Paradox 准备轮 <span>同轮造 3 个悖论</span></h4>
+          <p>四记忆齐 + 通往外面的捷径已有。按 07 节步骤依次完成：烧毁的房屋取猎鹰面具（<b>Memories</b>）→ 面具悖论 → 啤酒悖论 → 公牛悖论 → 救出奥莉薇娅。下一轮开头在蜿蜒小径进入 <b>悖论入口</b>，拿斧头／猎鹰面具／火把，最终毁掉四块心脏 → <b>Paradox</b>。</p>
+          <div class="gains"><b>拿：</b>Memories、Paradox</div>
+        </div>
+      </div>
+      <div class="note gold"><b>Running in Circles</b>（5 次午夜重置）会在上面任意几轮自然累计解锁，无需专门刷。<b>Ashes to Ashes</b> 也可与 Paradox 准备轮合并：烧教堂并用斧头堵门后，公牛已被烧死，进洞后遇到公牛就是公牛悖论；但第一次建议先单独一轮拿稳成就，避免时间不够。</div>
+    </section>
+
+    <!-- 07 -->
+    <section id="s7">
+      <h2><span class="no">07</span>真结局详解：Paradox 悖论</h2>
+      <p class="secSub">这是全游戏最复杂的一段：需要四张记忆、猎鹰面具、三个同轮悖论，以及最后的「悖论入口」洞穴。建议把这一段放在最后打。</p>
+
+      <h3>前置检查</h3>
+      <ul>
+        <li>已完成并保有四张记忆：<b>濒死的记忆（Hubris）</b>、<b>无尽的记忆（Newest Member）</b>、<b>杀戮的记忆（End the Cycle）</b>、<b>救赎的记忆（Rescue / Perfection）</b>。</li>
+        <li>已在之前循环逃出过小木屋，拥有 <b>通往外面的捷径</b>（否则时间大概率不够）。</li>
+        <li>主菜单能看到记忆拼出的前往烧毁的房屋的路线。</li>
+      </ul>
+
+      <h3>步骤 1：烧毁的房屋 → 猎鹰面具（成就 Memories）</h3>
+      <ol class="steps">
+        <li>新一轮开始，在蜿蜒小径走 <span class="dir">前</span><span class="dir">左</span><span class="dir">后</span><span class="dir">后</span><span class="dir">左</span><span class="dir">前</span>（∞ 形）到 <b>烧毁的房屋</b>，进入即解锁 <b>Memories</b>。</li>
+        <li>调查烧毁的房屋 → 客厅？ → 关闭的壁炉 → 打开的壁炉 → 取得 <b>猎鹰面具</b>。</li>
+        <li>回蜿蜒小径（之后有通往烧毁房屋的捷径）。</li>
+      </ol>
+
+      <h3>步骤 2：同一轮集齐三悖论</h3>
+      <h4>① 面具悖论</h4>
+      <ol class="steps">
+        <li>去采石场小木屋拿 <b>邀请函</b>（有通往外面的捷径可直接从伏击进，调查通往外面的捷径取邀请函；也可走铁栅栏窗户 + 斧头）。这一轮别把酒客灌醉，因为要留啤酒。</li>
+        <li>去庄园入口：<b>大门 + 猎鹰面具 + 邀请函</b> → 触发 <b>面具悖论</b>，并变出普通面具；再用 <b>大门 + 面具 + 邀请函</b> → 敞开的大门 进入庄园。</li>
+      </ol>
+      <h4>② 啤酒悖论</h4>
+      <ol class="steps">
+        <li>进客栈：调查柜子拿硬币，找客栈老板买一杯啤酒（不要给酣然酒客）。</li>
+        <li>进庄园：探索走廊 → 进门厅 → 调查房间 → 休息室 → 探索阳台。</li>
+        <li>在阳台对 <b>狼 + 啤酒</b> → 触发 <b>啤酒悖论</b>。</li>
+        <li>返回门厅／厨房方向，继续配药：厨房 → 柜台拿开启的瓶子 + 酒杯；<b>开启的瓶子 + 麻痹剂 → 下了药的瓶子</b>，再与酒杯合成下了药的酒杯（毒倒邪教徒；首领不喝，所以下一步要杀她）。</li>
+        <li>离开庄园前拿 <b>火柴</b>：若已开通往地窖的捷径可直接拿；否则走走廊 → 地窖，或卧室左侧桌子。</li>
+      </ol>
+      <h4>③ 公牛悖论</h4>
+      <ol class="steps">
+        <li>去可疑地点拿 <b>解药 + 麻痹剂</b>（若还没拿）。</li>
+        <li>18:00–21:00 去教堂（<span class="dir">前</span><span class="dir">后</span><span class="dir">左</span><span class="dir">右</span>）：探索敞开的入口 → 调查讲台 → 书 → 许多名字 → 身后的声音 → 出现 <b>公牛</b>。</li>
+        <li>与公牛交谈，然后击败她：用突袭打移动的首领 → 受伤的首领 → 首领的尸体；离开教堂。</li>
+        <li>去采石场 → 探索洞穴 → 未点燃的火把 + 火柴 → 点燃的火把 → 探索黑暗小径 + 点燃的火把 → 拖动火把探路到祭坛。</li>
+        <li>调查密室 → 祭坛 → 戴面具的头 → 昏迷的奥莉薇娅 → 身后的声音 → 已经被你杀死的公牛再次出现，触发 <b>公牛悖论</b>。</li>
+        <li>对昏迷的奥莉薇娅使用 <b>解药</b> → 背起来？ → 背着奥莉薇娅离开，带她离开洞穴、找护林员上车，完成本轮（结算必定会再给一次 Rescue 类结局）。</li>
+      </ol>
+
+      <h3>步骤 3：悖论入口 → 毁掉心脏（成就 Paradox）</h3>
+      <ol class="steps">
+        <li>新一轮开始，蜿蜒小径出现 <b>悖论入口</b>，探索进入扭曲版世界。</li>
+        <li>探索 <b>孤宅？</b>（门锁着）→ 探索 <b>客栈？</b>：对 5 个酣然酒客分别给啤酒／调查，直到拿到 <b>掉落的钥匙</b>。</li>
+        <li>探索 <b>房子？</b>（门被堵住）→ 回 <b>蜿蜒小径？</b> → 探索 <b>孤宅？</b>：<b>上锁的门 + 掉落的钥匙</b> → 拿 <b>斧头</b>。</li>
+        <li>探索 <b>客栈？</b> → 探索 <b>房子？</b>：对 <b>被堵住 + 斧头</b> 破门 → 见到 <b>上吊的猎鹰</b>；交谈：你 → 快完成了 → 完成工作 → 获得 <b>猎鹰面具</b> 与蜿蜒小径？。</li>
+        <li>探索蜿蜒小径？ → 探索 <b>庄园？</b>：<b>大门 + 猎鹰面具</b> → 得到 <b>未点燃的火把</b>。</li>
+        <li>探索 <b>教堂？</b>：调查火焰 + 未点燃的火把 → <b>点燃的火把</b>。</li>
+        <li>探索 <b>洞穴？</b>：洞口 + 点燃的火把进入洞穴；继续拖动火把照亮绿色地点卡并逐段探索。</li>
+        <li>找到 <b>心脏</b>：它分成 <b>4 块</b>。调查其中一块获得 <b>突袭</b>；对四块心脏分别使用突袭直到全部摧毁 → 触发真结局 <b>Paradox</b>。</li>
+      </ol>
+
+      <div class="note gold"><b>补充：</b>悖论不只有这三个。还有玩家发现「不带火把探索洞穴」「在蜿蜒小径遇到阿比盖尔」等也会被识别为悖论。但上面的面具／啤酒／公牛组合是最稳定、可一次在同一轮全部刷出的三件套，照做即可开悖论入口。</div>
+    </section>
+
+    <!-- 08 -->
+    <section id="s8">
+      <h2><span class="no">08</span>死亡条件、注意事项与操作技巧</h2>
+      <div class="grid2">
+        <div class="mini">
+          <h4>会直接导致死亡 / 失败的情况</h4>
+          <p>1. 连续三次强闯孤宅 / 小木屋 / 灌醉酒客：可疑 → 被监视 → 偏执，第三次会被村民围攻致死。<br>2. 没有瓦解邪教就带奥莉薇娅出洞，会被邪教徒围杀。<br>3. 烧教堂前不用斧头堵门，邪教徒会跑出来反杀。<br>4. 没有「面具的记忆」就在杰里迈亚家直面熊。<br>5. 不带解药，救不走奥莉薇娅。<br>6. 在客栈客房直接睡觉（睡觉 → 确定要睡觉吗？）也会触发死亡。</p>
+        </div>
+        <div class="mini">
+          <h4>时间节点</h4>
+          <p>• 每天 14:00 开局，0:00 强制重置，约 10 小时。<br>• 17:00：序章预约（Out of Office 关键）。<br>• 18:00：母亲离开学校去教堂；学校变「关闭的学校」。<br>• 18:00–21:00：布道时段，可听道、堵门烧教堂、奇怪的锁密码有效。<br>• 21:00 后：学校重新开放；教堂布道结束。<br>• 午夜：强制进入下一轮（Running in Circles 计数）。</p>
+        </div>
+      </div>
+      <h3>卡关时先检查这几件事</h3>
+      <ul>
+        <li>要进庄园：面具 + 邀请函两个都在身上吗？要放火：木桶和火柴都备齐了吗？</li>
+        <li>要打首领：公牛 + 斧头合成进入战斗；突袭要选正在移动的首领卡，首领打完再打受伤的首领。</li>
+        <li>要进洞穴：未点燃的火把要先和火柴合成点燃的火把，再把点燃的火把放进黑暗小径旁的槽位。</li>
+        <li>要拿 Perfection：检查 ① Bear 成就已解锁（拿过熊面具）② 这一轮第一站是杰里迈亚家且没去过别的地方 ③ 身上有面具的记忆。三条缺一不可。</li>
+        <li>要进悖论入口：检查主菜单是否集齐四张记忆（打过的结局会变成记忆卡），以及是否已经在之前循环逃出过小木屋。</li>
+      </ul>
+      <div class="note"><b>好消息：</b>除 Out of Office 外没有任何永久不可逆的错过。所有失败与错误选择都可以通过午夜循环重来；卡牌知识、捷径和记忆都会保留。</div>
+    </section>
+
+    <footer>
+      本页为《Hillthorn》（Fool Moon / Finnegan Motors / Raw Fury，2026-11-10）个人整理的中文攻略。依据游戏内简体中文文本、Steam 成就清单及多份公开全成就流程对账；游戏版本更新可能带来细节差异，以实机为准。<br>
+      返回 <a href="guides.html">青灯不弈 · 攻略站</a>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
