@@ -751,7 +751,7 @@ function mountGuestbookDialog(){
     if(mounted) return;
     mounted = true;
     loading.hidden = false;
-    import("./guestbook.js")
+    import("./guestbook.js?v=20261228.2")
       .then(({ mountGuestbook }) => mountGuestbook({ el: box, fallbackEl: fallback }))
       .then(ok => { loading.hidden = true; if(!ok && fallback) fallback.hidden = false; })
       .catch(err => {

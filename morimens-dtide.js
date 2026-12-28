@@ -307,36 +307,16 @@
       </div>
     </section>
   `}
-  async function resolveGuestbookPath(){
-    const server='https://morimens.qingdengbuyi.top/api/waline';
-    try{
-      const response=await fetch(server+'/api/comment?type=recent&count=50',{cache:'no-store'});
-      if(!response.ok)throw new Error('HTTP '+response.status);
-      const payload=await response.json();
-      if(payload&&payload.errno)throw new Error(payload.errmsg||('Waline errno '+payload.errno));
-      const rows=Array.isArray(payload?.data)?payload.data:Array.isArray(payload?.data?.data)?payload.data.data:[];
-      const counts=new Map();
-      for(const row of rows){
-        const path=String(row?.url||row?.path||'').trim();
-        if(!path||path.startsWith('/__qdby_site_views__/')||path.startsWith('/__morimens_assist_submissions__/'))continue;
-        counts.set(path,(counts.get(path)||0)+1);
-      }
-      for(const path of ['/','/index.html','/guestbook','/comments','/message'])if(counts.has(path))return path;
-      return [...counts.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||'/';
-    }catch(error){
-      console.warn('Waline guestbook path discovery failed, fallback to /',error);
-      return '/';
-    }
-  }
-  async function initComments(){
+  async function resolveGuestbookPath(){return '/qdby_chinese';}
+    async function initComments(){
     if(commentsLoaded||commentsLoading)return;
     commentsLoading=true;
     const status=$('morimensWalineStatus');
     try{
       if(!document.querySelector('link[data-morimens-waline]')){
-        const link=document.createElement('link');link.rel='stylesheet';link.href='https://unpkg.com/@waline/client@v3/dist/waline.css';link.dataset.morimensWaline='true';document.head.appendChild(link);
+        const link=document.createElement('link');link.rel='stylesheet';link.href='vendor/waline/waline.css?v=20261228.2';link.dataset.morimensWaline='true';document.head.appendChild(link);
       }
-      const [{init},{MORIMENS_EMOJI_PRESET},guestbookPath]=await Promise.all([import('https://unpkg.com/@waline/client@v3/dist/waline.js'),import('./waline-morimens-emoji.js?v=20260920.2'),resolveGuestbookPath()]);
+      const [{init},{MORIMENS_EMOJI_PRESET},guestbookPath]=await Promise.all([import(new URL('./vendor/waline/waline.js?v=20261228.2',import.meta.url).href),import('./waline-morimens-emoji.js?v=20260920.2'),resolveGuestbookPath()]);
       commentsApp=init({el:'#morimensWaline',serverURL:'https://morimens.qingdengbuyi.top/api/waline',path:guestbookPath,lang:zh()?'zh-CN':'en-US',emoji:[MORIMENS_EMOJI_PRESET],meta:['nick','mail','link'],requiredMeta:[],login:'disable',wordLimit:300,pageSize:10,commentSorting:'latest'});
       commentsLoaded=true;
       if(status)status.remove();
@@ -350,6 +330,7 @@
     <section class="panel" aria-labelledby="morimensChangelogTitle">
       <div class="panelHead"><div><p class="eyebrow">CHANGELOG</p><h2 id="morimensChangelogTitle">${ui('更新日志','Changelog')}</h2><p class="panelLead">${ui('记录忘忘看报的重要功能与重大更新。','Major features and updates for Morimens Weekly.')}</p></div><span class="statusPill">${ui('持续更新','Ongoing')}</span></div>
       <div class="sourceList">
+        <div class="sourceItem"><strong>2026-12-28</strong><br>${ui('修复留言板不显示：Waline 客户端改为仓库内本地 3.17.0（3.18 起要求分页响应带 totalPages，兼容层没返回会整块渲染失败），留言板路径固定为 /qdby_chinese 不再被融灾补充提交带偏；爱的节奏榜改为并发分片请求 + 本地缓存 + 空闲预取，打开更快。','Guestbook fixed: the Waline client is now bundled locally at 3.17.0 (3.18 requires totalPages in the comment response, which the compatible backend does not return) and the board path is pinned to /qdby_chinese; Love Rhythm Ranking now fetches counters in parallel with caching and idle prefetch.')}</div>
         <div class="sourceItem"><strong>2026-12-28</strong><br>${ui('第76期融灾榜单刷新到 12月28日 14:26 快照（Top 2000：2,000 人 / 9,867 行配队）','Season 76 board refreshed to the Dec 28 14:26 snapshot: Top 2,000, 2,000 players and 9,867 team rows')}</div>
         <div class="sourceItem"><strong>2026-12-25</strong><br>${ui('第76期融灾榜单刷新到 12月25日 01:23 快照（Top 2000：1,999 人 / 9,724 行配队）','Season 76 board refreshed to the Dec 25 01:23 snapshot: Top 2,000, 1,999 players and 9,724 team rows')}</div>
         <div class="sourceItem"><strong>2026-12-22</strong><br>${ui('第76期融灾榜单刷新到 12月22日 20:09 快照（Top 2000 全量：1,998 人 / 8,834 行配队）','Season 76 board refreshed to the Dec 22 20:09 snapshot: full Top 2,000, 1,998 players and 8,834 team rows')}</div>
