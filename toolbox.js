@@ -40,6 +40,13 @@ const TOOLBOX_HTML = String.raw`<dialog id="toolboxDialog" class="toolboxDialog"
               <small>109 项 CG 收集 · 全成就与结局 · 剧透</small>
             </span>
           </a>
+          <a class="toolboxBtn" href="annihilated.html" target="_blank" rel="noopener">
+            <span class="toolboxEmoji" aria-hidden="true">🗡️</span>
+            <span>
+              <strong>勇者小队全灭攻略</strong>
+              <small>《Annihilated》4 路线 22 结局 · 隐藏真结局低循环条件 · 详细战斗攻略 · 存档点总表</small>
+            </span>
+          </a>
           <a class="toolboxBtn" href="funeral-for-the-sun.html" target="_blank" rel="noopener">
             <span class="toolboxEmoji" aria-hidden="true">🌅</span>
             <span>

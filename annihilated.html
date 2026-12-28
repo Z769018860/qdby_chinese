@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>勇者小队全灭了｡ · 全结局攻略、详细战斗攻略与完美收集路线 | 青灯不弈</title>
+<meta name="description" content="《勇者小队全灭了｡》（Annihilated）全中文攻略：4 条路线 22 个结局（21 个可达）的精确选项、隐藏真结局的低循环条件、牧师依赖度与勇者不信任度公式表、每条路线的存档点，牧师/勇者/战士/法师四线的分叉判定表，新档一周目先拿隐藏真结局的最优收集顺序与存档点；另含详细战斗攻略：两种攻击模式、破防夺取与 CHANCE、物品破坏模式、诅咒经济、四位伙伴能力、团灭规则与各路线最终战要点。含完整剧透。">
+<style>
+:root{
+  --bg:#140c12; --bg2:#1b1119; --panel:#1c131b; --panel2:#271a24;
+  --ink:#f4efe3; --mut:#b2a0a8; --black:#0a0609;
+  --pink:#ff3d9a; --pink-d:#b0165f; --blue:#3f8cff; --teal:#3fd0b6;
+  --red:#ff6172; --green:#8be58f; --gold:#ffd45c; --line:#3c2638;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background-color:var(--bg);color:var(--ink);
+  font:15px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px),
+    radial-gradient(1200px 600px at 70% -10%,rgba(255,61,154,.10),transparent 70%),
+    radial-gradient(900px 500px at 0% 100%,rgba(63,140,255,.08),transparent 70%);
+  background-size:24px 24px,24px 24px,100% 100%,100% 100%;
+  background-attachment:fixed;
+}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline;color:#8fc0ff}
+.crt{position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
+  opacity:.45;mix-blend-mode:multiply}
+.crt::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 130px 34px rgba(0,0,0,.8)}
+.layout{display:grid;grid-template-columns:256px minmax(0,1fr);max-width:1500px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:20px 14px 26px;background:#170f16;
+  border-right:2px solid var(--black);box-shadow:inset -4px 0 0 #2a1a28, 4px 0 0 rgba(0,0,0,.5)}
+aside .side-logo{margin:0 0 4px;font-size:20px;font-weight:900;letter-spacing:1px;color:#fff;
+  text-shadow:-2px 0 0 #000,2px 0 0 #000,0 -2px 0 #000,0 2px 0 #000,3px 3px 0 #000}
+aside .side-logo .pk{color:var(--pink)}
+aside .sub{font-size:12px;color:var(--mut);margin:8px 0 14px;line-height:1.7;border-top:2px dashed var(--line);padding-top:8px}
+aside nav a{display:block;padding:6px 10px;margin-bottom:4px;color:#e9e1ea;font-size:13.5px;
+  border:2px solid transparent;background:#1e141d;box-shadow:2px 2px 0 rgba(0,0,0,.6)}
+aside nav a:hover{color:#fff;border-color:var(--pink);text-decoration:none;background:#2a1626}
+aside nav a.on{background:var(--pink);color:#170a10;font-weight:700;border-color:var(--black);box-shadow:3px 3px 0 #000}
+aside nav .grp{font-size:11.5px;color:var(--pink);letter-spacing:2px;margin:14px 0 6px 4px}
+aside .credit{margin-top:22px;padding-top:12px;border-top:2px dashed var(--line);font-size:12px;color:var(--mut);text-align:center;letter-spacing:2px}
+main{padding:24px 38px 90px;min-width:0}
+header{margin-bottom:6px}
+.logo{line-height:1.18;margin:6px 0 14px;font-weight:900}
+.logo .l1{display:block;font-size:44px;letter-spacing:3px;color:#fcf8ee;
+  text-shadow:-3px 0 0 #000,3px 0 0 #000,0 -3px 0 #000,0 3px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,7px 7px 0 #000,9px 9px 0 rgba(255,61,154,.5)}
+.logo .l2{display:inline-block;margin-top:12px;font-size:23px;letter-spacing:1.5px;color:var(--pink);padding:2px 8px;
+  background:linear-gradient(transparent 66%,rgba(63,140,255,.55) 66%);
+  text-shadow:-2px 0 0 #000,2px 0 0 #000,0 -2px 0 #000,0 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,5px 5px 0 #000}
+header .meta{color:var(--mut);font-size:13px;margin-bottom:14px}
+.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 8px}
+.stat{background:var(--panel);border:2px solid var(--black);padding:12px 10px 10px;text-align:center;
+  box-shadow:0 0 0 2px var(--line), 4px 4px 0 rgba(0,0,0,.65)}
+.stat b{display:block;font:900 24px/1.3 "Consolas","Courier New",monospace;color:var(--pink);
+  text-shadow:2px 2px 0 #000;letter-spacing:1px}
+.stat span{font-size:12px;color:var(--mut)}
+.lead,.note,.tip,.danger{padding:12px 16px;margin:12px 0;border:2px solid var(--black);box-shadow:4px 4px 0 rgba(0,0,0,.6);font-size:13.5px}
+.lead{background:#1b1119;border-left:10px solid var(--pink);color:#f0e7ee}
+.note{background:#211a0f;border-left:10px solid var(--gold);color:#f0e2c2}
+.note b{color:#ffe07a}
+.tip{background:#0f1f1b;border-left:10px solid var(--teal);color:#c9ece2}
+.tip b{color:#78eed6}
+.danger{background:#241016;border-left:10px solid var(--red);color:#f3ccd3}
+.danger b{color:#ff9aa6}
+h2{font-size:20px;color:#fff;margin:40px 0 14px;padding:8px 12px 8px 16px;letter-spacing:1px;scroll-margin-top:12px;
+  background:linear-gradient(90deg,rgba(255,61,154,.30),rgba(255,61,154,.05) 60%,transparent);
+  border-left:10px solid var(--pink);border-bottom:2px solid var(--black);
+  box-shadow:4px 4px 0 rgba(0,0,0,.55);text-shadow:2px 2px 0 #000}
+h3{font-size:16.5px;color:#ffe6f4;margin:22px 0 10px;text-shadow:1px 1px 0 #000;letter-spacing:.5px}
+h3::before{content:"■";color:var(--pink);margin-right:8px;font-size:13px;vertical-align:1px}
+h4{font-size:14.5px;color:var(--gold);margin:16px 0 8px}
+p{margin:9px 0}
+small.mut{color:var(--mut)}
+code{background:#0d0a0f;border:1px solid var(--line);border-left:3px solid var(--pink);padding:1px 6px;
+  font:12.5px/1.5 "Consolas","Courier New",monospace;color:#ffd9ec;word-break:break-all}
+pre{background:#0d0a0f;border:2px solid var(--black);box-shadow:4px 4px 0 rgba(0,0,0,.6), 0 0 0 2px var(--line) inset;
+  padding:12px 14px;overflow:auto;font:12.5px/1.7 "Consolas","Courier New",monospace;color:#e8dbe6}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:12px 0;font-size:13.5px;background:#181018;
+  border:2px solid var(--black);box-shadow:0 0 0 2px var(--line), 5px 5px 0 rgba(0,0,0,.6)}
+th,td{border-right:1px solid #34212f;border-bottom:1px solid #34212f;padding:7px 10px;vertical-align:top;text-align:left}
+th:last-child,td:last-child{border-right:none}
+tr:last-child td{border-bottom:none}
+th{background:#2a1424;color:#ffd0e8;font-weight:700;white-space:nowrap;text-shadow:1px 1px 0 #000;border-bottom:2px solid var(--black)}
+tbody tr:nth-child(even) td{background:#1d131c}
+td.c,th.c{text-align:center}
+.badge{display:inline-block;font-size:11.5px;line-height:1.6;padding:1px 7px;border:2px solid var(--black);white-space:nowrap;font-weight:700}
+.b-good{color:#0e1c12;background:var(--green)}
+.b-bad{color:#1d0a0e;background:var(--red)}
+.b-mid{color:#180e24;background:#c39cff}
+.b-true{color:#221600;background:var(--gold)}
+.b-x{color:#a9b2c0;background:#2b303a}
+.route{background:#191019;border:2px solid var(--black);box-shadow:0 0 0 2px var(--line), 5px 5px 0 rgba(0,0,0,.6);padding:4px 18px 14px;margin:14px 0;border-top:8px solid var(--pink)}
+.route h3{margin-top:12px}
+.steps{counter-reset:s;margin:8px 0 0;padding-left:0;list-style:none}
+.steps>li{counter-increment:s;position:relative;padding:4px 0 6px 38px;margin:0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:6px;width:24px;height:24px;background:var(--pink);color:#180a11;
+  border:2px solid var(--black);box-shadow:2px 2px 0 #000;font:700 12.5px/22px "Consolas",monospace;text-align:center}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:5px 12px;font-size:13.5px;margin:8px 0}
+.kv b{color:var(--pink)}
+.save{display:inline-block;background:#0f1e33;border:2px solid var(--black);box-shadow:2px 2px 0 #000;color:#9fd0ff;
+  padding:0 7px;font:700 12.5px/1.6 "Consolas","Microsoft YaHei",monospace;white-space:nowrap}
+.save::before{content:"▣ "}
+.top{position:fixed;right:18px;bottom:18px;background:var(--pink);border:2px solid var(--black);box-shadow:3px 3px 0 #000;
+  color:#1a0a12;width:42px;height:42px;line-height:38px;text-align:center;font-size:20px;font-weight:900;z-index:70}
+.top:hover{text-decoration:none;background:#fff;color:#000}
+footer{margin-top:50px;padding-top:14px;border-top:2px dashed var(--line);color:var(--mut);font-size:12.5px}
+@media(max-width:960px){
+ .layout{grid-template-columns:1fr}
+ aside{position:static;height:auto;border-right:none;border-bottom:2px solid var(--black);box-shadow:none}
+ .card-grid{grid-template-columns:repeat(2,1fr)}
+ main{padding:20px 16px 70px}
+ .logo .l1{font-size:30px}
+ .logo .l2{font-size:17px}
+ table{display:block;overflow-x:auto}
+}
+</style></head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+<div class="layout">
+<aside>
+  <h3 class="side-logo">勇者小队全灭<span class="pk">｡</span></h3>
+  <div class="sub">全结局攻略 · 战斗攻略 · 完美收集路线<br>Annihilated · Steam 2638080</div>
+  <nav id="nav">
+    <a href="#before">开始之前：机制速览</a>
+    <a href="#battle">详细战斗攻略</a>
+    <a href="#all">全结局总表（22 / 21）</a>
+    <div class="grp">最优路线</div>
+    <a href="#optimal">新档一周目：先拿真结局 ★</a>
+    <a href="#order">二周目起：收齐其余 20 个</a>
+    <div class="grp">分路线详解</div>
+    <a href="#priest">牧师线 · 7 结局（含隐藏）</a>
+    <a href="#hero">勇者线 · 3 结局</a>
+    <a href="#warrior">战士线 · 7 结局（6 可达）</a>
+    <a href="#mage">法师线 · 5 结局</a>
+    <div class="grp">附录</div>
+    <a href="#saves">存档点总表</a>
+    <a href="#loop">循环计数与重置存档</a>
+    <a href="#ach">成就表</a>
+    <a href="#src">数据来源与说明</a>
+  </nav>
+  <div class="credit">制作者 by 青灯不弈</div>
+</aside>
+
+<main>
+<header>
+  <div class="logo">
+    <span class="l1">勇者小队全灭了。</span>
+    <span class="l2">全结局攻略 ＋ 详细战斗攻略 ＋ 完美收集路线</span>
+  </div>
+  <div class="meta">Annihilated（Steam AppID 2638080）· デス組合 / Death Kumiai · 4 条同伴路线 · 22 个结局数据（21 个可正常达成）</div>
+</header>
+
+<div class="danger"><b>剧透警告：</b>本页列出每条路线所有结局的名称、触发选项与剧情反转（勇者/战士/法师/牧师四条线的真相），且无法折叠隐藏。只想自己探索的请先收藏。</div>
+
+<div class="card-grid">
+  <div class="stat"><b>22</b><span>结局数据（1 个不可达）</span></div>
+  <div class="stat"><b>4</b><span>路线：勇者 3 / 战士 7 / 法师 5 / 牧师 7</span></div>
+  <div class="stat"><b>7 → 8</b><span>循环计数起点 → 隐藏结局上限</span></div>
+  <div class="stat"><b>20</b><span>真结局后还需收的结局数</span></div>
+</div>
+
+<div class="lead">
+<b>三句话版本：</b>① 想要隐藏真结局，<b>必须在新档的第一周目先做</b>——它要求击败牧师时「循环计数 ≤ 8、勇者/法师/战士通关计数全为 0」，而解锁牧师本身就要先死一次（7→8），等于<b>全程只有这一次死亡额度</b>。② 存档/读档完全安全，每个重大选择前存一个手动档，读档换选项就能一个档收集一整条路线的结局。③ 除真结局外，其余 20 个结局在拿到真结局之后按任意顺序收即可。
+</div>
+
+<!-- ============================================================ -->
+<h2 id="before">开始之前：机制速览</h2>
+
+<h3>游戏是什么</h3>
+<p>回合制卡牌 Roguelite × 视觉小说（Naninovel 引擎）。每次出发从序章的酒馆开始，选一位伙伴（勇者 / 战士 / 法师 / 牧师）一起往下逃，共 5 个部分（Part 1–5），每部分末尾有 BOSS。四个伙伴其实是四个视角完全不同的故事：</p>
+<ul>
+  <li><b>勇者</b>：勇者其实是一只蓝色史莱姆，占据了用勇者之剑刺穿自己头部的原勇者身体。</li>
+  <li><b>战士</b>：她是恶役千金的前未婚夫（体弱多病的青梅竹马）；祭司预言两人都会死，他为此解除婚约，结果被她用诅咒变成了人偶——他本人倒挺满意，因为想当偶像。</li>
+  <li><b>法师</b>：村里格格不入的精灵，魔法被魔法学校的同学「退学生」偷走。</li>
+  <li><b>牧师</b>：他信仰的「伟大神明」就是玩家（名字始终被涂黑，他称你为「我的神」），自称转生者，在第 0 个世界是你的青梅竹马。</li>
+</ul>
+
+<h3>战斗速览（详细版见 <a href="#battle">详细战斗攻略</a>）</h3>
+<ul>
+  <li><b>回合制卡牌</b>：每回合从画面下部的物品卡里挑一张（<b>红色背景 = 攻击类</b>）；物品有剩余使用次数，用完即坏，坏了会掉<b>诅咒</b>并让身上其它物品被强化。</li>
+  <li><b>破防 → 夺取</b>：把敌人<b>破防槽</b>打空后，用「破坏模式（下次会坏的武器）」或「可夺取武器」命中时机条上多出来的<b>黄色夺取范围</b>，即可夺走敌人道具：普通敌人当场击倒，精英与 BOSS 进 CHANCE（1 回合不能动 + 到它下回合前受伤翻倍）。</li>
+  <li><b>攻击模式二选一</b>：<b>决心与意志</b>（看时机命中）／<b>抉择与命运</b>（免操作，命中率看武器）。战士站前排会<b>狂暴</b>（伤害 ×1.5、受伤 ×2、每回合 −1 层）；牧师永远不站前排。</li>
+</ul>
+
+<h3>两个隐藏计数（全篇最重要）</h3>
+<table>
+<thead><tr><th style="width:150px">计数</th><th>怎么变</th><th>影响什么</th></tr></thead>
+<tbody>
+<tr><td><b>循环计数</b><br><small class="mut">G_gameLoopCount</small></td>
+<td>新档初始 <b>7</b>；序章选「举行仪式」<b>+1</b>；每次 Game Over <b>+1</b>（含战士线终局的脚本死亡、勇者线漏掉最后一踢）；两处脚本安排的假 Game Over 也 +1。<br>结局本身不加。</td>
+<td>牧师线最终战的<b>低循环 / 高循环</b>分支（≤8 才能进低循环）；牧师线里会用「第 N 次循环的世界」这种台词提到它。</td></tr>
+<tr><td><b>通关计数</b><br><small class="mut">G_gameClearHero / Mage / Warrior Count</small></td>
+<td>勇者结局、法师「魔法」结局、战士「偶像 / 迷你花园」结局各 +1。<br>退学 / 不信任 / 未说出口 / 爱 / 友情 / 纯粹的勇气 / 重负 / 故障系列 / 牧师各结局都不加。</td>
+<td>隐藏真结局要求三个通关计数<b>全为 0</b>。</td></tr>
+</tbody>
+</table>
+<div class="note"><b>要点：</b>循环计数与通关计数都是<b>全局记录</b>，写死在存档目录的 <code>GlobalSave.nson</code> 里。读档、重开新档<b>都不会</b>清掉它们；只有删掉 <code>GlobalSave.nson</code> 才会全部归零（见 <a href="#loop">循环计数与重置存档</a>）。</div>
+
+<h3>解锁牧师（第四条路线）</h3>
+<p>用其它伙伴在<b>第 1 或第 2 部分</b>死一次（教程那场不算），牧师会出现在你的尸体旁。两个回答都能把他解锁为伙伴：</p>
+<ul>
+  <li><b>「好吧」</b>→ 直接返回伙伴选择菜单，并把牧师锁定为伙伴（推荐：立刻就能开牧师线）。</li>
+  <li><b>「绝不」</b>→ 普通 Game Over，之后可从下一周目开始选牧师。</li>
+</ul>
+
+<h3>初始理智（SAN）</h3>
+<p>序章找勇者、战士、法师聊天时，<b>把每个人能问的问题全部问完</b>（「真颜一直盯着我笑不出来」「关于今后」之类），每个问题都会在开局给额外理智。序章和祭司对话后会出现「举行仪式 / 不举行仪式」：<b>选「不举行仪式」</b>——「举行仪式」会直接被祭司切碎，循环计数 +1、被祭司杀计数 +1，真结局档当场报废。</p>
+
+<h3>理智（SAN）影响什么</h3>
+<ul>
+  <li><b>勇者线</b>：SAN 越低，不信任度越高（见勇者线公式）。</li>
+  <li><b>牧师线</b>：SAN 越低，<b>依赖度</b>越高（见牧师线公式）；低到 30 以下会直接锁死你的选项。</li>
+  <li>多数路线只改变几句台词，不影响结局。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="battle">详细战斗攻略</h2>
+
+<div class="lead">
+<b>一句话：</b>战斗是回合制卡牌 Roguelite——每回合从画面下方的物品卡里挑一张（<b>红色背景 = 攻击类</b>）行动，物品有剩余次数、用完即坏。想稳过，只要抓住三条线：<b>攻击模式选对</b>、<b>破防后夺取敌人道具</b>、<b>把诅咒当货币花</b>。
+</div>
+
+<table>
+<thead><tr><th style="width:64px">章节</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td class="c"><a href="#battle-mode">①</a></td><td>两种攻击模式：决心与意志 / 抉择与命运——先选对</td></tr>
+<tr><td class="c"><a href="#battle-turn">②</a></td><td>一个回合怎么跑：前卫后卫、行动顺序、队列变更</td></tr>
+<tr><td class="c"><a href="#battle-items">③</a></td><td>物品次数与「道具破坏模式」：为什么「让武器坏」是赚的</td></tr>
+<tr><td class="c"><a href="#battle-break">④</a></td><td>破防槽 → 夺取 → CHANCE 双倍伤害（全游戏最重要的机制）</td></tr>
+<tr><td class="c"><a href="#battle-curse">⑤</a></td><td>诅咒：怎么来、怎么花、团灭怎么结算</td></tr>
+<tr><td class="c"><a href="#battle-partner">⑥</a></td><td>四位伙伴的战斗定位与专属能力（官方技能名）</td></tr>
+<tr><td class="c"><a href="#battle-wipe">⑦</a></td><td>团灭规则与惩罚，以及团灭画面里那个「小商店」</td></tr>
+<tr><td class="c"><a href="#battle-rest">⑧</a></td><td>篝火强化、合成附魔与刷新技巧</td></tr>
+<tr><td class="c"><a href="#battle-boss">⑨</a></td><td>BOSS 战与各路线最终战要点</td></tr>
+<tr><td class="c"><a href="#battle-tips">⑩</a></td><td>十句口诀（只记这个也够过关）</td></tr>
+</tbody>
+</table>
+
+<!-- ------------------------------ -->
+<h3 id="battle-mode">① 先选攻击模式：决心与意志 / 抉择与命运</h3>
+<p>位置：<b>设置 → 攻击模式</b>（<code>Settings / 攻击模式</code>）。进入战斗时游戏也会提示「可以更改攻击模式」，非战斗状态下随时可以在设置里改回来。两种模式打的是同一个游戏，只是「命中」这件事由谁来定。</p>
+<table>
+<thead><tr><th style="width:170px">模式</th><th>规则</th><th style="width:220px">适合谁 / 注意</th></tr></thead>
+<tbody>
+<tr><td><b>决心与意志</b><br><small class="mut">決意と意思 / Resolve and Will</small></td>
+<td>攻击时需要<b>把握时机</b>：时机条上的光标走到判定位置时按下（鼠标左键 / 按钮 / 回车键都可以，教程确认过）。<b>命中与否完全取决于你的手艺</b>。</td>
+<td>手稳、喜欢 Undertale / Deltarune 那套手感的人。手抖的时候一次失误就是白费一次使用次数。</td></tr>
+<tr><td><b>抉择与命运</b><br><small class="mut">選択と運命 / Choice and Destiny</small></td>
+<td><b>不需要任何时机操作</b>：命中率由所用武器决定（例如「对该敌人 60% 命中」），像火焰纹章的随机命中；而且<b>部分武器的效果也会变成与命中率相关</b>。</td>
+<td>手残、想稳的人。代价是：武器之间命中率差距很大，低命中武器硬赌会很难受。</td></tr>
+</tbody>
+</table>
+<div class="tip"><b>建议：</b>第一次打可以先用「抉择与命运」把机制跑熟，想看剧情全收集也不吃亏；等你熟悉了每把武器的判定点，再切「决心与意志」——那时命中率 100% 由你自己给。两种模式可以随时切，不存在「选错了这周目就废了」。</div>
+
+<!-- ------------------------------ -->
+<h3 id="battle-turn">② 一个回合怎么跑：前卫 / 后卫、行动顺序与队列变更</h3>
+<ul>
+  <li><b>队列</b>：我方永远是<b>前卫 1 人 + 后卫 1 人</b>。</li>
+  <li><b>行动顺序</b>：战斗中固定<b>前卫 → 后卫</b>——每回合前卫先出手，再轮到后卫。</li>
+  <li><b>敌人的攻击</b>：基本上都<b>命中前卫</b>（教程原话：<code>target_all</code> 全体攻击与 <code>rangeAttack</code> 远程攻击除外）。所以前卫掉血是必然的。</li>
+  <li><b>攻击方式</b>：画面下部的手牌里，<b>背景是红色的物品卡</b>才是攻击类；点它、再按当前攻击模式结算。</li>
+  <li><b>队列变更</b>（交换前后卫）：
+    <ul>
+      <li>作用一：把下一个要挨打的人换掉（前卫残血、下一击必死时的救命钮）。</li>
+      <li>作用二：<b>同时改变行动顺序</b>——因为行动顺序就是「前卫 → 后卫」，换队列等于换谁先出手。</li>
+      <li>限制：<b>前卫行动之后就改不了</b>了（要做就趁前卫还没行动，或等下一回合）。所以「谁先手、谁挨打」要在回合开头就想好，别等血条见底才想起来。</li>
+    </ul>
+  </li>
+</ul>
+<div class="note"><b>牧师例外：</b>牧师的说明里写死了「战斗中绝不会站到前排」，不管你怎么换队列他都待在后排——所以他不会替你分担普攻，这也是牧师线常说的「依赖他就得自己扛」。</div>
+
+<!-- ------------------------------ -->
+<h3 id="battle-items">③ 物品次数与「道具破坏模式」：让武器坏掉是赚的</h3>
+<p>本作没有 MP/Mana 槽，你的资源就是<b>手上的物品</b>：每件物品写着<b>剩余使用次数</b>，用一次少一次，<b>用尽即坏</b>。所以「打得久」的前提是「不断从敌人手里抢东西」。</p>
+<p>界面上有个<b>「道具破坏模式切换」钮</b>（说明文字：切换「照常使用」与「下次使用后破坏」两种状态），点一下就在两者间来回切：</p>
+<table>
+<thead><tr><th style="width:170px">状态</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><b>正常使用</b></td><td>照常扣次数，次数归零才坏。</td></tr>
+<tr><td><b>下次使用后破坏</b></td><td>不管还剩几次，<b>下次一用就当场坏掉</b>。</td></tr>
+</tbody>
+</table>
+<p><b>为什么「主动弄坏」反而是赚的？</b>因为本作的物品坏掉时会触发两类收益：</p>
+<ul>
+  <li><b>强化</b>：物品破坏时会带动身上其它物品变强（界面会提示「<b>××被强化了！</b>」）。游戏内的说明也写着：基本上物品都有「被破坏时得到强化」的效果。</li>
+  <li><b>诅咒</b>：坏掉会掉诅咒，而且<b>掉的量随这件物品「被使用的次数」和「被强化的次数」上升</b>——所以一把陪你走了很久、强化过多次的武器，坏掉时特别值钱。</li>
+</ul>
+<div class="tip"><b>结论：</b>手上东西富裕时，主动把一两把武器切到破坏模式「用坏」，一次拿两份收益（强化 + 诅咒）；更关键的是——<b>破坏模式让这件武器获得「下次会坏的武器」这个资格，而这个资格正是「夺取敌人道具」的通行证</b>（见下一节）。</div>
+
+<!-- ------------------------------ -->
+<h3 id="battle-break">④ 破防槽 → 夺取 → CHANCE：全游戏最重要的机制</h3>
+<p>敌人的血条下面还有一条<b>破防槽（BREAK ゲージ）</b>，随受伤而减少。把破防槽打到 0，敌人进入<b>破防状态</b>，这时才能「抢」它的东西。</p>
+<table>
+<thead><tr><th style="width:120px">步骤</th><th>怎么做</th></tr></thead>
+<tbody>
+<tr><td><b>1. 打空破防槽</b></td><td>破防槽主要靠<b>对敌方造成伤害</b>来减少。注意：<b>没有破防槽的敌人不能夺取</b>（别对着它刷夺取）。</td></tr>
+<tr><td><b>2. 用对武器</b></td><td>对方破防后，只有两类攻击会在时机条/预览上多出一段<b>黄色夺取范围</b>：<br>・<b>「下次会坏的武器」</b>——把武器切到破坏模式即可拿到这个资格，或本来就快用完的武器；<br>・标注<b>「可夺取武器」</b>的武器。<br>（部分特定武器无法从特定敌人处夺取。）</td></tr>
+<tr><td><b>3. 命中黄色范围</b></td><td>在黄色夺取范围内打中，就能<b>夺走敌人的道具</b>（夺到的就是你的新物品）。</td></tr>
+<tr><td><b>4. 看敌人类型</b></td><td>・<b>普通敌人</b>：当场击倒。<br>・<b>精英（强敌）/ BOSS</b>：不会立刻死，而是进入 <b>CHANCE 状态</b>——<b>1 回合不能行动</b>，并且<b>直到它下一回合开始行动前，所受伤害全部翻倍</b>。</td></tr>
+</tbody>
+</table>
+<div class="tip"><b>游戏内 Tips 原话：</b>敌人处于破防状态时，使用「<b>破坏武器的攻击</b>」或带「<b>可夺取武器</b>」的攻击，可以一击打倒敌人。<br><b>打法：</b>破防槽打空的那一刻，才是真正的输出窗口——普通敌人直接夺走斩杀；BOSS 进 CHANCE 后，下一轮把手里伤害最高的东西倾泻出去（双倍伤害）。</div>
+<div class="danger"><b>反过来的教训：</b>我方（史莱姆）也有破防槽。史莱姆的破防槽被打空后，如果吃到敌人的「夺取武器」攻击，<b>你的武器会被夺走、1 回合不能行动、并且所受伤害翻倍</b>。所以别在破防状态下硬顶，能换队列就换、能回血就回血。</div>
+
+<!-- ------------------------------ -->
+<h3 id="battle-curse">⑤ 诅咒：怎么来、怎么花、团灭怎么结算</h3>
+<p>诅咒（画面左上角的那个数值）不是「坏东西」，它是<b>本作唯一的多用途货币</b>：能扭曲已经发生的结果、能重抽、能强化、能在最终战替你续命。</p>
+<table>
+<thead><tr><th style="width:250px">来源</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>物品破坏</td><td>主要来源。掉落量随该物品的<b>使用次数</b>与<b>强化次数</b>上升。</td></tr>
+<tr><td>击杀 BOSS / 特定战斗</td><td>流程奖励。</td></tr>
+<tr><td>团灭时的物品</td><td>团灭时身上携带的物品按<b>原本的一半量</b>转成诅咒（等于「带东西白死」也还有保底）。</td></tr>
+<tr><td>篝火「不强化直接前进」</td><td>不强化、直接往前走时给 <b>诅咒 +3</b>（变相的以物换钱）。</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th style="width:250px">用途</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>探索判定作弊</td><td>探索中把已经失败的判定<b>改成成功</b>（比如判定没过，花诅咒改判）。</td></tr>
+<tr><td>重抽</td><td>探索里拿到的<b>物品内容</b>、<b>强化的内容</b>不满意 → 消耗诅咒重新抽一次（SL 刷装备的核心）。</td></tr>
+<tr><td>篝火强化 / 合成</td><td>升强化等级、做合成附魔都花它。</td></tr>
+<tr><td>战士「毁灭魔剑」</td><td>战斗中消耗诅咒 + 破坏武器，打出强化攻击（见 ⑥）。</td></tr>
+<tr><td>团灭画面的结算</td><td>用诅咒换道具、用诅咒强化、把剩下的诅咒变成道具（见 ⑦）。</td></tr>
+<tr><td>牧师线最终战续命</td><td>HP 归零时<b>自动以 1:1 的比例烧诅咒回血</b>；烧光了才算真死。</td></tr>
+</tbody>
+</table>
+<div class="note"><b>团灭时的两条规则（教程原文）：</b>团灭时身上携带的物品按<b>一半量</b>转成诅咒；<b>没用掉的诅咒会转成经验值</b>。所以「死之前把钱花光还是留着换经验」是个真实取舍——而隐藏真结局档根本不该死第二次，这条规则只用在你已经放弃这周目的时候。</div>
+
+<!-- ------------------------------ -->
+<h3 id="battle-partner">⑥ 四位伙伴：战斗定位与专属能力</h3>
+<table>
+<thead><tr><th style="width:74px">伙伴</th><th style="width:230px">战斗定位</th><th>能力（流程中习得，官方简中名）</th><th style="width:210px">要注意</th></tr></thead>
+<tbody>
+<tr>
+<td><b>勇者</b><br><small class="mut">Hero</small></td>
+<td>力与魔力双高，剑与魔法都能互换着用；<b>不消耗理智</b>。但代价是「基于理智（SAN）的判定会更难」。</td>
+<td>・<b>再生</b>（能力）：倒下了也会慢慢恢复，最终自行重返战斗。<br>・<b>法玛</b>：火焰魔法。<br>・<b>卡塔米纳</b>：短时间内我方全体所受伤害减半。<br>・<b>捕食</b>：咬住敌人，把它变成自己的养分（吸血）。<br>・<b>双刃命毁</b>：雷击 + 剑闪的合体攻击。</td>
+<td>倒下不算退场，别急着给他喂药；他的魔法与减伤是最好用的安全带。</td>
+</tr>
+<tr>
+<td><b>战士</b><br><small class="mut">Warrior</small></td>
+<td>舍身型近战，伤害天花板最高、也最脆。「最关键的力气已经没了」，靠的是<b>手巧会选武器</b>。</td>
+<td>・<b>狂暴</b>：位于前排时，造成伤害 <b>×1.5</b>、承受伤害 <b>×2</b>，每回合开始时<b>层数 −1</b>（状态名「狂战士」）。<br>・<b>诅咒锻造：毁灭魔剑</b>：战斗中消耗诅咒、强化手里的攻击武器，用过的武器当场毁掉；战斗外还能拿来破坏轮盘。<br>・<b>诅咒锻造</b>：休息后可用诅咒之力造道具。<br>・<b>四倍力量</b> / <b>空挥之力</b>（攻击落空反而变强）/ <b>手部改造</b>（把手本身做成武器）。</td>
+<td>别让他在前排干站着：狂暴每回合掉 1 层，站得越久越痛。要打爆发就那几回合切前排。</td>
+</tr>
+<tr>
+<td><b>法师</b><br><small class="mut">Mage</small></td>
+<td>魔力全失，<b>战斗里基本派不上用场</b>；但探索阶段极强，是「路线便利性」型伙伴。</td>
+<td>・<b>探索岔路</b>：探索中每区间一次，可走上原本走不了的隐藏道路（地图上显示为<b>红色</b>）。<br>・<b>精灵的慧眼</b>：宝箱与强化的候选变多。<br>・<b>倾力支援</b>：以待机 1 回合为代价，让主角<b>下一回合被大幅强化</b>（法师线最终战的核心）。<br>・<b>取回魔力</b>（剧情）：魔力回来之后，魔法类武器重新生效。</td>
+<td>别指望她打输出；她把回合让给你才是最强用法（倾力支援 + 单体大伤害）。</td>
+</tr>
+<tr>
+<td><b>牧师</b><br><small class="mut">Priest</small></td>
+<td><b>绝不会站到前排</b>；战斗靠治疗与复活撑着你打。但是「越是依赖他，心与理智就流失得越厉害」。</td>
+<td>・<b>黑暗治愈</b>（能力）：治疗队友，但要付代价。<br>・<b>黑暗圣光</b>：对敌人放强力魔法，同样有代价。<br>・<b>净化</b>：解掉队友的异常状态。<br>・<b>复活：诅咒</b>：你倒下时把你拉起来（扭曲死亡的命运）。</td>
+<td>他的技能直接扣你的<b>理智（SAN）</b>：黑暗治愈 −1、黑暗圣光 −2、净化 −1（复活也走同一套代价）。牧师线里 SAN 越低，伸手场景的<b>依赖度</b>越高 —— 战斗里省着用，直接影响隐藏结局。</td>
+</tr>
+</tbody>
+</table>
+<div class="tip"><b>配队思路：</b>想打得稳 → 勇者（再生 + 减伤 + 万能输出）；想爆伤害 → 战士（狂暴回合切前卫，打完马上换回后排）；想走隐藏路/刷装备 → 法师（探索岔路 + 精灵的慧眼）；想要续航又不怕掉 SAN → 牧师。注意：伙伴是剧情分支绑定的，中途不能换。</div>
+
+<!-- ------------------------------ -->
+<h3 id="battle-wipe">⑦ 团灭（Game Over）的规则与代价，以及团灭画面里那个「小商店」</h3>
+<ol class="steps">
+  <li><b>只有主角 HP 归零才团灭。</b>伙伴 HP 归零<b>不会</b>团灭（教程明说：「伙伴倒下、主角还有血，就不算全灭」）。反过来也一样：你倒了，伙伴满血也照样团灭。</li>
+  <li><b>团灭之后</b>：身上物品重置（按一半量转成诅咒）；<b>经验与等级保留</b>；探索进度退回当前那层 section 的开头。</li>
+  <li><b>循环计数 +1</b>（<code>G_gameLoopCount</code>）——这才是最贵的一笔账，隐藏真结局只允许一次死亡。详见 <a href="#loop">循环计数与重置存档</a>。</li>
+  <li><b>团灭画面其实是给你一次翻盘机会</b>：除了「重试（从 section 开头重来）」，还列着
+    <ul>
+      <li><b>分配属性点</b>；</li>
+      <li><b>把诅咒换成道具</b>；</li>
+      <li><b>花诅咒直接拿一件道具</b>（中后期关卡开放）；</li>
+      <li><b>花诅咒做一次强化</b>（同为中后期开放）；</li>
+    </ul>
+    后两项的花费按 <b>10 → 20 → 40 → 80 → 160</b> 递增，<b>各最多用 5 次</b>。
+  </li>
+</ol>
+<div class="danger"><b>结论：</b>普通周目里「团灭」不是世界末日——诅咒够的话，你甚至能在团灭画面买回东西再打一次，而且 BOSS 每被你死一次还会变弱一点。但<b>隐藏真结局档一次都不能团灭</b>：还在真结局那条线上时，打不过就退回标题读手动档，别赌「说不定能过」。</div>
+
+<!-- ------------------------------ -->
+<h3 id="battle-rest">⑧ 篝火：强化、合成附魔与刷新技巧</h3>
+<ul>
+  <li><b>强化</b>：在篝火处消耗诅咒给物品升级，等级从低到高是 <b>灰 → 黄 → 紫</b>（紫最好）。强化过的东西以后坏掉时掉更多诅咒，也不亏。</li>
+  <li><b>不强化也能走</b>：篝火处有「这次不强化，直接前进」的选项，选它 <b>诅咒 +3</b>。</li>
+  <li><b>合成附魔</b>：第 4 大关起出现，可以把两件东西合成/附魔；但<b>两把不能同时都带附魔</b>（规划好留给哪一把）。</li>
+  <li><b>刷新技巧（SL）</b>：在篝火 A 手动存档 <span class="save">R</span> → 走到下一个篝火 B 看给出了什么强化/附魔 → 不满意就<b>读 A 重走</b>。因为强化/附魔的内容是到这个点才生成的，读档就能重刷（Steam 指南确认的做法）。配合探索里的「用诅咒重抽」，出紫装的概率会高很多。</li>
+</ul>
+
+<!-- ------------------------------ -->
+<h3 id="battle-boss">⑨ BOSS 战与各路线最终战要点</h3>
+<div class="note"><b>第一条铁律：战斗中不能存档。</b>进入战斗的瞬间菜单会被锁死（<code>switchShowMenu = 0</code>）。所以：<b>进 BOSS 门之前一定手动存一个档</b>。</div>
+
+<h4>牧师线最终战（通往隐藏真结局那场）</h4>
+<ul>
+  <li><b>四个阶段</b>，每阶段都换一套机制，别想着用一套打法通到底。</li>
+  <li><b>诅咒就是你的第二条命</b>：HP 归零时会<b>自动以 1:1 烧掉手头诅咒回血</b>（还有牧师的「复活：诅咒」兜底）。<b>诅咒烧光还死 = 真死 = 循环 +1</b>。所以「带大量诅咒进最终战」不是玄学，是把血条变长。</li>
+  <li><b>中途会强制要求你切「道具破坏模式」</b>：把手里武器全部用坏打出一击（系统会高亮模式切换钮，等它亮着点下去）。这一击的加成按你当时<b>消耗掉的诅咒量</b>计算，<b>保底 10000 起</b>，烧得越多越痛——所以战前要带够诅咒、也要带够可破坏的武器。</li>
+  <li>战前留 <span class="save">D</span>；赢了之后若满足低循环条件，才会接追加的魔王战（见 <a href="#optimal">最优解</a>）。</li>
+</ul>
+
+<h4>法师线最终战（「纯粹的勇气」正面打牧师）</h4>
+<p>完整装备与流程见 <a href="#mage">法师线 · 5 个结局</a> 里的「硬打参考」。要点复述：</p>
+<ul>
+  <li><b>支配法杖</b>（Domination Staff）1–3 回合叠满 3 层「支配」——被支配的敌人会去攻击身边同伴（每回合结束 −1 层，<b>BOSS 免疫</b>，所以是拿来清小怪/肢体的）；</li>
+  <li><b>复制法杖</b>（Copy Rod）第 4 回合起打「正在叠力量的肢体」来叠力量，攒到能一回合打 325；</li>
+  <li>第三阶段打够 <b>325</b> 后用<b>假剑</b> / 夺取武器断掉他 <b>999</b> 的必杀（他会一直放这招）；</li>
+  <li>进第三阶段前用<b>倾力支援</b>（法师待机 1 回合，下回合主角大增伤）。</li>
+</ul>
+
+<h4>勇者线终战</h4>
+<p>终战有<b>最后一踢</b>的时机输入，<b>别错过</b>：错过会判定为 Game Over（循环 +1，且挡住隐藏结局）。对手在 HP 归零前可能再起，留好补刀。</p>
+
+<h4>战士线终局</h4>
+<p>终局附近有脚本安排的 Game Over（必 +1 循环），「重负 / 故障偶像」也会各 +1。隐藏真结局档在拿到真结局前<b>不要碰</b>这条终局（见 <a href="#warrior">战士线</a>）。</p>
+
+<h4>通用 BOSS 打法</h4>
+<ol class="steps">
+  <li>前两回合先<b>攒破防</b>（打低伤多段的武器或无脑揍），不要一上来就把大招交掉。</li>
+  <li>破防槽一空，立刻切<b>破坏模式</b>用那把武器打进黄色夺取范围 → BOSS 进 CHANCE（1 回合不能动）。</li>
+  <li>CHANCE 的那一回合是<b>双倍伤害窗口</b>：把最强的一击（或战士狂暴回合、法师倾力支援后的回合）对准它。</li>
+  <li>打完马上看血量换队列，别让主角在 CHANCE 结束后还站在前卫。</li>
+  <li>每死一次这场 BOSS 会变弱一点（重试机制，法师线「纯粹的勇气」条目里也注明过）——但真结局档不能靠这个。</li>
+</ol>
+
+<!-- ------------------------------ -->
+<h3 id="battle-tips">⑩ 十句口诀</h3>
+<div class="tip">
+<b>1.</b> 只有<b>红色背景</b>的物品卡是攻击牌。<br>
+<b>2.</b> 手抖就切<b>抉择与命运</b>，手稳用<b>决心与意志</b>。<br>
+<b>3.</b> 破防槽打空 → 才想着抢东西；没破防槽的敌人抢不了。<br>
+<b>4.</b> 抢东西要「<b>破坏模式</b>」的武器或「<b>可夺取</b>」的武器，对准<b>黄色条</b>。<br>
+<b>5.</b> 武器坏在<b>关键回合</b>：坏 = 强化其它物品 + 掉诅咒，不是损失。<br>
+<b>6.</b> 战士站前排要<b>算回合</b>（狂暴每回合 −1 层），牧师永远在后排。<br>
+<b>7.</b> 诅咒是钱不是病：<b>该花就花</b>（强化 / 重抽 / 最终战续命），别捂着；团灭时没用掉的会变经验。<br>
+<b>8.</b> <b>进 BOSS 门前手动存档</b>（战斗中菜单被锁，存不了）。<br>
+<b>9.</b> <b>每死一次循环 +1</b>——真结局档一次都不能死。<br>
+<b>10.</b> 打不过就退回标题<b>读档</b>，不要赌。
+</div>
+
+<!-- ============================================================ -->
+<h2 id="all">全结局总表（22 个数据 / 21 个可达成）</h2>
+
+<p>官方数据里有 22 个结局条目。其中战士线的「故障迷你花园」<b>正常游玩无法达成</b>：它要求同一周目内既触发迷你花园尾声、又触发故障，但只要触发过故障，游戏就会跳过迷你花园尾声。</p>
+
+<table>
+<thead><tr><th style="width:74px">路线</th><th style="width:130px">结局</th><th style="width:112px">类别</th><th>达成要点</th><th style="width:170px">计数 / 备注</th></tr></thead>
+<tbody>
+<tr><td rowspan="3">勇者</td><td><b>勇者</b></td><td><span class="badge b-good">角色结局</span></td><td>第 3 部分大选择选「我会与勇者一起拯救世界」(<b>不信任度 ≤ 4</b>) → 打完第 4、5 部分；终战别漏掉最后一踢</td><td>勇者通关计数 +1；解锁成就 <code>Hero</code></td></tr>
+<tr><td><b>退学</b></td><td><span class="badge b-bad">坏结局</span></td><td>第 3 部分大选择选「我想与你一起拯救世界」（加入退学生，无门槛）</td><td>—</td></tr>
+<tr><td><b>不信任</b></td><td><span class="badge b-bad">坏结局</span></td><td>第 3 部分大选择选红字「我谁都不信」(<b>不信任度 ≥ 2</b>) → 第 4 部分坏结局</td><td>—</td></tr>
+
+<tr><td rowspan="7">战士</td><td><b>偶像</b></td><td><span class="badge b-good">角色结局</span></td><td>第 1 部分<b>放过</b>弃儿 + 第 2 部分<b>不反转</b> + 第 5 部分<b>不接受</b>（坚持阻止）→ 打完最终战</td><td>战士通关计数 +1；解锁成就 <code>Warrior</code></td></tr>
+<tr><td><b>迷你花园</b></td><td><span class="badge b-good">角色结局</span></td><td>放过弃儿 + 第 2 部分<b>反转并确认</b> + 第 5 部分<b>不接受</b></td><td>战士通关计数 +1；解锁 <code>Warrior</code></td></tr>
+<tr><td><b>重负</b></td><td><span class="badge b-bad">继续战斗</span></td><td>第 1 部分<b>杀掉</b>弃儿 → 之后无论反转 / 接受怎么选、是否继续战斗，都走这个结局（第 5 部分选「接受」也会被改回这里）</td><td>不计通关；终局脚本 Game Over → 循环 +1</td></tr>
+<tr><td><b>故障世界</b></td><td><span class="badge b-mid">故障伪结局</span></td><td>第 5 部分选「……还是接受吧」→ 假结局；播完后游戏自动把你放回<b>同一个选择</b>（设计如此）</td><td>不计通关；假结局不是 Game Over，不写入循环</td></tr>
+<tr><td><b>故障偶像</b></td><td><span class="badge b-mid">故障·角色结局</span></td><td>故障世界之后自动回到同一选择 → 继续推进（不接受）→ 打完最终战</td><td>不计通关；循环 +1；解锁 <code>Warrior</code>（脚本把重负 / 故障偶像也算战士线通关成就）</td></tr>
+<tr><td><b>退学</b></td><td><span class="badge b-bad">坏结局</span></td><td>第 3 部分退学生提出同行时选「与退学生同行」</td><td>—</td></tr>
+<tr><td><b>故障迷你花园</b></td><td><span class="badge b-x">不可达</span></td><td>需要同一周目同时满足「放过 + 反转（迷你花园尾声）」和「触发过故障」——触发故障后游戏必定跳过迷你花园尾声，因此正常游玩拿不到</td><td>仅存于数据</td></tr>
+
+<tr><td rowspan="5">法师</td><td><b>魔法</b></td><td><span class="badge b-good">角色结局</span></td><td>第 3 部分选「希望魔法恢复」→ 第 5 部分<b>拉钩约定</b>（Pinky promise）→ 继续打完</td><td>法师通关计数 +1；<b>会挡隐藏结局</b>；解锁 <code>Mage</code></td></tr>
+<tr><td><b>未说出口</b></td><td><span class="badge b-bad">坏结局</span></td><td>第 3 部分选「希望魔法恢复」→ 第 5 部分<b>沉默</b>（没有约定）→ 毁约坏结局，主角死亡且无法复活</td><td>不解锁 <code>Mage</code></td></tr>
+<tr><td><b>爱</b></td><td><span class="badge b-good">角色结局</span></td><td>第 3 部分选「不恢复」→ 第 4 部分告白「喜欢你」→ 第 5 部分走侧路、躲过两场追击战、赢下最终战</td><td>解锁 <code>Mage</code></td></tr>
+<tr><td><b>友情</b></td><td><span class="badge b-good">角色结局</span></td><td>第 3 部分选「不恢复」→ 第 4 部分说「你是我重要的人」→ 第 5 部分走侧路、躲过两场追击、赢最终战</td><td>解锁 <code>Mage</code></td></tr>
+<tr><td><b>纯粹的勇气</b></td><td><span class="badge b-good">特殊胜利</span></td><td>第 3 部分选「不恢复」→ 第 5 部分不走侧路（或在追击战正面打赢牧师）→ 击败牧师（会覆盖第 4 部分的表白分支）</td><td>解锁 <code>Mage</code>；可用游戏内重试（每死一次 BOSS 变弱）</td></tr>
+
+<tr><td rowspan="7">牧师</td><td><b>退学</b></td><td><span class="badge b-bad">坏结局</span></td><td>伸手场景选「毫不犹豫接过那只手」（依赖度 ≤ 4）</td><td>—</td></tr>
+<tr><td><b>被抛弃</b></td><td><span class="badge b-bad">坏结局</span></td><td>第 4 部分史莱姆战后<b>不救牧师</b>（低头旁观）</td><td>—</td></tr>
+<tr><td><b>黑暗慢生活</b></td><td><span class="badge b-bad">坏结局</span></td><td>伸手场景选红字「瞥开眼看向牧师」（依赖度 ≥ 2）→ 第 4 部分被牧师杀死；结局播完后剧情继续，并进入低理智状态（理智恢复上限 35）</td><td>—</td></tr>
+<tr><td><b>孤独一人</b></td><td><span class="badge b-bad">坏结局·低理智</span></td><td>处于上面「被杀过」的低理智状态 → 第 5 部分<b>点头</b>（正常状态下点头给的是「慢生活」）</td><td>—</td></tr>
+<tr><td><b>慢生活</b></td><td><span class="badge b-good">角色结局</span></td><td>正常路线（不接那只手 → 第 4 部分救牧师）→ 第 5 部分<b>点头</b></td><td>解锁 <code>Priest</code></td></tr>
+<tr><td><b>高循环</b></td><td><span class="badge b-good">角色结局</span></td><td>第 5 部分<b>摇头</b> → 打赢最终战，但循环数 &gt; 8 或任一通关计数 &gt; 0</td><td>解锁 <code>Priest</code></td></tr>
+<tr><td><b>低循环</b>（隐藏·真结局）</td><td><span class="badge b-true">真结局 ★</span></td><td>摇头并打赢最终战，且：循环 ≤ 8、勇者/法师/战士通关计数全为 0、伸手场景依赖度 ≤ 4、且只死过「解锁牧师」那一次 → 追加<b>魔王战</b>，胜利后全队团圆 HE</td><td>解锁 <code>Priest</code></td></tr>
+</tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="optimal">最优解：新档一周目先拿隐藏真结局 ★</h2>
+
+<p>逻辑很简单：真结局的硬条件是「循环计数 ≤ 8」（新档 7，解锁牧师必死一次 → 8，所以<b>额外一次失误都不能有</b>）＋「三条路线通关计数全 0」。只要第一周目先把真结局拿了，之后循环数再涨也无所谓，其余 20 个结局随便读档收。</p>
+
+<div class="danger"><b>开档前必做：</b>关闭该游戏的 Steam 云同步（Steam 库 → 右键游戏 → 属性 → 通用 → 关闭「Steam 云」），否则你改/删本地存档可能被云端的旧档覆盖。然后备份并清空存档目录<br>
+<code>%USERPROFILE%\AppData\LocalLow\DeathKumiai\Annihilated\NaninovelData\Saves</code>（本机即 <code>C:\Users\Administrator\AppData\LocalLow\DeathKumiai\Annihilated\NaninovelData\Saves</code>），至少删掉 <code>GlobalSave.nson</code>（清掉全部历史记录：循环计数、通关计数、已见结局），再开新游戏。</div>
+
+<h3>第一步：序章（循环 7）</h3>
+<ul class="steps">
+  <li>和勇者、战士、法师聊天，<b>把每个人能问的问题全部问完</b>（初始理智最大化）。</li>
+  <li>祭司问要不要举行仪式 → <b>选「不举行仪式」</b>。选了「举行仪式」= 被切碎，循环 +1（变 8），后面再为解锁牧师死一次就 9 &gt; 8，真结局档直接没救。</li>
+  <li>选同伴。想快就在<b>勇者</b>或<b>战士</b>线死——第 1 部分或第 2 部分都行。</li>
+</ul>
+
+<h3>第二步：解锁牧师（唯一允许的一次死亡 → 循环 8）</h3>
+<ul class="steps">
+  <li>带着第一位伙伴进入第 1 / 第 2 部分，<b>故意全灭一次</b>（让血量归零进入死亡场景）。注意：<b>倒下之前读档没用</b>——只要进过死亡演出，循环 +1 就已经记账了；要避免意外死亡，只能在开打前存档然后小心打。</li>
+  <li>牧师出现在你的尸体旁 → 选 <b>「好吧」</b> → 直接回到伙伴选择菜单，牧师被锁定为伙伴。</li>
+  <li>改选 <b>牧师</b>，开始牧师线。此刻循环 = 8，刚好卡线。</li>
+</ul>
+
+<h3>第三步：牧师线全程规则（一步都不能错）</h3>
+<table>
+<thead><tr><th style="width:120px">位置</th><th>要做的事</th></tr></thead>
+<tbody>
+<tr><td><b>全 程</b></td><td><b>不能再死一次。</b>解读档、重启游戏不算死；真正的死亡只认「血量归零进入死亡场景」。复活道具（带「即将死亡时破坏此物品并以 1 HP 存活」效果的物品）、牧师的复活 / 最终战中诅咒把你拉回来都不算 Game Over。但 HP 归零时若诅咒也耗尽，就是真死 → 循环 9 → 直接失去真结局，只能读更早的档或重开档。</td></tr>
+<tr><td><b>第 1 部分</b></td><td>推荐选「确实，这也许是上天的奇迹」（依赖度 +1）；<b>不要</b>选「即便如此也必须杀了他」（−1 会让自己以后凑不够 2 分，选不选都不破隐藏，只是影响手感）。别选「相信牧师」（SAN −20）。</td></tr>
+<tr><td><b>第 2 部分</b></td><td>绝<b>不</b>选「放弃除牧师以外的所有伙伴」（依赖度 +10，直接废掉「不接那只手」选项）；别选「听这些话有什么意义」（−1）。</td></tr>
+<tr><td><b>理智管理</b></td><td>目标是到伸手场景时 <b>SAN ≥ 41</b>（≥51 最稳）。SAN 修正：≤50 +1、≤40 +3、≤30 +6、≤20 +11。避开大幅扣 SAN 的选项（「相信牧师」−20），多用加 SAN 的选项和道具回 SAN。手部场景只在那一次选择时结算依赖度，之后掉 SAN 不影响分支。</td></tr>
+<tr><td><b>第 3 部分</b><br>伸手场景</td><td>依赖度必须 ≤ 4，选 <b>「（没有）接那只手」</b>（不是红字「瞥开眼看向牧师」，也不是「犹豫都不犹豫就接过手」）。推荐在这里留一个手动档 <span class="save">A</span>，之后收牧师其它结局全靠它。</td></tr>
+<tr><td><b>第 4 部分</b></td><td>史莱姆战后 <b>救牧师</b>（不要低头旁观，那是「被抛弃」）。</td></tr>
+<tr><td><b>第 5 部分</b></td><td>最后一个问题 → <b>摇头</b> → 最终战（四阶段）。</td></tr>
+<tr><td><b>最终战</b></td><td>带<b>大量诅咒</b>：HP 归零时会自动按 <b>1 诅咒 = 1 HP</b> 烧诅咒回血续命（再加牧师的「复活：诅咒」兜底），诅咒烧光还死才算真死。战前务必留好存档，失败就读档重打。</td></tr>
+</tbody>
+</table>
+
+<h3>第四步：判定与收尾</h3>
+<ul>
+  <li>打赢牧师后若条件全满足（循环 ≤ 8、三条通关计数全 0、依赖度 ≤ 4、接的是正常分支）→ 追加<b>魔王战</b> → 胜利 → 真结局「低循环」：全队团圆，标题画面变成大家一起在酒馆。</li>
+  <li>如果循环变成 9，同样的打法只会进「高循环」结局（也是角色结局，同样解锁 <code>Priest</code>，只是不是真结局）。</li>
+</ul>
+
+<div class="tip"><b>这一周目顺带能拿：</b>隐藏结局「低循环」。如果死亡额度没用完（理论上没有余额）——没有这种好事。所以其余 20 个结局全部放到拿到真结局之后再做；所有「可以顺手先做」的结局都要求不额外死亡，既然额度已用在解锁牧师上，就先别贪。</div>
+
+<!-- ============================================================ -->
+<h2 id="order">二周目起：收齐其余 20 个结局</h2>
+
+<p>拿到真结局之后循环计数再无意义，可以放心读档、死亡、通关。顺序随意，下面给的是<b>最省时间的读档分工</b>：每条路线只留几个关键档，每个档辐射一批结局。所有路线的存档都可以在「大选择」出现前的自由行动/对话阶段用游戏菜单手动存（命名建议用 <code>1-P3-手</code> 这种）。</p>
+
+<table>
+<thead><tr><th style="width:70px">路线</th><th style="width:150px">必留存档</th><th>这一个档之后能收的结局</th></tr></thead>
+<tbody>
+<tr><td><b>牧师</b><br><small class="mut">7</small></td>
+<td><span class="save">A</span> 伸手场景（依赖度 2–4，三个选项全开）</td>
+<td><b>退学</b>（接过手）／<b>黑暗慢生活</b>（红字 → 第 4 部分被杀）→ 回滚后继续到第 5 部分点头 = <b>孤独一人</b>／<b>被抛弃</b>（不接 → 第 4 部分旁观）／<b>慢生活</b>（不接 → 救 → 第 5 部分点头）／<b>高循环</b>（不接 → 救 → 第 5 部分摇头；需要循环 &gt; 8 或已有一个通关计数——拿到勇者 / 法师魔法 / 战士偶像后自然满足）</td></tr>
+<tr><td><b>勇者</b><br><small class="mut">3</small></td>
+<td><span class="save">H1</span> 第 1 部分放逐者战后<br><span class="save">H3</span> 第 3 部分大选择前</td>
+<td>H3（保持不信任 ≤ 1）：<b>勇者</b>（一起拯救世界）／<b>退学</b>（与你一起拯救世界）<br>读 H1 改选「不要相信勇者」「勇者是怪物」并把 SAN 压下去或第 3 部分答「是」→ 不信任 ≥ 2 → 红字「我谁都不信」= <b>不信任</b></td></tr>
+<tr><td><b>战士</b><br><small class="mut">6</small></td>
+<td><span class="save">W1</span> 第 1 部分弃儿战后<br><span class="save">W2</span> 第 2 部分恶役千金战后<br><span class="save">W3</span> 第 3 部分退学生提议时<br><span class="save">W4</span> 第 5 部分大选择前</td>
+<td>W4（已「放过 + 不反转」）：<b>偶像</b>（坚持阻止 → 打完最终战）／先选「……还是接受吧」= <b>故障世界</b> → 自动回到同一选择 → 继续 = <b>故障偶像</b><br>读 W2 → 反转并确认 → 到 W4 不接受 = <b>迷你花园</b><br>读 W1 → 杀掉弃儿 → 一路到终局 = <b>重负</b><br>读 W3 → 与退学生同行 = <b>退学</b></td></tr>
+<tr><td><b>法师</b><br><small class="mut">5</small></td>
+<td><span class="save">M0</span> 第 3 部分击败退学生后（是否恢复魔法）<br><span class="save">M1</span> 恢复线：第 5 部分约定前<br><span class="save">M2</span> 不恢复线：第 4 部分表白前<br><span class="save">M3</span> 不恢复线：第 5 部分走侧路前</td>
+<td>M0 → 恢复 → M1：<b>魔法</b>（拉钩约定）／<b>未说出口</b>（沉默）<br>M0 → 不恢复 → M2：<b>爱</b>（喜欢你）／<b>友情</b>（重要的人）→ M3：走侧路、躲过两场追击、赢最终战<br>M3：不走侧路 → 正面击败牧师 = <b>纯粹的勇气</b></td></tr>
+</tbody>
+</table>
+
+<div class="note"><b>两条硬规矩：</b>① 战士线的「接受」标记在故障假结局回滚后<b>仍然保留</b>，想撤销只能手动读「接受前」的档（所以 W4 要单独留一个）；反转标记同理，一旦确认反转，前面「不反转」的偶像线就只能靠读 W2。② 法师线第 1 部分的红字选项「那就这样吧，回去吧」「明白了。」会直接把你送回标题画面——不是结局，别点。</div>
+
+<!-- ============================================================ -->
+<h2 id="priest">牧师线 · 7 个结局（含隐藏真结局）</h2>
+
+<div class="route">
+<p><b>剧情：</b>他从未失去信仰。他不断祈祷的「伟大神明」其实就是玩家——名字在文本里始终被涂黑（<code>■■■■■</code>），他称你为「我的神」，并自称「转生者」。在第 0 个世界他是主角同村的青梅竹马，却失去了主角；于是这次循环里他故意在遇见你之前就离开了村子。</p>
+<div class="kv">
+  <b>解锁</b><span>在其它路线的第 1 或第 2 部分死一次，牧师出现在尸体旁；「好吧」= 返回伙伴菜单并锁定其为伙伴，「绝不」= 普通 Game Over 后可从此周目选他。</span>
+  <b>存档点</b><span>第 3 部分<b>伸手场景</b>、第 4 部分史莱姆战后、第 5 部分最后一个问题前。</span>
+  <b>核心变量</b><span>依赖度 <code>PriestYoriPoint</code>（只决定伸手场景哪几个选项可选）、<code>xSwitchPriestLowSanEnded</code>（被杀过 → 点头变成「孤独一人」）。</span>
+</div>
+</div>
+
+<h3>依赖度公式（照脚本原文抄的）</h3>
+<p>脚本里就是这么算的（<code>PriestYoriPoint</code>），在伸手场景出现时结算一次：</p>
+<table>
+<thead><tr><th style="width:120px">部分</th><th>选择 / 条件</th><th class="c" style="width:90px">依赖度</th></tr></thead>
+<tbody>
+<tr><td>第 1 部分</td><td>「确实，这也许是上天的奇迹」（PanKiseki）</td><td class="c">+1</td></tr>
+<tr><td>第 1 部分</td><td>「即便如此也必须杀了他」（Slash）</td><td class="c">−1</td></tr>
+<tr><td>第 2 部分</td><td>「听这些话有什么意义」（Imiganai）</td><td class="c">−1</td></tr>
+<tr><td>第 2 部分</td><td>「放弃除牧师以外的所有伙伴」（NakamaMisuteta）</td><td class="c">+10</td></tr>
+<tr><td>伸手场景时 SAN</td><td>51 以上 / 41–50 / 31–40 / 21–30 / 20 以下<br><small class="mut">脚本是累计 if：≤50 +1、≤40 再 +2、≤30 再 +3、≤20 再 +5，合起来正好是下面这列</small></td><td class="c">+0 / +1 / +3 / +6 / +11</td></tr>
+</tbody>
+</table>
+<div class="note"><b>社区表里的差异：</b>其它攻略还会列「第 2 部分：张开嘴 +1」「第 3 部分：……也许，就一点点 +1」。在当前版本脚本里伸手场景的判定<b>没有</b>这两项，真正参与计算的只有上面 4 个开关 + SAN。照着上面的表算就行。</div>
+
+<h3>伸手场景：三个选项的可用条件</h3>
+<table>
+<thead><tr><th style="width:200px">选项</th><th>出现条件</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>红字「瞥开眼，看向牧师」</td><td>依赖度 <b>≥ 2</b></td><td>进入第 4 部分被牧师杀死的分支 → 结局「黑暗慢生活」，剧情回滚继续（低理智状态：理智恢复上限 35），之后再点头 = 「孤独一人」</td></tr>
+<tr><td>「（我）没有接那只手」</td><td>依赖度 <b>≤ 4</b>（被杀过后也会解锁）</td><td>正篇继续（推荐路线）</td></tr>
+<tr><td>「（我）毫不犹豫地接过了手」</td><td>依赖度 <b>≤ 4</b></td><td>「退学」坏结局（和退学生走）</td></tr>
+</tbody>
+</table>
+<p>也就是说：</p>
+<ul>
+  <li>依赖度 <b>0–1</b>：只能选「不接 / 接过」；</li>
+  <li>依赖度 <b>2–4</b>：<b>三个全开</b>（想一个档收全 7 个结局就停在这里）；</li>
+  <li>依赖度 <b>≥ 5</b>：只能选红字（低理智 / 放弃伙伴 / 依赖过深时就会这样）。</li>
+</ul>
+<div class="tip"><b>“2–4 分档”怎么算出来：</b>高 SAN（≥51）时选「奇迹」= 1 分 → 红字不开；让 SAN 落在 <b>41–50</b> 且选过「奇迹」= 1 + 1 = <b>2 分</b>（三个全开）；或者 SAN ≤ 40、不选奇迹 = 3 分；SAN ≤ 30 就 6 分了，会锁死。想稳拿真结局又不想算分：把 SAN 保持在 51 以上，依赖度 0–1 → 选「不接那只手」永远不会错。</div>
+
+<h3>流程与 7 个结局</h3>
+<table>
+<thead><tr><th style="width:130px">结局</th><th>做法</th></tr></thead>
+<tbody>
+<tr><td><b>退学</b></td><td>伸手场景选「毫不犹豫接过了手」（依赖度 ≤ 4）。</td></tr>
+<tr><td><b>被抛弃</b></td><td>伸手场景选「没有接那只手」→ 第 4 部分史莱姆战后<b>低头旁观</b>（不救牧师）。结局播完后回到标题；继续游戏会回到伸手场景附近，可以重新选（游戏设计如此）。</td></tr>
+<tr><td><b>黑暗慢生活</b></td><td>伸手场景选<b>红字</b>「瞥开眼，看向牧师」（依赖度 ≥ 2）→ 第 4 部分<b>被牧师杀死</b>。结局播完后剧情不会结束：直接进入低理智状态继续（理智恢复上限 35）。</td></tr>
+<tr><td><b>孤独一人</b></td><td>处于「被杀过」的低理智状态 → 推进到第 5 部分，最后一个问题<b>点头</b>。</td></tr>
+<tr><td><b>慢生活</b></td><td>正常线（不接 → 第 4 部分救牧师）→ 第 5 部分<b>点头</b>（两人在世界毁灭中一起逃避）。</td></tr>
+<tr><td><b>高循环</b></td><td>第 5 部分<b>摇头</b> → 打赢最终战，但循环数 &gt; 8 或任一通关计数 &gt; 0。</td></tr>
+<tr><td><b>低循环</b><br><span class="badge b-true">隐藏真结局</span></td><td>第 5 部分<b>摇头</b> → 打赢最终战，且循环 ≤ 8、三条通关计数全 0、伸手场景依赖度 ≤ 4、只死过解锁牧师那一次 → 追加魔王战 → 胜利。</td></tr>
+</tbody>
+</table>
+
+<h3>一个存档收全 7 个结局的操作顺序</h3>
+<ol class="steps">
+  <li>以 2–4 分走到伸手场景，存档 <span class="save">A</span>。</li>
+  <li>读 <span class="save">A</span> →「毫不犹豫接过手」→ 看 <b>退学</b>。</li>
+  <li>读 <span class="save">A</span> → 红字「瞥开眼看向牧师」→ 第 4 部分被杀 → 看 <b>黑暗慢生活</b> → 继续（低理智状态）→ 推进到第 5 部分 → 点头 → 看 <b>孤独一人</b>。</li>
+  <li>读 <span class="save">A</span> →「没有接那只手」→ 第 4 部分<b>低头旁观</b> → 看 <b>被抛弃</b>。</li>
+  <li>读 <span class="save">A</span> →「没有接那只手」→ 第 4 部分<b>救牧师</b> → 到第 5 部分前存 <span class="save">C</span> → 点头 → 看 <b>慢生活</b>。</li>
+  <li>读 <span class="save">C</span> → 摇头 → 打赢 → 若循环 &gt; 8 或已有通关记录（此时通常已满足）→ 看 <b>高循环</b>。否则先去做完勇者结局或法师「魔法」结局再回来。</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="hero">勇者线 · 3 个结局</h2>
+
+<div class="route">
+<p><b>剧情：</b>勇者其实是一只弱小的蓝色史莱姆——原勇者用勇者之剑刺穿了自己的头，这只史莱姆占据了那具身体。</p>
+<div class="kv">
+  <b>存档点</b><span>第 1 部分放逐者战后（不信任选项）、第 2 部分恶役千金战后、第 3 部分 BOSS 战前 / 大选择前。</span>
+  <b>核心变量</b><span>不信任度 <code>yValHeroDistrustPoint</code>，只在第 3 部分大选择时结算。</span>
+</div>
+</div>
+
+<h3>不信任度公式（照脚本原文）</h3>
+<table>
+<thead><tr><th style="width:140px">时机</th><th>降低（−1）</th><th>提高（+1）</th><th>不变（0）</th></tr></thead>
+<tbody>
+<tr><td>第 1 部分 放逐者战后</td><td>「相信勇者」</td><td>「不要相信勇者」</td><td>「不知道该怎么办」类回答</td></tr>
+<tr><td>第 2 部分 恶役千金战后</td><td>「勇者一定很痛苦」</td><td>「勇者是怪物」</td><td>「现在判断还太早」类回答</td></tr>
+<tr><td>第 3 部分 退学生问「你是我的敌人吗」</td><td>「不是」</td><td>「是」</td><td>—</td></tr>
+<tr><td>第 3 部分大选择时的 SAN</td><td>—</td><td>41 以上 +0；31–40 +1；21–30 +2；20 以下 +3<br><small class="mut">脚本是 ≤40 +1、≤30 再 +1、≤20 再 +1</small></td><td>—</td></tr>
+</tbody>
+</table>
+
+<h3>第 3 部分大选择（退学生摊牌后）</h3>
+<table>
+<thead><tr><th style="width:250px">选项</th><th style="width:130px">开启条件</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>「我会与勇者一起拯救世界」</td><td>不信任度 ≤ 4</td><td><b>勇者</b>结局线：带着勇者打完第 4、5 部分</td></tr>
+<tr><td>「我想与你一起拯救世界」</td><td>无要求</td><td><b>退学</b>坏结局（离开勇者、加入退学生）</td></tr>
+<tr><td>红字「我谁都不信」</td><td>不信任度 ≥ 2</td><td><b>不信任</b>坏结局；之后把 SAN 捡回来也改不了分支</td></tr>
+</tbody>
+</table>
+<ul>
+  <li>不信任度 <b>≤ 1</b>：只能选前两个（红字灰掉）；</li>
+  <li><b>2–4</b>：三个全开；</li>
+  <li><b>≥ 5</b>：只剩「与你一起」和红字（勇者选项灰掉）。</li>
+</ul>
+
+<h3>三个结局与注意点</h3>
+<ul>
+  <li><b>勇者</b>：大选择选「一起」→ 第 4 部分（不信任分支的坏结局与你无关）→ 最终战。终战有<b>最后一踢</b>的时机输入，<b>别错过</b>：错过会让战斗重来并计一次 Game Over（循环 +1）。拿到即解锁成就 <code>Hero</code> 并写入勇者通关计数。</li>
+  <li><b>退学</b>：大选择选「与你一起」。</li>
+  <li><b>不信任</b>：大选择选红字；进入不信任分支后在第 4 部分坏结局。</li>
+</ul>
+
+<h3>存档布局</h3>
+<ol class="steps">
+  <li>第 1 部分放逐者战后、选择前存 <span class="save">H1</span>；第 2 部分恶役千金战后、选择前存 <span class="save">H2</span>。</li>
+  <li>走低不信任路线（相信勇者、勇者一定很痛苦、答「不是」、保持 SAN ≥ 41 → 不信任度 −3）→ 第 3 部分大选择前存 <span class="save">H3</span>。</li>
+  <li>读 <span class="save">H3</span> →「一起」= 勇者；读 <span class="save">H3</span> →「与你一起」= 退学。</li>
+  <li>读 <span class="save">H1</span> → 改选「不要相信勇者」；<span class="save">H2</span> 改选「勇者是怪物」；第 3 部分问题答「是」→ 不信任度 = +1+1+1(+SAN) = 3–6 → 红字可选（2–4 时三个全开；≥5 也还能选红字）→ <b>不信任</b>。</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="warrior">战士线 · 7 个结局（6 个可达）</h2>
+
+<div class="route">
+<p><b>剧情：</b>战士是恶役千金的前未婚夫，她曾是他体弱多病的青梅竹马。祭司告诉他两人都会死，他便解除了婚约；于是她用诅咒把他变成了人偶——不过他对当人偶相当满意，因为他的梦想是当偶像。</p>
+<div class="kv">
+  <b>存档点</b><span>第 1 部分击败弃儿后、第 2 部分击败恶役千金后、第 3 部分退学生提议时、第 5 部分大选择前。</span>
+  <b>理智</b><span>玩家与战士的 SAN 不影响任何结局，只改几句台词。</span>
+  <b>三个开关</b><span>杀弃儿标记（永久）、反转标记（确认后永久）、接受标记（<b>故障回滚后仍保留</b>）；另有第 3 部分「与退学生同行」→ 退学。</span>
+</div>
+</div>
+
+<h3>四个关键选择</h3>
+<table>
+<thead><tr><th style="width:100px">部分</th><th style="width:230px">选项</th><th>记录 / 结果</th></tr></thead>
+<tbody>
+<tr><td>第 1 部分</td><td>杀掉弃儿 / 放过弃儿</td><td>「杀掉」写入杀弃儿标记——之后任何「反转」都不会抹掉它；「放过」= 无标记</td></tr>
+<tr><td>第 2 部分</td><td>反转自己的选择 → 确认反转 / 保留原样（或取消）</td><td>「反转并确认」写入反转标记（之前杀弃儿的标记仍在）；否则无反转标记</td></tr>
+<tr><td>第 3 部分</td><td>拒绝退学生的提议 / 与退学生同行</td><td>拒绝 = 继续；同行 = <b>退学</b>坏结局</td></tr>
+<tr><td>第 5 部分</td><td>「还是阻止战士」（坚持阻止）/「……还是接受吧」</td><td>阻止 = 继续走向最终战；接受 = <b>故障世界</b>伪结局，播完自动回到同一选择</td></tr>
+</tbody>
+</table>
+
+<h3>结局判定表（杀/放 × 反转 × 接受）</h3>
+<table>
+<thead><tr><th class="c">处置弃儿</th><th class="c">反转</th><th class="c">接受</th><th>结局</th></tr></thead>
+<tbody>
+<tr><td class="c">杀掉</td><td class="c">任意</td><td class="c">任意</td><td><b>重负</b>（继续战斗结局：为了给自己的选择一个交代，推迟偶像梦想继续战斗）。第 5 部分选「接受」也会被改回这里。</td></tr>
+<tr><td class="c">放过</td><td class="c">任意</td><td class="c">接受</td><td>先看到 <b>故障世界</b>（伪结局），自动回到同一选择后继续打最终战 = <b>故障偶像</b>（两人成为偶像，但画面仍有故障残余）</td></tr>
+<tr><td class="c">放过</td><td class="c">反转</td><td class="c">不接受</td><td><b>迷你花园</b>（外面世界毁灭，两人和重要的人在被保留的都城平静生活）</td></tr>
+<tr><td class="c">放过</td><td class="c">不反转</td><td class="c">不接受</td><td><b>偶像</b>（战士离开战斗，和法师一起用歌声与舞蹈散播快乐）</td></tr>
+<tr><td class="c">放过</td><td class="c">反转</td><td class="c">接受</td><td><b>故障迷你花园</b>：数据里存在（要靠反转标记 + 故障），但触发故障后游戏必定跳过迷你花园尾声 → 正常游玩<b>不可达</b></td></tr>
+</tbody>
+</table>
+
+<h3>存档布局</h3>
+<ol class="steps">
+  <li>第 1 部分弃儿战后存 <span class="save">W1</span>；第 2 部分恶役千金战后存 <span class="save">W2</span>；第 3 部分退学生提议时存 <span class="save">W3</span>；第 5 部分大选择前存 <span class="save">W4</span>（此时状态：放过 + 不反转）。</li>
+  <li>读 <span class="save">W4</span> →「……还是接受吧」→ <b>故障世界</b> → 自动回到同一选择 → 选「还是阻止战士」→ 打完最终战 → <b>故障偶像</b>。</li>
+  <li>读 <span class="save">W4</span> →「还是阻止战士」→ 坚持阻止 → 打完最终战 → <b>偶像</b>。</li>
+  <li>读 <span class="save">W2</span> → 反转并确认 → 一路推进（第 3 部分拒绝退学生）→ 到第 5 部分<b>不接受</b> → <b>迷你花园</b>。</li>
+  <li>读 <span class="save">W1</span> → 杀掉弃儿 → 之后随意（不接受即可）→ <b>重负</b>。</li>
+  <li>读 <span class="save">W3</span> → 与退学生同行 → <b>退学</b>。</li>
+</ol>
+
+<div class="danger"><b>战士线两个坑：</b>① 「接受」标记在故障假结局回滚后仍保留——只要点过一次「接受吧」，之后即使选「阻止」也会带故障残响，想拿干净的偶像 / 迷你花园必须手动读「接受前」的档（所以 W4 必须在接受之前存）。② 终局对决其实不会真输，只会重打；但终局附近有脚本安排的 Game Over，必 +1 循环；重负 / 故障偶像还会各 +1。真结局档在拿到真结局前<b>不要碰战士线的终局</b>。</div>
+
+<!-- ============================================================ -->
+<h2 id="mage">法师线 · 5 个结局</h2>
+
+<div class="route">
+<p><b>剧情：</b>法师是一名在村里格格不入的精灵。她的对手「退学生」是魔法学校的同学——对方拼命努力却仍屈居她之后，而偷走她魔法的正是这名退学生。</p>
+<div class="kv">
+  <b>存档点</b><span>第 3 部分击败退学生后（决定整条路线走向）、第 4 部分表白前、第 5 部分约定 / 走侧路前。</span>
+  <b>理智</b><span>玩家与法师的 SAN 不影响任何结局，只改几句台词。</span>
+  <b>警告</b><span>第 1 部分的红字「那就这样吧，回去吧」「明白了。」会直接把你送回标题画面（不是结局，别点）。</span>
+</div>
+</div>
+
+<h3>走向判定</h3>
+<table>
+<thead><tr><th style="width:100px">位置</th><th style="width:250px">选择 / 行动</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>第 3 部分</td><td>想要魔法恢复 / 不恢复</td><td>恢复线：走「魔法 / 未说出口」；不恢复线：走「爱 / 友情 / 纯粹的勇气」</td></tr>
+<tr><td>第 4 部分（不恢复线）</td><td>「喜欢你」/「你是重要的人」</td><td>决定最后是「爱」还是「友情」（无好感度门槛）</td></tr>
+<tr><td>第 5 部分（恢复线）</td><td>拉钩约定（Pinky promise）/ 沉默</td><td>约定 = <b>魔法</b>；沉默 = <b>未说出口</b>（毁约坏结局，主角死亡且无法复活）</td></tr>
+<tr><td>第 5 部分（不恢复线）</td><td>走侧路、躲过两场追击战、赢最终战</td><td>按第 4 部分给 <b>爱</b> 或 <b>友情</b></td></tr>
+<tr><td>第 5 部分（不恢复线）</td><td>不走侧路（或追击战里正面打赢牧师）</td><td>特殊胜利 <b>纯粹的勇气</b>（覆盖第 4 部分分支）</td></tr>
+</tbody>
+</table>
+
+<h3>五个结局</h3>
+<table>
+<thead><tr><th style="width:130px">结局</th><th>内容 / 备注</th></tr></thead>
+<tbody>
+<tr><td><b>魔法</b></td><td>恢复线 + 拉钩约定 + 打完后续事件：魔法恢复，法师救下勇者与战士、讨伐魔王，然后来找主角。<b>写入法师通关计数</b>，会挡隐藏结局；解锁 <code>Mage</code>。</td></tr>
+<tr><td><b>未说出口</b></td><td>恢复线 + 沉默。毁约坏结局（主角死亡，无法复活）。<b>不解锁</b> <code>Mage</code>。</td></tr>
+<tr><td><b>爱</b></td><td>不恢复 + 告白「喜欢你」+ 躲过两场追击 + 赢最终战。两人抛下使命一起生活。</td></tr>
+<tr><td><b>友情</b></td><td>不恢复 +「你是重要的人」+ 躲过两场追击 + 赢最终战。重聚的伙伴们一起前往魔王城。</td></tr>
+<tr><td><b>纯粹的勇气</b></td><td>不恢复 + 正面击败牧师（特殊胜利）。可以用游戏内重试功能：每死一次那场战斗 BOSS 会变弱，建议放到最后打。</td></tr>
+</tbody>
+</table>
+
+<h3>存档布局</h3>
+<ol class="steps">
+  <li>第 3 部分击败退学生后、选择前存 <span class="save">M0</span>（整条路线的最大分叉）。</li>
+  <li>读 <span class="save">M0</span> → 恢复魔法 → 到第 5 部分约定前存 <span class="save">M1</span>：约定 = <b>魔法</b>；读 <span class="save">M1</span> → 沉默 = <b>未说出口</b>。</li>
+  <li>读 <span class="save">M0</span> → 不恢复 → 第 4 部分表白前存 <span class="save">M2</span>（喜欢你 / 重要的人）→ 第 5 部分走侧路前存 <span class="save">M3</span> → 走侧路、躲过两场追击、赢最终战 → 按 <span class="save">M2</span> 的选择得 <b>爱</b> 或 <b>友情</b>（两个都要就分别读 <span class="save">M2</span> 再走到 <span class="save">M3</span>）。</li>
+  <li>读 <span class="save">M3</span> → 不走侧路（正面面对牧师）→ 打赢 → <b>纯粹的勇气</b>。</li>
+</ol>
+
+<h3>「纯粹的勇气」硬打参考（社区速通法）</h3>
+<p>来源：Steam 指南 <i>Easy Mage Secret End</i>（Espial）。选择「请不要收回你的魔法」并直接面对牧师，然后：</p>
+<ul>
+  <li><b>支配法杖（Domination Staff）</b>：攻击 2 次即可（够 2 下命中就行），命中不消耗攻击次数，可把攻击目标改成全体。</li>
+  <li><b>复制法杖（Copy Rod）</b>：与物品合成，把它和「次数最多或自带多段」的武器合并；第一次使用后除自带效果外的改造会被清掉，但多出来的使用次数会保留（也有玩家用「国王尾剑」之类的多段武器合）。</li>
+  <li><b>假剑（Fake Sword）</b>：用来夺取武器（没有能破坏抢武器的道具时很有用）。</li>
+  <li><b>傀儡线（Puppet String）</b>：不需要强化，可作支配法杖的替代：破坏时生成一把效果 +1 的同款武器。</li>
+  <li><b>灵魂投掷石（Soul-Slinging Stone）</b>：非必需，让支配法杖更好用。</li>
+  <li>打法：第 1–3 回合用支配法杖叠满 3 层支配（顺便破防牧师 / 给存活的触手继续叠）；第 4 回合起换复制法杖打「正在叠力量的肢体」，每命中一次就叠一大截力量（有 50 力量/次的说法）；第三阶段要能一回合打出 325 伤害，破防后用假剑 / 夺取武器阻止他 999 的必杀（他会一直放这招，抓紧用最强的一击）。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="saves">存档点总表（速查）</h2>
+
+<table>
+<thead><tr><th style="width:150px">路线</th><th style="width:120px">存档</th><th style="width:230px">位置</th><th>记录的状态</th></tr></thead>
+<tbody>
+<tr><td rowspan="4">牧师</td><td><span class="save">A</span></td><td>第 3 部分 伸手场景（三个选项全开）</td><td>依赖度 2–4；SAN 越高越好</td></tr>
+<tr><td><span class="save">B</span></td><td>第 4 部分 史莱姆战后（救 / 不救牧师）</td><td>已选「没有接那只手」（可选）</td></tr>
+<tr><td><span class="save">C</span></td><td>第 5 部分 最后一个问题前</td><td>已救牧师；点头 = 慢生活，摇头 = 高循环</td></tr>
+<tr><td><span class="save">D</span></td><td>最终战前（可选）</td><td>带足诅咒；失败就读这里</td></tr>
+<tr><td rowspan="2">勇者</td><td><span class="save">H1</span> <span class="save">H2</span></td><td>第 1 部分放逐者战后 / 第 2 部分恶役千金战后（选择前）</td><td>改不信任度用</td></tr>
+<tr><td><span class="save">H3</span></td><td>第 3 部分 大选择前</td><td>不信任度 ≤ 1（走低不信任线）</td></tr>
+<tr><td rowspan="4">战士</td><td><span class="save">W1</span></td><td>第 1 部分弃儿战后</td><td>放过 / 杀掉分支点</td></tr>
+<tr><td><span class="save">W2</span></td><td>第 2 部分恶役千金战后</td><td>反转 / 不反转分支点（放过线）</td></tr>
+<tr><td><span class="save">W3</span></td><td>第 3 部分退学生提议时</td><td>同行 = 退学</td></tr>
+<tr><td><span class="save">W4</span></td><td>第 5 部分 大选择前</td><td><b>尚未接受</b>的状态（放过 + 不反转）</td></tr>
+<tr><td rowspan="4">法师</td><td><span class="save">M0</span></td><td>第 3 部分击败退学生后</td><td>是否恢复魔法的分叉</td></tr>
+<tr><td><span class="save">M1</span></td><td>恢复线：第 5 部分约定前</td><td>约定 = 魔法 / 沉默 = 未说出口</td></tr>
+<tr><td><span class="save">M2</span></td><td>不恢复线：第 4 部分表白前</td><td>喜欢你 = 爱 / 重要的人 = 友情</td></tr>
+<tr><td><span class="save">M3</span></td><td>不恢复线：第 5 部分走侧路前</td><td>走侧路 = 爱/友情；不走 = 纯粹的勇气</td></tr>
+</tbody>
+</table>
+
+<div class="note"><b>存档文件名：</b>本机存档目录里是 Naninovel 的 <code>GameSave001–011.nson</code>（手动档）、<code>GameQuickSave001–016.nson</code>（快速/自动档）与 <code>GlobalSave.nson</code>（全局记录）。它们都是加密/压缩过的 NSON 二进制，<b>不要手动编辑</b>，也<b>不要只备份单个文件</b>——整个 Saves 文件夹一起复制。本机在本任务开始时已完整备份到 <code>H:\Temp\annih_savebak\Saves</code>（32 个文件）。</div>
+
+<!-- ============================================================ -->
+<h2 id="loop">循环计数与重置存档</h2>
+
+<h3>如何看自己现在第几循环</h3>
+<p>游戏里不直接显示，但牧师会说出来：「この世界は {N} 回目の世界なのですよ。」（这个世界是第 N 次循环的世界）——N 就是当时的循环计数。</p>
+
+<h3>重置（回到循环 7、历史全清）</h3>
+<ol class="steps">
+  <li>关闭游戏。</li>
+  <li>Steam 库 → 右键《勇者小队全灭了｡》→ 属性 → 通用 → <b>关闭 Steam 云同步</b>。</li>
+  <li>打开 <code>%USERPROFILE%\AppData\LocalLow\DeathKumiai\Annihilated\NaninovelData\Saves</code>，先把整个文件夹复制到别处做备份。</li>
+  <li>删除其中的 <code>GlobalSave.nson</code>（只删它 = 全局记录归零，已有手动档还在但读档也会带着旧全局计数；稳妥起见连手动档一起清空，见下）。</li>
+  <li>重新启动游戏并开新档。此时循环计数恢复 7，通关计数 0，已见结局清空。</li>
+</ol>
+<div class="danger"><b>注意：</b>清存档 = 所有进度和历史记录一起没了；如果只是想让「真结局条件」重新可用，删 <code>GlobalSave.nson</code> 就够（Steam 成就是账号级的，不受影响）。Steam 云同步一定要先关，否则重开游戏时云端可能把旧档拉回来。</div>
+
+<h3>关于「改 GlobalSave 把前 10 个数字清零」</h3>
+<p>社区（Steam 指南《真结局》作者等）的做法是：把 <code>GlobalSave.nson</code> 交给在线的 Naninovel 存档解析/编辑工具展开 <code>objectJsonMap → values</code>，把<b>最前面一串数字</b>（循环计数、死亡计数、三条通关计数等 10 个）改成 0，再导出覆盖回去。这样能<b>保留现有手动存档</b>的同时重新满足真结局条件（改完相当于多出 7 次容错）。</p>
+<ul>
+  <li>只改最前面那 10 个数字，改别的字段可能让当前存档出 bug。</li>
+  <li>作者实测：只要在<b>打牧师之前</b>改完就来得及；甚至只把第一个数字（循环）从 9 改成 8 就正常触发了真结局。</li>
+  <li>本页不建议把它当首选——<b>删档重开</b>是最干净的；手改只适合「已经打了很久舍不得」的情况。改之前务必先备份整个 Saves 文件夹。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="ach">成就表</h2>
+
+<table>
+<thead><tr><th style="width:150px">成就</th><th style="width:230px">解锁条件（原文）</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>Bottom Level</td><td>完成教学并到达最底层</td><td>共通</td></tr>
+<tr><td>Outcast</td><td>击败第 1 关 BOSS（放逐者）</td><td>共通</td></tr>
+<tr><td>Villainess</td><td>击败第 2 关 BOSS（恶役千金）</td><td>共通</td></tr>
+<tr><td>Dropout</td><td>击败第 3 关 BOSS（退学生）</td><td>共通</td></tr>
+<tr><td>Slime</td><td>击败第 4 关 BOSS（史莱姆）</td><td>共通</td></tr>
+<tr><td>Surface</td><td>通关第 5 关并到达任一结局</td><td>共通；每看完一个结局都会触发总通关成就</td></tr>
+<tr><td>"A Hero who's gone mad" / "A Warrior who's lost the strength to swing a sword" / "A Mage who's lost the magic" / "A Priest who's lost the faith"</td><td>分别选勇者 / 战士 / 法师 / 牧师为伙伴并开始逃亡</td><td>四条伙伴成就</td></tr>
+<tr><td><code>Hero</code></td><td>以勇者路线通关</td><td>对应结局「勇者」</td></tr>
+<tr><td><code>Warrior</code></td><td>以战士路线通关</td><td>对应结局 偶像 / 迷你花园 / 重负 / 故障偶像（退学不算）</td></tr>
+<tr><td><code>Mage</code></td><td>以法师路线通关</td><td>对应结局 魔法 / 爱 / 友情 / 纯粹的勇气（「未说出口」不算）</td></tr>
+<tr><td><code>Priest</code></td><td>以牧师路线通关</td><td>对应结局 低循环 / 高循环 / 慢生活 / 孤独一人（退学 / 被抛弃 / 黑暗慢生活不算）</td></tr>
+</tbody>
+</table>
+<p><small class="mut">成就编号来自游戏脚本里的 <code>@steamAchievement</code> 调用（<code>ACH_CLEAR_HERO</code> / <code>ACH_CLEAR_WARRIOR</code> / <code>ACH_CLEAR_MAGE</code> / <code>ACH_CLEAR_PRIEST</code> / <code>ACH_GAME_CLEAR</code> 等），名字取自 Steam 指南 ETASHI 的整理；Steam 客户端显示的中文名可能不同。</small></p>
+
+<!-- ============================================================ -->
+<h2 id="src">数据来源与说明</h2>
+<ul>
+  <li><b>分支判定</b>：解包游戏本体（Unity 6000.3 / IL2CPP / Naninovel）里的剧本脚本原文核对。本页的不信任度公式、依赖度公式、伸手场景选项条件、结局判定表、存档开关名都是照脚本原文抄的。</li>
+  <li><b>结局名称与流程</b>：综合 Steam 社区指南 DarknessLionXx《Annihilated: All Endings (21 + 1), Step by Step (Every Route)》（中文转载：游民星空）、ETASHI《Annihilated | All Ending Guide (EN/JP/KR)》、Espial《Easy Mage Secret End》、以及 Steam 指南《真结局》（GlobalSave 修改）。</li>
+  <li><b>与社区表的差异</b>：牧师依赖度里「张开嘴 +1」「……也许，就一点点 +1」两项在当前版本脚本的伸手场景判定中不存在，本页按脚本为准；其余与 ETASHI 表一致。</li>
+  <li><b>不可达结局</b>：「故障迷你花园」仅存于数据（要同一周目同时触发迷你花园尾声与故障，而故障会跳过迷你花园尾声）。</li>
+  <li><b>战斗机制</b>：全部取自游戏内教程剧本（团灭规则、攻击时机操作、夺取条件、诅咒用途、队列说明）、界面词条与状态说明的中文原文（攻击模式两种说明、破防槽 / 史莱姆破防槽说明、道具破坏模式、魔剑模式、狂暴状态「前排 1.5 倍伤害 / 2 倍受伤 / 每回合 −1 层」、伙伴能力说明、诅咒增量随使用次数与强化次数上升），以及战斗 / 团灭脚本里的逻辑（战斗中锁菜单、团灭画面用诅咒换道具与强化的花费 10→20→40→80→160、牧师线最终战诅咒 1:1 回血与诅咒耗尽判定）。法师线最终战的速通装备与打法来自 Espial《Easy Mage Secret End》。</li>
+</ul>
+
+<footer>
+  <div>《勇者小队全灭了｡》（Annihilated）全结局攻略 · 制作者 by 青灯不弈</div>
+  <div>游戏美术与文本归 Death Kumiai（デス組合）所有；本页为免费同人攻略，请支持正版。</div>
+</footer>
+</main>
+</div>
+
+<a class="top" href="#" aria-label="回到顶部">↑</a>
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var map = {};
+  links.forEach(function(a){ var h = a.getAttribute('href'); if(h && h.charAt(0)==='#') map[h.slice(1)] = a; });
+  var targets = Object.keys(map).map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){ a.classList.remove('on'); });
+        var a = map[e.target.id]; if(a) a.classList.add('on');
+      }
+    });
+  }, {rootMargin: '-15% 0px -75% 0px', threshold: 0});
+  targets.forEach(function(t){ io.observe(t); });
+})();
+</script>
+</body></html>
