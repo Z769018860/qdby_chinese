@@ -2,15 +2,15 @@
   "format": "gzip-base64-chunked-v2",
   "seasonId": 76,
   "recordCount": 0,
-  "battleCount": 10585,
+  "battleCount": 11020,
   "source": "season_83331 per-battle statistics (death resist, rounds, damage split ...)",
-  "revision": "727280407d25408bcaeca6329a873a00b1aa75c8d8abff2be23b0cb24487f153",
-  "generatedAt": "2026-12-25T01:23:00+08:00",
+  "revision": "4c172eeec70d308586c728050c9abbfbb7bbb188459a8dd4ad45271384eb5262",
+  "generatedAt": "2026-12-28T14:26:00+08:00",
   "chunks": [
     "data/morimens/eremora/usage/76-battle-gzip/chunk-000.b64",
     "data/morimens/eremora/usage/76-battle-gzip/chunk-001.b64"
   ],
   "chunkSize": 600000,
-  "compressedBytes": 748557,
-  "rawBytes": 1811442
+  "compressedBytes": 793746,
+  "rawBytes": 1910416
 }

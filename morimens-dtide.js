@@ -350,6 +350,7 @@
     <section class="panel" aria-labelledby="morimensChangelogTitle">
       <div class="panelHead"><div><p class="eyebrow">CHANGELOG</p><h2 id="morimensChangelogTitle">${ui('更新日志','Changelog')}</h2><p class="panelLead">${ui('记录忘忘看报的重要功能与重大更新。','Major features and updates for Morimens Weekly.')}</p></div><span class="statusPill">${ui('持续更新','Ongoing')}</span></div>
       <div class="sourceList">
+        <div class="sourceItem"><strong>2026-12-28</strong><br>${ui('第76期融灾榜单刷新到 12月28日 14:26 快照（Top 2000：2,000 人 / 9,867 行配队）','Season 76 board refreshed to the Dec 28 14:26 snapshot: Top 2,000, 2,000 players and 9,867 team rows')}</div>
         <div class="sourceItem"><strong>2026-12-25</strong><br>${ui('第76期融灾榜单刷新到 12月25日 01:23 快照（Top 2000：1,999 人 / 9,724 行配队）','Season 76 board refreshed to the Dec 25 01:23 snapshot: Top 2,000, 1,999 players and 9,724 team rows')}</div>
         <div class="sourceItem"><strong>2026-12-22</strong><br>${ui('第76期融灾榜单刷新到 12月22日 20:09 快照（Top 2000 全量：1,998 人 / 8,834 行配队）','Season 76 board refreshed to the Dec 22 20:09 snapshot: full Top 2,000, 1,998 players and 8,834 team rows')}</div>
         <div class="sourceItem"><strong>2026-12-21</strong><br>${ui('第75期融灾终榜结算（2,000 人 / 9,922 行配队）并上线 7 版终榜特刊；第76期「血肉戒指」开榜，当前为 Top 1000 快照','Season 75 final board settled (2,000 players) and its 7-page final report is live; Season 76 Caro Ring opened, currently a Top 1000 snapshot')}</div>
