@@ -2,7 +2,7 @@
 
 ## 2026-12-29
 
-- 攻略站新增《Hillthorn》（Fool Moon / Finnegan Motors / Raw Fury，2026-11-10）全中文攻略（`hillthorn.html`）：7 个主结局 + 1 个序章结局（Out of Office / Hubris / Escape / Rescue / Newest Member / End the Cycle / Perfection / Paradox）、18 项 Steam 成就、8 节正文——核心机制与提醒、全结局条件、成就表与编号、逐地点完整流程、密码 / 森林路线 / 道具速查、最省周目的全成就通关顺序、真结局「悖论」详解、死亡条件与操作技巧。依据游戏内官方简体中文文本包与 Steam 成就数据整理，正文除结局 / 成就名及英文描述外统一使用官方简中译名（调查 / 探索 / 交谈 / 倾听 / 突袭，酩酊 / 微醺 / 酣然酒客等）；页面为深色森林卡牌风。攻略站共 14 篇覆盖 13 款游戏。
+- 攻略站新增《Hillthorn》（Fool Moon / Finnegan Motors / Raw Fury，2026-11-10）全中文攻略（`hillthorn.html`）：7 个主结局 + 1 个序章结局（Out of Office / Hubris / Escape / Rescue / Newest Member / End the Cycle / Perfection / Paradox）、18 项 Steam 成就、7 节正文——核心机制（含致死条件与四张记忆）、全结局与完整步骤、成就表、逐地点完整流程、密码 / 森林路线 / 道具速查、最省周目的全成就通关顺序、真结局「悖论」详解。正文除结局 / 成就名及英文描述外统一使用官方简中译名（调查 / 探索 / 交谈 / 倾听 / 突袭，酩酊 / 微醺 / 酣然酒客等）；页面为深色森林卡牌风。攻略站共 14 篇覆盖 13 款游戏。（同日精简：合并结局 / 流程 / 路线间的重复段落，删去来源说明与提示语，原第 08 节并入 01，体积 63 KB → 49 KB。）
 
 ## 2026-12-28
 
