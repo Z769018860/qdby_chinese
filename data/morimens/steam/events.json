@@ -1,7 +1,12 @@
 {
  "source": "Steam community announcements (ISteamNews GetNewsForApp, app 3052450); times are UTC+8 as stated in the announcements",
- "fetchedAt": "2026-12-27T10:32:03.399Z",
+ "fetchedAt": "2026-12-28T11:55:13.706Z",
  "posts": [
+  {
+   "title": "V2.7.1 New Awakener✦Tinct: Vespera",
+   "date": "2026-12-28",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463770458"
+  },
   {
    "title": "🎧 V2.7.0 Radio Drama - A Love Letter - Awakener Skin✦Ramona: Sworn in Silver",
    "date": "2026-12-24",
