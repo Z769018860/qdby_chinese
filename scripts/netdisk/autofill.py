@@ -9,9 +9,9 @@
      新链接走与巡检相同的接口核验，有用的才算候补。
   3. 自动催档 request   —— 找不出候补的，生成可一键复制的求档文案与相关入口。
 
-前端不再直接暴露网盘地址：每个入口只给「哪个盘 + 提取码 + 它写在哪」，
-点击统一引导回视频发布处（简介 / 置顶评论 / 评论区）或微博原文，由用户自己在
-原发布页拿链接。这样链接失效时页面不会留着死链，也不会把补档地址摊在明面上。
+原发布页上的链接不直出（只给「哪个盘 + 提取码 + 写在原发布页哪里」）；
+本机重新建过分享的补档链接（netdisk-reshare.json）不再发到视频评论区，
+而是直接写在网页补档弹层里，带 url 由本站给出。
 
 输出：
   data/netdisk-autofill.json   给前端用（active / dead / candidates / request / reupload）
@@ -242,10 +242,8 @@ def main():
             'candidates': [],
         }
 
-        # 补档链接能不能写回发布处：只有 B 站视频能（发到置顶评论的回复里）。
-        # 视频下架的、或当初发在微博/专栏的，我们写不回去 ——
-        # 注意别用 video.url 判断：「与死神的约会」能跳微博，但微博里没有也不可能有
-        # 这条补档链接，读者跳过去照样拿不到。
+        # 补档链接不再写进视频评论区，统一放在网页补档里（弹层直接给地址）。
+        # can_write_back 只保留作历史字段语义，不再影响是否给出 url。
         can_write_back = bool(g.get('bvid'))
 
         # 有失效、或压根没收录 → 都值得回评论区/原文里再找一遍
@@ -275,7 +273,7 @@ def main():
                 new_links.append((name, best))
 
         # 本机已经重新建过分享的（scripts/netdisk/reshare.py 的产物）：
-        # 新链接写进对应视频的评论区，页面只标注「已补档」，仍然不直出地址
+        # 不再发到视频评论区，链接直接放在网页补档弹层里，由本站给出地址。
         rs = ((reshare.get('games') or {}).get(name) or {}).get('links') or {}
         done = []
         for k, v in rs.items():
@@ -287,26 +285,24 @@ def main():
             row = pub({'platform': k, 'platform_name': PLAT_NAME.get(k, k),
                        'pwd': v.get('pwd') or '', 'source': 'comment',
                        'detail': v.get('path') or ''})
-            row.update({'verified': v.get('verified'), 'at': v.get('created_at') or '',
+            row.update({'url': v.get('url') or '', 'where': '网页补档',
+                        'no_video': True,
+                        'verified': v.get('verified'), 'at': v.get('created_at') or '',
                         'check': v.get('check') or '',
                         'checked': v.get('checked') or '', 'checked_at': v.get('checked_at') or ''})
-            if not can_write_back:
-                row.update({'url': v.get('url') or '', 'where': '本站补档',
-                            'no_video': True})
             done.append(row)
         if done:
             rec['reshare'] = done
             # 补档过的作品：补档链接顶到首选位（原链接退到备选），
             # 页面卡片第一个看到的就是补档那条，不再让旧链接排在前面。
             first = dict(done[0])
-            first['where'] = ('本站补档' if not can_write_back
-                              else '视频置顶评论（补档）')
+            first['where'] = '网页补档'
             first['from_reshare'] = True
             alts = []
             if rec.get('active'):
                 alts.append(rec['active'])
             alts += rec.get('alt') or []
-            alts += [dict(x, where='视频置顶评论（补档）', from_reshare=True)
+            alts += [dict(x, where='网页补档', from_reshare=True)
                      for x in done[1:]]
             rec['active'] = first
             rec['alt'] = alts
@@ -335,7 +331,8 @@ def main():
                 '但只给平台/提取码/写在哪，不给地址——页面统一引导回视频发布处；'
                 'failover 表示原链接有失效但已自动切到其他可用盘；'
                 'recovered 表示从评论区/微博里补回了新链接并通过核验；'
-                'reshared 表示本机重新建过分享、写在视频置顶评论里的补档链接；'
+                'reshared 表示本机重新建过分享的补档链接，不再发到视频评论区，'
+                '地址直接写在网页补档弹层里（每条补档都带 url）；'
                 'pending 表示全部失效且暂无可信候补，reupload 写清本机补档卡在哪一步。',
     }
 

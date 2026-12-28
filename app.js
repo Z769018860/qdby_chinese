@@ -586,13 +586,11 @@ function netdiskCell(r){
       `<div class="ndMeta">` +
         `<span class="ndState ${cls}" data-nd="${escapeHtml(au.state)}"` +
           (checked ? ` title="网盘链接检查于 ${escapeHtml(checked)}"` : "") + `>${text}</span>` +
-        ((au.video || {}).bvid && au.video.url
-          ? `<a class="ndTo" href="${escapeHtml(au.video.url)}" target="_blank" rel="noopener"
-                 title="链接写在视频简介或评论区，去发布处自己拿">去发布处 ↗</a>`
-          // 没有 bvid（视频下架 / 发在微博）：原发布页上不会有这条补档链接，
-          // 卡片上直接标注「站内直链」，点开详情就能拿到地址
-          : (hasDirect
-              ? `<span class="ndTo" title="原视频已下架或发布在视频以外的地方，补档地址由本站直接给出">站内直链</span>`
+        (hasDirect
+          ? `<span class="ndTo" title="失效后由本站重新建过分享，补档地址直接写在网页补档里，点开详情就能拿到">网页补档</span>`
+          : ((au.video || {}).bvid && au.video.url
+              ? `<a class="ndTo" href="${escapeHtml(au.video.url)}" target="_blank" rel="noopener"
+                     title="链接写在视频简介或评论区，去发布处自己拿">去发布处 ↗</a>`
               : (au.video && au.video.url
                   ? `<a class="ndTo" href="${escapeHtml(au.video.url)}" target="_blank" rel="noopener">去原发布处 ↗</a>`
                   : ""))) +
@@ -633,13 +631,17 @@ function ndDialogHtml(name, au){
   parts.push(`<p class="ndSub"><span class="ndState ${cls}">${text}</span>` +
     `<span class="ndTime">数据更新于 ${escapeHtml(safeText((state.autofill.meta || {}).generated_at) || "—")}</span></p>`);
 
-  // 有 B 站视频的：唯一入口是回到发布处，地址不外链
+  // 有 B 站视频的：原链接仍回发布处取（地址不外链）；
+  // 但本站补过档的链接不再发到评论区，直接在本页给出。
+  const directReshare = !!(au.active && au.active.from_reshare && au.active.url);
   if(v.bvid && v.url){
     parts.push(`<div class="ndRow ndRow--go"><span class="ndRowK">取链接</span><div>
       <a class="ndGo ndGo--big" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">` +
       `<span class="ndGoIcon" aria-hidden="true">↗</span><span class="ndGoPlat">去视频发布处</span></a>
-      <span class="ndRowNote">链接与提取码由 UP 主写在${escapeHtml(
-        (au.active && au.active.where) || "视频简介 / 置顶评论")}里，本页不转存、不外链网盘地址${
+      <span class="ndRowNote">${directReshare
+        ? `本站补档的新链接直接写在本页（见下方「补档首选」），不再发到视频评论区。`
+        : `链接与提取码由 UP 主写在${escapeHtml(
+            (au.active && au.active.where) || "视频简介 / 置顶评论")}里，本页不转存、不外链网盘地址`}${
         v.pubdate ? `；视频发布于 ${escapeHtml(v.pubdate)}` : ""}。</span>
     </div></div>`);
   } else if(v.url){
@@ -657,9 +659,7 @@ function ndDialogHtml(name, au){
     const from = au.recovered_from
       ? `来源：${a.where || "评论区"}${au.recovered_from.author ? "（" + (au.recovered_from.is_up ? "UP 主 " : "") + escapeHtml(au.recovered_from.author) + "）" : ""}`
       : a.from_reshare
-        ? (a.no_video
-            ? `补档链接：本机重新建过分享${a.at ? `（${escapeHtml(a.at)}）` : ""}`
-            : `补档链接：本机重新建过分享，写在视频置顶评论里${a.at ? `（${escapeHtml(a.at)}）` : ""}`)
+        ? `补档链接：本机重新建过分享，直接放在本页${a.at ? `（${escapeHtml(a.at)}）` : ""}`
         : `写在：${escapeHtml(a.where || "原记录")}`;
     parts.push(`<div class="ndRow"><span class="ndRowK">${a.from_reshare ? "补档首选" : "现在可用"}</span><div>
       <div class="ndNow"><span class="ndNowPlat">${escapeHtml(a.platform_name || "网盘")}</span>` +
@@ -688,17 +688,16 @@ function ndDialogHtml(name, au){
           ? `<a class="ndGo ndGo--big" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">` +
             `<span class="ndGoIcon" aria-hidden="true">↗</span>` +
             `<span class="ndGoPlat">打开${escapeHtml(r.platform_name || r.platform)}</span></a>` +
-            `<span class="ndRowNote">${escapeHtml(r.where || "本站补档")}` +
+            `<span class="ndRowNote">${escapeHtml(r.where || "网页补档")}` +
               `${r.detail ? ` · ${escapeHtml(r.detail)}` : ""}` +
               `${r.at ? ` · ${escapeHtml(r.at)}` : ""}</span>`
-          : `<span class="ndRowNote">写在视频置顶评论的回复里${r.at ? ` · ${escapeHtml(r.at)}` : ""}</span>`) +
+          : `<span class="ndRowNote">网页补档${r.at ? ` · ${escapeHtml(r.at)}` : ""}</span>`) +
       `</div>`).join("") +
       (direct
-        ? `<span class="ndRowNote">这个作品没有可回跳的视频页面（原视频已下架，或当初就发布在视频以外的地方），` +
-          `所以补档地址直接在站内给出。</span>`
-        : `<span class="ndRowNote">这批链接是重新建过分享的（原来的失效了），站内不直出地址：` +
-          `点「去视频发布处」，在置顶评论下方找「【补档】」那条回复。</span>` +
-          (v.url ? `<a class="ndTo" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">去置顶评论 ↗</a>` : "")) +
+        ? `<span class="ndRowNote">这批链接是重新建过分享的（原来的失效了），不再发到视频评论区，` +
+          `补档地址直接在本页给出。</span>`
+        : `<span class="ndRowNote">这批链接是重新建过分享的（原来的失效了），` +
+          `补档地址由本站网页补档直接给出。</span>`) +
       `</div></div>`);
   }
 
@@ -759,10 +758,8 @@ function ndDialogHtml(name, au){
   }
 
   parts.push(`<p class="ndFoot">自动处理规则：同一作品有多条链接时，失效的自动跳过、切到还能打开的那条；
-    全部失效时回到简介 / 评论区 / 微博里重新找；` +
-    (v.bvid
-      ? `本页只告诉你「用哪个盘、提取码、写在哪」，地址请回发布处取。`
-      : `这个作品没有可回写链接的视频页面，补档地址已在上方直接给出。`) + `</p>`);
+    全部失效时本站自动重新建分享补档，新链接直接放在本页「网页补档」里给出，不再发到视频评论区；
+    原链接仍然回发布处取，本页只告诉你「用哪个盘、提取码、写在哪」。</p>`);
   return parts.join("");
 }
 

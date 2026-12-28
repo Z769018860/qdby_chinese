@@ -8,16 +8,16 @@
      顺带把「重新分享」出来的补档链接（data/netdisk-reshare.json）也验一遍，
      否则一个作品的原链全死了、补档却活着，会误报成「全灭」。
   3. 自动补档（scripts/netdisk/auto_reshare.py）：有失效链接的作品，
-     去云端找同名资源重新建分享 → 核验 → 把新链接发到视频置顶评论下。
+     去云端找同名资源重新建分享 → 核验 → 把新链接写回 netdisk-reshare.json，
+     由网页的「网页补档」弹层直接给出（不再往视频评论区发评论）。
      紧接着两道迅雷补档：
        a) xunlei_backfill.py  迅雷云端**已有**同名文件 → 直接建分享（秒级）；
        b) xunlei_fetchfill.py 云端没有 → 从站上仍存活的链接把文件下回来
           → 传进迅雷 `/汉化补丁补档` → 建分享（慢，用 --fetch-minutes 限时，
           没跑完下一轮自动接着跑）。
      云端真没有的（全灭且补不回来）才留到最后告警。
-     补完再清一遍补档评论（scripts/netdisk/post_comments.py --prune-dead）：
-     评论里写的链接后来也失效了的，全死就删掉、活死混着就重写成只含活链接的一条。
-     放这一步是因为判定要用本轮刚核验完的死活，早跑会用上一轮的状态。
+     （旧行为：清理补档评论 scripts/netdisk/post_comments.py --prune-dead，
+     已默认关闭，需要时显式加 --prune-comments。）
   4. 把结果写回台账，并重新生成站点用的 netdisk-status.json /
      netdisk-links.html / netdisk-autofill.json —— 也就是「更新到网站上」。
   5. 挑出「所有链接都失效、且自动补档也没救回来」的作品，发邮件告警
@@ -290,10 +290,10 @@ def compose(dead, now, backfill=None):
         lines.append('')
     lines += ['——',
               '本信件由 scripts/netdisk/daily_check.py 每日 0 点自动发送。',
-              '巡检时已经自动试过一轮：云端有同名资源就直接重建分享并发到视频置顶评论下，',
+              '巡检时已经自动试过一轮：云端有同名资源就直接重建分享并把新链接放到网页补档里，',
               '只有云端确实没有（文件没上传过 / 名字对不上）才会出现在这封信里。',
               '手动补档：把文件放进网盘 → python scripts/netdisk/reshare.py index && plan && run',
-              '→ python scripts/netdisk/post_comments.py',
+              '→ 重跑 python scripts/netdisk/autofill.py 重新生成网页补档数据',
               '本地有补丁文件时，在 work/local-files.json 里登记路径，下次巡检会自己上传补档。']
     return subj, '\n'.join(lines)
 
@@ -579,8 +579,10 @@ def main():
                     help='取回补档本轮最多处理几个作品（0=不限）')
     ap.add_argument('--recheck-dead', action='store_true',
                     help='已判失效的链接也重新核验（默认沿用旧判定，不反复请求）')
+    ap.add_argument('--prune-comments', action='store_true',
+                    help='旧行为：本轮顺带清理失效的补档评论（默认不碰视频评论区）')
     ap.add_argument('--no-prune', action='store_true',
-                    help='跳过「清理失效补档评论」（默认每轮都删掉/重写已失效的补档评论）')
+                    help='兼容旧参数，已默认不清理补档评论')
     ap.add_argument('--prune-limit', type=int, default=30,
                     help='清理失效评论单轮最多处理几条（默认 30，0=不限）')
     ap.add_argument('--sync-main', action='store_true',
@@ -655,7 +657,7 @@ def main():
           % (cnt['ok'], cnt['dead'], cnt['unknown'], time.time() - t0))
     print('全灭作品：%d 个%s' % (len(dead), ('：' + '、'.join(d['name'] for d in dead)) if dead else ''))
 
-    # 先自己试着补：云端有同名资源就重新建分享，建好再发评论。
+    # 先自己试着补：云端有同名资源就重新建分享，新链接写进网页补档数据。
     # 补完重算一次全灭——能救回来的就不发信了。
     report = {}
     xb = {}
@@ -689,18 +691,17 @@ def main():
             print('补档后仍全灭：%d 个%s' % (len(dead),
                   ('：' + '、'.join(d['name'] for d in dead)) if dead else ''))
 
-    # 补档链接的死活刚刷过，顺手把评论里已经失效的那批清掉：
-    # 全死的删、半死的重写。放这里是因为判定用的是本轮刚核验完的 checked。
+    # 评论已经不再作为补档渠道（链接都在网页补档里），默认不碰视频评论区；
+    # 只有显式 --prune-comments 才清理旧的失效补档评论。
     pc = {}
-    if not args.no_prune:
+    if args.prune_comments and not args.no_prune:
         print('-- 清理失效的补档评论 --')
         pc = prune_comments(now, limit=args.prune_limit)
     failed = report.get('failed') or {}
     for d in dead:
         d['auto'] = failed.get(d['name']) or ('自动补档没救回来' if report else '')
 
-    # B 站登录态没了也要说一声：不然补档链接是补上了，评论却发不出去，
-    # 站上还显示着「没有可用链接」，白补一趟。
+    # B 站登录态没了也要说一声：内容增量与评论区挖掘都依赖它。
     bili = bili_state()
     if not bili['ok']:
         print('B 站登录：%s' % bili['why'])

@@ -40,6 +40,13 @@ const TOOLBOX_HTML = String.raw`<dialog id="toolboxDialog" class="toolboxDialog"
               <small>109 项 CG 收集 · 全成就与结局 · 剧透</small>
             </span>
           </a>
+          <a class="toolboxBtn" href="funeral-for-the-sun.html" target="_blank" rel="noopener">
+            <span class="toolboxEmoji" aria-hidden="true">🌅</span>
+            <span>
+              <strong>太阳的葬礼攻略</strong>
+              <small>《Funeral for the Sun》分章肖像推理 · 可交互关系图 · 合并/姓名/连线全表</small>
+            </span>
+          </a>
           <a class="toolboxBtn" href="catdog-main/index.html" target="_blank" rel="noopener">
             <span class="toolboxEmoji" aria-hidden="true">🪙</span>
             <span>
