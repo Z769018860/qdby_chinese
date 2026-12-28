@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《组长！怨念请查收！》结局 & 死亡预告全解</title>
+<style>
+  :root{
+    --bg:#15161a; --panel:#1d1f25; --panel2:#23262e; --line:#2f333d;
+    --txt:#e6e8ee; --dim:#9aa1b1; --dim2:#6f7787;
+    --red:#e35d5d; --gold:#d9a441; --teal:#4bb6a6; --purple:#9b7ede;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 28px 90px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  h1{font-size:30px;margin:0 0 10px;letter-spacing:.5px}
+  h1 span{color:var(--red)}
+  .sub{color:var(--dim);font-size:14px}
+  .src{margin-top:14px;font-size:12.5px;color:var(--dim2);border-left:2px solid var(--line);padding-left:12px}
+  h2{font-size:20px;margin:46px 0 16px;padding-left:12px;border-left:3px solid var(--red)}
+  h3{font-size:16px;margin:26px 0 10px;color:var(--gold)}
+  p{margin:10px 0}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .k{font-size:12px;color:var(--dim2);letter-spacing:1px}
+  .card .v{font-size:26px;font-weight:700;margin-top:4px}
+  .card .v small{font-size:13px;color:var(--dim);font-weight:400}
+  .card.hi .v{color:var(--red)}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .box.warn{border-color:#5a3535;background:#241b1b}
+  .box.tip{border-color:#2c4744;background:#182523}
+  .box .t{font-weight:700;margin-bottom:8px;font-size:14.5px}
+  .box.warn .t{color:var(--red)}
+  .box.tip .t{color:var(--teal)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--dim);font-weight:600;font-size:12.5px;letter-spacing:.5px}
+  tbody tr:nth-child(even){background:#1a1c21}
+  td.c{text-align:center}
+  .no{color:var(--dim2);font-family:ui-monospace,Consolas,monospace}
+  .yes{color:var(--teal);font-weight:700}
+  .nope{color:var(--dim2)}
+  .nm{font-weight:600;color:var(--txt)}
+  .tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:20px;border:1px solid var(--line);color:var(--dim);margin-left:6px;vertical-align:1px}
+  .tag.ed{color:var(--gold);border-color:#4a3c1e;background:#241f13}
+  .tag.die{color:var(--red);border-color:#4a2a2a;background:#241a1a}
+  ul{margin:8px 0 8px 0;padding-left:22px}
+  li{margin:5px 0}
+  code{background:#262a33;padding:1px 6px;border-radius:4px;font-size:13px;color:#cfd6e6}
+  .flow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0;overflow-x:auto}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim2);font-size:12.5px}
+  @media(max-width:760px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .grid2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p style="margin:0 0 12px"><a href="guides.html" style="font-size:13px;text-decoration:none;color:var(--teal,#4bb6a6)">← 返回攻略站</a></p>
+  <h1>《组长！怨念请查收！》<span>结局 &amp; 死亡预告全解</span></h1>
+  <div class="sub">3 个结局 · 42 条死亡预告 · 52 张 CG · 附你当前存档的进度对照</div>
+  <div class="src">
+    本文不是论坛转述，而是直接解析游戏本体 <code>data/*.json</code>（RPG Maker MZ 事件脚本）得到的准确分支条件，
+    并用本机 <code>save/file1~7.rmmzsave</code> 校验了血量与收集状态。所有数值、条件、判定点均可在游戏内复现。
+  </div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">结局数</div><div class="v">3</div></div>
+  <div class="card"><div class="k">死亡预告</div><div class="v">42 <small>条</small></div></div>
+  <div class="card"><div class="k">CG 总数</div><div class="v">52 <small>张</small></div></div>
+  <div class="card hi"><div class="k">你已解锁（file7）</div><div class="v">23 <small>/ 42</small></div></div>
+</div>
+
+<h2>一、先搞懂唯一的硬机制：血条 = 羞耻值</h2>
+
+<p>这个游戏没有战斗，也没有真正的“生命值”。界面上那条<b>羞耻度 / 压力条</b>，取的就是主角 <b>李拜天的 HP</b>（上限 100，开局满值）。
+   它同时决定你能不能拿到结局 2 和结局 3，是全篇最关键的隐藏数值。</p>
+
+<div class="box">
+  <div class="t">数值规则（来自游戏内教学文本 + 事件脚本）</div>
+  <ul>
+    <li><b>满值 100 = 零羞耻</b>；<b>归零 = 羞耻爆表</b>，也就是教学里说的“游戏提前结束”。</li>
+    <li>每次触发死亡 / 羞耻事件，<b>扣 5 或 10 点</b>（普通陷阱扣 5，重要场景扣 10）。注意扣血是在<b>演出当下就结算</b>的，事后再选什么都没用。</li>
+    <li>死亡后两个选项的差别在这儿：<b>「让吉宝复活自己」= 就地复活继续</b>（血已经扣掉了，扣掉的就是扣掉了）；<b>「回到标题」再读死亡前的存档 = 把血量一起读回来</b>。所以想保血线，死了就读档。</li>
+    <li>回血只能靠吃喝，自动贩卖机 / 酒吧 / 猜盒奖品：</li>
+  </ul>
+  <table>
+    <thead><tr><th style="width:30%">道具</th><th style="width:18%">效果</th><th>获取</th></tr></thead>
+    <tbody>
+      <tr><td>蓝色糖果</td><td>+10</td><td>猜盒游戏奖品（另有一个“变正常”的假糖）</td></tr>
+      <tr><td>能量饮料</td><td>+20</td><td>各层自动贩卖机</td></tr>
+      <tr><td>螺丝起子（鸡尾酒）</td><td>+50</td><td>工具箱酒吧；<b>猫形态下喝会直接触发「结扎手术」CG</b></td></tr>
+      <tr><td>好筋道泡面</td><td>+100（全回复）</td><td>自动贩卖机，4 吉宝币</td></tr>
+      <tr><td>李拜天汁</td><td>−10（陷阱）</td><td>贩卖机有售，别喝</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="box tip">
+  <div class="t">一句话结论</div>
+  <p style="margin:0">结局的分歧不在“你完成了几个愿望”，而在<b>两个血量判定点</b>：<br>
+  ① 中期「人体椅子 / 宠物摄影」结算时血量是否为 0 → 决定结局 3；<br>
+  ② 登天台那一刻血量是否为 <b>恰好 100</b> → 决定结局 2 还是结局 1。</p>
+</div>
+
+<h2>二、结局判定流程图</h2>
+
+<div class="flow">
+<svg viewBox="0 0 900 470" width="100%" height="470" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#8a92a4"/>
+    </marker>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#e35d5d"/>
+    </marker>
+  </defs>
+
+  <!-- start -->
+  <rect x="330" y="14" width="240" height="46" rx="23" fill="#23262e" stroke="#3a3f4b"/>
+  <text x="450" y="43" fill="#e6e8ee" font-size="15" text-anchor="middle">完成 10 个愿望 · 走向天台</text>
+  <line x1="450" y1="60" x2="450" y2="94" stroke="#8a92a4" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- decision 1 -->
+  <path d="M450,96 L620,146 L450,196 L280,146 Z" fill="#2a2020" stroke="#e35d5d" stroke-width="1.5"/>
+  <text x="450" y="140" fill="#e6e8ee" font-size="14" text-anchor="middle">「人体椅子」「宠物摄影」</text>
+  <text x="450" y="160" fill="#e35d5d" font-size="14" text-anchor="middle" font-weight="bold">结算时血量 = 0 ？</text>
+
+  <!-- yes -> ED3 -->
+  <line x1="620" y1="146" x2="742" y2="146" stroke="#e35d5d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="668" y="136" fill="#e35d5d" font-size="13" text-anchor="middle">是</text>
+  <rect x="746" y="112" width="142" height="68" rx="10" fill="#241a1a" stroke="#5a3535"/>
+  <text x="817" y="140" fill="#d9a441" font-size="14" text-anchor="middle" font-weight="bold">结局 3</text>
+  <text x="817" y="160" fill="#e6e8ee" font-size="12.5" text-anchor="middle">桌面组长</text>
+
+  <!-- no -> continue -->
+  <line x1="450" y1="196" x2="450" y2="232" stroke="#8a92a4" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="462" y="220" fill="#9aa1b1" font-size="13">否（血量 &gt; 0）</text>
+
+  <rect x="300" y="234" width="300" height="46" rx="23" fill="#23262e" stroke="#3a3f4b"/>
+  <text x="450" y="263" fill="#e6e8ee" font-size="14.5" text-anchor="middle">天台 · 纵身一跃（最后一次判定）</text>
+  <line x1="450" y1="280" x2="450" y2="314" stroke="#8a92a4" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- decision 2 -->
+  <path d="M450,316 L640,374 L450,432 L260,374 Z" fill="#2a2620" stroke="#d9a441" stroke-width="1.5"/>
+  <text x="450" y="368" fill="#e6e8ee" font-size="14" text-anchor="middle">起跳瞬间</text>
+  <text x="450" y="390" fill="#d9a441" font-size="14.5" text-anchor="middle" font-weight="bold">血量 = 100（满）？</text>
+
+  <!-- yes -> ED2 -->
+  <line x1="640" y1="374" x2="742" y2="374" stroke="#d9a441" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="688" y="364" fill="#d9a441" font-size="13" text-anchor="middle">是</text>
+  <rect x="746" y="340" width="142" height="68" rx="10" fill="#241f13" stroke="#4a3c1e"/>
+  <text x="817" y="368" fill="#d9a441" font-size="14" text-anchor="middle" font-weight="bold">结局 2</text>
+  <text x="817" y="388" fill="#e6e8ee" font-size="12.5" text-anchor="middle">怨念请查收！</text>
+
+  <!-- no -> ED1 -->
+  <line x1="260" y1="374" x2="158" y2="374" stroke="#8a92a4" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="212" y="364" fill="#9aa1b1" font-size="13" text-anchor="middle">否（1~99）</text>
+  <rect x="12" y="340" width="142" height="68" rx="10" fill="#1f2229" stroke="#3a3f4b"/>
+  <text x="83" y="368" fill="#e6e8ee" font-size="14" text-anchor="middle" font-weight="bold">结局 1</text>
+  <text x="83" y="388" fill="#9aa1b1" font-size="12.5" text-anchor="middle">恶作剧之夜</text>
+</svg>
+</div>
+
+<h2>三、三个结局逐个讲</h2>
+
+<h3>结局 1《恶作剧之夜》—— 默认结局，什么都不用做</h3>
+<div class="box">
+  <p style="margin-top:0"><b>条件</b>：登天台时血量 <b>1 ~ 99</b>（也就是“受过点羞耻但没崩”）。<br>
+  <b>流程</b>：天台跳下 → 在会议室醒来，头上戴着公司新产品“深度梦境定制仪”，同事们正拿投影仪放你刚才在公司里出丑的录像哈哈大笑 → 吉宝忘摘变声器被识破 → 组长暴怒 →（接 <code>结局1-2</code> 尾声）几天后下属们滑跪道歉、送上“天选Leader，千秋万代”锦旗，组长决定暂时放过 → 结果发现“纪念相册”人手一份 → 加倍工作量收场。</p>
+  <p style="margin-bottom:0"><b>解锁</b>：Steam 成就 <code>cup_30</code>；CG「恶作剧之夜」（预告 42）。</p>
+</div>
+
+<h3>结局 2《怨念请查收！》—— 满血登顶，真结局</h3>
+<div class="box tip">
+  <p style="margin-top:0"><b>条件</b>：登天台时血量 <b>恰好 100</b>（一点羞耻都没留下）。<br>
+  <b>关键</b>：<b>不需要全程无伤</b>。天台前的「天台楼梯间」就有一台自动贩卖机，买一桶<b>「好筋道泡面」（4 吉宝币，全回复）</b>吃下去，血量立刻回满，照样进结局 2。这是本作最容易被忽略的一步。</p>
+  <p><b>流程</b>：组长一落地就推理出“怨念全是下属、愿望全是让我出丑、吉祥物还能回溯死亡”→ 当场抓出新人君 → 暴走 → 拿东西砸“Boss”（砸中的其实是个小孩）→ 小孩醒来现真身：<b>他就是公司Boss</b>，因实验事故变成小孩，而且组长这个“管理者”是<b>抽签抽中的冤大头</b> → 下属们围上来“今天的怨气请你查收”。</p>
+  <p style="margin-bottom:0"><b>解锁</b>：成就 <code>cup_31</code>；CG「怨念请查收！」（预告 41）<br>
+  <b>隐藏成就</b> <code>cup_40</code>：走结局 2 且<b>全程没有吃过任何回血道具</b>（糖果 / 能量饮料 / 泡面 / 螺丝起子 四个计数器全为 0）。也就是说吃了泡面补血 = 拿结局 2、但丢这个隐藏成就，二选一。</p>
+</div>
+
+<h3>结局 3《桌面组长》—— 羞耻值爆表的“提前结束”</h3>
+<div class="box warn">
+  <p style="margin-top:0"><b>条件</b>：血量 <b>归零</b>，并且在下面两个结算点之一被判定到：</p>
+  <ul>
+    <li><b>「人体椅子」</b>（狐狸的愿望·椅子舒服吗）演完，扣 5 点后判定</li>
+    <li><b>「宠物摄影」</b>（摄影炸弹小游戏里被狐狸抓住）演完，扣 10 点后判定</li>
+  </ul>
+  <p><b>流程</b>：吉宝喊“组长你振作一点” → 镜头切到第二天早上，新人君对着电脑打招呼，而组长已经变成公司电脑里的<b>桌面宠物</b>，再也变不回来，只能被戳脸、换衣服、扒裤子（“二维生物在三维生物面前就是如此无力”）。</p>
+  <p style="margin-bottom:0"><b>解锁</b>：成就 <code>cup_29</code>「桌面组长」（全球 27.5%）；CG「桌面组长」（预告 40）。<br>
+  <b>注意</b>：结局 3 是<b>中途强制结束</b>，一旦触发就回不到主线，想同时收其他 CG 请靠存档。</p>
+</div>
+
+<h2>四、你现在的存档：一步就能改命</h2>
+
+<div class="box warn">
+  <div class="t">file7：停在天台楼梯间（Map069），血量 55 / 100，10 个愿望已全部完成</div>
+  <p style="margin-top:0">按现在的状态直接上天台，<b>只有结局 1</b>。但你背包里正好有一桶<b>「好筋道泡面」</b>：</p>
+  <ul>
+    <li><b>想吃结局 2</b>：原地吃泡面 → 血量 55 → 100 → 上楼，直接进结局 2（代价：丢掉 <code>cup_40</code> 隐藏成就）。</li>
+    <li><b>想同时拿 cup_40</b>：这周目已经死了太多次（血量 55），无伤线已破裂，只能另开一周目。建议做法是<b>死了就「回到标题」读档</b>，全程不碰任何加血道具。</li>
+    <li><b>想吃结局 3</b>：这周目已经过了「人体椅子 / 宠物摄影」两个判定点，<b>拿不到了</b>。可以读 <code>file1</code>（BOSS办公室，血量 75）那份存档，把血量耗到 0 再去演人体椅子；或者干脆新开一周目，前期疯狂踩死亡陷阱把血扣干。</li>
+  </ul>
+  <p style="margin-bottom:0">顺带一提：这张存档已经解锁 <b>23 / 42</b> 条死亡预告，下面表格里标了哪些还没收。</p>
+</div>
+
+<h2>五、42 条死亡预告 · 全触发表</h2>
+
+<p>“死亡预告”就是本作的 CG 图鉴，在 <b>菜单 → 资料</b> 里查看。状态分三档：<code>未解锁</code>／<code>已激活</code>（只显示一串提示码，如 <code>SD*W11</code>）／<code>已解锁</code>（显示名字并能看大图）。
+   <b>只要走到对应区域、触发那条“提示”</b>，图鉴里就会出现提示码，等于官方告诉你“这里有个死法”。下表按图鉴编号排列，最后一列是你 <code>file7</code> 的进度。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:5%">#</th>
+      <th style="width:16%">名称</th>
+      <th style="width:5%" class="c">CG</th>
+      <th style="width:20%">位置</th>
+      <th>触发方法</th>
+      <th style="width:7%" class="c">你的</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="no">01</td><td class="nm">每日晨会<span class="tag ed">剧情</span></td><td class="c">2</td><td>开场</td><td>序章自动，无法错过</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">02</td><td class="nm">倒下的鱼缸<span class="tag ed">剧情</span></td><td class="c">1</td><td>开场</td><td>序章自动</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">03</td><td class="nm">噩梦开始<span class="tag ed">剧情</span></td><td class="c">1</td><td>序章→主线衔接</td><td>主线正式开始即解锁</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">04</td><td class="nm">水里有毒</td><td class="c">1</td><td>1F 办公室右侧 · 女神牌饮水机</td><td>接一杯水，再点饮水机选「喝」；或直接在道具栏用「饮水机的水」</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">05</td><td class="nm">不要贪小便宜</td><td class="c">2</td><td>1F 茶水间 · 自动贩卖机</td><td>出货口有硬币 → 选「拿走」→ 弯腰伸手去掏</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">06</td><td class="nm">禁止使用电梯</td><td class="c">1</td><td>大回廊 · 电梯（通往 9F）</td><td>异变后照常乘电梯，轿厢会开始收缩</td><td class="c nope">—</td></tr>
+    <tr><td class="no">07</td><td class="nm">镜子的恶作剧</td><td class="c">2</td><td>厕所走廊 · 旧洗手台</td><td>选「用镜子检视自己」（镜面会写“公司的狗”）</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">08</td><td class="nm">漆黑的楼道</td><td class="c">1</td><td>楼梯间（断电 / 关灯状态）</td><td>在漆黑楼道里继续走楼梯，会踩空坠落</td><td class="c nope">—</td></tr>
+    <tr><td class="no">09</td><td class="nm">蛋包饭</td><td class="c">1</td><td>柜子迷宫 · 某个柜子出口</td><td>「要出去吗？」选「是」→ 钻进微波炉，被做成员工餐</td><td class="c nope">—</td></tr>
+    <tr><td class="no">10</td><td class="nm">论坛八卦</td><td class="c">1</td><td>1F 办公室左侧 · 唯一开着的电脑</td><td>解开开机密码（提示：主人常去厕所摸鱼）→ 选「日常闲聊区」</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">11</td><td class="nm">黄金之神的反击</td><td class="c">1</td><td>男厕所 · 黄金之神战</td><td>净化战第二阶段被它反扑（被胶质史莱姆裹头）</td><td class="c nope">—</td></tr>
+    <tr><td class="no">12</td><td class="nm">安慰女主角</td><td class="c">3</td><td>舞台剧 · 电梯停电桥段</td><td>选「抱住安慰 lily」（连打三个喷嚏，鼻涕糊人家背上）</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">13</td><td class="nm">闹鬼了？</td><td class="c">1</td><td>舞台剧 · 同一桥段</td><td>选「这可能是闹鬼了」→ 现编鬼故事 → 被 lily 抱住闷到窒息</td><td class="c nope">—</td></tr>
+    <tr><td class="no">14</td><td class="nm">献上花束</td><td class="c">1</td><td>舞台剧 · 最终告白场景</td><td>选「听吉宝的」→ 单膝跪地，掏出噗噜布鲁（子供向丑猫）</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">15</td><td class="nm">强行拿取</td><td class="c">2</td><td>1F 茶水间 · 餐桌底下找切冰刀</td><td>选「爬进去捡」（正确解法是「用雨伞勾出来」）</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">16</td><td class="nm">手指饼干制作中</td><td class="c">1</td><td>任意地点 · 使用道具「切冰刀」</td><td>选「切」→ 自己剁小指（这是做“完美咖啡”的反面路）</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">17</td><td class="nm">饥饿的怨灵</td><td class="c">1</td><td>1F 大厅 · 堵门的猪妹</td><td>选「试图把她扒拉到一边」→ 被咬喉管</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">18</td><td class="nm">怀疑的代价</td><td class="c">1</td><td>1F 大厅 · 问话（暗门通往犯人审问）</td><td>指认时说「犯人就是你！！」→ 冤枉好人，石化</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">19</td><td class="nm">思考者</td><td class="c">1</td><td>同上</td><td>同一动作的第二张 CG（变成“有哲思的雕像”）</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">20</td><td class="nm">人体椅子</td><td class="c">1</td><td>茶水间 · 狐狸的愿望</td><td>选「让他坐到自己身上」→ 当人肉椅子（<b>结局 3 判定点</b>）</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">21</td><td class="nm">宠物摄影</td><td class="c">1</td><td>摄影炸弹小游戏 · 被狐狸抓住</td><td>被抓后强制拍耻辱照（<b>结局 3 判定点</b>）</td><td class="c nope">—</td></tr>
+    <tr><td class="no">22</td><td class="nm">手工抱枕</td><td class="c">1</td><td>女厕所 · 收集布料与线的支线</td><td>材料凑齐后开始缝枕套 → 嘴也被缝上</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">23</td><td class="nm">睡前故事</td><td class="c">2</td><td>1F 办公室左侧 · 困困的职员</td><td>答应念睡前读物，一直念到第十五章</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">24</td><td class="nm">奔向月球</td><td class="c">1</td><td>Boss 秘密基地 · 控制台</td><td>乱按按钮 → 整栋楼弹射升空</td><td class="c nope">—</td></tr>
+    <tr><td class="no">25</td><td class="nm">结扎手术</td><td class="c">2</td><td>工具箱酒吧拿到「螺丝起子」后</td><td><b>变成猫之后</b>再喝螺丝起子 → 醉倒被当流浪猫抓去绝育</td><td class="c nope">—</td></tr>
+    <tr><td class="no">26</td><td class="nm">不要欺负猫咪</td><td class="c">1</td><td>澡堂 · 猩猩追逐战（猫形态）</td><td>以猫形态被猩猩抓住，当成搓澡巾拧干</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">27</td><td class="nm">空调制冷</td><td class="c">1</td><td>会议室 · 空调的复仇</td><td>触发空调事件后没及时处理，室温骤降冻僵</td><td class="c nope">—</td></tr>
+    <tr><td class="no">28</td><td class="nm">长年的怨恨</td><td class="c">1</td><td>会议室 · 失去视觉之后</td><td>在黑暗中向他“提出请求”，被按在地上掐死</td><td class="c nope">—</td></tr>
+    <tr><td class="no">29</td><td class="nm">收紧管道</td><td class="c">3</td><td>通风管道内</td><td>「要出去吗？」选「是」→ 管道收缩把人夹断（三张连续 CG）</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">30</td><td class="nm">变异植物</td><td class="c">1</td><td>开发部 · 被绿植封住的杂物间门</td><td>选「用手把根茎拔掉」→ 藤蔓缠身勒死</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">31</td><td class="nm">危险器械有规范</td><td class="c">1</td><td>开发部 · 大型粉碎机</td><td>启动后选「查看电源线」或往里面扔东西，领带被卷入</td><td class="c nope">—</td></tr>
+    <tr><td class="no">32</td><td class="nm">残次品</td><td class="c">1</td><td>仓库追逐战</td><td>被抓住 → 装进纸箱贴上“编号007残次品”，送上传送带压扁</td><td class="c nope">—</td></tr>
+    <tr><td class="no">33</td><td class="nm">鸡妈妈</td><td class="c">1</td><td>开发部 · “蛋” / 生发水试用品</td><td>试用生发水，头顶孵出一群小鸡，被毛茸茸淹没到窒息</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">34</td><td class="nm">来摔跤吧！</td><td class="c">1</td><td>后台走廊 · 被猩猩堵住</td><td>（电话里假装他女儿失败）→ 被从背后裸绞降服</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">35</td><td class="nm">吃辣惩罚</td><td class="c">1</td><td>综艺舞台 · 信号王综艺秀</td><td>问答环节输掉 → 惩罚吃地狱辣火鸡面，没水 → 辣到崩溃</td><td class="c nope">—</td></tr>
+    <tr><td class="no">36</td><td class="nm">谁准你摸鱼了？</td><td class="c">1</td><td>密室逃脱 · 沙发</td><td>「要坐下来休息吗？」选「再休息一会儿」→ 沙发里伸出鬼手</td><td class="c nope">—</td></tr>
+    <tr><td class="no">37</td><td class="nm">变大变小</td><td class="c">1</td><td>密室逃脱（右）· 药剂</td><td>喝下变大药剂 → 身体撑破房间</td><td class="c nope">—</td></tr>
+    <tr><td class="no">38</td><td class="nm">面试落榜</td><td class="c">1</td><td>黄色门 · 集齐三张钥匙卡后</td><td>回到“最初的房间视角”参加面试 → 全票淘汰，被处理掉</td><td class="c yes">✅</td></tr>
+    <tr><td class="no">39</td><td class="nm">越狱</td><td class="c">1</td><td>蓝色门 · 地下迷宫</td><td>听到“不可以回头”之后回头 → 脖子被整个扭断</td><td class="c nope">—</td></tr>
+    <tr><td class="no">40</td><td class="nm">桌面组长<span class="tag ed">结局</span></td><td class="c">1</td><td>结局 3</td><td>血量归零并在判定点被逮到</td><td class="c nope">—</td></tr>
+    <tr><td class="no">41</td><td class="nm">怨念请查收！<span class="tag ed">结局</span></td><td class="c">1</td><td>结局 2</td><td>满血（100）登天台</td><td class="c nope">—</td></tr>
+    <tr><td class="no">42</td><td class="nm">恶作剧之夜<span class="tag ed">结局</span></td><td class="c">1</td><td>结局 1</td><td>血量 1~99 登天台</td><td class="c nope">—</td></tr>
+  </tbody>
+</table>
+
+<div class="box tip">
+  <div class="t">图鉴机制的两个小细节</div>
+  <ul style="margin-bottom:0">
+    <li><b>提示码</b>：图鉴处于“已激活”状态时，名字会被替换成一串码，如「水里有毒 → <code>SD*W11</code>」（取名称拼音首字母 + 随机数）。它只是“这里有个死法”的占位提示，不是解密线索。</li>
+    <li><b>一张预告多张 CG</b>：编号 01/05/07/15/23/25 各有 2 张，12（安慰女主角）和 29（收紧管道）各有 3 张，所以 42 条对应 52 张图。同一事件里连续演出，不会漏。</li>
+  </ul>
+</div>
+
+<h2>六、全收集路线建议</h2>
+
+<h3>周目规划（3 周目最省事）</h3>
+<ul>
+  <li><b>第 1 周目 · 顺其自然</b>：按正常流程走，尽量多踩陷阱收 CG。<b>只要活到天台</b>就是结局 1；如果中途血量见底又在人体椅子/摄影处被判到，会提前拿结局 3——两种都算收获。</li>
+  <li><b>第 2 周目 · 保血线</b>：目标是结局 2 + <code>cup_40</code>。原则只有一条：<b>死了就「回到标题」读档，绝不按“让吉宝复活自己”</b>，全程不吃任何加血道具。到天台楼梯间先存档，确认血量 100 再上楼。若只是想看结局 2，不强求成就，吃泡面即可。</li>
+  <li><b>第 3 周目 · 故意送</b>：目标是结局 3。开局之后就专挑扣血事件踩，把 100 点耗光，然后去推进「人体椅子」或「宠物摄影」。</li>
+</ul>
+
+<div class="box">
+  <div class="t">省时间的技巧</div>
+  <ul style="margin-bottom:0">
+    <li>结局 1 / 2 的差别只在天台起跳那一刻，<b>在天台楼梯间存个档</b>，就能一个存档看两个结局（吃泡面 → 结局 2；不吃 → 结局 1）。</li>
+    <li>结局 3 属于“提前结束”，建议单独用一份早期存档来做（比如你现在的 <code>file1</code>，BOSS 办公室、血量 75）。</li>
+    <li>结局 CG（40/41/42）本身也算在死亡预告图鉴里，<b>想 42/42 就必须三个结局都通一遍</b>。</li>
+    <li>“羞耻度”条越低（血越少），画面上的状态图标会跟着变脸——这其实是官方给你的血量提示，不用打开菜单也能判断剩余血量档位（&lt;20 / 20~50 / &gt;50）。</li>
+  </ul>
+</div>
+
+<h2>七、其他值得注意的隐藏要素</h2>
+<table>
+  <thead><tr><th style="width:26%">项目</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td class="nm">cup_40 无伤通关</td><td>结局 2 分支内判定：喝饮料 / 吃泡面 / 喝酒 / 吃糖 四个计数器必须全为 0。这是本作最硬的一个成就。</td></tr>
+    <tr><td class="nm">角色图鉴开关</td><td>结局 2 会同时点亮「Boss」和「新人君」，结局 1 / 3 只点亮「新人君」。想集齐人物资料，结局 2 是必经。</td></tr>
+    <tr><td class="nm">通关周目计数</td><td>只有结局 1、2 会 +1（结局 3 不计），目前没有任何地方读取它，属于制作组预留。</td></tr>
+    <tr><td class="nm">1w 愿望单彩蛋</td><td>独立的彩蛋开关（<code>【彩蛋】1w愿望单彩蛋</code>），与结局无关，属于隐藏互动。</td></tr>
+  </tbody>
+</table>
+
+<footer>
+  解析对象：<code>G:\steam\steamapps\common\组长！怨念请查收！</code>（v1.03，RPG Maker MZ）<br>
+  依据：<code>data/Map*.json</code> 事件脚本、<code>data/CommonEvents.json</code>、<code>data/System.json</code> 开关变量表、<code>js/plugins/Custom_Menu.js</code> 图鉴参数、<code>save/*.rmmzsave</code> 存档状态。
+</footer>
+
+</div>
+</body>
+</html>

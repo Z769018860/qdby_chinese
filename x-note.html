@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《X-note》完整中文攻略（含剧透）</title>
+<style>
+:root{
+  --ink:#20262e; --paper:#fffdf8; --bg:#e9eef2; --red:#8a2a2a; --red2:#b0412f;
+  --teal:#1f4e5f; --gold:#c69a52; --line:#d8dde2; --soft:#f4f7f9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Source Han Sans SC",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.page{max-width:1060px;margin:36px auto;padding:52px 62px 60px;background:var(--paper);
+  border-radius:14px;box-shadow:0 10px 40px rgba(30,45,60,.14)}
+h1{font-size:34px;line-height:1.35;color:var(--red);margin:0 0 18px;padding-bottom:16px;
+  border-bottom:3px solid var(--red);letter-spacing:.5px}
+h2{font-size:24px;color:var(--red);margin:48px 0 18px;padding:6px 0 6px 14px;
+  border-left:6px solid var(--red2);background:linear-gradient(90deg,#fbf0ea,rgba(251,240,234,0));border-radius:3px}
+h3{font-size:19px;color:var(--teal);margin:30px 0 12px;padding-bottom:5px;border-bottom:1px dashed #c3d4dc}
+h4{font-size:16.5px;color:#5b3a1e;margin:22px 0 8px}
+p{margin:10px 0}
+a{color:var(--teal);text-decoration:none;border-bottom:1px dotted #9fb9c3}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--soft);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;color:#4d4437;font-size:14.5px}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:26px;margin:10px 0}
+li{margin:5px 0}
+strong{color:#151515;font-weight:700}
+em{color:var(--red2);font-style:normal;font-weight:600}
+hr{border:0;height:1px;background:linear-gradient(90deg,#dbe2e8,rgba(219,226,232,0));margin:40px 0}
+code{font-family:Consolas,"Cascadia Mono","Courier New",monospace;background:#eef3f6;
+  color:var(--red);padding:2px 7px;border-radius:5px;font-size:.92em;letter-spacing:.3px}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:14.5px;background:#fff;display:block;overflow-x:auto}
+th{background:var(--red);color:#fff;font-weight:600;padding:9px 12px;text-align:left;
+  border:1px solid #6a1919;white-space:nowrap}
+td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f7fafc}
+tbody tr:hover{background:#eef5f8}
+td code{white-space:nowrap}
+.toc{background:#f4f7f9;border:1px solid #d8e2e8;border-radius:8px;padding:14px 22px;margin:22px 0 8px;font-size:14.5px}
+.toc ul{padding-left:18px;margin:4px 0}
+.toc>ul{padding-left:18px}
+.toc a{border-bottom:none}
+@media (max-width:760px){.page{margin:0;padding:26px 18px 40px;border-radius:0}h1{font-size:26px}h2{font-size:21px}table{font-size:13px}}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0;max-width:none;padding:0}}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:#6b7480;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+<p style="margin:0 0 12px"><a href="guides.html" style="font-size:13px;text-decoration:none;color:#8a2a2a">← 返回攻略站</a></p>
+<h1 id="x-note">《X-note》完整中文攻略</h1>
+<blockquote>
+<p><strong>剧透预警</strong>：本攻略包含全部 9 个结局、路线分歧、关键选项与全密码表，<strong>强烈建议先自己通关一遍再看</strong>。</p>
+<ul>
+<li>适用版本：Steam 英文版《X-note》（AppID 337940）＋ 本简体中文汉化补丁</li>
+<li>名词以本补丁译文为准（能力名：<strong>意念力 / 洞察力 / 心灵感应</strong>；角色：Essi、Yuon、Oure、Anon、Rexus、Acia、Loil、Scid、Emma）</li>
+<li>攻略制作：<strong>青灯不弈</strong>（B 站主页：<a href="https://space.bilibili.com/95687310">https://space.bilibili.com/95687310</a>）</li>
+<li>汉化站：<a href="https://qingdengbuyi.top">https://qingdengbuyi.top</a></li>
+</ul>
+</blockquote>
+<hr />
+<div class="toc"><span class="toctitle">目录</span><ul>
+<li><a href="#_1">一、游戏简介</a></li>
+<li><a href="#_2">二、基础系统</a><ul>
+<li><a href="#1">1. 三种超能力与训练小游戏</a></li>
+<li><a href="#2">2. 笔记与调查</a></li>
+<li><a href="#3">3. 存档与按键</a></li>
+<li><a href="#4">4. 密码系统</a></li>
+</ul>
+</li>
+<li><a href="#_3">三、六章流程与通关条件</a></li>
+<li><a href="#13-day-115">四、第 1～3 章要点（Day 1–15）</a></li>
+<li><a href="#46">五、路线分歧与第 4～6 章关键选项</a><ul>
+<li><a href="#1-4-day-1622">1. 第 4 章（Day 16–22）：能力满级决定走谁的线</a></li>
+<li><a href="#2-5-day-2229">2. 第 5 章（Day 22–29）：各路线条件与关键选项</a></li>
+<li><a href="#3-6-day-30">3. 第 6 章（Day 30）</a></li>
+</ul>
+</li>
+<li><a href="#_4">六、九大结局一览</a></li>
+<li><a href="#_5">七、全章节密码表</a><ul>
+<li><a href="#extra-gallery">Extra Gallery 密码</a></li>
+</ul>
+</li>
+<li><a href="#extra-gallery-bonus">八、Extra Gallery 与 BONUS</a></li>
+<li><a href="#_6">九、收集与调查小贴士</a></li>
+<li><a href="#_7">十、常见问题</a></li>
+</ul>
+</div>
+<h2 id="_1">一、游戏简介</h2>
+<p>《X-note》是 Zeiva Inc 于 2011 年 3 月 8 日发行的视觉小说 / 恋爱养成游戏，和同社的《Area-X》同一世界观。玩家扮演 14 岁的少女 <strong>Essi</strong>：十年前母亲 Emma 死于一场据称是“车祸”的意外，留下的项链里藏着名为「X-note」的加密文件。某天 Xen 教育的学生 <strong>Yuon</strong> 找上门来，以解锁文件为条件，委托 Essi 调查校内接连发生的命案与失踪事件。</p>
+<p>游戏共 <strong>30 天</strong>（11 月 1 日～11 月 30 日）、<strong>6 个篇章</strong>、<strong>3 名可攻略角色</strong>（Yuon / Oure / Anon）、<strong>9 个结局</strong>。每天大致分为两部分：</p>
+<ol>
+<li><strong>剧情</strong>：按日期推进的主线对话，部分日子会出现选项；</li>
+<li><strong>自由行动</strong>：训练超能力、探索校园、阅读笔记与资料。行动会消耗当天的时间，但主线调查仍需推进。</li>
+</ol>
+<hr />
+<h2 id="_2">二、基础系统</h2>
+<h3 id="1">1. 三种超能力与训练小游戏</h3>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>英文</th>
+<th>训练内容</th>
+<th>小游戏规则</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>意念力</td>
+<td>Psychokinesis</td>
+<td>控制</td>
+<td>物体向上飘，<strong>到达最高点时按下 GO</strong></td>
+<td>太早或太晚都会失败；最高级别需要多练节奏</td>
+</tr>
+<tr>
+<td>洞察力</td>
+<td>Clairvoyance</td>
+<td>想象 / 记忆</td>
+<td>给出若干图案，<strong>在限定时间内记住它们的排列顺序</strong>，然后按正确顺序点出</td>
+<td>游戏内提示：先记住第一部分图案，最后一部分总与剩下的不同；级别越高给的时间越短（5 → 0 秒）</td>
+</tr>
+<tr>
+<td>心灵感应</td>
+<td>Telepathy</td>
+<td>专注</td>
+<td>卡片配对，<strong>找出相同的元素</strong>（I：匹配 3 个相同；II：4 个；III：5 个）</td>
+<td>翻牌配对类；游戏内提示“找到正确的节奏”，记牌比手速重要</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>训练有小游戏等级 <strong>I / II / III</strong>，成功次数累积会提升训练等级（重玩提示里说的“X 级”）。</li>
+<li>小游戏失败可以 <strong>RETRY</strong>，也可以 <strong>QUIT</strong>；训练成功次数与能力等级影响篇章通关与路线分歧。</li>
+<li>游戏内帮助（按 <code>C</code> 打开）的“游戏任务”写得很清楚：</li>
+<li><strong>CHAPTER 2</strong>：训练成功 <strong>6 次或以上</strong>；</li>
+<li><strong>CHAPTER 3</strong>：<strong>每种训练</strong>各成功 <strong>4 次或以上</strong>；</li>
+<li><strong>CHAPTER 4</strong>：<strong>某项能力到达最高级</strong>，每个攻略角色要求不同（见第五节）。</li>
+</ul>
+<h3 id="2">2. 笔记与调查</h3>
+<ul>
+<li>按 <code>X</code> 打开笔记，可以查看已收集的证物、人物资料与超能力文献（<strong>超能力资料</strong>里写了训练方法的提示，建议早读）。</li>
+<li>校园各处可调查：走廊、教室、电脑房、办公室、科学实验室等；部分证物只有在特定日子、特定路线才会出现。</li>
+<li>和攻略对象相关的关键读物（重玩提示提到）：<strong>想追 Oure 就去读“蓬蓬先生钥匙圈”，想追 Anon 就去读“监视器”</strong>。</li>
+</ul>
+<h3 id="3">3. 存档与按键</h3>
+<ul>
+<li>15 个存档位，随时可存；每次进入游戏先用 <code>S</code> 读档（LOAD）比较稳。</li>
+<li>键盘：<code>ENTER</code> 开始 / <code>END</code> 退出；<code>↓</code> 下一句、<code>↑</code> 上一句；<strong>长按 <code>ENTER</code> 可加速</strong>（过场、读过的文本很有用）；<code>←</code> <code>↑</code> <code>→</code> 对应第一 / 第二 / 第三个选项；<code>A</code> 存档、<code>S</code> 读档、<code>Z</code> 菜单、<code>X</code> 笔记、<code>C</code> 帮助。</li>
+<li>动画、选项、切换音乐之后不能回读上一句。</li>
+</ul>
+<h3 id="4">4. 密码系统</h3>
+<ul>
+<li>每通过一个篇章，结算画面会显示一个 <strong><code>PASSWORD: XXXXXXXX</code></strong>，在标题画面选 <strong>CONTINUE → PASSWORD</strong>（输入框 <code>ENTER PASSWORD:</code>）输入即可跳回对应篇章的进度继续游戏。</li>
+<li>密码 <strong>不区分大小写</strong>（全大写或全小写均可，不要大小写混着写）。</li>
+<li>同一进度节点在游戏数据里有多组等效密码（因训练数值、路线标记不同而不同），下表全部列出，<strong>任选其一即可</strong>；一般用“首选”一列即可。</li>
+</ul>
+<hr />
+<h2 id="_3">三、六章流程与通关条件</h2>
+<table>
+<thead>
+<tr>
+<th>篇章</th>
+<th>英文标题</th>
+<th>日期</th>
+<th>通关条件</th>
+<th>未达成 / 结局</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 章</td>
+<td>THE INSTITUTE（学园）</td>
+<td>Day 1（11 月 1 日）</td>
+<td>序章，无训练要求</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第 2 章</td>
+<td>THE TRAINING（训练）</td>
+<td>Day 2–8（11 月 2–8 日）</td>
+<td>训练成功 <strong>6 次以上</strong></td>
+<td><strong>ENDING 09/09 - LIFE GOES ON</strong></td>
+</tr>
+<tr>
+<td>第 3 章</td>
+<td>THE INVESTIGATION（调查）</td>
+<td>Day 9–15（11 月 9–15 日）</td>
+<td>三种训练 <strong>每种各成功 4 次以上</strong></td>
+<td><strong>ENDING 08/09 - WORLD OF DARKNESS</strong></td>
+</tr>
+<tr>
+<td>第 4 章</td>
+<td>THE BREAKING（决裂）</td>
+<td>Day 16–22（11 月 16–22 日）</td>
+<td><strong>某项能力达到最高级</strong>（按路线）+ 不冤枉任何人</td>
+<td><strong>ENDING 07/09 - THE PRISONER</strong></td>
+</tr>
+<tr>
+<td>第 5 章</td>
+<td>THE DISSONANCE（不协和）</td>
+<td>Day 22–29（11 月 22–29 日）</td>
+<td>按路线达标并做对关键选项</td>
+<td>该路线的普通结局 <strong>02 / 04 / 06</strong></td>
+</tr>
+<tr>
+<td>第 6 章</td>
+<td>THE CONFRONTATION（对质）</td>
+<td>Day 30（11 月 30 日）</td>
+<td>走完最终章</td>
+<td>该路线的真结局 <strong>01 / 03 / 05</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>也就是说：第 2～4 章只要训练任务没达标就会进入对应的失败结局；达标后第 5 章结束先给该路线的普通结局，再进入第 6 章才会迎来真结局。</p>
+</blockquote>
+<hr />
+<h2 id="13-day-115">四、第 1～3 章要点（Day 1–15）</h2>
+<ol>
+<li><strong>Day 1</strong>：Yuon 上门委托 → 初次见面、了解 X-note 与 Xen 教育 → 决定转学进入 Xen 教育（第 1 章结束，获得密码 <code>AIRWATER</code> 等）。</li>
+<li><strong>Day 2</strong>：认识 Acia 小姐（班主任，母亲 Emma 的学妹）、Oure（走廊里的开朗男生）；下课后可自由行动。之后每天的自由行动以 <strong>训练</strong> 为第一优先：想稳过第 2 章，前 8 天至少成功 6 次，建议分散练三种能力，为第 3 章“每种各 4 次”提前铺路。</li>
+<li><strong>Day 3 起</strong>：每天可先做一次主线调查（去教室 / 办公室 / 电脑房 / 走廊找人对话），再去训练或调查；主线没推完时地点会提示“他不在”“之后再来吧”，换别处即可。</li>
+<li><strong>Day 9</strong>：Acia 小姐遇害后警察问话。结束后出现调查对象选择：<strong>问 Oure / 问 Anon</strong>（选谁就进入谁的支线调查，之后可在这条线上继续了解对方；Oure 线可请求他帮忙或拒绝；Anon 线可委托他调查）。</li>
+<li><strong>Day 10</strong>：委托 Anon 调查时二选一：<strong>调查 Xen 教育 / 调查 Acia 小姐</strong>（两个都会给重要背景，可按想追的角色或收集需要来选）。当天还可选择 <strong>去找 Yuon / 下次再说</strong>——<strong>想追 Oure 或 Anon 的话，10–11 日不要去找 Yuon</strong>（见第 3 章重玩提示）。</li>
+<li><strong>Day 11</strong>：可去找 Oure 问 Xen 教育的事（选“询问有关 Xen 教育的事”，或先问“其他的事”聊冻糕等）；也可去看 Anon 的调查结果，并委托他 <strong>调查 Yuon / 调查 Rexus</strong>。当天仍可决定去不去见 Yuon。</li>
+<li><strong>Day 12–15</strong>：继续调查 Acia 小姐之死、收集证物（Acia 的信、名片等）。<strong>务必在第 3 章结束前把三种训练各成功 4 次以上</strong>，否则 Day 15 后直接进入 ENDING 08。</li>
+</ol>
+<hr />
+<h2 id="46">五、路线分歧与第 4～6 章关键选项</h2>
+<h3 id="1-4-day-1622">1. 第 4 章（Day 16–22）：能力满级决定走谁的线</h3>
+<p>不是靠对话选项，而是看 <strong>哪种能力达到最高级</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>想走的路线</th>
+<th>第 4 章要求练到最高级的能力</th>
+<th>该章额外条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Yuon 线</strong></td>
+<td><strong>洞察力（Clairvoyance）最高</strong></td>
+<td>别怀疑任何人是 X</td>
+</tr>
+<tr>
+<td><strong>Oure 线</strong></td>
+<td><strong>意念力（Psychokinesis）最高</strong></td>
+<td>别怀疑任何人是 X；读“蓬蓬先生钥匙圈”</td>
+</tr>
+<tr>
+<td><strong>Anon 线</strong></td>
+<td><strong>心灵感应（Telepathy）最高</strong></td>
+<td>别怀疑任何人是 X；读“监视器”</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>第 4 章的重玩提示原文：「完成篇章 4，需要某项训练到最高。每人的需求都不同。Yuon 需要洞察力，Oure 需要意念力，Anon 则是心灵感应。别怀疑任何人是 X。想追 Oure 就去读蓬蓬先生钥匙圈，想追 Anon 就去读监视器。」</li>
+<li>第 4 章结束时会按当前状态进入 <strong>Yuon / Oure / Anon</strong> 三条分歧之一（需要前面 10–11 日没有过度偏向 Yuon 才能留住 Oure / Anon 线）；没满足任何一条线的条件或选错“怀疑谁是 X”就会进入 <strong>ENDING 07 THE PRISONER</strong>。</li>
+<li>第 3 章结束时也会先分出两条临时路径：<strong>YUON-OURE</strong> 与 <strong>YUON-ANON</strong>（对应第 3 章结算的两种密码）。</li>
+</ul>
+<h3 id="2-5-day-2229">2. 第 5 章（Day 22–29）：各路线条件与关键选项</h3>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>能力要求（第 29 日前达成）</th>
+<th>关键选项</th>
+<th>结算结局</th>
+<th>继续第 6 章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Yuon 线</strong></td>
+<td>心灵感应 <strong>6 级</strong> + 意念力 <strong>6 级</strong>，<strong>26 日前</strong>达标</td>
+<td><strong>25 日</strong>：选择「让他进来」；<strong>26 日</strong>：选择「找其他人谈谈」（要在第 4 章进入 Yuon-Oure 线才会出现这个选项）</td>
+<td>ENDING 02 A FOOLISH WORLD</td>
+<td>ENDING 01 I'M NOT ALONE</td>
+</tr>
+<tr>
+<td><strong>Oure 线</strong></td>
+<td>洞察力 <strong>至少 8 级</strong>，心灵感应 <strong>9 级</strong>，<strong>29 日前</strong>达标</td>
+<td><strong>24 日</strong>：选择「问他」；<strong>27 日</strong>：选择「去告诉 Yuon」</td>
+<td>ENDING 04 LIKE A DREAM</td>
+<td>ENDING 03 I WILL LIVE ON</td>
+</tr>
+<tr>
+<td><strong>Anon 线</strong></td>
+<td>意念力 <strong>至少 9 级</strong>，洞察力 <strong>8 级</strong>，<strong>29 日前</strong>达标</td>
+<td><strong>26 日</strong>：选择「我害怕」；<strong>27 日</strong>：选择「不去告诉 Yuon」</td>
+<td>ENDING 06 IT'S RED EVERYWHERE</td>
+<td>ENDING 05 I WON'T LET YOU GO</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Anon 线特别提醒</strong>：重玩提示原文「你总共能在 Anon 阅读 5 段记忆。但是，只有 4 段是正确组合」——阅读记忆时不要 5 段全选，只选正确的 4 段组合。</p>
+<h3 id="3-6-day-30">3. 第 6 章（Day 30）</h3>
+<ul>
+<li>第 6 章是最终对质（Xen 教育 → 科学实验室 → Acia 小姐信中的线索 → 保险箱六字母锁等），基本是单线推进，按提示走完即可到达该路线的真结局（01 / 03 / 05）。</li>
+<li>保险箱需要输入 <strong>6 个字母</strong>，答案与 Acia 小姐信中提到的东西有关（剧情内会给出提示，照提示推理即可）。</li>
+</ul>
+<hr />
+<h2 id="_4">六、九大结局一览</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>英文标题</th>
+<th>中文大意</th>
+<th>类型</th>
+<th>进入条件 / 备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01/09</td>
+<td>I'M NOT ALONE</td>
+<td>我并不孤单</td>
+<td>Yuon 线 · 真结局</td>
+<td>第 5 章 Yuon 线结算（02）后继续走完第 6 章</td>
+</tr>
+<tr>
+<td>02/09</td>
+<td>A FOOLISH WORLD</td>
+<td>愚蠢的世界</td>
+<td>Yuon 线 · 第 5 章结局</td>
+<td>心灵感应 + 意念力 6 级；26 日前达标；25 日「让他进来」；26 日「找其他人谈谈」</td>
+</tr>
+<tr>
+<td>03/09</td>
+<td>I WILL LIVE ON</td>
+<td>我会活下去</td>
+<td>Oure 线 · 真结局</td>
+<td>第 5 章 Oure 线结算（04）后继续走完第 6 章</td>
+</tr>
+<tr>
+<td>04/09</td>
+<td>LIKE A DREAM</td>
+<td>如梦似幻</td>
+<td>Oure 线 · 第 5 章结局</td>
+<td>洞察力 ≥ 8 级、心灵感应 9 级；29 日前达标；24 日「问他」；27 日「去告诉 Yuon」</td>
+</tr>
+<tr>
+<td>05/09</td>
+<td>I WON'T LET YOU GO</td>
+<td>我不会放开你</td>
+<td>Anon 线 · 真结局</td>
+<td>第 5 章 Anon 线结算（06）后继续走完第 6 章</td>
+</tr>
+<tr>
+<td>06/09</td>
+<td>IT'S RED EVERYWHERE</td>
+<td>满目猩红</td>
+<td>Anon 线 · 第 5 章结局</td>
+<td>意念力 ≥ 9 级、洞察力 8 级；29 日前达标；26 日「我害怕」；27 日「不去告诉 Yuon」；记忆只读正确 4 段</td>
+</tr>
+<tr>
+<td>07/09</td>
+<td>THE PRISONER</td>
+<td>囚徒</td>
+<td>第 4 章失败结局</td>
+<td>第 4 章没有把对应路线的能力练到最高级，或错误地指认了 X</td>
+</tr>
+<tr>
+<td>08/09</td>
+<td>WORLD OF DARKNESS</td>
+<td>黑暗世界</td>
+<td>第 3 章失败结局</td>
+<td>第 3 章结束时三种训练没有各成功 4 次以上</td>
+</tr>
+<tr>
+<td>09/09</td>
+<td>LIFE GOES ON</td>
+<td>生活继续</td>
+<td>第 2 章失败结局</td>
+<td>第 2 章训练成功不足 6 次（Essi 离开 Xen 教育）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>收集要素：<strong>Extra Gallery</strong> 的解锁密码来自前 8 个结局画面给出的字母，集齐后合成密码（见第八节）。</p>
+</blockquote>
+<hr />
+<h2 id="_5">七、全章节密码表</h2>
+<blockquote>
+<p><strong>输入位置</strong>：标题画面 → <code>CONTINUE</code> → <code>PASSWORD</code> → <code>ENTER PASSWORD:</code>。
+<strong>说明</strong>：密码不区分大小写（全大写或全小写，勿混写）。每个篇章结束的结算画面会给出一个密码；由于训练数值与路线状态不同，同一节点存在多组等效密码，下表把游戏数据里的密码全部列出，“首选”是该组第一条，其余为同节点其它密码，<strong>任选其一都能跳到对应篇章开头</strong>。带路径标记的分歧（Yuon-Oure / Yuon-Anon、Yuon / Oure / Anon）请按当前路线选择。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>进度节点</th>
+<th>首选密码</th>
+<th>同节点其它密码</th>
+<th>获取途径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 章结束 → 第 2 章（11 月 2 日）</td>
+<td><code>AIRWATER</code></td>
+<td><code>BASTIANE</code>、<code>CAMMUELL</code>、<code>DECADIAS</code></td>
+<td>通关「END OF CHAPTER 1 - THE INSTITUTE」结算画面显示</td>
+</tr>
+<tr>
+<td>第 2 章结束 → 第 3 章（11 月 9 日）</td>
+<td><code>EARLYSUN</code></td>
+<td><code>FAIRSONG</code>、<code>GALEROCK</code>、<code>HARMONIA</code>、<code>ICEPLANE</code>、<code>JAMAICAN</code>、<code>KADIRRON</code>、<code>LASTNAME</code>、<code>MAGNUMAS</code>、<code>NATIONAR</code>、<code>OCONOMIC</code>、<code>PACTIORE</code>、<code>QAMILION</code>、<code>RAINFALL</code>、<code>SANDLAND</code>、<code>TEALTEXT</code>、<code>ULQIORRE</code>、<code>VALTINUM</code>、<code>WATERSUN</code>、<code>ALLDREAM</code>、<code>BESTLINE</code>、<code>CALLMIND</code>、<code>DECILION</code>、<code>EASTROAD</code>、<code>FALLRAIN</code>、<code>GARRLAND</code>、<code>HEALZONE</code>、<code>ICEWORLD</code>、<code>JANITORS</code>、<code>KAMELEON</code>、<code>LIMEDROP</code>、<code>MARSMOON</code>、<code>NIGHTER</code>、<code>OCIERAS</code>、<code>PALADINE</code>、<code>QAULDRON</code>、<code>RANAMOND</code>、<code>SANDWING</code>、<code>TELLTALE</code>、<code>ULTIMAID</code>、<code>VARBAREA</code>、<code>WAVEWIND</code>、<code>ALTERNUM</code>、<code>BLACKBOX</code>、<code>CAMERAMA</code>、<code>DELETION</code>、<code>ELCAMINO</code>、<code>FARDREAM</code>、<code>GEARONES</code>、<code>HELONICA</code>、<code>ILLINOIS</code>、<code>JARJOKER</code>、<code>KAMEROON</code>、<code>LIVESOUL</code>、<code>MELANCIA</code>、<code>NOCTURNA</code>、<code>ODEONITE</code>、<code>PANTASIA</code>、<code>QELTICAS</code>、<code>REALWISH</code>、<code>SILENCER</code>、<code>TIDELINE</code>、<code>UMENSION</code>、<code>VELOCITY</code>、<code>WELLSIGN</code>、<code>ANONYMAS</code>、<code>BLACKSUN</code>、<code>CARMINES</code>、<code>DEMONAIR</code>、<code>ELCIERRA</code>、<code>FIREWAVE</code>、<code>GEARSTWO</code>、<code>HERCROSS</code>、<code>ILLUMINA</code>、<code>JOKESTER</code>、<code>KEEPSAKE</code>、<code>LOCAVION</code>、<code>MILLENIA</code>、<code>NONYMOUS</code>、<code>OFFISIAL</code>、<code>PAVILION</code>、<code>QUADRAIN</code>、<code>REDWINES</code>、<code>SPECTRAL</code>、<code>TIGERUSH</code>、<code>UNCANITY</code>、<code>VENUSFLY</code>、<code>WHITEICE</code>、<code>ANTIWIND</code>、<code>BLAZESKY</code>、<code>CEMILION</code>、<code>DEUSTREE</code>、<code>FIRSTONE</code>、<code>GEARTREE</code>、<code>HEXAGRAM</code>、<code>INCARDIA</code>、<code>JULYTOWN</code>、<code>KEYBOARD</code>、<code>LONGLIVE</code>、<code>MINTLEAF</code>、<code>NOONRUSH</code>、<code>OPENROAD</code>、<code>PASIRISS</code>、<code>QUANTITY</code>、<code>RELAVION</code>、<code>SPHERIUM</code>、<code>TILLGEAR</code>、<code>UNTERAID</code>、<code>VERCOUNT</code>、<code>WILLEYES</code></td>
+<td>通关「END OF CHAPTER 2 - THE TRAINING」结算画面显示</td>
+</tr>
+<tr>
+<td>第 3 章结束（Yuon-Oure 分歧）→ 第 4 章（11 月 16 日）</td>
+<td><code>AQUATORE</code></td>
+<td><code>BLESSING</code>、<code>CENTURIA</code>、<code>DIAMONDS</code>、<code>ENDUROMA</code>、<code>FIRSTTWO</code>、<code>GHOSTONE</code>、<code>HIGHLAND</code>、<code>INFINITY</code>、<code>JUMALIAN</code>、<code>KEYFIRST</code>、<code>LOSTSONG</code>、<code>MOMENTUM</code>、<code>NORELAND</code>、<code>ORLANDIA</code>、<code>PASTLAND</code>、<code>QUANTTAM</code>、<code>REMEMBER</code>、<code>SPRINGER</code>、<code>TIMELOST</code></td>
+<td>通关第 3 章、进入 Yuon-Oure 分歧</td>
+</tr>
+<tr>
+<td>第 3 章结束（Yuon-Anon 分歧）→ 第 4 章（11 月 16 日）</td>
+<td><code>URESSIAN</code></td>
+<td><code>VERMILON</code>、<code>WINDMILL</code>、<code>ARMADILL</code>、<code>BLOODICE</code>、<code>CIANNONE</code>、<code>DICEDIVE</code>、<code>ERNAMOUR</code>、<code>FIRSTREE</code>、<code>GRAYMAGE</code>、<code>HIMALAYA</code>、<code>INNOCENT</code>、<code>JUMPJACK</code>、<code>KITEHIGH</code>、<code>LOSTSOUL</code>、<code>MONOLOGY</code>、<code>NOIRWEIN</code>、<code>ORNAMENT</code>、<code>PORTMORE</code>、<code>QUESTMAN</code></td>
+<td>通关第 3 章、进入 Yuon-Anon 分歧</td>
+</tr>
+<tr>
+<td>第 4 章结束（Yuon 线）→ 第 5 章（11 月 23 日）</td>
+<td><code>REWRITES</code></td>
+<td><code>SNOWMILL</code>、<code>TRICKERS</code>、<code>URVADINE</code>、<code>VINEYARD</code>、<code>WINDRAGE</code>、<code>ARTERIAS</code>、<code>BONERUSH</code>、<code>CIRCADIA</code>、<code>DRAIGNER</code>、<code>ESCALATE</code>、<code>FOUNTAIN</code>、<code>GREENTEA</code>、<code>HINDSITE</code>、<code>IRAMATEA</code>、<code>JUNARKAN</code>、<code>KNIVESOR</code>、<code>LOVELESS</code>、<code>MOONLITE</code>、<code>NOVENAIR</code>、<code>ORZWORLD</code>、<code>PORTRICE</code>、<code>QUICKONE</code>、<code>RICOLAST</code>、<code>STARONES</code>、<code>TRILLION</code>、<code>UTMOSPIA</code>、<code>VISIONER</code>、<code>WINTEROE</code>、<code>ASTROGEN</code></td>
+<td>通关第 4 章 Yuon 线</td>
+</tr>
+<tr>
+<td>第 4 章结束（Oure 线）→ 第 5 章（11 月 23 日）</td>
+<td><code>BURMECIA</code></td>
+<td><code>COMEBACK</code>、<code>DREAMING</code>、<code>EXPEDIAN</code>、<code>FOURLAKE</code>、<code>GUSTOMER</code></td>
+<td>通关第 4 章 Oure 线</td>
+</tr>
+<tr>
+<td>第 4 章结束（Anon 线）→ 第 5 章（11 月 23 日）</td>
+<td><code>HOLYLAMP</code></td>
+<td><code>IRELANDS</code>、<code>JUMEMIYA</code>、<code>KUNAMION</code>、<code>LUCIANNE</code>、<code>MOUNTANT</code></td>
+<td>通关第 4 章 Anon 线</td>
+</tr>
+<tr>
+<td>第 5 章结束（Yuon 线）→ 第 6 章（11 月 30 日）</td>
+<td><code>NOVEMBER</code></td>
+<td><code>OTOMATIC</code>、<code>PRETEARS</code>、<code>QUINNAIR</code>、<code>RIVERALL</code>、<code>STARSONG</code>、<code>TRINITES</code>、<code>UTOPIANS</code>、<code>VITALIFE</code>、<code>WISEWILL</code>、<code>ATLANTIS</code>、<code>BUSTERIA</code>、<code>COSMOSUN</code>、<code>DUSTSPIN</code>、<code>EYESTONE</code>、<code>FULLMIND</code>、<code>GUSTWIND</code>、<code>HUNTERIM</code>、<code>IRMAGAIN</code>、<code>JUNECITY</code>、<code>KURTAINS</code>、<code>LUMINOUS</code>、<code>MYTHAGES</code>、<code>NUMBERED</code></td>
+<td>通关第 5 章 Yuon 线</td>
+</tr>
+<tr>
+<td>第 5 章结束（Oure 线）→ 第 6 章（11 月 30 日）</td>
+<td><code>OVALLION</code></td>
+<td><code>PROMETUS</code>、<code>QUOTATOR</code>、<code>ROSEWHIP</code>、<code>SUMMERIA</code></td>
+<td>通关第 5 章 Oure 线</td>
+</tr>
+<tr>
+<td>第 5 章结束（Anon 线）→ 第 6 章（11 月 30 日）</td>
+<td><code>TWOEARTH</code></td>
+<td><code>UVERZONE</code>、<code>VITAMIND</code>、<code>WORLDEND</code></td>
+<td>通关第 5 章 Anon 线</td>
+</tr>
+</tbody>
+</table>
+<h3 id="extra-gallery">Extra Gallery 密码</h3>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>密码</th>
+<th>获取途径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解锁 <strong>Extra Gallery（附赠画廊）</strong></td>
+<td><code>EMIRAGER</code></td>
+<td>通关前 8 个结局（ENDING 01–08），收集每个结局画面出现的字母，合成密码；也可以直接输入 <code>EMIRAGER</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>集齐 8 个结局的字母后，游戏内提示「为了解锁 Extra Gallery，就需要集齐所有 8 个结局处出现的字母，合成一个密码！」。Extra Gallery 是游戏附带的特典画廊，解锁后可在标题 / BONUS 处进入。</p>
+</blockquote>
+<hr />
+<h2 id="extra-gallery-bonus">八、Extra Gallery 与 BONUS</h2>
+<ul>
+<li><strong>Extra Gallery</strong>：解锁密码 <code>EMIRAGER</code>（或按流程集齐 8 个结局字母）。里面是附赠的特典内容（角色、设定等），不影响主线结局。</li>
+<li><strong>BONUS CHAPTER</strong>：主线通关后出现的附赠章节 / 后日谈内容，从标题的 BONUS 或通关后进入。</li>
+<li><strong>结局标题画面</strong>：01、03、05 三个真结局的标题会与制作人员名单一起在最终章结束后列出。</li>
+</ul>
+<hr />
+<h2 id="_6">九、收集与调查小贴士</h2>
+<ol>
+<li><strong>先读超能力资料</strong>（笔记里的「超能力文献资料」）：三种训练的做法写得很清楚，读完后训练事半功倍。</li>
+<li><strong>训练别偏科到第 3 章</strong>：第 2 章只要 6 次成功，第 3 章要三种各 4 次，建议第 2 章就开始轮流练三种能力。</li>
+<li><strong>第 3 章结束前存档</strong>：第 4 章开始按能力最高级分线，错过想走的线只能读档或换密码重来。</li>
+<li><strong>第 3 章的两种结算路径</strong>：想追 Oure 需要在第 3 章进入 Yuon-Oure 路径；想追 Anon 需要进入 Yuon-Anon 路径；10–11 日不要去找 Yuon。</li>
+<li><strong>证物与笔记</strong>：Acia 小姐的信、名片、幻想传单、蓬蓬先生钥匙圈、监视器等都是剧情关键；有些只在特定日子出现，探索时看到“点击阅读”就点开。</li>
+<li><strong>手残也能过训练</strong>：小游戏失败可 RETRY；长按 <code>ENTER</code> 加速剧情；实在卡关可以调低难度（训练等级低时时间更宽裕）。</li>
+<li><strong>想看全 9 个结局</strong>：利用第七节密码表直接跳到对应章节，搭配不同存档即可快速回收结局与 Extra Gallery 字母。</li>
+<li><strong>结局顺序建议</strong>：先随便走一条线熟悉系统 → 第 5 章结束看普通结局 → 继续第 6 章看真结局 → 用密码跳回第 4/5 章补另外两条线 → 最后回收 07/08/09 三个失败结局。</li>
+</ol>
+<hr />
+<h2 id="_7">十、常见问题</h2>
+<p><strong>Q：训练一直失败怎么办？</strong>
+A：意念力在物体到最高点的瞬间按 GO；洞察力先记前一半图案，结尾那个和剩下的是不同的；心灵感应优先记牌的位置、别乱点。多练几次手感就有了。</p>
+<p><strong>Q：第 2 章结束就进了 LIFE GOES ON？</strong>
+A：训练成功不足 6 次。读档多练几次，或直接用密码 <code>AIRWATER</code> 等回到第 2 章开头。</p>
+<p><strong>Q：怎么追 Oure / Anon？</strong>
+A：10–11 日不要去找 Yuon；第 3 章分别进入 Yuon-Oure / Yuon-Anon 路径；第 4 章把对应能力（Oure：意念力；Anon：心灵感应）练到最高；第 5 章按第五节的选项与数值要求走。</p>
+<p><strong>Q：真结局怎么进？</strong>
+A：第 5 章走完到对应普通结局（02/04/06）后不要停，继续进入第 6 章走完，即是真结局（01/03/05）。</p>
+<p><strong>Q：Extra Gallery 密码是什么？</strong>
+A：<code>EMIRAGER</code>。</p>
+<p><strong>Q：Steam 验证文件完整性后汉化没了？</strong>
+A：Steam 验证会还原原版 <code>x-note.exe</code>，重新运行补丁里的「安装汉化.bat」即可。</p>
+<hr />
+<blockquote>
+<p>本攻略基于游戏内文本与游戏内“重玩提示”整理。
+攻略制作：<strong>青灯不弈</strong> · B 站：<a href="https://space.bilibili.com/95687310">https://space.bilibili.com/95687310</a> · 汉化站：<a href="https://qingdengbuyi.top">https://qingdengbuyi.top</a>
+如果喜欢本作，请购买正版支持 Zeiva Inc。</p>
+</blockquote>
+<div class="foot">攻略制作：青灯不弈 · B 站 https://space.bilibili.com/95687310 · 汉化站 https://qingdengbuyi.top</div>
+</div>
+</body>
+</html>
