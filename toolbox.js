@@ -47,6 +47,13 @@ const TOOLBOX_HTML = String.raw`<dialog id="toolboxDialog" class="toolboxDialog"
               <small>《Annihilated》4 路线 22 结局 · 隐藏真结局低循环条件 · 详细战斗攻略 · 存档点总表</small>
             </span>
           </a>
+          <a class="toolboxBtn" href="tr-49.html" target="_blank" rel="noopener">
+            <span class="toolboxEmoji" aria-hidden="true">🧩</span>
+            <span>
+              <strong>TR-49 推理线路图</strong>
+              <small>《TR-49》121 份档案 · 可交互推理流程图 · 每条依据与引出 · 主线步骤与四结局</small>
+            </span>
+          </a>
           <a class="toolboxBtn" href="funeral-for-the-sun.html" target="_blank" rel="noopener">
             <span class="toolboxEmoji" aria-hidden="true">🌅</span>
             <span>
