@@ -4,17 +4,17 @@
 
 > 仅供维护使用，**不在汉化主页上展示**。
 
-- 生成时间：2026-12-29 00:10
+- 生成时间：2026-12-30 00:08
 - 收录游戏 67 个，网盘链接 207 条（去重 201 条）
-- 状态：有效 112 ／ 失效 95 ／ 待确认 0
+- 状态：有效 108 ／ 失效 98 ／ 待确认 1
 
 ## 平台分布
 
 | 平台 | 有效 | 失效 | 待确认 | 合计 |
 | --- | ---: | ---: | ---: | ---: |
 | 百度网盘 | 57 | 21 | 0 | 78 |
-| 夸克网盘 | 17 | 52 | 0 | 69 |
-| 迅雷云盘 | 20 | 0 | 0 | 20 |
+| 夸克网盘 | 14 | 55 | 0 | 69 |
+| 迅雷云盘 | 19 | 0 | 1 | 20 |
 | 城通网盘 | 6 | 5 | 0 | 11 |
 | 123云盘 | 0 | 10 | 0 | 10 |
 | UC网盘 | 1 | 7 | 0 | 8 |
@@ -99,6 +99,9 @@
 | 恶魔之心：被诅咒的试炼 | 百度网盘 | https://pan.baidu.com/s/1q21Upm-P4cM_y8xWEnsNHA?pwd=72mq | 来晚啦，该分享已被取消 |
 | 恶魔之心：被诅咒的试炼 | 夸克网盘 | https://pan.quark.cn/s/d891ae5de524 | 分享已被封禁（文件涉及违规内容） |
 | 恶魔之心：被诅咒的试炼 | UC网盘 | https://drive.uc.cn/s/e2f43ca43b8b4 | 分享已被封禁（文件涉及违规内容） |
+| 恶魔之心：被诅咒的试炼 | 夸克网盘 | https://pan.quark.cn/s/4cb291957e4f | 分享已被封禁（文件涉及违规内容） |
+| 恶魔之心：被诅咒的试炼 | 夸克网盘 | https://pan.quark.cn/s/d1bdd7241a6c | 分享已被封禁（文件涉及违规内容） |
+| 恶魔之心：被诅咒的试炼 | 夸克网盘 | https://pan.quark.cn/s/fdc6a3a03d2f | 分享已被封禁（文件涉及违规内容） |
 | 粉碎梦之门与病娇的按钮 | 夸克网盘 | https://pan.quark.cn/s/ebf194eb099f | 分享已被封禁（文件涉及违规内容） |
 | 粉碎梦之门与病娇的按钮 | 百度网盘 | https://pan.baidu.com/s/1viVsipJI6GcrsUR_kb6jvQ?pwd=vu7q | 来晚啦，该分享已被取消 |
 | 粉碎梦之门与病娇的按钮 | 夸克网盘 | https://pan.quark.cn/s/d727e34ead20?pwd=RSW6 | 分享已被封禁（文件涉及违规内容） |
@@ -233,7 +236,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 城通网盘 | https://url08.ctfile.com/f/65517308-8448495775-8f3108?p=1528 | 1528 | 视频简介 | ✅ 有效 | 分享有效｜自恋囚笼 汉化补丁by青灯不弈.zip 227.05 MB2025-10-09 |
 | 2 | 百度网盘 | https://pan.baidu.com/s/1BZ7NmTX-N-qAtTWo9meH4w?pwd=iu8b | iu8b | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOfYSx__7tQXw3AlHpHCFpQBA1?pwd=6ans# | 6ans | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜自恋囚笼 汉化补丁by青灯不弈.zip 227MB 2025-12-03 17:07 |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOfYSx__7tQXw3AlHpHCFpQBA1?pwd=6ans# | 6ans | 视频简介 | ⚠️ 待确认 | 页面状态无法判定 |
 | 4 | 夸克网盘 | https://pan.quark.cn/s/fb7d7e01f866 | U44Z | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 5 | 夸克网盘 | https://pan.quark.cn/s/8364570fa481 | Uurz | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 6 | 腾讯微云 | https://share.weiyun.com/05WlFxr6 | 8x8jzi | 视频简介 | ✅ 有效 | 分享有效｜自恋囚笼 汉化补丁by青灯不弈.zip 2025年10月09日 227.05 MB |
@@ -708,9 +711,9 @@ _未提取到网盘链接。_
 | 2 | 夸克网盘 | https://pan.quark.cn/s/d891ae5de524 | tm89 | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOnS5Nm02L74hPotSQhGoJwoA1# | tm89 | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜恶魔之心 被诅咒的试炼 汉化魔改补丁.zip 30.5MB 2026-03-11 21:26 |
 | 4 | UC网盘 | https://drive.uc.cn/s/e2f43ca43b8b4 | Xx9z | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 5 | 夸克网盘 | https://pan.quark.cn/s/4cb291957e4f | qdby | UP主评论区补充 | ✅ 有效 | 分享有效｜恶魔之心 被诅咒的试炼 汉化魔改补丁.zip |
-| 6 | 夸克网盘 | https://pan.quark.cn/s/d1bdd7241a6c | qdby | UP主评论区补充 | ✅ 有效 | 分享有效｜恶魔之心 被诅咒的试炼 汉化魔改补丁.zip |
-| 7 | 夸克网盘 | https://pan.quark.cn/s/fdc6a3a03d2f | qdby | UP主评论区补充 | ✅ 有效 | 分享有效｜恶魔之心 被诅咒的试炼 汉化魔改补丁.zip |
+| 5 | 夸克网盘 | https://pan.quark.cn/s/4cb291957e4f | qdby | UP主评论区补充 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
+| 6 | 夸克网盘 | https://pan.quark.cn/s/d1bdd7241a6c | qdby | UP主评论区补充 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
+| 7 | 夸克网盘 | https://pan.quark.cn/s/fdc6a3a03d2f | qdby | UP主评论区补充 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 
 ### 粉碎梦之门与病娇的按钮
 
@@ -720,13 +723,13 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/1mlcD0J_uExvR0ZjtVvq9xw?pwd=3ww8 | 3ww8 | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/ebf194eb099f | 4jJg | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOwqPQU1hyfxAii1mCw0LVNTA1# | ypz5 | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOwqPQU1hyfxAii1mCw0LVNTA1# | ypz5 | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜梦之门 汉化补丁v1.1by青灯不弈.zip 43.9MB 2026-07-06 15:50 |
 | 4 | 百度网盘 | https://pan.baidu.com/s/1viVsipJI6GcrsUR_kb6jvQ?pwd=vu7q | vu7q | 置顶评论 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 5 | 夸克网盘 | https://pan.quark.cn/s/d727e34ead20?pwd=RSW6 | RSW6 | 置顶评论 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 6 | 迅雷云盘 | https://pan.xunlei.com/s/VOsG4aIEXvegNNo9MQgXuNthA1# | pdu5 | 置顶评论 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜梦之门（冬弥雪） 汉化补丁by青灯不弈.zip 43.9MB 2026-05-10 16:50 |
 | 7 | UC网盘 | https://drive.uc.cn/s/874242a1ffa44 | CC5B | 置顶评论 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 8 | 百度网盘 | https://pan.baidu.com/s/1Sk67xbjZbziK63wRPFIMCQ?pwd=ry7r | ry7r | 置顶评论 | ✅ 有效 | 分享有效（需提取码） |
-| 9 | 迅雷云盘 | https://pan.xunlei.com/s/VOsG37JWLGwjOcLEBy26L1yHA1# | upat | 置顶评论 | ✅ 有效 | 分享有效（需提取码） |
+| 9 | 迅雷云盘 | https://pan.xunlei.com/s/VOsG37JWLGwjOcLEBy26L1yHA1# | upat | 置顶评论 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜梦之门 汉化备份.zip 340.9MB 2026-05-10 16:45 |
 | 10 | 百度网盘 | https://pan.baidu.com/s/1ecJeOtd23AT6TT7SfPwd2A | qdby | UP主评论区补充 | ✅ 有效 | 分享有效（需提取码） |
 
 ### ~把最棒的巧克力送给你 这份心意就是全部哦~
