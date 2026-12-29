@@ -115,6 +115,8 @@
     if(!latestDetail)return;
     const data=build(latestDetail);render(data);try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch{}
   });
-  (async()=>{try{const response=await fetch('https://api64.ipify.org?format=json',{cache:'no-store',signal:AbortSignal.timeout(2500)});if(response.ok){const payload=await response.json();visitorSalt=String(payload.ip||'')}}catch(error){visitorSalt='local-'+hash((navigator.userAgent||'')+'|'+(navigator.language||'')+'|'+screen.width+'x'+screen.height)}if(latestDetail){const data=build(latestDetail);render(data);try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch{}}})();
+  /* 访客盐只用本机指纹：原来要先等 api64.ipify.org（海外域名，国内常卡到 2.5s 超时）才能渲染今日签 */
+  visitorSalt='local-'+hash((navigator.userAgent||'')+'|'+(navigator.language||'')+'|'+screen.width+'x'+screen.height);
+  if(latestDetail){const data=build(latestDetail);render(data);try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch{}}
   loadAlmanac();
 })();

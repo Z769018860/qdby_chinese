@@ -9,7 +9,9 @@ repeated key names, the repeated English/Chinese literals and the derivable
 `url` / `canonicalName` / `currentScore` noise, which is what gzip could not
 collapse across its 32 KiB window.
 
-Format: gzip-base64-chunked-v2 (same .b64 shard delivery, new payload layout).
+Format: gzip-base64-chunked-v2 (same base64 shard delivery, new payload layout).
+Shards are named .txt (not .b64) on purpose: GitHub Pages / EdgeOne only compress text/* responses, so a
+plain-text shard is served brotli-compressed (~25% smaller than the raw base64 .b64 was).
 """
 from __future__ import annotations
 
@@ -456,11 +458,11 @@ def write_chunks(root: Path, out_dir: Path, payload: dict, prefix: str, chunk_si
     compressed = gzip.compress(raw, compresslevel=9, mtime=0)
     revision = hashlib.sha256(compressed).hexdigest()
     out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("chunk-*.b64"):
+    for old in out_dir.glob("chunk-*.txt"):
         old.unlink()
     chunks = []
     for number, offset in enumerate(range(0, len(compressed), chunk_size)):
-        name = f"chunk-{number:03d}.b64"
+        name = f"chunk-{number:03d}.txt"
         (out_dir / name).write_text(
             base64.b64encode(compressed[offset:offset + chunk_size]).decode("ascii") + "\n",
             encoding="ascii")

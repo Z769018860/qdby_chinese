@@ -10,7 +10,7 @@
 
   // 2026-11-30 09:00 (UTC+8) = 2026-11-30 01:00Z；每期 24h
   const START=Date.UTC(2026,10,30,1,0), DAY=86400000, N=35;
-  const ICS='awaken-2026/galaxy-awaken.ics', POSTER='awaken-2026/schedule.jpg';
+  const ICS='awaken-2026/galaxy-awaken.ics', POSTER='awaken-2026/schedule.webp';
 
   // [唤醒体, 界域, 类型, 专属 SSR 命轮]，顺序＝海报从左到右、上到下
   const GAL=[

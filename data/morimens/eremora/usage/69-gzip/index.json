@@ -393,13 +393,13 @@
   "compressedBytes": 582431,
   "chunkBytes": 80000,
   "chunks": [
-    "data/morimens/eremora/usage/69-gzip/001.b64",
-    "data/morimens/eremora/usage/69-gzip/002.b64",
-    "data/morimens/eremora/usage/69-gzip/003.b64",
-    "data/morimens/eremora/usage/69-gzip/004.b64",
-    "data/morimens/eremora/usage/69-gzip/005.b64",
-    "data/morimens/eremora/usage/69-gzip/006.b64",
-    "data/morimens/eremora/usage/69-gzip/007.b64",
-    "data/morimens/eremora/usage/69-gzip/008.b64"
+    "data/morimens/eremora/usage/69-gzip/001.txt",
+    "data/morimens/eremora/usage/69-gzip/002.txt",
+    "data/morimens/eremora/usage/69-gzip/003.txt",
+    "data/morimens/eremora/usage/69-gzip/004.txt",
+    "data/morimens/eremora/usage/69-gzip/005.txt",
+    "data/morimens/eremora/usage/69-gzip/006.txt",
+    "data/morimens/eremora/usage/69-gzip/007.txt",
+    "data/morimens/eremora/usage/69-gzip/008.txt"
   ]
 }

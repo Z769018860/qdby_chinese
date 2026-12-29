@@ -3,19 +3,19 @@
     "site": "忘却前夜中文维基",
     "url": "https://morimens.huijiwiki.com/",
     "transport": "MediaWiki API / Jina Reader + Voice-section parser + persistent verified cache + stable local identity map",
-    "syncedAt": "2026-10-19T06:49:55.141Z",
+    "syncedAt": "2026-12-29T08:57:38.529Z",
     "license": "CC-BY-NC-SA-4.0 unless otherwise noted; game-owned assets/text remain with their rights holders"
   },
   "status": "partial",
   "counts": {
-    "targets": 62,
-    "pages": 62,
-    "mapped": 62,
-    "enriched": 4,
-    "jinaRecords": 62,
-    "cachedRecords": 1,
+    "targets": 63,
+    "pages": 63,
+    "mapped": 63,
+    "enriched": 36,
+    "jinaRecords": 36,
+    "cachedRecords": 36,
     "voiceRecords": 36,
-    "failed": 58
+    "failed": 27
   },
   "paths": {
     "identity": "data/morimens/huiji/identity.zh-CN.json",

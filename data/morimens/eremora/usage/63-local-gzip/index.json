@@ -4,7 +4,7 @@
   "recordCount": 2,
   "source": "local detailed __data.json import",
   "chunks": [
-    "data/morimens/eremora/usage/63-local-gzip/chunk-000.b64"
+    "data/morimens/eremora/usage/63-local-gzip/chunk-000.txt"
   ],
   "chunkSize": 700000,
   "compressedBytes": 13254

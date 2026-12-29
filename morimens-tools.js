@@ -1,7 +1,7 @@
 function setupMorimensCgSlideshow(){
   const layers=[document.getElementById("morimensCgA"),document.getElementById("morimensCgB")];
   if(layers.some(layer=>!layer))return;
-  const images=Array.from({length:10},(_,index)=>`assets/morimens/cg/cg-${String(index+1).padStart(2,"0")}.webp`);
+  const images=Array.from({length:10},(_,index)=>`assets/morimens/cg/cg-${String(index+1).padStart(2,"0")}.webp?v=20261229.3`);
   let index=Math.abs(new Date().getDate()-1)%images.length,active=0,timer=null;
   layers[0].style.backgroundImage=`url("${images[index]}")`;
   const schedule=()=>{clearTimeout(timer);timer=setTimeout(showNext,12000)};
@@ -19,8 +19,8 @@ function setupMorimensMascotToggle(){
   const button=document.getElementById("morimensMascotToggle"),image=document.getElementById("morimensMascot");
   if(!button||!image)return;
   const characters=[
-    {zh:"杜勒赛因",en:"Doresain",src:"images/杜勒赛因-防御.webp?v=20261229.1"},
-    {zh:"卡拉布",en:"Caraboo",src:"images/卡拉布-技能2.webp?v=20261229.1"}
+    {zh:"杜勒赛因",en:"Doresain",src:"images/杜勒赛因-防御.webp?v=20261229.3"},
+    {zh:"卡拉布",en:"Caraboo",src:"images/卡拉布-技能2.webp?v=20261229.3"}
   ];
   let index=image.src.includes("卡拉布")?1:0;
   const isEn=()=>localStorage.getItem("morimens.language")==="en";
@@ -29,8 +29,10 @@ function setupMorimensMascotToggle(){
     image.alt=isEn()?current.en:current.zh;
     button.setAttribute("aria-label",isEn()?("Switch to "+next.en):("切换为"+next.zh));
   };
-  const preloadMascots=()=>{if(window.matchMedia('(max-width: 820px)').matches||navigator.connection?.saveData)return;for(const character of characters){const preload=new Image();preload.src=character.src}};   // phones fetch the second mascot (650 KB) only when it is clicked
-  if(document.readyState==='complete')(window.requestIdleCallback||setTimeout)(preloadMascots);else window.addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(preloadMascots),{once:true});
+  // 第二只吉祥物不再空闲时后台预取（原来每个访客都白拉一份 ~130KB 动图）；悬停、触摸或键盘聚焦切换按钮时才取
+  let otherPrefetched=false;
+  const prefetchOther=()=>{if(otherPrefetched)return;otherPrefetched=true;const preload=new Image();preload.src=characters[1-index].src};
+  ['pointerenter','touchstart','focus'].forEach(ev=>button.addEventListener(ev,prefetchOther,{once:true,passive:true}));
   button.addEventListener("click",()=>{
     index=1-index;const current=characters[index];
     button.classList.remove("isSwapping");void button.offsetWidth;button.classList.add("isSwapping");
@@ -83,7 +85,7 @@ function setupMorimensReplayShell(){
 (()=>{if(window.__morimensFetchShare)return;window.__morimensFetchShare=true;const nativeFetch=window.fetch.bind(window),live=new Map();
   window.fetch=function(input,init){try{const method=String((init&&init.method)||(input&&input.method)||'GET').toUpperCase(),mode=(init&&init.cache)||(input&&input.cache)||'default';
     if(method!=='GET'||mode==='no-store'||mode==='reload')return nativeFetch(input,init);const url=new URL(typeof input==='string'?input:input.url,location.href);
-    if(url.origin!==location.origin||!/\/data\/morimens\//.test(url.pathname)||/\.b64$/.test(url.pathname))return nativeFetch(input,init);
+    if(url.origin!==location.origin||!/\/data\/morimens\//.test(url.pathname)||/\.(b64|txt)$/.test(url.pathname))return nativeFetch(input,init);
     const key=url.pathname;let p=live.get(key);if(!p){p=nativeFetch(input,init);live.set(key,p);const drop=()=>setTimeout(()=>live.delete(key),4000);p.then(drop,()=>live.delete(key))}
     return p.then(r=>r.clone())}catch{return nativeFetch(input,init)}};
 })();
@@ -91,7 +93,7 @@ function setupMorimensReplayShell(){
 /* 忘忘看报 · 标签懒加载：首页只显示标签卡片，点进标签后才按需加载该标签的模块与数据 */
 (()=>{
   'use strict';
-  const assetVersion="20261229.1";
+  const assetVersion="20261229.3";
   const $=id=>document.getElementById(id);
   const isEn=()=>{try{return localStorage.getItem('morimens.language')==='en'}catch{return false}};
   const ui=(zh,en)=>isEn()?en:zh;

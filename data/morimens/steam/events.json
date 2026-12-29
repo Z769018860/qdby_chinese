@@ -1,6 +1,10 @@
 {
  "source": "Steam community announcements (ISteamNews GetNewsForApp, app 3052450); times are UTC+8 as stated in the announcements",
+<<<<<<< HEAD
  "fetchedAt": "2026-12-29T11:21:38.234Z",
+=======
+ "fetchedAt": "2026-12-29T08:55:07.712Z",
+>>>>>>> origin/main
  "posts": [
   {
    "title": "🌃 V2.7.1 Encore",

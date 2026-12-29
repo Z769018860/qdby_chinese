@@ -4,10 +4,10 @@
   "recordCount": 243,
   "source": "local detailed __data.json import",
   "chunks": [
-    "data/morimens/eremora/usage/67-local-gzip/chunk-000.b64",
-    "data/morimens/eremora/usage/67-local-gzip/chunk-001.b64",
-    "data/morimens/eremora/usage/67-local-gzip/chunk-002.b64",
-    "data/morimens/eremora/usage/67-local-gzip/chunk-003.b64"
+    "data/morimens/eremora/usage/67-local-gzip/chunk-000.txt",
+    "data/morimens/eremora/usage/67-local-gzip/chunk-001.txt",
+    "data/morimens/eremora/usage/67-local-gzip/chunk-002.txt",
+    "data/morimens/eremora/usage/67-local-gzip/chunk-003.txt"
   ],
   "chunkSize": 700000,
   "compressedBytes": 2246234

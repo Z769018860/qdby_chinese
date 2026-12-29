@@ -10,8 +10,11 @@ enlightenment (potency) and soulforge (break) levels are read from the replay ca
 scripts/fetch_main_hard_detail.py (optional — rows simply carry nulls when a replay could not be decoded).
 Awakener / keeper-skill names come from the id-names tables of the D-Zone seasons.
 
-Row layout (v2): [playerIdx, rounds, timestamp, battleUuid, tokenIdx, [[awIdx, level, potency, break], ...], keeperLevel]
+Row layout (v3): [playerIdx, rounds, timestamp, reviewId, tokenIdx, [[awIdx, level, potency, break], ...], keeperLevel]
 `players` keeps [uid, name, keeperLevel] from the review page facades.
+`reviewId` is the global index into replay-codes.json (the battleUuid of every clear).  The 36-char UUIDs are
+incompressible and were ~half of the brotli size of index.json, so they live in their own file that the page
+only fetches when someone copies a replay code.
 """
 import glob, gzip, json, re, sys
 from pathlib import Path
@@ -101,8 +104,17 @@ for f in sorted(glob.glob(str(src / '*.json'))):
                    'checked': x.get('lastChecked'), 'reviews': rows})
 order = {'忘却篇': 0, '星辰篇': 1}
 stages.sort(key=lambda s: (order.get(s['campaign'], 9), s['chapter'] or 0, s['stage'] or 0))
-out = {'version': 2, 'aw': aw, 'tk': tk, 'players': players, 'stages': stages}
+# v3: 回放码（battleUuid）单独存 replay-codes.json，行里只留全局下标 reviewId
+codes = []
+for st in stages:
+    for r in st['reviews']:
+        codes.append(r[3])
+        r[3] = len(codes) - 1
+out = {'version': 3, 'aw': aw, 'tk': tk, 'players': players, 'stages': stages}
 dest = D / 'mainhard/index.json'
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+codes_dest = D / 'mainhard/replay-codes.json'
+codes_dest.write_text(json.dumps({'version': 1, 'codes': codes}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 print(f'{dest}: {len(stages)} stages, {sum(len(s["reviews"]) for s in stages)} clears, {len(players)} players, {dest.stat().st_size:,} bytes, replays matched {sum(len(s["reviews"]) for s in stages) - missing}')
+print(f'{codes_dest}: {len(codes)} replay codes, {codes_dest.stat().st_size:,} bytes')
