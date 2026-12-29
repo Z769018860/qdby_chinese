@@ -314,9 +314,9 @@
     const status=$('morimensWalineStatus');
     try{
       if(!document.querySelector('link[data-morimens-waline]')){
-        const link=document.createElement('link');link.rel='stylesheet';link.href='vendor/waline/waline.css?v=20261228.2';link.dataset.morimensWaline='true';document.head.appendChild(link);
+        const link=document.createElement('link');link.rel='stylesheet';link.href='vendor/waline/waline.css?v=20261229.1';link.dataset.morimensWaline='true';document.head.appendChild(link);
       }
-      const [{init},{MORIMENS_EMOJI_PRESET},guestbookPath]=await Promise.all([import(new URL('./vendor/waline/waline.js?v=20261228.2',import.meta.url).href),import('./waline-morimens-emoji.js?v=20260920.2'),resolveGuestbookPath()]);
+      const [{init},{MORIMENS_EMOJI_PRESET},guestbookPath]=await Promise.all([import(new URL('./vendor/waline/waline.js?v=20261229.1',import.meta.url).href),import('./waline-morimens-emoji.js?v=20261229.1'),resolveGuestbookPath()]);
       commentsApp=init({el:'#morimensWaline',serverURL:'https://morimens.qingdengbuyi.top/api/waline',path:guestbookPath,lang:zh()?'zh-CN':'en-US',emoji:[MORIMENS_EMOJI_PRESET],meta:['nick','mail','link'],requiredMeta:[],login:'disable',wordLimit:300,pageSize:10,commentSorting:'latest'});
       commentsLoaded=true;
       if(status)status.remove();

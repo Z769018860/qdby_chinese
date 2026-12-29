@@ -1,5 +1,5 @@
 import { mountToolbox } from "./toolbox.js";
-import { mountGuestbookWhenIdle } from "./guestbook.js?v=20261228.2";
+import { mountGuestbookWhenIdle } from "./guestbook.js?v=20261229.1";
 // app.js (ESM)
 // Data source: ./data.json
 

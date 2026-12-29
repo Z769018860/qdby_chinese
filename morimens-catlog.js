@@ -233,13 +233,12 @@
   async function loadRest() {
     if (state.loadingSections) return;
     state.loadingSections = true;
-    const keys = (state.idx?.sections || []).map(s => s.key);
-    for (const key of keys) {
-      if (state.sections[key]) continue;
+    const keys = (state.idx?.sections || []).map(s => s.key).filter(key => !state.sections[key]);
+    await Promise.all(keys.map(async key => {
       await ensureSection(key);
       updateMeta();
       if (state.q) renderList(true);
-    }
+    }));
     state.loadingSections = false;
     updateMeta();
   }
@@ -585,7 +584,7 @@
     updateNotice();
     renderList(true);
     updateMeta();
-    loadRest();
+    // 正文分区改为按需加载：点开帖子时只拉对应分区，搜索/账号筛选时再全量载入
   }
 
   /* ---------------------------------------------------------------- 筛选控件 */
@@ -676,13 +675,13 @@
     const msgs = rows.reduce((sum, p) => sum + p.count, 0);
     const loaded = Object.keys(state.sections).length;
     const total = (state.idx.sections || []).length;
-    const dot = state.loadingSections || loaded < total ? 'warn' : 'ok';
+    const dot = state.q ? (state.loadingSections || loaded < total ? 'warn' : 'ok') : 'ok';
     const hits = state.q ? rows.reduce((sum, p) => sum + (p._hits || 0), 0) : 0;
     el.innerHTML = `<span>${ui('筛出', 'Matched')} <b>${posts}</b> ${ui('帖', 'threads')} · <b>${msgs.toLocaleString()}</b> ${ui('条发言', 'messages')}` +
       (state.q ? ` · <b>${hits}</b> ${ui('处命中', 'hits')}` : '') + '</span>' +
       `<span class="catlogLoadState"><i class="catlogDot ${dot}"></i>${state.q
         ? (loaded < total ? ui(`正文检索：已载入 ${loaded}/${total} 个分区…`, `Full-text: ${loaded}/${total} sections loaded…`) : ui('正文检索已就绪', 'Full-text ready'))
-        : ui(`已载入 ${loaded}/${total} 个分区`, `${loaded}/${total} sections loaded`)}</span>`;
+        : (loaded >= total ? ui(`已载入 ${loaded}/${total} 个分区`, `${loaded}/${total} sections loaded`) : ui('正文按需载入', 'Full text loads on demand'))}</span>`;
   }
 
   /* ---------------------------------------------------------------- 列表渲染 */

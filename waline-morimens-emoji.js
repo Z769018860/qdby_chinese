@@ -10,7 +10,7 @@ export const MORIMENS_EMOJI_PRESET = Object.freeze({
   "name": "忘却前夜",
   "folder": MORIMENS_EMOJI_FOLDER,
   "prefix": "",
-  "type": "png",
+  "type": "webp",
   "icon": "site_avatar_morimens_l",
   "items": [
     "Emoji_24_C_02",

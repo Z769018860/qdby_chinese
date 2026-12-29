@@ -19,8 +19,8 @@ function setupMorimensMascotToggle(){
   const button=document.getElementById("morimensMascotToggle"),image=document.getElementById("morimensMascot");
   if(!button||!image)return;
   const characters=[
-    {zh:"杜勒赛因",en:"Doresain",src:"images/杜勒赛因-防御.webp?v=20260918.1"},
-    {zh:"卡拉布",en:"Caraboo",src:"images/卡拉布-技能2.webp?v=20260918.1"}
+    {zh:"杜勒赛因",en:"Doresain",src:"images/杜勒赛因-防御.webp?v=20261229.1"},
+    {zh:"卡拉布",en:"Caraboo",src:"images/卡拉布-技能2.webp?v=20261229.1"}
   ];
   let index=image.src.includes("卡拉布")?1:0;
   const isEn=()=>localStorage.getItem("morimens.language")==="en";
@@ -91,7 +91,7 @@ function setupMorimensReplayShell(){
 /* 忘忘看报 · 标签懒加载：首页只显示标签卡片，点进标签后才按需加载该标签的模块与数据 */
 (()=>{
   'use strict';
-  const assetVersion="20261228.2";
+  const assetVersion="20261229.1";
   const $=id=>document.getElementById(id);
   const isEn=()=>{try{return localStorage.getItem('morimens.language')==='en'}catch{return false}};
   const ui=(zh,en)=>isEn()?en:zh;

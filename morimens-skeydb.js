@@ -32,6 +32,7 @@
   const types={ASSAULT:'伤害型',WARDEN:'防御型',CHORUS:'辅助型'};
   // 2.7.0 起新增「本源」稀有度（SKeyDB 写作 Genesis），中文服叫本源
   const rarities={GENESIS:'本源'};
+  const ASSET_VERSION='20261229.1';
   const ART_SLUG_GUARD={'awakener-0014':'doresain','awakener-0053':'winkle'};
 
   function identityFor(rec){return identityDb?.bySkeydbId?.[rec?.id]||null}
@@ -42,7 +43,7 @@
     if(live)console.warn('Ignored mismatched Morimens zh mapping',rec.id,rec.name,live.name,live.englishName);
     return seed;
   }
-  function assetVersion(){return encodeURIComponent(db?.source?.syncedAt||db?.source?.commit||'current')}
+  function assetVersion(){return ASSET_VERSION}/* 图片内容稳定，固定版本号避免每日同步导致全量图片缓存失效；替换图片内容时手动更新 */
   function localSlugFor(rec){return String(ART_SLUG_GUARD[rec?.id]||rec?.assetSlug||'').split(/[\\/]/).pop().replace(/\.[^.]+$/,'').trim()}
   function assetFor(rec,kind){
     if(!rec)return '';
