@@ -83,7 +83,7 @@ function setupMorimensReplayShell(){
 (()=>{if(window.__morimensFetchShare)return;window.__morimensFetchShare=true;const nativeFetch=window.fetch.bind(window),live=new Map();
   window.fetch=function(input,init){try{const method=String((init&&init.method)||(input&&input.method)||'GET').toUpperCase(),mode=(init&&init.cache)||(input&&input.cache)||'default';
     if(method!=='GET'||mode==='no-store'||mode==='reload')return nativeFetch(input,init);const url=new URL(typeof input==='string'?input:input.url,location.href);
-    if(url.origin!==location.origin||!/\/data\/morimens\//.test(url.pathname)||/\.b64$/.test(url.pathname))return nativeFetch(input,init);
+    if(url.origin!==location.origin||!/\/data\/morimens\//.test(url.pathname)||/\.(b64|txt)$/.test(url.pathname))return nativeFetch(input,init);
     const key=url.pathname;let p=live.get(key);if(!p){p=nativeFetch(input,init);live.set(key,p);const drop=()=>setTimeout(()=>live.delete(key),4000);p.then(drop,()=>live.delete(key))}
     return p.then(r=>r.clone())}catch{return nativeFetch(input,init)}};
 })();
@@ -91,7 +91,7 @@ function setupMorimensReplayShell(){
 /* 忘忘看报 · 标签懒加载：首页只显示标签卡片，点进标签后才按需加载该标签的模块与数据 */
 (()=>{
   'use strict';
-  const assetVersion="20261229.1";
+  const assetVersion="20261229.2";
   const $=id=>document.getElementById(id);
   const isEn=()=>{try{return localStorage.getItem('morimens.language')==='en'}catch{return false}};
   const ui=(zh,en)=>isEn()?en:zh;

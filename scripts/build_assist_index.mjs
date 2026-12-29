@@ -121,7 +121,8 @@ for(const x of man.availableSeasons||[]){
         const tid=String(m?.id??'').trim(),can=String(m?.skeydbId??'').trim();if(/^\d+$/.test(tid)&&can&&!tids[tid])tids[tid]=can
       }
       const mi=(t.members||[]).filter(m=>m?.borrowed).map(slim);if(mi.length)any=true;
-      return {battleUuid:t.battleUuid||t.battle_uuid||undefined,wid:t.wid,stageId:t.stageId,stageName:t.stageName,clearType:t.clearType,score:t.score,mi};
+      /* battleUuid 只用于跨赛季去重，前端已有 [借出者,发次,序号,关卡,类型,分数] 的回退键，且每个队伍位置本就唯一；去掉后整份精选数据小一半 */
+      return {stageId:t.stageId,stageName:t.stageName,clearType:t.clearType,score:t.score,mi};
     })}));
     if(any)records.push({uid:r.uid,player:r.player||r.name||'',waves});
   }

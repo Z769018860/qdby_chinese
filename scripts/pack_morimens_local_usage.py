@@ -70,13 +70,14 @@ def main() -> int:
 
     out_dir = data / "usage" / f"{args.season}-local-gzip"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("chunk-*.b64"):
+    for old in out_dir.glob("chunk-*.txt"):
         old.unlink()
 
     chunks = []
     for number, offset in enumerate(range(0, len(compressed), args.chunk_size)):
         part = compressed[offset : offset + args.chunk_size]
-        name = f"chunk-{number:03d}.b64"
+        # .txt 而不是 .b64：CDN 只压缩 text/*，改名后分块走 brotli，比原来的 base64 明文小约 25%
+        name = f"chunk-{number:03d}.txt"
         target = out_dir / name
         target.write_text(base64.b64encode(part).decode("ascii") + "\n", encoding="ascii")
         chunks.append(

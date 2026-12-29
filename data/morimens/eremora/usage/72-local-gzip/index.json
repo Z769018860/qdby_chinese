@@ -7,8 +7,8 @@
   "revision": "52ba85272a9a628271c90fa2b66ed3af4b5b7bc2beaeccc607ac013f9baa49a3",
   "generatedAt": "2026-11-09T10:06:00+08:00",
   "chunks": [
-    "data/morimens/eremora/usage/72-local-gzip/chunk-000.b64",
-    "data/morimens/eremora/usage/72-local-gzip/chunk-001.b64"
+    "data/morimens/eremora/usage/72-local-gzip/chunk-000.txt",
+    "data/morimens/eremora/usage/72-local-gzip/chunk-001.txt"
   ],
   "chunkSize": 600000,
   "compressedBytes": 935464,

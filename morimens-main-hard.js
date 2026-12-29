@@ -6,12 +6,12 @@
 // data/morimens/mainhard/gear.json built by scripts/build_main_hard_gear.py (Wheels / Covenants of the same Awakener in the D-Zone records).
 if(window.__morimensMainHard)return;
 window.__morimensMainHard=true;
-const TAB_ID='morimensMainHardTab',PANEL_ID='morimensMainHardPanel',HASH='#mainhard',DATA='data/morimens/mainhard/index.json',GEAR='data/morimens/mainhard/gear.json';
+const TAB_ID='morimensMainHardTab',PANEL_ID='morimensMainHardPanel',HASH='#mainhard',DATA='data/morimens/mainhard/index.json',GEAR='data/morimens/mainhard/gear.json',CODES='data/morimens/mainhard/replay-codes.json';
 const zh=()=>localStorage.getItem('morimens.language')!=='en';
 const ui=(cn,en)=>zh()?cn:en;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const state={mounted:false,data:null,gear:null,gearLoading:null,view:'chars',stage:'all',sort:{chars:['total',-1],toks:['total',-1],low:['pot',1]},limit:100,lowLimit:20,open:new Set(),error:null};
+const state={mounted:false,data:null,gear:null,gearLoading:null,codes:null,codesLoading:null,view:'chars',stage:'all',sort:{chars:['total',-1],toks:['total',-1],low:['pot',1]},limit:100,lowLimit:20,open:new Set(),error:null};
 const campaignEn={'忘却篇':'Oblivion','星辰篇':'Astral'};
 const stageLabel=(s,full)=>`${zh()?s.campaign:(campaignEn[s.campaign]||s.campaign)} H${s.chapter}-${s.stage}${full?' · '+s.name:''}`;
 
@@ -156,16 +156,16 @@ function usageTable(kind){
   return `<div class="mhScroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 function detailHtml(st,r){
-  const d=state.data,p=d.players[r[0]],tk=r[4]>=0?d.tk[r[4]]:null,g=state.gear&&state.gear.map;
+  const d=state.data,p=d.players[r[0]],tk=r[4]>=0?d.tk[r[4]]:null,gearReady=!!state.gear,g=gearReady&&state.gear.map;
   const mems=r[5].map(m=>{
     const a=d.aw[m[0]],gid=a[4],rec=g&&g[p[0]+'|'+gid];
     const wh=rec?rec[1].map(w=>{const ww=state.gear.wh[w[0]]||['',''];return `<li><img src="${esc(ww[2])}" alt="" loading="lazy" onerror="this.hidden=true">${esc(ww[1])} <b>${ui('叠','x')}${w[1]}</b></li>`}).join(''):'';
     const cv=rec?rec[2].map(c=>{const cc=state.gear.cv[c[0]]||['',''];return `${esc(cc[1])}×${c[1]}`}).join(' · '):'';
     const pot=m[2]==null?ui('启灵未公开','Enl. n/a'):ui('启灵 ','Enl. ')+(m[2]>0?'+'+m[2]:'0');
-    return `<div class="mhMem"><img src="${esc(a[3])}" alt="" loading="lazy"><div><b>${esc(nameOf(a))}</b><small>Lv ${m[1]||'—'} · ${pot}${m[3]!=null?ui(' · 灵塑 '+m[3],' · Soulforge '+m[3]):''}</small>${wh?`<ul>${wh}</ul>`:''}${cv?`<small>${ui('密契','Covenant')}：${cv}</small>`:''}${!rec?`<small class="mhNa">${ui('命轮 / 密契未公开','Wheels / Covenants not published')}</small>`:''}</div></div>`}).join('');
+    return `<div class="mhMem"><img src="${esc(a[3])}" alt="" loading="lazy"><div><b>${esc(nameOf(a))}</b><small>Lv ${m[1]||'—'} · ${pot}${m[3]!=null?ui(' · 灵塑 '+m[3],' · Soulforge '+m[3]):''}</small>${wh?`<ul>${wh}</ul>`:''}${cv?`<small>${ui('密契','Covenant')}：${cv}</small>`:''}${!rec?`<small class="mhNa">${gearReady?ui('命轮 / 密契未公开','Wheels / Covenants not published'):ui('正在加载融灾配装…','Loading D-Zone gear…')}</small>`:''}</div></div>`}).join('');
   const gearSrc=r[5].map(m=>{const rec=g&&g[p[0]+'|'+d.aw[m[0]][4]];return rec?rec[0]:null}).filter(Boolean);
   const season=gearSrc.length?Math.max(...gearSrc):null;
-  const srcTxt=season
+  const srcTxt=!gearReady?ui('正在加载融灾配装…','Loading D-Zone gear…'):season
     ?ui('启灵 / 灵塑 / 守密人等级取自这次通关的回放。游戏公开的主线困难回顾不含装备，这里的命轮与密契来自该玩家融灾记录（最新第 '+season+' 期）里的同一角色，融灾只带 2 个命轮，且未必等于这次通关的配装，只作养成参考。','Enlightenment / Soulforge / keeper level come from the replay of this clear. The public review of a hard main-story stage carries no equipment, so the Wheels / Covenants are taken from the same Awakener in the D-Zone record of the same player (newest recorded season '+season+', D-Zone allows 2 Wheels). They may differ from this clear and are a reference only.')
     :ui('启灵 / 灵塑 / 守密人等级取自这次通关的回放。游戏公开的主线困难回顾不含装备，而该玩家在融灾记录里也没有这几名角色的出战数据，命轮与密契无从推断，所以显示「未公开」。','Enlightenment / Soulforge / keeper level come from the replay of this clear. The public review of a hard main-story stage carries no equipment, and this player has no D-Zone record for these Awakeners, so Wheels and Covenants are unknown here.');
   return `<div class="mhCard"><div class="mhCardHd"><b>${esc(stageLabel(st,true))}</b><span>${ui('回合','Rounds')} ${r[1]}</span><span>${ui('守密人 Lv','Keeper Lv')} ${r[6]??'—'}</span><span class="mhTok">${tk&&tk[2]?`<img src="${esc(tk[2])}" alt="" loading="lazy">`:''}${esc(tokName(tk))}</span><span class="btns"><button type="button" class="mhCopy" data-replay-code="${esc(r[3])}" title="${esc(ui('复制 battleUuid，用于游戏内录像回放','Copy battleUuid for in-game replay'))}">${ui('复制回放码','Copy replay')}</button><a class="mhLink" href="https://eremora.com/u/${esc(p[0])}" target="_blank" rel="noopener noreferrer">Eremora ↗</a></span></div><div class="mhMems">${mems}</div><div class="mhSrc">${srcTxt}</div></div>`;
@@ -236,12 +236,18 @@ function loadGear(){
   state.gearLoading=fetch(GEAR,{cache:'no-cache'}).then(r=>r.ok?r.json():{map:{},wh:[],cv:[]}).then(g=>{state.gear=g;return g}).catch(()=>({map:{},wh:[],cv:[]}));
   return state.gearLoading;
 }
+function loadCodes(){
+  if(state.codes)return Promise.resolve(state.codes);
+  if(state.codesLoading)return state.codesLoading;
+  state.codesLoading=fetch(CODES,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{state.codes=j.codes||[];return state.codes}).catch(e=>{state.codesLoading=null;throw e});
+  return state.codesLoading;
+}
 function open(){
   mount();const panel=$(PANEL_ID);if(!panel)return;
   document.querySelectorAll('#morimensTabs .morimensTab').forEach(b=>b.setAttribute('aria-selected',String(b.id===TAB_ID)));
   document.querySelectorAll('main.wrap > [role="tabpanel"]').forEach(p=>{if(p.id!==PANEL_ID)p.hidden=true});
   panel.hidden=false;if(location.hash!==HASH)history.replaceState(null,'',HASH);
-  if(!state.data&&!state.loading){state.loading=fetch(DATA,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{state.data=d;render();loadGear()}).catch(e=>{state.error=e;render()})}
+  if(!state.data&&!state.loading){state.loading=fetch(DATA,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{for(const st of d.stages)for(const r of st.reviews)r[3]=String(r[3]);state.data=d;render()}).catch(e=>{state.error=e;render()})}
   render();panel.scrollIntoView?.({block:'start',behavior:'smooth'});
 }
 function mount(){
@@ -265,8 +271,8 @@ function mount(){
     const ls=e.target.closest('[data-mh-lowsort]');if(ls){const k=ls.dataset.mhLowsort,cur=state.sort.low;state.sort.low=cur[0]===k?[k,-cur[1]]:[k,1];state.open.clear();render();return}
     if(e.target.closest('[data-mh-more]')){state.limit+=100;render();return}
     if(e.target.closest('[data-mh-morelow]')){state.lowLimit+=20;render();return}
-    const c=e.target.closest('.mhCopy');if(c){const code=c.dataset.replayCode,done=()=>{const t=c.textContent;c.textContent=ui('已复制','Copied');setTimeout(()=>{c.textContent=t},1200)};(navigator.clipboard?.writeText(code)||Promise.reject()).then(done).catch(()=>{const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch{}ta.remove()});return}
-    const tr=e.target.closest('tr[data-mh-row]');if(tr){const k=tr.dataset.mhRow,had=state.open.has(k);state.open.clear();if(!had)state.open.add(k);render();if(k.startsWith('c'))loadGear().then(()=>render());return}
+    const c=e.target.closest('.mhCopy');if(c){const id=c.dataset.replayCode,label=c.textContent,flash=()=>{c.textContent=ui('已复制','Copied');setTimeout(()=>{c.textContent=label},1200)},put=code=>(navigator.clipboard?.writeText(code)||Promise.reject()).then(flash).catch(()=>{const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');flash()}catch{}ta.remove()});const ready=state.codes&&state.codes[id];if(ready){put(ready);return}c.textContent=ui('读取中…','Loading…');loadCodes().then(codes=>{c.textContent=label;if(codes[id])put(codes[id])}).catch(()=>{c.textContent=label});return}
+    const tr=e.target.closest('tr[data-mh-row]');if(tr){const k=tr.dataset.mhRow,had=state.open.has(k);state.open.clear();if(!had){state.open.add(k);if(!state.gear)loadGear().then(()=>{if(state.open.has(k))render()})}render();return}
   });
   state.mounted=true;
   if(location.hash===HASH||(panel&&!panel.hidden))setTimeout(open,0);

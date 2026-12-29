@@ -6,11 +6,11 @@
   "revision": "cb89d7baddaa7b40f1a62c57bd6eabffc72462b017c7390a809d20cedd5f9a0b",
   "generatedAt": "2026-10-12T14:08:00+08:00",
   "chunks": [
-    "data/morimens/eremora/usage/70-local-gzip/chunk-000.b64",
-    "data/morimens/eremora/usage/70-local-gzip/chunk-001.b64",
-    "data/morimens/eremora/usage/70-local-gzip/chunk-002.b64",
-    "data/morimens/eremora/usage/70-local-gzip/chunk-003.b64",
-    "data/morimens/eremora/usage/70-local-gzip/chunk-004.b64"
+    "data/morimens/eremora/usage/70-local-gzip/chunk-000.txt",
+    "data/morimens/eremora/usage/70-local-gzip/chunk-001.txt",
+    "data/morimens/eremora/usage/70-local-gzip/chunk-002.txt",
+    "data/morimens/eremora/usage/70-local-gzip/chunk-003.txt",
+    "data/morimens/eremora/usage/70-local-gzip/chunk-004.txt"
   ],
   "chunkSize": 600000,
   "compressedBytes": 2950867

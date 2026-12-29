@@ -66,16 +66,25 @@ for(const rec of records){
     realm:rec.realm,rarity:rec.rarity,type:rec.type,faction:rec.faction,releaseDate:rec.releaseDate,
     availabilityType:rec.availabilityType||'',lineupToken:rec.lineupToken||'',searchTags:rec.searchTags||[],primaryScalingBase:rec.primaryScalingBase,
     baseStatsLv1:rec.baseStatsLv1,substatsLv1:rec.substatsLv1,statScaling:rec.statScaling,substatScaling:rec.substatScaling,
-    profile:{title:rec.profile?.title||rec.name,birthday:rec.profile?.birthday||'',voiceActor:rec.profile?.voiceActor||'',gender:rec.profile?.gender||rec.gender||'',height:rec.profile?.height||'',weight:rec.profile?.weight||'',gnosticIndex:rec.profile?.gnosticIndex||'',storySections:rec.profile?.storySections||[],voiceLines},
-    skills:skillsByOwner.get(rec.id)||[],
+    profile:{title:rec.profile?.title||rec.name,birthday:rec.profile?.birthday||'',voiceActor:rec.profile?.voiceActor||'',gender:rec.profile?.gender||rec.gender||'',height:rec.profile?.height||'',weight:rec.profile?.weight||'',gnosticIndex:rec.profile?.gnosticIndex||'',voiceLines},
+    /* storySections / skills 前端从不读取（长文本占全文件一半，brotli 后约 140KB），不再写进紧凑快照；完整记录仍在 public-v3 */
     assets:{portrait:await assetExists('portraits',file)?`${OUT_ASSETS}/portraits/${file}`:null,card:await assetExists('cards',file)?`${OUT_ASSETS}/cards/${file}`:null}
   });
 }
 
 const source={repository:'dansa/SKeyDB',ref:REF,commit:commitSha,syncedAt:new Date().toISOString(),license:'CC-BY-NC-SA-4.0 for SKeyDB-original data; game-owned art/text excluded'};
-await saveJson(`${OUT_DATA}/awakeners.json`,{source,count:compact.length,records:compact});
+await mkdir(path.dirname(`${OUT_DATA}/awakeners.json`),{recursive:true});
+/* 紧凑单行输出：前端只解析，不需要缩进，省掉约 400KB 空白 */
+await writeFile(`${OUT_DATA}/awakeners.json`,JSON.stringify({source,count:compact.length,records:compact})+'\n');
 let publicManifest=null;
-if(hasLocal) publicManifest=await readJson(path.join(localPublic,'manifest.json'));
+if(hasLocal){
+  publicManifest=await readJson(path.join(localPublic,'manifest.json'));
+  /* public-v3/manifest.json 里的 files 清单有 2200+ 条 sha256（约 115KB brotli），前端只读 scopes / indexes / metadata，
+     部署时删掉并改成单行，省掉每次加载仓库索引时的一整块流量 */
+  const deployed={...publicManifest};
+  delete deployed.files;
+  await writeFile(`${OUT_DATA}/public-v3/manifest.json`,JSON.stringify(deployed)+'\n');
+}
 const counts={awakeners:compact.length,portraits:0,cards:0,publicV3Records:publicManifest?.build?.recordCount||null};
 for(const [key,dir] of [['portraits','portraits'],['cards','cards']]){
   try{const {readdir}=await import('node:fs/promises');counts[key]=(await readdir(path.join(OUT_ASSETS,dir))).filter(x=>x.endsWith('.webp')).length}catch{}
