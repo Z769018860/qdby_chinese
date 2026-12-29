@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《外星来信 Message From Aliens》游玩指南</title>
+<style>
+  :root{
+    --bg:#0f1115; --bg2:#161a21; --card:#1a1f27; --line:#2a313c;
+    --tx:#e8ecf2; --tx2:#a9b4c2; --tx3:#78838f;
+    --acc:#7dd3c0; --acc2:#f0b429; --red:#e8705f; --blue:#7aa7f0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--tx);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px 100px}
+  header.hero{
+    padding:72px 0 40px; border-bottom:1px solid var(--line); margin-bottom:44px;
+    background:radial-gradient(900px 320px at 12% -10%, rgba(125,211,192,.10), transparent 70%);
+  }
+  .kicker{font-size:13px;letter-spacing:.22em;color:var(--acc);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:40px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+  h1 small{display:block;font-size:17px;color:var(--tx3);font-weight:400;letter-spacing:.02em;margin-top:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .chip{
+    font-size:13px;padding:5px 12px;border-radius:999px;
+    background:var(--bg2);border:1px solid var(--line);color:var(--tx2);
+  }
+  .chip b{color:var(--tx);font-weight:600}
+  h2{
+    font-size:24px;margin:64px 0 6px;letter-spacing:-.01em;
+    padding-top:20px;border-top:1px solid var(--line);
+  }
+  h2 .num{color:var(--acc);font-size:15px;font-weight:600;margin-right:10px;letter-spacing:.1em}
+  h3{font-size:18px;margin:34px 0 8px;color:var(--tx)}
+  h4{font-size:15px;margin:22px 0 6px;color:var(--acc)}
+  p{margin:12px 0;color:var(--tx2)}
+  p strong,li strong{color:var(--tx)}
+  ul,ol{color:var(--tx2);padding-left:22px;margin:12px 0}
+  li{margin:7px 0}
+  a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(125,211,192,.3)}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:#11151b;border:1px solid var(--line);border-radius:5px;
+    padding:1px 6px;font-size:14px;color:var(--acc2);
+  }
+  .lead{font-size:17px;color:var(--tx2)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin:22px 0;
+  }
+  .card.tip{border-left:3px solid var(--acc)}
+  .card.warn{border-left:3px solid var(--red)}
+  .card.note{border-left:3px solid var(--acc2)}
+  .card h4{margin-top:0}
+  .card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--tx3);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--bg2)}
+  tbody tr:hover{background:rgba(125,211,192,.04)}
+  td b{color:var(--tx)}
+  td.n{white-space:nowrap;color:var(--tx3);font-variant-numeric:tabular-nums}
+  .r{color:var(--acc2);font-variant-numeric:tabular-nums}
+  .hi{color:var(--red);font-weight:600}
+  .ok{color:var(--acc);font-weight:600}
+  details{
+    background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+    padding:0 18px;margin:16px 0;
+  }
+  details[open]{padding-bottom:14px}
+  summary{
+    cursor:pointer;padding:13px 0;font-weight:600;color:var(--acc2);
+    list-style:none;display:flex;gap:10px;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary:before{content:"▸";color:var(--acc2);transition:transform .15s}
+  details[open] summary:before{transform:rotate(90deg)}
+  summary .tag{
+    font-size:11px;letter-spacing:.08em;background:rgba(232,112,95,.15);
+    color:var(--red);border:1px solid rgba(232,112,95,.3);border-radius:4px;padding:2px 7px;font-weight:600
+  }
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .step .k{font-size:12px;color:var(--acc);letter-spacing:.1em;margin-bottom:6px}
+  .step .t{font-weight:600;font-size:15px;margin-bottom:4px}
+  .step .d{font-size:13px;color:var(--tx3);line-height:1.6}
+  figure{margin:26px 0}
+  figcaption{font-size:13px;color:var(--tx3);margin-top:10px;text-align:center}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--tx3);margin-top:12px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--tx3)}
+  @media(max-width:760px){
+    .wrap{padding:0 18px 70px}
+    h1{font-size:29px}
+    .steps{grid-template-columns:1fr 1fr}
+    table{font-size:13px}
+    th,td{padding:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+    <p style="margin:0 0 12px"><a href="guides.html" style="font-size:13px;text-decoration:none;color:var(--acc,#7dd3c0)">← 返回攻略站</a></p>
+  <div class="kicker">Puzzle / Language Deciphering</div>
+  <h1>《外星来信》游玩指南
+    <small>Message From Aliens · Artless Games · 2026-11-01</small>
+  </h1>
+  <div class="chips">
+    <div class="chip">类型 <b>外星语言学解谜</b></div>
+    <div class="chip">角色 <b>同时破译语言 + 解读来信</b></div>
+    <div class="chip">成就 <b>29 个</b></div>
+    <div class="chip">难度 <b>前期极硬、后段顺畅</b></div>
+    <div class="chip">中文化 <b>仅界面，游戏内无人类文字</b></div>
+  </div>
+</header>
+
+<p class="lead">这不是一款"读剧情"的游戏，而是一份<b>别人用你完全不懂的文字写成的教材</b>。它把所有教学、提示、菜单、存档按钮都写成了外星字——你唯一能读懂的人类文字，是你自己打上去的笔记。所以本指南的重点不是"下一步去哪"，而是<b>怎么在这套系统里自己走起来</b>。</p>
+
+<div class="card note">
+  <h4>怎么读这份指南</h4>
+  <p>本文分成两层：<b>第 1–7 节完全不剧透</b>，讲界面、操作、造字规律、数字系统和章节结构；<b>第 8 节起是剧透区</b>，所有答案都塞在可折叠的框里，卡住了再点开。如果你是刚开始玩，只读第 2、4、6 节就足够少走一半弯路。</p>
+</div>
+
+<h2><span class="num">01</span>这游戏到底要你干什么</h2>
+
+<p>官方设定：2058 年，地球收到一批来自太空的信号。游戏里你是破译者，任务是把这套文字啃下来。</p>
+
+<p>实际的核心循环只有四步，反复循环四十多次：</p>
+
+<div class="steps">
+  <div class="step"><div class="k">STEP 1</div><div class="t">读一段外星文</div><div class="d">教材页里全是看不懂的句子和算式。</div></div>
+  <div class="step"><div class="k">STEP 2</div><div class="t">点字，猜意思</div><div class="d">左键点字 → 左栏弹释义；字下的小方框可以打上你的翻译。</div></div>
+  <div class="step"><div class="k">STEP 3</div><div class="t">去"问题"页验证</div><div class="d">每章末尾有填空/选择题，填对了会有反馈并且能推进。</div></div>
+  <div class="step"><div class="k">STEP 4</div><div class="t">解锁新章节/新功能</div><div class="d">通关奖励会给你"自动换算""书签"之类的东西。</div></div>
+</div>
+
+<p>关键认知：<b>游戏不检查你的翻译</b>。你写"1"还是"壹"还是"one"都行，翻译框是你的私人笔记本。真正的判定只发生在<b>「问题」页的填空</b>上——所以你可以放心大胆地瞎猜、瞎写，写错了不扣分、不会被嘲笑，改掉就行。</p>
+
+<div class="card tip">
+  <h4>最重要的一句话</h4>
+  <p>你不需要读懂每一句话。官方明说"通关不需要翻译全部文本"。遇到读不通的句子，<b>先看它周围的算式、图形和重复出现的字</b>，把能确定的先钉死，剩下的靠上下文反推。这也是它模仿《你一生的故事》的地方：理解是渐进的，不是一次性解码。</p>
+</div>
+
+<h2><span class="num">02</span>界面与操作：先学会用鼠标</h2>
+
+<p>开局你面对的是一个"没有说明书"的界面。把它拆成三块就好办了：</p>
+
+<figure>
+<svg viewBox="0 0 680 340" width="100%" role="img" aria-label="界面布局示意">
+  <rect x="8" y="8" width="664" height="324" rx="10" fill="#161a21" stroke="#2a313c"/>
+  <!-- top bar -->
+  <rect x="8" y="8" width="664" height="46" rx="10" fill="#1a1f27" stroke="#2a313c"/>
+  <rect x="8" y="44" width="664" height="10" fill="#1a1f27"/>
+  <!-- top buttons -->
+  <rect x="24" y="20" width="58" height="22" rx="5" fill="#22303a" stroke="#3a4a56"/>
+  <rect x="92" y="20" width="26" height="22" rx="5" fill="#22303a" stroke="#3a4a56"/>
+  <rect x="470" y="20" width="26" height="22" rx="5" fill="#22303a" stroke="#3a4a56"/>
+  <rect x="504" y="20" width="26" height="22" rx="5" fill="#22303a" stroke="#3a4a56"/>
+  <rect x="560" y="20" width="26" height="22" rx="5" fill="#2b3a2f" stroke="#4a5f4e"/>
+  <rect x="596" y="20" width="26" height="22" rx="5" fill="#2b3a2f" stroke="#4a5f4e"/>
+  <!-- left pane -->
+  <rect x="24" y="70" width="196" height="240" rx="8" fill="#131820" stroke="#2a313c"/>
+  <!-- right workspace -->
+  <rect x="236" y="70" width="412" height="240" rx="8" fill="#131820" stroke="#7dd3c0" stroke-opacity=".5"/>
+  <!-- faux glyph lines -->
+  <g fill="#3b4553">
+    <rect x="256" y="92" width="300" height="8" rx="4"/><rect x="256" y="112" width="250" height="8" rx="4"/>
+    <rect x="256" y="132" width="330" height="8" rx="4"/><rect x="256" y="152" width="180" height="8" rx="4"/>
+    <rect x="256" y="188" width="330" height="8" rx="4"/><rect x="256" y="208" width="290" height="8" rx="4"/>
+    <rect x="256" y="228" width="210" height="8" rx="4"/>
+  </g>
+  <!-- note boxes -->
+  <g fill="#22303a" stroke="#3a4a56">
+    <rect x="256" y="104" width="34" height="11" rx="2"/><rect x="300" y="104" width="34" height="11" rx="2"/>
+    <rect x="256" y="144" width="34" height="11" rx="2"/><rect x="256" y="200" width="34" height="11" rx="2"/>
+  </g>
+  <g fill="#3b4553">
+    <rect x="44" y="90" width="150" height="6" rx="3"/><rect x="44" y="106" width="120" height="6" rx="3"/>
+    <rect x="44" y="122" width="140" height="6" rx="3"/><rect x="44" y="138" width="90" height="6" rx="3"/>
+    <rect x="44" y="160" width="130" height="6" rx="3"/><rect x="44" y="176" width="110" height="6" rx="3"/>
+  </g>
+  <!-- labels -->
+  <g font-family="sans-serif" font-size="12" fill="#a9b4c2">
+    <text x="24" y="292">左栏：字典 / 提示 / 解锁通知</text>
+    <text x="236" y="292" fill="#7dd3c0">右栏：正文与题目（点下划线文字跳转）</text>
+    <text x="24" y="50" fill="#78838f">收件箱</text>
+    <text x="392" y="36" fill="#78838f">页面标题</text>
+    <text x="534" y="36" fill="#78838f">翻页/前进后退</text>
+    <text x="624" y="36" fill="#78838f">设置</text>
+  </g>
+</svg>
+<figcaption>典型的游戏画面：左栏是"信息区"，右栏是"工作区"，顶部是标题栏与工具按钮</figcaption>
+</figure>
+
+<table>
+  <thead><tr><th style="width:26%">位置 / 操作</th><th>作用</th></tr></thead>
+  <tbody>
+    <tr><td><b>左键点任意字</b></td><td>在左栏打开它的词条。词条的写法很固定：<b>词性 → 部首/构字成分 → 空一行 → 释义（用外星文解释）</b>。这个三段式本身就是线索。</td></tr>
+    <tr><td><b>右键点任意字</b></td><td>在"任何地方"开词条——包括题目、教材正文、甚至别的词条里面。可以一层层往下追。<span class="hi">这是全游戏最重要的一招</span>，很多人第二章才发现。</td></tr>
+    <tr><td><b>字下方的小方格</b></td><td>你的翻译填写框。点开就能打字，写什么都可以，只是给自己看。</td></tr>
+    <tr><td><b>左栏顶部两个箭头</b></td><td>左栏的"前进 / 后退"。用来在刚查过的几个词之间来回跳。</td></tr>
+    <tr><td><b>右上角按钮组</b></td><td>主页上是"结束"，页面内是"返回"；旁边还有<b>翻页</b>（教材常常有 2–3 页，一定要翻到底）、<b>书签</b>（第二章后开放）、<b>设置</b>。</td></tr>
+    <tr><td><b>设置里那一项"手册/指南"</b></td><td>把本页说明打开在左栏。等你读懂了向量那课，这页手册会变成可读文本——它其实也是谜题的一部分。</td></tr>
+    <tr><td><b>Esc / 右上返回</b></td><td>回上一层。游戏<b>自动存档</b>，不用找保存按钮。</td></tr>
+  </tbody>
+</table>
+
+<div class="card warn">
+  <h4>开局只有两个菜单，这是正常的</h4>
+  <p>一开始主页上只有"教科书"和"设置"两项，其他格子是空的。别以为游戏坏了——那些是你还没解锁的章节。<b>先在教材里按"问题 → 教材 → 问题"的顺序推进</b>，菜单会自己长出来。</p>
+</div>
+
+<h2><span class="num">03</span>设置菜单不只是设置，它藏线索</h2>
+
+<p>这游戏的设置项本身就写着外星词。你能在设置里"对照"出颜色词、数字、显示相关的词——因为选项的效果是肉眼可见的：点一下背景变黑，那个词就是"黑"。</p>
+
+<table>
+  <thead><tr><th style="width:22%">设置项（内部名）</th><th>它会给你什么</th></tr></thead>
+  <tbody>
+    <tr><td><b>背景色 / 字体色</b></td><td>换颜色的选项会把"白、黑、红……"这些词直接摆在你面前。<span class="hi">最后一道谜题就需要"红"这个字</span>，而这里是唯一能确定它颜色的地方。</td></tr>
+    <tr><td><b>窗口（全屏 / 半屏）</b></td><td>顺手认掉"全/半""大/小"这类词。</td></tr>
+    <tr><td><b>字号 / 屏幕尺寸</b></td><td>认"大、小、多、少"。</td></tr>
+    <tr><td><b>自动换算</b></td><td>第一章通关奖励。打开后外星数字会附带地球数字。学数字时建议<b>先关掉</b>，逼自己读原字；做物理题时<b>再打开</b>省事。</td></tr>
+    <tr><td><b>隐藏译文</b></td><td>把你写的笔记全部藏起来。用来检验"我是真记住了还是只是看着自己的答案念"。</td></tr>
+    <tr><td><b>存档位</b></td><td>有多个槽位。想开二周目、或想保留"第一次通关"的原始笔记，就用不同槽。</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num">04</span>五件必须自己搭的工具</h2>
+
+<p>游戏只给你一个笔记本，怎么用得靠你。下面这套流程是从"能玩"到"不痛苦"的分水岭。</p>
+
+<h3>1. 术语表先定，再翻译</h3>
+<p>同一个字在十页里出现，你会不自觉换五种说法，然后就乱了。建议一开始就定死：<b>数字用阿拉伯数字</b>、<b>语法词用单字</b>（和、或、是、非、的）、<b>专有名词音译并加括号</b>。你后面所有推理都建立在这套自定约定上。</p>
+
+<h3>2. 用"部首"反推，而不是死记整字</h3>
+<p>这是本作的设计核心：<b>全部字都是会意字</b>，由少量部件拼出来（详见第 5 节）。看到一个生字，先看它包含哪个熟部件，再猜方向。比如"圆"和"球"共享同一个部件，那这个部件就与"曲/圆"有关；带"力"部件的多半是力学词。</p>
+
+<h3>3. 把"重复"当语法信号</h3>
+<p>这套语言有很强的形态规律：<b>同一个字连写两次 = 比较级</b>（大→更大、前→更前）。所以"前前"是"更早/以前"，"后后"是"更晚/以后"。看到叠字不要当装饰。</p>
+
+<h3>4. 善用高亮与书签</h3>
+<p>看到一个反复出现但还没懂的字，<b>先高亮它</b>，然后去别的章节"收集"它出现的位置——四五处上下文摆在一起，意思自己就浮出来了。第二章后开放的书签则用来钉住"我暂时放弃、以后回来"的难题。</p>
+
+<h3>5. 备一张纸（或一个文本文件）</h3>
+<p>游戏内笔记是逐字挂的，做不了"总表"。真正的进度来自你自己维护的一张表：<b>字 → 猜测 → 证据出处 → 置信度</b>。这张表比游戏里的任何功能都值钱。</p>
+
+<h2><span class="num">05</span>这套文字是怎么造出来的</h2>
+
+<p>我把游戏资源里的字形数据抽出来看过：<b>每个字都生成在一张 5×5 的网格上</b>，由若干"部件"按固定规则拼合，再经过一套约束校验（哪些格必须填、哪些必须空、哪些位置允许镜像/旋转）。资源里这类字模有一千五百余条记录，编号一直排到 1100 以后。</p>
+
+<p>这件事对玩家的意义很直接：</p>
+<ul>
+  <li><b>字不是随机画的，是可推的。</b>学会 30 个部件 ≈ 能猜出上千个字的方向。</li>
+  <li><b>部件位置有意义。</b>左边常是限定/修饰，右边常是主体；上下结构里，下面那个字往往才是"本体"。</li>
+  <li><b>合体字 = 短语。</b>"圆 + 柱 + 物"就是"圆柱"，"直 + 角 + 三角形"就是"直角三角形"。中文玩家在这件事上有天然优势——你从小就在读会意字。</li>
+</ul>
+
+<div class="card tip">
+  <h4>给中文玩家的实话</h4>
+  <p>这游戏对中文母语者明显更友好：它整套构词法和汉语的会意/偏正结构几乎同构，"XX 的 XX"、"上下位"这些直觉可以直接迁移。英语玩家普遍在第二章开头卡死，而中文玩家往往靠"望文生义"就能过去。</p>
+</div>
+
+<h2><span class="num">06</span>第一道真正的墙：这是一套七进制</h2>
+
+<p>89.3% 的玩家都过不了的地方，不是语言，是数学。这套文明的数字系统是<b>变则七进制</b>，而且写法和我们完全不同。</p>
+
+<h3>要点一：没有"8"这个字</h3>
+<p>他们只有 0–6 和"7"的单位。8 要写成 <b>7 和 1 并排</b>，表示 7+1；11 写成 <b>7 和 4</b>，表示 7+4。也就是说，<b>数是用 7 的幂"展开"着写的</b>，不是我们这种"满十进一位"的紧凑写法。</p>
+
+<table>
+  <thead><tr><th>地球写法</th><th>外星写法（含义）</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td class="n">7</td><td><code>1e1</code></td><td>1 × 7¹，有专门的"7 的幂"记号</td></tr>
+    <tr><td class="n">8</td><td><code>1e1 1</code></td><td>7 + 1，没有单独的字</td></tr>
+    <tr><td class="n">11</td><td><code>1e1 4</code></td><td>7 + 4</td></tr>
+    <tr><td class="n">26</td><td><code>3e1 5</code></td><td>3×7 + 5</td></tr>
+    <tr><td class="n">49</td><td><code>1e2</code></td><td>1 × 7²</td></tr>
+    <tr><td class="n">98</td><td><code>2e2</code></td><td>2 × 7²（也就是"14 × 7"）</td></tr>
+    <tr><td class="n">343</td><td><code>1e3</code></td><td>1 × 7³，所以三个翻译成就的门槛是 7 / 49 / 343</td></tr>
+  </tbody>
+</table>
+
+<p class="lead">顺带一提：成就"翻译 7 个词 / 49 个词 / 343 个词"就是 7¹、7²、7³。这不是巧合，是世界观的一部分。</p>
+
+<h3>要点二：分数只有七的幂</h3>
+<p>这个世界里<b>不存在分母不是 7 的幂的分数</b>。1/2 写成 0.333…（七进制循环），1/3 写成 0.444…。而"循环"本身有一个专门的字形——<b>一个像横放的 8 的符号</b>，看到它就读"这个小数无限重复"。</p>
+
+<h3>要点三：运算从左往右，乘除不优先</h3>
+<p>这是最容易做错题的一条：他们<b>严格从左到右计算</b>，<b>乘除并不优先于加减</b>。只有"一半、平方根、平方、立方"这类函数式符号会被优先处理。"为了/通过（for/by）"的作用类似我们的左括号。</p>
+
+<div class="card warn">
+  <h4>做题前先确认这一条</h4>
+  <p>你按地球的四则运算顺序算出来的答案，在这套语言里是错的。而且题目里的"减"和"负号"、"减"和"差"用的是不同的字，别看混。</p>
+</div>
+
+<h2><span class="num">07</span>章节地图：一共多少内容</h2>
+
+<p>按成就和游戏内书目的结构，本作是 <b>7 个主章 + 7 个应用学科（支线章）+ 7 个小游戏 + 尾声</b>。主章是递进的"语言课"，支线是把语言用到各门学科上。</p>
+
+<table>
+  <thead><tr><th style="width:16%">章节</th><th style="width:24%">主题</th><th>内容与卡点</th><th style="width:16%">通关奖励</th></tr></thead>
+  <tbody>
+    <tr><td><b>第 1 章</b></td><td>算术</td><td>12 道题。数字、四则、分数、循环小数、比较、真伪、逻辑与或、集合、幂与对数、近似值、运算顺序。<b>全游戏最硬的墙在这里</b></td><td>数字自动换算</td></tr>
+    <tr><td><b>第 2 章</b></td><td>几何</td><td>7 道题。点线面、角、四边形、向量、立体、柱锥、坐标、全等相似、椭圆。<b>"右键随时查词"就是在这章点破的</b></td><td>小游戏开放 + 页面书签</td></tr>
+    <tr><td><b>第 3 章</b></td><td>力学</td><td>5 道题。位移、时刻、匀速、接触、加速、落体、抛体、力、摩擦、浮力、压力、能量、碰撞、周期、重力</td><td>单位自动换算 + 应用学科开放</td></tr>
+    <tr><td><b>第 4–7 章</b></td><td>天文 / 地表世界 / 文明 / 历史与文化</td><td>从"他们的天空"一路讲到"他们怎么生活、怎么记事"。最后一章是<b>诗歌与笑话</b>——语言课到此变成文学课</td><td>逐章解锁支线与尾声</td></tr>
+    <tr><td><b>支线 S1–S7</b></td><td>电学 / 化学 / 热学 / 光学 / 地理 / 人类学 / 天文</td><td>第 3 章后开放。可自由挑顺序，<b>建议先化学</b>（水、液体、气体这些词后面到处用）、<b>再光学</b>（单位换算要用到钠灯波长）</td><td>各学科专属词汇与线索</td></tr>
+    <tr><td><b>小游戏 ×7</b></td><td>用外星语玩的小游戏</td><td>标题画面进入。第一个是"增量（Incremental）"类。规则说明全用外星文写，<b>顺手就能学到"左、右、交换、中央、镜像"这批词</b></td><td>7 个 G 系列成就</td></tr>
+    <tr><td><b>尾声</b></td><td>END</td><td>只有 2.3% 的人看到。在全部主线之后</td><td>解锁游戏内记事本</td></tr>
+  </tbody>
+</table>
+
+<div class="card note">
+  <h4>为什么"通关率断崖"这么明显</h4>
+  <p>看成就曲线：翻译 7 个词 92.6% → 第 1 章 29.7% → 第 2 章 19.3% → 第 3 章 8.1% → 第 7 章 4.3% → 尾声 2.3%。<b>超过六成的人卡死在第 1 章</b>，绝大多数不是被语言难住，是被"七进制 + 从左到右运算"劝退。撑过第 1 章，后面反而越来越顺。</p>
+</div>
+
+<h2><span class="num">08</span>逐章攻略（剧透区）</h2>
+
+<p>下面每一块都需要点击展开。建议的顺序是：<b>先自己卡 10 分钟 → 看"思路" → 还不行再看"答案"</b>。这游戏的乐趣在推的过程，答案本身没什么意思。</p>
+
+<details>
+  <summary>第 1 章 算术 · 12 题答案 <span class="tag">含答案</span></summary>
+
+  <p><b>先做的事：</b>这一章共 12 道题，编号用的是七进制（第 7 题写作 1e1，第 8–12 题写作 1e1 1 … 1e1 5）。看到编号奇怪不要慌，那是世界观彩蛋。</p>
+
+  <h4>题目 1（等差数列）</h4>
+  <p>题干大意是"请表示公差为 1 的等差数列"。三个候选字里选中间那个 <code>‖</code>。这题<b>完全可以穷举</b>——把三个都试一遍，有反应的就是对的，不需要读懂题干。</p>
+
+  <h4>题目 2（加减）</h4>
+  <p><code>? − 2 = 3</code> → <b>5</b>；<code>? + 2 = 3</code> → <b>1</b>。</p>
+
+  <h4>题目 3（除法与余数）</h4>
+  <p>26 ÷ 3 = <b>8 余 2</b>。注意 8 要写成 <code>7 1</code>（7+1），所以填 <b>71</b> 和 <b>2</b>。</p>
+
+  <h4>题目 4（循环小数）</h4>
+  <p><code>1.̅? = 2</code>。地球上是 1.999…=2，七进制里对应的是 <b>1.666…</b>，所以填 <b>6</b>。</p>
+
+  <h4>题目 5（顺序）</h4>
+  <p>X 在 Y 之后、X 在 Z 之前。三个空依次填 <b>X、Z、Y</b>（即 Y 在 X 前，Z 在 X 后两位）。</p>
+
+  <h4>题目 6（真伪与否定）</h4>
+  <p>四个空依次填 <b>是、是、否、否</b>（"是"的否定是"否"；"否"的否定是"是"；小于的否定不是大于而是"不大于"）。最后那个"非"字是首次出现，<b>看字形就能看出它是"是"的变形</b>。</p>
+
+  <h4>题目 7（集合中的量与最值）</h4>
+  <p>集合 {1…7}：大于 3 的数量 = <b>4</b>；小于 3 的数量 = <b>2</b>；最大 = <b>7</b>；最小 = <b>1</b>。</p>
+
+  <h4>题目 8（交集与差集）</h4>
+  <p>集合 A={2,4,6}，B={3,6}。两集合共有 → <b>6</b>；只在 A 里 → <b>2、4</b>；只在 B 里 → <b>3</b>。</p>
+
+  <h4>题目 9（幂）</h4>
+  <p><code>?² = ?³ + 1</code> → <b>3 和 2</b>（3²=9=2³+1）。</p>
+
+  <h4>题目 10（对数）</h4>
+  <p>若 X 的 Y 次方 = Z，则 log? ? = ? → 依次填 <b>Z、X、Y</b>。这题穷举也能过。</p>
+
+  <h4>题目 11（近似值）</h4>
+  <p>√2 ≈ 1 + <b>3/7</b>；√3 ≈ 1 + <b>5/7</b>。（1+3/7=1.428…，1+5/7=1.714…）注意这里的"≈"符号第 2 章会变得极其重要，务必先认下来。</p>
+
+  <h4>题目 12（运算顺序）</h4>
+  <p><code>1 ? 2 ? 3 ? 4 = 14</code> → 依次填 <b>÷、+、×</b>，即 1÷2+3×4。按他们"从左到右、乘除不优先"的规则刚好等于 14。</p>
+
+  <p class="lead">全 12 题完成 → 解锁<b>数字自动换算</b>。从此外星数字会附带地球数字，但建议你学的时候仍然关着它。</p>
+</details>
+
+<details>
+  <summary>第 2 章 几何 · 开篇必读 + 7 题答案 <span class="tag">含答案</span></summary>
+
+  <h4>开篇那一页会劝退一半人</h4>
+  <p>第一段全是生词，唯一能抓住的是<b>最后一行末尾的"≒ 22/7"</b>。22/7 是圆周率的近似值 → 所以那一行左边那个字就是<b>圆周率</b>。有了这个锚点，整段就能从下往上反推：面积、周长、半径、圆……这一章是几何。</p>
+
+  <p><b>还有一个语法点：</b>"^"形的符号等于汉语的"的/式的"，把前面的词变成形容词。不懂它，长句全部读不通。</p>
+
+  <h4>本章最重要的收获（务必看）</h4>
+  <p>向量那一课读到最后，会告诉你：<b>右键点任何字都能打开词典——在任何界面，包括题目和别的词条里。</b>从此你可以顺着"释义里的生词"一路挖下去，词典从一本小册子变成一张网。另外页面右上角的"手册"按钮，读到这里也会变成可读内容（它自己就是一道谜）。</p>
+
+  <h4>题目 1</h4>
+  <p>半径 1 的圆周长 = π <b>×2</b>；周长 π 的圆面积 = π <b>÷4</b>。</p>
+
+  <h4>题目 2</h4>
+  <p>正三角形：周长 = 边长 <b>×3</b>；内角 = π <b>÷3</b>；面积 = 边长² × √3 <b>÷4</b>。<b>注意他们用弧度制</b>，一周是 2π 而不是 360°。</p>
+
+  <h4>题目 3</h4>
+  <p>+ 是 <b>−</b> 的逆；× 是 <b>÷</b> 的逆；乘方是 <b>对数</b> 的逆。</p>
+
+  <h4>题目 4（球）</h4>
+  <p>球体积 = 半径³ × 4 × π ÷ 3；表面积 = 半径² × 4 × π。填的时候注意 <b>4/3 在这套语言里得写成 4 乘"三分之一"</b>（因为 1/3 是循环小数 0.444…）。</p>
+
+  <h4>题目 5（正多面体）</h4>
+  <p>正三角形组成：<b>4、8、20</b> 面体；正方形组成：<b>6</b> 面体；正五边形组成：<b>12</b> 面体。</p>
+
+  <h4>题目 6（勾股）</h4>
+  <p>从 (0,0) 到 (?,?) 的长度，只能填整数 → <b>3、4、5</b>。</p>
+
+  <h4>题目 7（椭圆）</h4>
+  <p>长轴 2、短轴 1 的椭圆，中心到焦点距离 = <b>√3</b>（填"3 + 平方根"）。顺便：那个像"↖"的字意思是<b>"这/此"</b>——它长得跟鼠标指针一样，这是全游戏最妙的一个字形设计。</p>
+
+  <p class="lead">全 7 题完成 → 开放小游戏与"书签"，第 3 章开启。</p>
+</details>
+
+<details>
+  <summary>第 3 章 力学 · 5 题思路与答案 <span class="tag">含答案</span></summary>
+
+  <p>这一章的关键前提：<b>他们的行星重力加速度是 2</b>（不是 9.8）。以及他们的单位制自成一套（外星米、外星秒、外星千克），题目里全用这套。</p>
+
+  <h4>题目 1（追及）</h4>
+  <p>A 在 B 左边 6 米，A 以 1、B 以 2 同向左行 → <b>6</b> 秒相遇；若 A 反向 → <b>2</b> 秒相遇。</p>
+
+  <h4>题目 2（抛体）</h4>
+  <p>从水面以任意角度抛出，飞得最远的角度 = π <b>÷4</b>（即 45°）。题干里那个没译出来的词是<b>"水面"</b>。</p>
+
+  <h4>题目 3（摩擦）</h4>
+  <p>摩擦系数 0.5、重力加速度 2 的滑行问题。<b>停下时间 6 秒、滑行 14 米</b>；第三个空不同攻略有 <b>4</b> 与 <b>18</b> 两种写法（取决于你把哪一段算进位移），两种在社区里都出现过。</p>
+
+  <h4>题目 4（一维弹性碰撞）</h4>
+  <p>1 kg 以 6 撞静止的 2 kg → 撞后 1 kg <b>向左、速度 2</b>；2 kg <b>向右、速度 4</b>。</p>
+
+  <h4>题目 5（单位换算·全游戏最难的题之一）</h4>
+  <p>要求把外星米/千克/秒换算成 SI。答案不是查得到的，得<b>用物理常数反推比例</b>：</p>
+  <ul>
+    <li>力学课里给了<b>光速</b>；</li>
+    <li>光学（支线）里给了<b>钠灯的波长</b>；</li>
+    <li>化学（支线）里给了<b>质子质量</b>。</li>
+  </ul>
+  <p>拿这三个"同一物理量的两种写法"做除法，就能得到米、千克、秒的换算比。<b>这题建议留到最后再做</b>——它是设计成"要你回头把支线读完"的关底题。</p>
+
+  <p class="lead">第 3 章通关 → 单位自动换算开放，7 个应用学科解锁。到这里语言课基本结束，剩下的都是"用这门语言读各科教材"。</p>
+</details>
+
+<details>
+  <summary>最后一题：他们的母星叫什么 <span class="tag">重大剧透</span></summary>
+
+  <p>游戏最后的谜题要你在"母星"这个词下面填上<b>地球人给它的名字</b>。线索是这样串起来的：</p>
+  <ol>
+    <li>天文章说：他们的恒星系有<b>七颗主要行星</b>。</li>
+    <li>"红"这个字的释义说：他们的太阳是红的；结合行星与太阳的距离，<b>不是红巨星，是红矮星</b>。</li>
+    <li>去查现实世界：同时满足"红矮星 + 七颗类地行星"的，只有 <b>TRAPPIST-1</b>（宝瓶座，距地约 40.66 光年）。</li>
+    <li>七颗行星按 b–h 编号，<b>第四颗是 e</b>。</li>
+  </ol>
+  <p><b>答案：</b><code>TRAPPIST-1e</code></p>
+  <p>顺带一说：想确认"红"这个字，可以去设置里看字体颜色选项——这是全游戏唯一能把颜色词和实际颜色对上号的地方。</p>
+</details>
+
+<h2><span class="num">09</span>卡关急救：症状 → 对策</h2>
+
+<table>
+  <thead><tr><th style="width:34%">你的症状</th><th>直接这么办</th></tr></thead>
+  <tbody>
+    <tr><td>"完全不知道从哪下手"</td><td>去第 1 章第一道题，<b>把三个候选字全试一遍</b>。游戏允许穷举，第一题就是教你这件事的。</td></tr>
+    <tr><td>"字太多了，记不住"</td><td>别记整字。<b>只记出现频率最高的 20 个</b>：和、或、是、非、的、数、量、大、小、前、后、里、集合、包含。剩下的靠部件推。</td></tr>
+    <tr><td>"某句话怎么读都不通"</td><td>先怀疑三件事：① 有没有翻页（教材常常 2–3 页）；② 是不是把叠字当装饰了（叠字=比较级）；③ 是不是漏了"^"（的）。</td></tr>
+    <tr><td>"数字算不对"</td><td>十有八九是按地球顺序算了。<b>从左到右，乘除不优先</b>；8 以上要拆成 7 的幂相加。</td></tr>
+    <tr><td>"题目看不懂但必须做"</td><td>看<b>选项的形状</b>。择一题往往能靠"哪个符号长得像运算符号"直接选对；填空题常常是同一个公式换个位置。</td></tr>
+    <tr><td>"不知道某个词什么意思"</td><td>右键它 → 在释义里继续右键下一个生词。<b>挖三层基本都能挖到底。</b></td></tr>
+    <tr><td>"卡在某个专业词上"</td><td>去<b>别的学科章节</b>找它。同一个概念在不同学科里会用不同例句解释，交叉读一次就通了（浮力/密度这类词尤其如此）。</td></tr>
+    <tr><td>"想放弃但舍不得"</td><td>去玩小游戏。规则说明是外星文写的，但玩法是可视的——<b>边玩边学词</b>，是全游戏最轻松的输入方式。</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num">10</span>成就清单与 100% 路线</h2>
+
+<p>共 29 个。下面按全球解锁率排序，<span class="r">百分比</span>就是当前玩家群体的解锁比例——<b>这个数字本身就是最好的难度提示</b>。</p>
+
+<table>
+  <thead><tr><th style="width:12%">内部代号</th><th>条件</th><th style="width:12%">解锁率</th></tr></thead>
+  <tbody>
+    <tr><td class="n">W1</td><td>翻译 7 个词</td><td class="r">92.6%</td></tr>
+    <tr><td class="n">QUIT</td><td>通过实践学会一个词（自己猜对并写下第一个译文）</td><td class="r">89.3%</td></tr>
+    <tr><td class="n">W2</td><td>翻译 49 个词</td><td class="r">72.7%</td></tr>
+    <tr><td class="n">G1</td><td>通关小游戏 1</td><td class="r">32.3%</td></tr>
+    <tr><td class="n">C1</td><td>完成第 1 章</td><td class="r">29.7%</td></tr>
+    <tr><td class="n">C2</td><td>完成第 2 章</td><td class="r">19.3%</td></tr>
+    <tr><td class="n">W3</td><td>翻译 343 个词</td><td class="r">12.3%</td></tr>
+    <tr><td class="n">S1</td><td>完成支线 1</td><td class="r">11.4%</td></tr>
+    <tr><td class="n">C3</td><td>完成第 3 章</td><td class="r">8.1%</td></tr>
+    <tr><td class="n">C4</td><td>完成第 4 章</td><td class="r">7.1%</td></tr>
+    <tr><td class="n">C5</td><td>完成第 5 章</td><td class="r">6.8%</td></tr>
+    <tr><td class="n">S2</td><td>完成支线 2</td><td class="r">6.4%</td></tr>
+    <tr><td class="n">S3 / C6</td><td>完成支线 3 / 第 6 章</td><td class="r">5.5%</td></tr>
+    <tr><td class="n">G3 / G2</td><td>通关小游戏 3 / 2</td><td class="r">4.8% / 4.7%</td></tr>
+    <tr><td class="n">S5 / S7</td><td>完成支线 5 / 7</td><td class="r">4.6% / 4.4%</td></tr>
+    <tr><td class="n">C7</td><td>完成第 7 章</td><td class="r">4.3%</td></tr>
+    <tr><td class="n">S4 / S6</td><td>完成支线 4 / 6</td><td class="r">4.2% / 4.1%</td></tr>
+    <tr><td class="n">G4 / G7</td><td>通关小游戏 4 / 7</td><td class="r">2.6% / 2.3%</td></tr>
+    <tr><td class="n">END</td><td>完成尾声</td><td class="r">2.3%</td></tr>
+    <tr><td class="n">G5 / G6</td><td>通关小游戏 5 / 6</td><td class="r">2.2% / 2.0%</td></tr>
+    <tr><td class="n">ALL</td><td><b>隐藏</b>：全局类成就</td><td class="r">1.3%</td></tr>
+    <tr><td class="n">JOKE</td><td><b>隐藏</b>：完成一位外星人的"请求"</td><td class="r">1.2%</td></tr>
+    <tr><td class="n">W4</td><td><b>隐藏</b>：按 7/49/343 的规律推测为翻译 7⁴=2401 个词</td><td class="r">1.0%</td></tr>
+  </tbody>
+</table>
+
+<details>
+  <summary>隐藏成就 JOKE 的解法（别自己试了，很绕） <span class="tag">剧透</span></summary>
+  <p>游戏里有 <b>14 位外星人</b>各自写来一封信。其中一位是<b>喜剧人</b>，他在信里向你提了个"请求"。</p>
+  <p>做法：找到 <b>"艺术家"</b> 和 <b>"皇帝"</b> 这两个字，把它们的译文<b>改成完全相同的同一个词</b>（写什么无所谓，只要两栏一字不差）。</p>
+  <p>原理是那个玩笑：在他的文化里，艺术家和皇帝在某种意义上是同一个人/同一回事。这游戏判定的是"你写下的翻译文本相等"，所以随便写"X"和"X"都行。</p>
+</details>
+
+<h3>想拿全成就，按这个顺序</h3>
+<ol>
+  <li><b>第一周目：只求通关。</b>主线七章 + 尾声，语言能猜就猜，别管支线。目标是看懂"故事在讲什么"。</li>
+  <li><b>第二周目：扫支线。</b>七个应用学科 + 七个支线成就。这时你的词汇量已经够读懂教材了，读起来会很爽。</li>
+  <li><b>第三周目：刷翻译数。</b>W3（343 词）和 W4（2401 词）只跟"你填过多少个不同的词"有关，跟正确率无关——所以可以<b>直接把整页词条全填上占位符</b>。这是纯粹的工作量成就。</li>
+  <li><b>最后补小游戏。</b>七个 G 系列是独立的，卡哪个就先放着。</li>
+</ol>
+
+<div class="card warn">
+  <h4>一个提醒</h4>
+  <p>翻译数成就是按<b>「你写过译文的字数」</b>算的，不是按"正确率"。所以想刷可以无脑填，但别在第一周目这么干——那样你会失去自己推理的乐趣，而且满屏假译文会污染你的参考资料。</p>
+</div>
+
+<h2><span class="num">11</span>十个坑，先看了省事</h2>
+
+<ol>
+  <li><b>以为要读懂全部。</b>不用。官方明说不用译完也能通关。读不懂的段落先跳过，靠后面的章节回头补。</li>
+  <li><b>没发现教材能翻页。</b>很多页有 2–3 页，最后一页往往藏着解题的关键（比如"≒22/7"就在末行）。</li>
+  <li><b>没发现右键。</b>只左键点字，等于只用了一半的词典。</li>
+  <li><b>按地球顺序算四则。</b>这游戏一切算术题都要从左往右。</li>
+  <li><b>把"减"和"负"当成一个字。</b>它们是不同的字形，混了以后整章都会算错。</li>
+  <li><b>忽略了弧度制。</b>角度一律按 2π 一周，看到"π÷3"别换算成 60° 就完事，题目里要填的是 π 的分数。</li>
+  <li><b>在第一章死磕。</b>卡超过 40 分钟就去看答案（本文第 8 节）。第一章的数学门槛是设计上的"筛选器"，跳过去不丢人。</li>
+  <li><b>忘了设置里有线索。</b>颜色、大小、开关——每个设置项都是一个现成的对照实验。</li>
+  <li><b>不翻小游戏。</b>它是最低压力的学词场所，还能顺手拿成就。</li>
+  <li><b>指望有官方中文。</b>游戏的"中文支持"只覆盖 Steam 界面。游戏内一个汉字都没有——那句"你唯一能读懂的人类文字是你自己的笔记"，是字面意思。</li>
+</ol>
+
+<div class="card tip">
+  <h4>最后一句忠告</h4>
+  <p>这游戏真正的攻略不是"答案表"，而是<b>一套自己的笔记习惯</b>。所有通关的人都做了同一件事：把每一个猜测写下来，标上出处，然后不断回来改。你不写，就一定会忘；你写了，这套语言会自己在你脑子里长出来。</p>
+</div>
+
+<footer>
+  <p><b>信息来源</b>：游戏本体资源（Unity 资源包内 1500+ 条形字模数据与章节文本）、本机运行日志（章节与谜题结构、解锁链）、Steam 官方成就接口（29 项成就与全球解锁率）、Steam 商店页与社区指南（含日文开局攻略的题目答案、UI 指南、最后谜题解法）。<br>
+  章名与题目编号来自游戏内书目与页面命名；第 4–7 章的细化内容因游戏对其文本做了加密处理，本文只做主题级描述，未编造细节。</p>
+</footer>
+
+</div>
+</body>
+</html>

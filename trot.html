@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Retrospection Of Tomorrow · 结局分支全解</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --card:#171b22;
+    --card2:#1d222b;
+    --line:#262d38;
+    --text:#e7e9ee;
+    --dim:#9aa4b2;
+    --gold:#e6c884;
+    --h:#aae877;
+    --e:#ee7272;
+    --n:#e8d558;
+    --l:#8fb8ff;
+    --sky:#68dbe7;
+    --mb:#9b96e0;
+    --red:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -100px,#1b2029 0%,#0f1115 60%) , var(--bg);
+    color:var(--text);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    font-size:15px;
+    padding:0 20px 80px;
+  }
+  .wrap{max-width:1040px;margin:0 auto}
+  header{padding:64px 0 28px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .kicker{color:var(--gold);letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:34px;line-height:1.3;margin:0 0 10px;font-weight:650;letter-spacing:.01em}
+  h1 small{display:block;font-size:15px;color:var(--dim);font-weight:400;margin-top:10px;letter-spacing:.06em}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--dim)}
+  .chip b{color:var(--text);font-weight:600}
+  h2{font-size:21px;margin:52px 0 16px;padding-left:14px;border-left:3px solid var(--gold);font-weight:650;letter-spacing:.01em}
+  h3{font-size:16.5px;margin:32px 0 10px;color:#fff;font-weight:650}
+  h3 .tag{font-size:11.5px;color:var(--dim);font-weight:400;margin-left:8px;letter-spacing:.06em}
+  p{margin:10px 0}
+  .lead{color:#cfd6e0}
+  .muted{color:var(--dim)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+  .card.warn{border-color:#5a3a3a;background:#1e1717}
+  .card.tip{border-color:#2e4438;background:#141d19}
+  .card h4{margin:0 0 8px;font-size:14.5px;letter-spacing:.04em}
+  .warn h4{color:#ff9c9c}
+  .tip h4{color:#8fe0ae}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  caption{caption-side:top;text-align:left;color:var(--dim);font-size:12.5px;padding-bottom:8px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:12.5px;letter-spacing:.05em;background:#12161c}
+  tr:hover td{background:#1a1f27}
+  td.num{color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .c-h{color:var(--h)} .c-e{color:var(--e)} .c-n{color:var(--n)} .c-l{color:var(--l)}
+  .c-sky{color:var(--sky)} .c-mb{color:var(--mb)} .c-red{color:var(--red)}
+  .end{display:inline-block;background:#2a2018;border:1px solid #4a3a24;color:#f0c98a;border-radius:6px;padding:1px 8px;font-size:12px;white-space:nowrap}
+  .cont{display:inline-block;background:#1b2a22;border:1px solid #2f4a3a;color:#93dfb0;border-radius:6px;padding:1px 8px;font-size:12px;white-space:nowrap}
+  .go{display:inline-block;background:#2c1a1a;border:1px solid #5a2c2c;color:#ff9d9d;border-radius:6px;padding:1px 8px;font-size:12px;white-space:nowrap}
+  .flow{margin:18px 0 6px}
+  .row{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:stretch}
+  .row + .row{margin-top:8px}
+  .chap{background:var(--card2);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:650;font-size:14px;color:#fff;padding:12px 8px;text-align:center;min-height:64px}
+  .chap span{display:block;font-size:11.5px;color:var(--dim);font-weight:400;margin-top:2px}
+  .br{background:var(--card);border:1px solid var(--line);border-left:3px solid #3a4350;border-radius:10px;padding:12px 16px;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .br.dead{border-left-color:#6b3b3b}
+  .br.live{border-left-color:#2f6b4a}
+  .br .line{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:13.5px}
+  .br .cond{color:var(--dim);font-size:12.5px}
+  ul{margin:8px 0 8px 20px;padding:0}
+  li{margin:5px 0}
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;font-size:13.5px}
+  .kv div:nth-child(odd){color:var(--dim)}
+  code{background:#12161c;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:12.5px;color:#cfd6e0}
+  .divider{height:1px;background:var(--line);margin:34px 0}
+  .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:18px 0 0}
+  .toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 14px;color:#cfd6e0;text-decoration:none;font-size:13.5px;transition:.15s}
+  .toc a:hover{border-color:#4a5464;color:#fff;transform:translateY(-1px)}
+  .toc a b{color:var(--gold);font-weight:600;margin-right:6px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:#6f7887;font-size:12.5px}
+  @media(max-width:680px){
+    body{font-size:14.5px;padding:0 14px 60px}
+    h1{font-size:26px}
+    .row{grid-template-columns:1fr}
+    .chap{min-height:auto;padding:8px}
+    .kv{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p style="margin:0 0 12px"><a href="guides.html" style="font-size:13px;text-decoration:none;color:var(--sky,#68dbe7)">← 返回攻略站</a></p>
+  <div class="kicker">The Retrospection Of Tomorrow · Route &amp; Ending Guide</div>
+  <h1>结局分支全解
+    <small>12 个正式结局 + 4 个后日谈 · 全部触发条件、阈值与最省周目路线（含剧透）</small>
+  </h1>
+  <div class="meta">
+    <div class="chip">结局总数 <b>12</b></div>
+    <div class="chip">后日谈 <b>4</b></div>
+    <div class="chip">路线分歧 <b>第 2 / 3 / 5 / 6 / 7 / 8 / 10 / 12 章</b></div>
+    <div class="chip">真结局 <b>第 13 章</b></div>
+  </div>
+</header>
+
+<div class="card warn">
+  <h4>阅读前请知悉</h4>
+  <p class="muted" style="margin:0">本文逐条列出结局的<b>出现章节、精确判定条件与阈值</b>，并说明哪些选项会「提前终局」。若你只想顺畅通关，直接跳到 <b>第六节 · 全收集流程</b> 即可；若想自己摸索，请只看第四节的章节编号与分歧位置。</p>
+</div>
+
+<div class="toc">
+  <a href="#s1"><b>01</b>12 个结局速查表</a>
+  <a href="#s2"><b>02</b>六条系统规则</a>
+  <a href="#s3"><b>03</b>整体分支结构图</a>
+  <a href="#s4"><b>04</b>逐章关键分歧详解</a>
+  <a href="#s5"><b>05</b>后日谈的 4 条支线</a>
+  <a href="#s6"><b>06</b>全收集流程（推荐顺序）</a>
+  <a href="#s7"><b>07</b>常见踩坑清单</a>
+</div>
+
+<h2 id="s1">01 · 12 个结局速查表</h2>
+<p class="lead">游戏的结局并不集中在最后一章，而是<b>散落在第 2～13 章</b>：多数是「某个选项一旦选错就当场收尾」的提前结局，只有第 12 号是真正的最终结局。</p>
+
+<table>
+  <caption>「出现章节」为结局达成的那一章；「后续」表示该结局之后是否还能继续主线。</caption>
+  <thead>
+    <tr><th style="width:44px">#</th><th style="width:220px">结局名</th><th style="width:96px">章节</th><th>触发条件</th><th style="width:82px">后续</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="num">1</td><td>「向前走的 Happy Ending」</td><td>第二章</td>
+      <td>第二章结束判定时，<b>亨德里克斯 + 爱德蒙 好感总和 &lt; 60</b>（满分约 90～95）→ 自动进入</td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">2</td><td>「粉色的，永恒的友谊」</td><td>第二章</td>
+      <td>总好感 ≥ 60，并在与丽莎的对话中选 <b>「我要永远和丽莎在一起」</b></td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">3</td><td>「远去的记忆」</td><td>第三章</td>
+      <td>①春游当晚，与所选对象的 <b>好感 ≤ 35</b>；或 ②女生夜谈选 <b>「我要离开这里」</b></td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">4</td><td>「永不褪色的照片」</td><td>第三章</td>
+      <td>「重复的黄昏」梦境中选 <b>「去睡觉」</b></td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">5</td><td>「伊卡洛斯的谎言」<br><span class="muted" style="font-size:12px">爱德蒙 Dream Ending</span></td><td>第六章 · 爱德蒙线</td>
+      <td>本章 <b>e_lp ≥ 90</b>（满分 100），最终菜单出现 <b>「用唯一的窗户逃走」</b> 并选择它</td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">6</td><td>「果壳之王」<br><span class="muted" style="font-size:12px">亨德里克斯 Dream Ending</span></td><td>第六章 · 亨德里克斯线</td>
+      <td>本章 <b>h_lp ≥ 90</b>（满分 100），最终菜单出现 <b>「告诉亨德里克斯有关玛丽亚的真相」</b> 并选择它</td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">7</td><td>「永恒」</td><td>第七章</td>
+      <td>「不太妙的点数」累计 <b>≥ 15</b>（4 处 +5、1 处 +100），在莱昂交出原稿时判定</td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">8</td><td>「重新读取；黄昏」</td><td>第七章</td>
+      <td>发现诺亚尸体时，选 <b>「回到那个黄昏……」</b></td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">9</td><td>「The Night We Met」</td><td>第八章</td>
+      <td>最终菜单 <b>「已经没有别的方法了……」→「去往 14 年」</b></td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">10</td><td>「My Body Is A Cage」</td><td>第八章</td>
+      <td>同一菜单选 <b>「去往 19 年」</b>；真线梦境里选 <b>「迎接他们」</b> 也会落到此结局</td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">11</td><td>「献身」</td><td>第十章 · MB</td>
+      <td><b>mb_lp ≥ 30</b>（MB 顺从度，满分 55）<b>或</b> 当天没有陪安外出（选了「尝试继续研究」）</td>
+      <td><span class="end">终止</span></td>
+    </tr>
+    <tr>
+      <td class="num">12</td><td>「命运之爱 – Amor Fati –」</td><td>终章（第十三章）</td>
+      <td>第八章走「B 世界」真线，穿过第九～十三章，全程避开上述结局与 GAME OVER</td>
+      <td><span class="cont">全剧终</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="card tip">
+  <h4>一句话版本</h4>
+  <p style="margin:0">第 2、3 章是「好感太低就提前散场」的早期结局；第 6 章两条个人线各有一个<b>满好感的 Dream Ending</b>（5、6）；第 7、8 章是<b>主动选择</b>的坏结局（7、8、9、10）；第 10 章有个隐藏的 MB 结局（11）；只有把第 8 章真线走通，才能抵达第 13 章的最终结局（12）。</p>
+</div>
+
+<h2 id="s2">02 · 必须先知道的六条系统规则</h2>
+
+<div class="kv card">
+  <div>① 好感度按章清零</div>
+  <div>第 2、3、5、6、8、10 章开场都会把对应数值重置为 0。所以第 5 章的高好感<b>不会</b>带进第 6 章；每一章都是独立达标。</div>
+  <div>② 第六章路线是「跨周目」解锁</div>
+  <div>第 5 章末比较 <code>h_lp ≥ e_lp</code>：偏亨德里克斯则解锁他的个人线，否则解锁爱德蒙线。解锁标记会永久保存，第 6 章开场的菜单里<b>只显示已解锁的线</b>。</div>
+  <div>③ 个人线的结局是「分数太高才出现」</div>
+  <div>第 6 章两条线都需要 <b>≥ 90</b> 才会在最终菜单多出一个隐藏选项——选了就进入 Dream Ending 并结束游戏。想继续主线反而要<b>控分</b>。</div>
+  <div>④ 真结局要求「二周目第 8 章」</div>
+  <div>「一定还有别的方法……！」这个选项的显示条件是 <code>已看过结局 9 或 10</code> 且 <code>he_lp &lt; 30</code>。第一次进第 8 章<b>必然</b>只能拿到 9 或 10。</div>
+  <div>⑤ 第 10 章与第 12 章各有一处「秒杀」</div>
+  <div>MB 结局（11）与一处 GAME OVER 都不是靠好感，而是靠单点选择/数值阈值触发，且都发生在主线正中间。</div>
+  <div>⑥ 通关第 13 章后一次性解锁全部后日谈</div>
+  <div>4 个后日谈（亨德里克斯 / 爱德蒙 / 诺亚 / 莱昂）+「音乐盒」「壁纸」功能，都在最终结局后同时开放，可在章节选择里进入。</div>
+</div>
+
+<p>另外，游戏内的 <b>「数据追踪」</b> 界面（章节中按提示键打开）会实时显示当前章的好感数值，并在达到阈值时把图标换成<b>爱心</b>：第 6 章看到爱心＝已经站在 Dream Ending 门口；第 7 章看到灰色的「不太妙」图标＝坏结局点数已经偏高。它会主动提示你「快选错了」。</p>
+
+<h2 id="s3">03 · 整体分支结构图</h2>
+<p class="lead">竖线是主线，右侧是每一章可能「岔出去」的结局。绿色＝可以继续，红色＝当场收尾。</p>
+
+<div class="flow">
+  <div class="row">
+    <div class="chap">第二章<span>大断电与幽灵</span></div>
+    <div class="br dead">
+      <div class="line"><span class="end">结局1</span><span class="cond">总好感 &lt; 60 → 自动</span></div>
+      <div class="line"><span class="end">结局2</span><span class="cond">总好感 ≥ 60 且「我要永远和丽莎在一起」</span></div>
+      <div class="line"><span class="cont">继续</span><span class="cond">总好感 ≥ 60 且「丽莎会永远和我在一起」</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="chap">第三章<span>临界空间的因果</span></div>
+    <div class="br dead">
+      <div class="line"><span class="end">结局3</span><span class="cond">春游对象好感 ≤ 35，或夜谈选「我要离开这里」</span></div>
+      <div class="line"><span class="end">结局4</span><span class="cond">「重复的黄昏」梦境选「去睡觉」</span></div>
+      <div class="line"><span class="cont">继续</span><span class="cond">约会对象好感 ≥ 40，并选「打开电脑」</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="chap">第五章<span>最后的秋天</span></div>
+    <div class="br">
+      <div class="line"><b>章末比较两人好感</b><span class="cond">h_lp ≥ e_lp → 解锁<span class="c-h">亨德里克斯线</span>；否则解锁<span class="c-e">爱德蒙线</span>（永久保存）</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="chap">第六章<span>H 线 / E 线</span></div>
+    <div class="br dead">
+      <div class="line"><span class="end">结局6</span><span class="cond">H 线 h_lp ≥ 90 →「告诉亨德里克斯有关玛丽亚的真相」</span></div>
+      <div class="line"><span class="end">结局5</span><span class="cond">E 线 e_lp ≥ 90 →「用唯一的窗户逃走」</span></div>
+      <div class="line"><span class="cont">继续</span><span class="cond">控分 ≤ 80 / ≤ 85，选默认选项（另一人死去，进入第七章）</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="chap">第七章<span>蝴蝶效应</span></div>
+    <div class="br dead">
+      <div class="line"><span class="end">结局7</span><span class="cond">「不太妙的点数」≥ 15（3 个冷淡选项，或关闭文件页面）</span></div>
+      <div class="line"><span class="end">结局8</span><span class="cond">诺亚遗体前选「回到那个黄昏……」</span></div>
+      <div class="line"><span class="cont">继续</span><span class="cond">点数 &lt; 15 且「抬头看」→ 解锁第八章</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="chap">第八章<span>瓶中闪电</span></div>
+    <div class="br dead">
+      <div class="line"><span class="end">结局9</span><span class="cond">「已经没有别的方法了」→「去往 14 年」</span></div>
+      <div class="line"><span class="end">结局10</span><span class="cond">「去往 19 年」／真线梦境「迎接他们」</span></div>
+      <div class="line"><span class="cont">真线</span><span class="cond">已看过 9 或 10 且 he_lp &lt; 30 →「一定还有别的方法……！」→ 第 9 章</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="chap">第十章<span>伤痕</span></div>
+    <div class="br dead">
+      <div class="line"><span class="end">结局11</span><span class="cond">mb_lp ≥ 30，或没陪安外出 →「献身」</span></div>
+      <div class="line"><span class="cont">继续</span><span class="cond">mb_lp &lt; 30 且「提出去别处走走」</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="chap">第十二章<span>最初的你</span></div>
+    <div class="br dead">
+      <div class="line"><span class="go">GAME OVER</span><span class="cond">裂缝房间被枪击时选「把莱昂推到一边」（不是结局，是读档点）</span></div>
+      <div class="line"><span class="cont">继续</span><span class="cond">「把莱昂带往别处」</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="chap">第十三章<span>去而复返</span></div>
+    <div class="br live">
+      <div class="line"><span class="end" style="background:#2a2418;border-color:#6b5526;color:#ffe0a3">结局12</span><span class="cond">线性推进 →「命运之爱」→ 全剧终 → 解锁 4 个后日谈</span></div>
+    </div>
+  </div>
+</div>
+
+<h2 id="s4">04 · 逐章关键分歧详解</h2>
+
+<h3>4.1 第二章 · 两个早期结局 <span class="tag">结局 1 / 2</span></h3>
+<p>第二章的所有选项只影响 <span class="c-h">亨德里克斯</span> 与 <span class="c-e">爱德蒙</span> 两项好感，全章上限约 90～95。章节末（丽莎午饭那场戏之后）会出现一次总判定：</p>
+<ul>
+  <li><b>总和 &lt; 60</b> → 直接进入结局 1「向前走的 Happy Ending」，本章结束、游戏回主菜单，<b>第三章不会解锁</b>。</li>
+  <li><b>总和 ≥ 60</b> → 进入「情书」支线（好感高的一方来搭话），随后是与丽莎的对话，出现二选一：
+    <ul>
+      <li>「我要永远和丽莎在一起」→ 结局 2「粉色的，永恒的友谊」（终止，不解锁第三章）</li>
+      <li>「丽莎会永远和我在一起」→ 正常推进</li>
+    </ul>
+  </li>
+</ul>
+
+<table>
+  <caption>第二章加点一览（<code>lp_add</code> 固定为 10）。想压低分数就看这张表反着选。</caption>
+  <thead><tr><th style="width:250px">场景</th><th>选项 → 点数</th></tr></thead>
+  <tbody>
+    <tr><td>英语课撞见两人</td><td>「打招呼」+10 <span class="c-h">H</span> ／「装作不认识」+10 <span class="c-e">E</span></td></tr>
+    <tr><td>图书馆之夜</td><td>「回应他」+10 <span class="c-e">E</span>（「直接离开」0）</td></tr>
+    <tr><td>爱德蒙打架</td><td>「阻止」才会开启后续两个场景；「无视」直接损失约 20 分</td></tr>
+    <tr><td>冒险社</td><td>「拉起他」+5 <span class="c-e">E</span></td></tr>
+    <tr><td>精英店</td><td>「接住」+5 <span class="c-e">E</span>；柜子：「另一个柜子」+10 <span class="c-e">E</span> ／「有别的颜色吗」+10 <span class="c-h">H</span></td></tr>
+    <tr><td>夜间对话</td><td>「假话」+5 <span class="c-e">E</span></td></tr>
+    <tr><td>放学后安排</td><td>「去走廊闲逛」+10 <span class="c-h">H</span> ／「去图书馆」+10 <span class="c-e">E</span></td></tr>
+    <tr><td>校车同坐</td><td>「亨德里克斯」+10 <span class="c-h">H</span> ／「爱德蒙」+5 <span class="c-e">E</span>；后续「就这一次哦」+5 <span class="c-h">H</span> ／「瞪着他」+5 <span class="c-e">E</span></td></tr>
+    <tr><td>校园参观</td><td>「看亨德里克斯」+5，再「这是你的决定」+5（合 10 <span class="c-h">H</span>）／「看爱德蒙」+5，再「谈谈自己的看法」+5（合 10 <span class="c-e">E</span>）</td></tr>
+    <tr><td>冒险社闲聊</td><td>「旧抹布」+5 <span class="c-h">H</span> ／「死老鼠」+5 <span class="c-e">E</span></td></tr>
+    <tr><td>电话</td><td>「我想你」+5 <span class="c-h">H</span> ／「再聊一会儿」+5 <span class="c-e">E</span></td></tr>
+    <tr><td>情书支线</td><td>好感高的是亨德里克斯时，「不强行提问」+5 <span class="c-h">H</span>（爱德蒙版本不加分）</td></tr>
+  </tbody>
+</table>
+
+<div class="card">
+  <h4>实操建议</h4>
+  <p style="margin:0">正常游玩只要「阻止」打架并选择有内容的对话，很容易过 60；真正需要小心的是<b>想把结局 1 收掉</b>时——故意「无视」打架、跳过图书馆之夜、多选沉默类选项即可压到 60 以下。</p>
+</div>
+
+<h3>4.2 第三章 · 两条「提前离场」的路 <span class="tag">结局 3 / 4</span></h3>
+<p>第三章的关键是<b>春游当天晚上的约会对象</b>，以及此前的对话积累：</p>
+<ul>
+  <li>露营时被学生邀请帮忙搬食材：选 <b>「答应帮忙」</b> → 走向<span class="c-h">亨德里克斯</span>；选 <b>「去别处逛逛」</b> → 走向<span class="c-e">爱德蒙</span>。这条分支同时决定 <code>camping_date</code>（当晚和谁在一起）。</li>
+  <li>当晚判定：<b>所选对象好感 &gt; 35</b>（即至少 40）才进入该角色的深夜二段剧情；<b>不足 35</b> → 结局 3「远去的记忆」。</li>
+  <li>若之前答应了和斯凯、拉娜同住（「我觉得没问题」），夜里会多出一场女生夜谈，其中「关于大学你怎么想？」选 <b>「我要离开这里」</b> → 同样直接进入结局 3。</li>
+  <li>之后的「重复的黄昏」梦境里，会问你要不要继续记忆：<b>「去睡觉」→ 结局 4「永不褪色的照片」</b>；「打开电脑」才是继续。</li>
+</ul>
+<p class="muted">顺带一提：<span class="c-sky">斯凯</span> 好感 ≥ 30 会解锁额外的露营夜谈场景，但它<b>不影响任何结局</b>，纯属剧情与 CG。</p>
+
+<h3>4.3 第五章 · 决定第六章能玩哪条线 <span class="tag">路线解锁</span></h3>
+<p>第五章同样会清零好感，章末（游乐园/逃亡那场戏）只做一次比较：</p>
+<div class="kv card">
+  <div><span class="c-h">h_lp ≥ e_lp</span></div><div>解锁「亨德里克斯 个人线」（第 6 章可玩 H 线）</div>
+  <div><span class="c-e">e_lp &gt; h_lp</span></div><div>解锁「爱德蒙 个人线」（第 6 章可玩 E 线）</div>
+</div>
+<p>解锁标记是<b>永久</b>的：一条周目只能解锁一条，但两条可以累积。因此想看两个 Dream Ending（5 与 6），第 5 章至少要跑两遍——一次全程偏向亨德里克斯，一次全程偏向爱德蒙。第 5 章的加点非常规整，几乎每个场景都是一组「H +5 ／ E +5」或「H +10 ／ E +10」，另有少数「H +5 且 E −10」的强对立选项，跟随目标角色选即可拉开差距。</p>
+
+<h3>4.4 第六章 · 亨德里克斯线 <span class="tag">结局 6</span></h3>
+<p>本章 <code>h_lp</code> 从 0 开始，全章共 <b>8 处 +10、1 处 +20，满分 100</b>。当 <b>h_lp ≥ 90</b> 时，最终菜单会多出隐藏项：</p>
+<ul>
+  <li><b>「告诉亨德里克斯有关玛丽亚的真相」→ 结局 6「果壳之王」</b>（Dream Ending，游戏结束）</li>
+  <li>「帮亨德里克斯杀了克劳斯」→ 主线（亨德里克斯死亡，进入第七章）</li>
+</ul>
+
+<table>
+  <caption>H 线全部加点（满分 100，需要 90 → 最多只能漏掉一个 +10）</caption>
+  <thead><tr><th style="width:60px">#</th><th style="width:250px">场景</th><th>要选的选项</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td>校园 · 爱德蒙道歉后</td><td>「我原谅你」<span class="num">+10</span></td></tr>
+    <tr><td class="num">2</td><td>圣诞抽奖 · 自己选号</td><td>「8976」<span class="num">+10</span></td></tr>
+    <tr><td class="num">3</td><td>圣诞抽奖 · 给亨德里克斯选号</td><td>「4298」<span class="num">+10</span></td></tr>
+    <tr><td class="num">4</td><td>派对 · 丽莎问精神病院</td><td>「可以恢复」<span class="num">+10</span></td></tr>
+    <tr><td class="num">5</td><td>休息 · 他出门回来</td><td>「我刚刚很害怕」<span class="num">+10</span></td></tr>
+    <tr><td class="num">6</td><td>休息 · 喝汤</td><td>「亲亲」<span class="num">+10</span></td></tr>
+    <tr><td class="num">7</td><td>休息 · 是否立刻行动</td><td><b>「在这里多留一会儿吧」<span class="num">+20</span></b></td></tr>
+    <tr><td class="num">8</td><td>屋外遇到克劳斯</td><td>「问好」<span class="num">+10</span></td></tr>
+    <tr><td class="num">9</td><td>玛丽亚举枪劝亨德里克斯</td><td>「叫他的名字」<span class="num">+10</span></td></tr>
+  </tbody>
+</table>
+
+<div class="card tip">
+  <h4>想继续主线（不进结局 6）</h4>
+  <p style="margin:0">把分数压在 <b>≤ 80</b>：最容易漏的是第 7 项那个 +20（选「我们得走了」），或任意两个 +10。注意「数据追踪」一旦显示爱心，就说明已经到 90 了，此时最终菜单必定出现那个会把游戏结束掉的选项——<b>不要选它</b>即可，选「帮亨德里克斯杀了克劳斯」仍可继续。</p>
+</div>
+
+<h3>4.5 第六章 · 爱德蒙线 <span class="tag">结局 5</span></h3>
+<p>E 线共约 <b>16 处 +5、2 处 +10，满分 100</b>，且大量选项是「+5 ／ ±0」的对立结构——本质是「每一次都选更靠近爱德蒙的那一句」。当 <b>e_lp ≥ 90</b> 时：</p>
+<ul>
+  <li><b>「用唯一的窗户逃走」→ 结局 5「伊卡洛斯的谎言」</b>（Dream Ending，游戏结束）</li>
+  <li>「继续尝试打开门锁」→ 主线（亨德里克斯死亡，进入第七章）</li>
+</ul>
+
+<table>
+  <caption>E 线主要加点（未列出的 ±0 选项请避开）</caption>
+  <thead><tr><th style="width:250px">场景</th><th>要选的选项</th></tr></thead>
+  <tbody>
+    <tr><td>律师来访 · 家族话题</td><td>「观察」<span class="num">+5</span></td></tr>
+    <tr><td>律师来访 · 关心</td><td>「关心他」<span class="num">+5</span></td></tr>
+    <tr><td>律师来访 · 追问</td><td>「我还有事情没有搞清楚」<span class="num">+5</span></td></tr>
+    <tr><td>病房 · 为什么和爱德蒙走得近</td><td><b>「反问」<span class="num">+10</span></b></td></tr>
+    <tr><td>病房 · 关于埃德加/家族</td><td>「反驳」<span class="num">+5</span></td></tr>
+    <tr><td>病房 · 下药手段的线索</td><td>「药品的来源」<span class="num">+5</span></td></tr>
+    <tr><td>病房 · 为什么救他</td><td>「那是个错误的决定」<span class="num">+5</span></td></tr>
+    <tr><td>病房 · 换药</td><td>「掀他衣服」<span class="num">+5</span></td></tr>
+    <tr><td>次日清晨</td><td>亲近类选项 <span class="num">+10</span></td></tr>
+    <tr><td>喝酒 / 圣诞市集</td><td>两处各 <span class="num">+5</span></td></tr>
+    <tr><td>日常对话</td><td>两处各 <span class="num">+5</span>（偏袒爱德蒙的回答）</td></tr>
+    <tr><td>轮椅</td><td>「玩轮椅飞车」<span class="num">+5</span></td></tr>
+    <tr><td>出发前</td><td>「吻别」<span class="num">+5</span></td></tr>
+    <tr><td>潜入/夺回时间机器</td><td>「为了帮助爱德蒙」<span class="num">+5</span>（「为了拿回机器」+0）</td></tr>
+    <tr><td>陷阱后</td><td>「爱是存在的……」<span class="num">+5</span></td></tr>
+  </tbody>
+</table>
+
+<div class="card tip">
+  <h4>想继续主线（不进结局 5）</h4>
+  <p style="margin:0">需要 ≤ 85，也就是<b>至少漏掉两个 +5（或一个 +10 + 一个 +5）</b>。由于阈值是 90、满分 100，E 线比 H 线更「紧」：想做结局 5 反而必须几乎全选对。</p>
+</div>
+
+<h3>4.6 第七章 · 坏结局点数与「那个黄昏」 <span class="tag">结局 7 / 8</span></h3>
+<p>第七章有一套独立的<b>「不太妙的点数」</b>（界面里显示为灰色的计数），来源只有五处：</p>
+<table>
+  <thead><tr><th style="width:280px">场景</th><th style="width:110px">点数</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>孤儿院邀请</td><td class="num">+5</td><td>选「拒绝」（「答应」会去孤儿院，这是通往后续剧情的路）</td></tr>
+    <tr><td>诺埃尔来访</td><td class="num">+5</td><td>「时间机器已经回不来了……」</td></tr>
+    <tr><td>拉娜的邀请</td><td class="num">+5</td><td>「不去」</td></tr>
+    <tr><td>售货机偶遇诺亚</td><td class="num">+5</td><td>「离开」</td></tr>
+    <tr><td>诺亚发来的文件</td><td class="num">+100</td><td>「关闭页面」——<b>一按就直接判死</b></td></tr>
+  </tbody>
+</table>
+<p>在莱昂把时间机器原稿交给你之后判定：<b>≥ 15 → 结局 7「永恒」</b>（时间线永劫回归，游戏结束）。因为 15 = 三个 +5，所以<b>最多只能冷淡两次</b>；那个 +100 更是碰不得。</p>
+<p>若点数过关，之后会在诺亚宿舍发现他的遗体，出现最后一次选择：</p>
+<ul>
+  <li><b>「抬头看」</b> → 目击现场，继续主线（解锁第八章）</li>
+  <li><b>「回到那个黄昏……」</b> → 结局 8「重新读取；黄昏」（游戏结束）</li>
+</ul>
+
+<h3>4.7 第八章 · 两个收束结局与唯一的真线 <span class="tag">结局 9 / 10 / 真线</span></h3>
+<p>第八章有两套数值：</p>
+<div class="kv card">
+  <div><span class="c-n">n_lp（诺亚）</span></div>
+  <div>满分约 100，<b>≥ 85</b> 时解锁诺亚的恋爱追加场景（看海途中、结局 9/10 内各有一段额外剧情与 CG）。想凑到 85 必须走「看海」路线。</div>
+  <div><span class="c-h">he_lp（亨德里克斯+爱德蒙）</span></div>
+  <div>共 <b>+10×2、+5×3 = 35</b>。两个关键门槛：<b>≤ 20</b> 才会出现「我们去看海吧。」；<b>&lt; 30</b> 才会出现真线选项。</div>
+</div>
+<p>章节末的最终菜单是本作最关键的一次三选一：</p>
+<ul>
+  <li>「让我来进行时间穿越吧……」／「已经没有别的方法了……」→
+    <ul>
+      <li><b>「去往 14 年」→ 结局 9「The Night We Met」</b></li>
+      <li><b>「去往 19 年」→ 结局 10「My Body Is A Cage」</b></li>
+    </ul>
+  </li>
+  <li><b>「一定还有别的方法……！」</b>（<span class="c-red">需已看过结局 9 或 10，且 he_lp &lt; 30</span>）→ 真线「B 世界」→ 进入第九章</li>
+</ul>
+
+<div class="card warn">
+  <h4>真线里的两个陷阱</h4>
+  <p>选了真线并不安全，中途还有两处会把你送回结局：</p>
+  <ul style="margin-bottom:0">
+    <li><b>湖边</b>：「跳入湖中」才是真线（去救诺亚）；选「一定是错觉……」会再给你一次去 14 年 / 19 年的机会，即结局 9 / 10。</li>
+    <li><b>梦境（过去的完美世界）</b>：这里会出现「迎接他们」与「离开这里」——<b>「迎接他们」= 结局 10</b>（并留下「真结局失败」标记）；必须选「离开这里」才能抵达 B 世界、进入第九章。</li>
+  </ul>
+</div>
+
+<table>
+  <caption>he_lp 的全部来源（想走真线就把这几处让给诺亚）</caption>
+  <thead><tr><th style="width:280px">场景</th><th style="width:110px">点数</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>「去往 19 年圣诞，拯救爱德蒙和亨德里克斯」</td><td class="num">+10 he</td><td>对立项「去往诺亚自杀之前」+10 <span class="c-n">n</span></td></tr>
+    <tr><td>「我只是因为测试跳跃功能回来的」</td><td class="num">+10 he</td><td>对立项「我是为了你回来的」+10 <span class="c-n">n</span></td></tr>
+    <tr><td>穿越裂缝时「保持决心」</td><td class="num">+5 he</td><td>对立项「抓紧诺亚」+5 <span class="c-n">n</span></td></tr>
+    <tr><td>诺埃尔相关 ·「反驳她」</td><td class="num">+5 he</td><td>对立项 +5 <span class="c-n">n</span></td></tr>
+    <tr><td>另一处对峙选项</td><td class="num">+5 he</td><td>对立项 +5 <span class="c-n">n</span></td></tr>
+  </tbody>
+</table>
+<p class="muted">结论：想同时拿到「看海」+「真线」，he_lp 只能停在 20 —— 也就是只拿两处 +10、放弃全部 +5；更稳妥的做法是全程优先诺亚选项（he_lp ≈ 0～10）。</p>
+
+<h3>4.8 第十章 · MB 顺从度与「献身」 <span class="tag">结局 11</span></h3>
+<p>第十章前半段你会在 MB 研究院接受监视。这里的隐藏数值是 <b>mb_lp（顺从/配合度）</b>，满分 55：</p>
+<table>
+  <thead><tr><th style="width:300px">场景</th><th style="width:100px">mb_lp</th></tr></thead>
+  <tbody>
+    <tr><td>醒来后向 EV「承认」</td><td class="num">+5</td></tr>
+    <tr><td>EV 宅邸的两处配合回答</td><td class="num">+5 / +5</td></tr>
+    <tr><td>裂缝实验 · 描述与选择（三处）</td><td class="num">+5 / +5 / +10</td></tr>
+    <tr><td>与莱昂对话后「直接回家」</td><td class="num">+5</td></tr>
+    <tr><td>与安吃饭时「尝试继续研究」</td><td class="num">+10</td></tr>
+    <tr><td>实验中的另一处顺从选项</td><td class="num">+5</td></tr>
+  </tbody>
+</table>
+<p>之后在被拉回裂缝、伸手触碰诺亚的那场戏末尾判定：</p>
+<ul>
+  <li><b>mb_lp ≥ 30　或　当天没陪安外出</b> → 结局 11「献身」（被 EV 当作实验体，游戏结束）</li>
+  <li><b>mb_lp &lt; 30 且 选了「提出去别处走走」</b> → 继续第十一章</li>
+</ul>
+<div class="card warn">
+  <h4>最容易误触的结局</h4>
+  <p style="margin:0">和安吃饭时那句「尝试继续研究」<b>同时</b>加了 +10 并直接把「陪安外出」标记设为否——也就是说<b>选它必进结局 11</b>。想推主线务必选「提出去别处走走」，并且在前面的 MB 场景里少配合（保持 30 以下）。</p>
+</div>
+
+<h3>4.9 第十二章 · 唯一一处 GAME OVER <span class="tag">非结局</span></h3>
+<p>裂缝房间遭安袭击、子弹射来的瞬间：</p>
+<ul>
+  <li>「把莱昂推到一边」→ 中弹身亡，画面打出 <b>【GAME OVER】</b> 并回到标题（<b>不计入结局，也不会给成就</b>，属于纯粹的死档）</li>
+  <li>「把莱昂带往别处」→ 正确路线，继续第十三章</li>
+</ul>
+
+<h3>4.10 第十三章 · 唯一的最终结局 <span class="tag">结局 12</span></h3>
+<p>终章没有分支结局：三场「任务」章节依次播放（亨德里克斯 / 爱德蒙 / 留在原地的部分），随后是主角与丽莎的收束戏，达成 <b>结局 12「命运之爱 – Amor Fati –」</b>，播放片尾曲并解锁：</p>
+<ul>
+  <li>4 个后日谈章节（12 月 4 日 / 23 日 / 25 日 / 29 日）</li>
+  <li>「音乐盒」功能与壁纸（若尚未拥有 DLC）</li>
+  <li>主菜单背景与主题曲的最终形态</li>
+</ul>
+
+<h2 id="s5">05 · 后日谈的 4 条支线</h2>
+<p class="lead">通关结局 12 后，章节选择里会一次性出现 4 个后日谈。它们<b>不算 12 个结局之一</b>，但亨德里克斯 / 爱德蒙 / 诺亚三篇各有一个「恋爱 / 友情」分岔，取决于篇内的<b>一个关键选择</b>；莱昂篇是单线。</p>
+
+<table>
+  <thead><tr><th style="width:130px">后日谈</th><th style="width:120px">日期</th><th>关键选择</th><th style="width:130px">结果</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="c-h">亨德里克斯</span></td><td>12 月 4 日</td>
+      <td>宴会当晚他问「你会在格林庄园留宿吧？」<br>·「是的，我会留宿」→ 恋爱线<br>·「我比较想要回我自己公寓过夜」→ 友情线</td>
+      <td>恋爱线会走到<b>互赠戒指</b>的求婚场景；友情线则是克制的收尾</td>
+    </tr>
+    <tr>
+      <td><span class="c-e">爱德蒙</span></td><td>12 月 23 日</td>
+      <td>他半开玩笑地问「你也爱我吧？」<br>·「开玩笑地回应他」→ <b>友情线</b><br>·「（这种问题，我无法回复啊……）」→ 恋爱线</td>
+      <td>恋爱线有生日礼物与夜里的独白；友情线是一群人的聚会收尾</td>
+    </tr>
+    <tr>
+      <td><span class="c-n">诺亚</span></td><td>12 月 25 日</td>
+      <td>他宣布拿到交换留学名额<br>·「全心全意祝贺他」→ 友情线<br>·「为他高兴的同时，心中有种说不出的感觉」→ 恋爱线</td>
+      <td>恋爱线是「舍不得他走」的酸涩结局；友情线是热闹的送别</td>
+    </tr>
+    <tr>
+      <td><span class="c-l">莱昂</span></td><td>12 月 29 日</td>
+      <td colspan="2">单线，无分支：和女孩们、诺亚、莱昂一起过年前的最后一段日常，<b>无好感判定</b></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="s6">06 · 全收集流程（推荐顺序）</h2>
+<p class="lead">关键前提：<b>结局 1、2、3、7、8 都不会解锁后续章节</b>，所以「解锁章节」和「收结局」要分开安排。下面这套顺序只需约 3 个主线阶段 + 若干次章节选择短跑。</p>
+
+<h3>阶段 A · 首周目：把主线推到第 8 章，并拿下结局 9 或 10</h3>
+<ol>
+  <li>第 0～2 章：正常游玩，第 2 章<b>总好感 ≥ 60</b>，丽莎处选「丽莎会永远和我在一起」。</li>
+  <li>第 3 章：春游选<u>同一名角色</u>并把他的好感拉到 40 以上；梦境选「打开电脑」；夜谈别选「我要离开这里」。</li>
+  <li>第 4 章：随意（只影响本章 H/E 的插曲）。</li>
+  <li><b>第 5 章：全程偏向亨德里克斯</b> → 解锁 H 线。</li>
+  <li><b>第 6 章：选「亨德里克斯 - 个人线」，并把 h_lp 控制在 ≤ 80</b>（例如放弃那个 +20）→ 走主线，亨德里克斯死亡。</li>
+  <li>第 7 章：冷淡选项最多选两个，<b>绝不「关闭页面」</b>；诺亚遗体前选「抬头看」。</li>
+  <li>第 8 章：最终菜单「已经没有别的方法了」→<b>「去往 14 年」拿结局 9</b>（或「去往 19 年」拿结局 10）。<span class="muted">这会把 <code>已看过 9/10</code> 的标记永久写入存档，是后面真线的前提。</span></li>
+</ol>
+
+<h3>阶段 B · 二周目第 8 章：真线 → 结局 12</h3>
+<ol>
+  <li>章节选择进入第八章，<b>全程优先诺亚选项</b>，确保 <b>he_lp &lt; 30</b>（最好 ≤ 20，顺便解锁看海 + 诺亚恋爱场景）。</li>
+  <li>最终菜单选 <b>「一定还有别的方法……！」</b> → 湖边「跳入湖中」→ 梦境<b>「离开这里」</b> → B 世界。</li>
+  <li>第 9 章：调查章，随意。</li>
+  <li><b>第 10 章：与安吃饭时选「提出去别处走走」，其余 MB 场景保持低配合（mb_lp &lt; 30）</b> → 继续第 11 章。</li>
+  <li>第 12 章：裂缝房间选<b>「把莱昂带往别处」</b>。</li>
+  <li>第 13 章：一路到底 → <b>结局 12</b>，后日谈与音乐盒同时解锁。</li>
+</ol>
+
+<h3>阶段 C · 章节选择补完剩余结局</h3>
+<table>
+  <caption>按「一次短跑收一个」的方式效率最高；每次进章都会重置好感，所以不用担心历史数值。</caption>
+  <thead><tr><th style="width:80px">目标</th><th style="width:110px">进入章节</th><th>操作</th></tr></thead>
+  <tbody>
+    <tr><td class="num">结局 1</td><td>第二章</td><td>把总分压到 60 以下：无视爱德蒙的打架、跳过图书馆之夜、多选沉默项</td></tr>
+    <tr><td class="num">结局 2</td><td>第二章</td><td>总分 ≥ 60，丽莎处选「我要永远和丽莎在一起」</td></tr>
+    <tr><td class="num">结局 3</td><td>第三章</td><td>二选一：春游对象好感不到 40；或与女孩同住并在夜谈选「我要离开这里」</td></tr>
+    <tr><td class="num">结局 4</td><td>第三章</td><td>「重复的黄昏」梦境选「去睡觉」</td></tr>
+    <tr><td class="num">结局 5</td><td>第五章 → 第六章</td><td>先在第五章<b>全程偏向爱德蒙</b>解锁 E 线；第六章走 E 线并拿满 ≥ 90 →「用唯一的窗户逃走」</td></tr>
+    <tr><td class="num">结局 6</td><td>第六章</td><td>走 H 线，按 4.4 表拿满 ≥ 90 →「告诉亨德里克斯有关玛丽亚的真相」</td></tr>
+    <tr><td class="num">结局 7</td><td>第七章</td><td>冷淡选项选满三个（≥ 15）→ 莱昂处自动进入；或直接「关闭页面」</td></tr>
+    <tr><td class="num">结局 8</td><td>第七章</td><td>点数 &lt; 15，诺亚遗体前选「回到那个黄昏……」</td></tr>
+    <tr><td class="num">结局 9 / 10</td><td>第八章</td><td>两个都走过的话，缺哪个补哪个（14 年 = 9，19 年 = 10）；建议顺手把 n_lp 拉到 85 看追加场景</td></tr>
+    <tr><td class="num">结局 11</td><td>第十章</td><td>与安吃饭选「尝试继续研究」（一步到位），或在 MB 处处配合把 mb_lp 攒到 30 以上</td></tr>
+  </tbody>
+</table>
+
+<div class="card tip">
+  <h4>存档建议</h4>
+  <p style="margin:0">在三处存「分歧前存档」最省时间：<b>第六章最终菜单前</b>（一个存档可同时收 Dream Ending 与主线）、<b>第七章莱昂场景前</b>（坏点判定点）、<b>第八章最终菜单前</b>（一次存档可做 9 / 10 / 真线三种走向，前提是已满足真线条件）。</p>
+</div>
+
+<h2 id="s7">07 · 常见踩坑清单</h2>
+<div class="card">
+  <ul style="margin:0">
+    <li><b>「好感度明明很高，第六章却没有隐藏选项」</b>——好感按章清零，第六章只看本章的分数。前几章的好感不计入。</li>
+    <li><b>「想继续主线却被卡在第六章结束了」</b>——多半是分数 ≥ 90 后误点了那个隐藏选项。读档改选另一个即可继续。</li>
+    <li><b>「第八章的真线选项是灰的」</b>——两个原因：还没看过结局 9 或 10（读档/重打第 8 章先收一个），或 he_lp 已经 ≥ 30（重打时少选「拯救两人」类选项）。</li>
+    <li><b>「第十章莫名其妙就结局了」</b>——和安吃饭那句「尝试继续研究」直接等于结局 11，是设计上最阴的一处。</li>
+    <li><b>「第十二章突然 GAME OVER」</b>——那个选项是死档而非结局，往回读档选另一个即可，不影响收集。</li>
+    <li><b>「早期结局打完，下一章没解锁」</b>——结局 1、2、3、7、8 都会中断主线。解锁章节必须走「继续」的那条路。</li>
+    <li><b>「两条第六章线只能玩一条」</b>——第 5 章的解锁标记按章末好感比较决定，跑两遍第五章即可把两条都点亮，之后第 6 章菜单会同时出现两个入口。</li>
+    <li><b>「诺亚的恋爱场景没出现」</b>——需要第八章 n_lp ≥ 85，而满分 100 里有 20 分只在「我们去看海吧」路线上（该选项要求 he_lp ≤ 20）。</li>
+  </ul>
+</div>
+
+<div class="divider"></div>
+
+<div class="card">
+  <h4>文档信息</h4>
+  <div class="kv" style="margin-top:6px">
+    <div>对象版本</div><div>The Retrospection Of Tomorrow（Steam 版，Ren'Py 8.1.3 运行库）</div>
+    <div>数据来源</div><div>游戏内 <code>scripts.rpa</code> 反编译后的剧本逻辑：所有阈值、加点数值、判定位置均取自脚本本身，非推测</div>
+    <div>结局总数</div><div>12 个（对应成就 ACH_END_1 ～ ACH_END_12）+ 4 个后日谈</div>
+    <div>适用范围</div><div>简体中文版；英文版文本不同但分支逻辑完全一致</div>
+  </div>
+</div>
+
+<footer>
+  本攻略含完整剧透。若发现与后续更新版本不符，以游戏内「数据追踪」界面显示的实时数值为最终依据。
+</footer>
+
+</div>
+</body>
+</html>

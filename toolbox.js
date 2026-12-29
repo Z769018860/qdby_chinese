@@ -3,7 +3,7 @@ const TOOLBOX_HTML = String.raw`<dialog id="toolboxDialog" class="toolboxDialog"
     <button class="viewerClose" id="toolboxClose" type="button" aria-label="关闭">×</button>
       <div class="toolboxCard">
         <h2 id="toolboxTitle">个人工具箱</h2>
-        <p class="panelLead">收录猫狗主题整活页面与实用工具。</p>
+        <p class="panelLead">收录猫狗主题整活页面与实用工具。游戏攻略已移至 <a href="guides.html">攻略站 →</a></p>
 
         <div class="toolboxLayout">
         <section class="coinLab" aria-labelledby="coinLabTitle">
@@ -33,20 +33,6 @@ const TOOLBOX_HTML = String.raw`<dialog id="toolboxDialog" class="toolboxDialog"
         <aside class="toolboxLinks" aria-label="工具页面链接">
           <h3 class="toolboxLinksTitle">其他工具页面</h3>
           <div class="toolboxGrid">
-          <a class="toolboxBtn" href="poem-for-the-caged.html" target="_blank" rel="noopener">
-            <span class="toolboxEmoji" aria-hidden="true">🕊️</span>
-            <span>
-              <strong>囚笼之诗攻略</strong>
-              <small>109 项 CG 收集 · 全成就与结局 · 剧透</small>
-            </span>
-          </a>
-          <a class="toolboxBtn" href="funeral-for-the-sun.html" target="_blank" rel="noopener">
-            <span class="toolboxEmoji" aria-hidden="true">🌅</span>
-            <span>
-              <strong>太阳的葬礼攻略</strong>
-              <small>《Funeral for the Sun》分章肖像推理 · 可交互关系图 · 合并/姓名/连线全表</small>
-            </span>
-          </a>
           <a class="toolboxBtn" href="catdog-main/index.html" target="_blank" rel="noopener">
             <span class="toolboxEmoji" aria-hidden="true">🪙</span>
             <span>

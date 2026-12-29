@@ -252,6 +252,20 @@ tbody tr:hover{ background:#fcfcff; }
 .ndGoIcon{ font-size:11px; opacity:.75; }
 .ndGoPwd{ font-weight:600; color:#1f5fa8; font-size:10.5px; }
 .ndGo--big{ padding:4px 12px; font-size:12.5px; }
+/* 拿链接处的高亮提醒：提取码是网盘的，解压密码只在视频简介里 */
+.ndPwdTip{
+  display:inline-flex;
+  align-items:center;
+  margin-left:8px;
+  padding:2px 9px;
+  border-radius:999px;
+  background:#fff6e5;
+  border:1px solid #f2d9a8;
+  color:#8a5a00;
+  font-size:11.5px;
+  font-weight:700;
+  white-space:nowrap;
+}
 
 .ndState{
   font-size:10.5px;

@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《TR-49》完整推理线路图 · 全档案关联与推理依据攻略 | 青灯不弈</title>
+<meta name="description" content="《TR-49》（inkle，2026）中文攻略：121 份档案的可交互推理流程图（每个代码的依据、正文引链与推导出口），按剧情顺序的分幕脉络，代码规则与全代码对照表，MA-23 迷宫甩牛头人路线，WI-11 口令推导、四结局与 21 项成就。">
+<style>
+:root{
+  --bg:#050a07; --bg2:#08110c; --panel:#0a1510; --panel2:#0d1c14;
+  --line:#1c3a2a; --line2:#2a5a40;
+  --grn:#9dff8c; --grn2:#c8ffbc; --dim:#5e9a74; --dim2:#3f7355;
+  --cy:#6fe3ff; --amb:#ffc14d; --vio:#c9a7ff; --yel:#ffe066; --red:#ff7b6b; --pink:#ff9ad5;
+  --ink:#d9f5df;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Courier New",Consolas,"SFMono-Regular",Menlo,ui-monospace,monospace;
+  font-size:15px;line-height:1.75;
+  background-image:
+    radial-gradient(1100px 520px at 15% -5%, rgba(60,255,140,.09), transparent 60%),
+    radial-gradient(900px 500px at 100% 8%, rgba(255,180,70,.06), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(120,255,160,.035) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(120,255,160,.035) 0 1px, transparent 1px 34px);
+}
+a{color:var(--cy)}
+::selection{background:rgba(157,255,140,.28)}
+
+/* CRT overlay */
+.crt{position:fixed;inset:0;pointer-events:none;z-index:99;
+  background:
+   repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px),
+   radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+  mix-blend-mode:multiply}
+.crt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 0%, rgba(160,255,170,.05) 50%, transparent 100%);
+  animation:roll 9s linear infinite;opacity:.7}
+@keyframes roll{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(5,10,7,.92);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.topbar .in{display:flex;align-items:center;gap:18px;padding:8px 20px;max-width:1280px;margin:0 auto;font-size:12px;letter-spacing:.08em}
+.brand{color:var(--grn);text-shadow:0 0 10px rgba(157,255,140,.5);white-space:nowrap}
+.brand b{color:var(--amb)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;overflow:auto}
+.nav a{color:var(--dim);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--grn)}
+
+/* hero */
+header.hero{padding:54px 0 30px;position:relative;overflow:hidden}
+.boot{font-size:12px;color:var(--dim);line-height:1.9;min-height:96px;white-space:pre-wrap}
+.boot b{color:var(--grn);font-weight:400}
+.boot .ok{color:var(--amb)}
+h1.glitch{
+  font-size:clamp(34px,6.4vw,74px);line-height:1.05;margin:14px 0 6px;color:var(--grn2);letter-spacing:.02em;
+  text-shadow:0 0 22px rgba(157,255,140,.35), 3px 0 0 rgba(255,90,80,.35), -3px 0 0 rgba(80,220,255,.28);
+  font-weight:700;animation:glitch 7s infinite}
+@keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-2deg)}94%{transform:translate(-3px,1px)}95%{transform:none}}
+h1.glitch small{display:block;font-size:.32em;color:var(--amb);letter-spacing:.32em;margin-bottom:10px;text-shadow:none;font-weight:400}
+.sub{color:var(--ink);max-width:860px;margin:14px 0 18px;font-size:15.5px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.tag{border:1px solid var(--line2);color:var(--grn);padding:2px 9px;font-size:12px;border-radius:2px;background:rgba(20,50,32,.5)}
+.tag.a{color:var(--amb);border-color:#5c4520}
+.tag.c{color:var(--cy);border-color:#1f4c5c}
+
+/* sections */
+main{padding-bottom:60px}
+section{padding:30px 0 8px;border-top:1px dashed var(--line);margin-top:26px}
+h2{font-size:22px;color:var(--grn);margin:0 0 6px;letter-spacing:.04em;text-shadow:0 0 14px rgba(157,255,140,.35)}
+h2 .no{color:var(--amb);margin-right:8px;font-size:.8em}
+.lead{color:var(--dim);margin:0 0 16px;font-size:14px}
+h3{font-size:16px;color:var(--amb);margin:26px 0 8px;letter-spacing:.03em}
+h3::before{content:"▸ ";color:var(--grn)}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.note,.warn,.tip{border:1px solid var(--line);border-left:3px solid var(--grn);background:rgba(14,32,22,.6);padding:10px 14px;margin:12px 0;font-size:14px}
+.warn{border-left-color:var(--red)}
+.warn b{color:var(--red)}
+.tip{border-left-color:var(--amb)}
+.tip b{color:var(--amb)}
+
+/* cards of rules */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.rule{border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,44,30,.65),rgba(8,16,12,.65));padding:14px 16px;position:relative}
+.rule::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--grn)}
+.rule h4{margin:0 0 6px;font-size:14px;color:var(--grn);letter-spacing:.06em}
+.rule p{font-size:13.5px;margin:4px 0;color:var(--ink)}
+.rule code,.k{background:#0e1f16;border:1px solid var(--line);padding:0 5px;color:var(--grn2);font-family:inherit;font-size:.95em}
+.rule small{color:var(--dim);display:block;margin-top:6px;font-size:12px}
+
+/* interactive graph */
+#graphsec{border-top:none}
+.gwrap{position:relative;border:1px solid var(--line2);background:
+  radial-gradient(900px 500px at 30% 20%, rgba(50,140,90,.12), transparent 60%),
+  linear-gradient(0deg, rgba(8,18,12,.95), rgba(6,12,9,.95));
+  box-shadow:0 0 0 1px rgba(0,0,0,.6) inset, 0 0 40px rgba(60,255,140,.06)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);background:rgba(8,16,12,.8)}
+.searchbox{position:relative;flex:1 1 240px;max-width:340px}
+.searchbox input{width:100%;background:#06110b;border:1px solid var(--line2);color:var(--grn2);padding:7px 10px;font-family:inherit;font-size:13px;outline:none}
+.searchbox input:focus{border-color:var(--grn);box-shadow:0 0 0 2px rgba(157,255,140,.15)}
+.sug{position:absolute;top:100%;left:0;right:0;z-index:30;background:#08130d;border:1px solid var(--line2);display:none;max-height:260px;overflow:auto}
+.sug.on{display:block}
+.sug button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:7px 10px;font-family:inherit;font-size:12.5px;cursor:pointer}
+.sug button:hover{background:rgba(157,255,140,.12)}
+.sug button b{color:var(--grn);margin-right:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:rgba(8,16,12,.5)}
+.chip{background:none;border:1px solid var(--line2);color:var(--dim);padding:4px 10px;font-family:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--grn2);border-color:var(--grn)}
+.chip.on{background:rgba(157,255,140,.14);color:var(--grn);border-color:var(--grn);box-shadow:0 0 12px rgba(157,255,140,.2)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:7px 12px;font-size:11.5px;color:var(--dim);border-bottom:1px solid var(--line)}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:-1px;border:1px solid currentColor}
+.zoombtns{display:flex;gap:4px}
+.zbtn{background:#0a1a12;border:1px solid var(--line2);color:var(--grn);width:30px;height:30px;font-family:inherit;font-size:15px;cursor:pointer;line-height:1}
+.zbtn.wide{width:auto;padding:0 9px;font-size:12px}
+.zbtn:hover{border-color:var(--grn);box-shadow:0 0 10px rgba(157,255,140,.25)}
+
+.stage{position:relative;height:70vh;min-height:520px;overflow:hidden;touch-action:none}
+#graph{width:100%;height:100%;display:block;cursor:grab}
+#graph.grabbing{cursor:grabbing}
+/* svg nodes */
+.node{cursor:pointer}
+.node .nb{fill:#0a1811;stroke:#3a6b50;stroke-width:1.2}
+.node .ac{fill:currentColor}
+.node .c{fill:currentColor;font:700 13px "Courier New",monospace;letter-spacing:.06em}
+.node .t{fill:#cfe9d5;font:12px "Courier New",monospace}
+.node:hover .nb{stroke:currentColor;stroke-width:1.8;filter:drop-shadow(0 0 6px currentColor)}
+.node.sel .nb{stroke:var(--grn2);stroke-width:2.2;fill:#12301f;filter:drop-shadow(0 0 10px rgba(157,255,140,.7))}
+.node.sel .c{fill:var(--grn2)}
+.node.near .nb{stroke:currentColor;stroke-width:1.8}
+.node.dim{opacity:.13}
+.node.dim:hover{opacity:.6}
+.node.k-book{color:var(--grn)} .node.k-journal{color:var(--cy)} .node.k-log{color:var(--amb)}
+.node.k-idx{color:var(--vio)} .node.k-maze{color:var(--yel)} .node.k-sys{color:var(--red)} .node.k-cmd{color:var(--pink)}
+.node.k-cmd .nb{stroke-dasharray:4 3}
+.edge{fill:none;stroke:#2e5c45;stroke-width:1.1;opacity:.55}
+.edge.hot{stroke:var(--grn);stroke-width:1.9;opacity:1;filter:drop-shadow(0 0 5px rgba(157,255,140,.6))}
+.edge.back{stroke-dasharray:3 4}
+.edge.dim{opacity:.06}
+.elabel{fill:var(--grn2);font:11px "Courier New",monospace;paint-order:stroke;stroke:#050a07;stroke-width:4;opacity:0;pointer-events:none}
+.elabel.on{opacity:1}
+.lane{fill:var(--dim2);font:700 12px "Courier New",monospace;letter-spacing:.05em;opacity:.9}
+
+/* minimap */
+.mini{position:absolute;right:10px;bottom:10px;width:168px;height:104px;background:rgba(5,12,8,.86);border:1px solid var(--line2);cursor:crosshair}
+.mini rect.d{stroke:none}
+.mini #vp{fill:rgba(157,255,140,.12);stroke:var(--grn);stroke-width:14;vector-effect:non-scaling-stroke}
+
+/* detail panel */
+.panel{position:absolute;top:0;right:0;width:370px;max-width:88%;height:100%;background:rgba(7,14,10,.96);border-left:1px solid var(--line2);
+  transform:translateX(102%);transition:transform .22s ease;overflow:auto;padding:16px 18px 26px;z-index:20;box-shadow:-12px 0 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+.panel .ph{font-size:11px;color:var(--dim);letter-spacing:.14em;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:10px}
+.panel .pcode{font-size:30px;color:var(--grn);letter-spacing:.08em;text-shadow:0 0 16px rgba(157,255,140,.45);line-height:1.1}
+.panel .ptitle{font-size:17px;color:var(--grn2);margin:4px 0 2px}
+.panel .pmeta{font-size:12.5px;color:var(--dim);margin-bottom:12px}
+.panel .pkind{display:inline-block;border:1px solid var(--line2);padding:0 6px;margin-right:6px;font-size:11px;color:var(--amb)}
+.panel dl{margin:0}
+.panel dt{font-size:11px;color:var(--amb);letter-spacing:.12em;margin-top:14px;border-left:2px solid var(--amb);padding-left:7px}
+.panel dd{margin:5px 0 0;font-size:13.5px;color:var(--ink)}
+.rel{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.rel button{background:#0b1b12;border:1px solid var(--line2);color:var(--grn2);font-family:inherit;font-size:12px;padding:2px 7px;cursor:pointer}
+.rel button:hover{border-color:var(--grn);box-shadow:0 0 8px rgba(157,255,140,.25)}
+.rel button i{color:var(--dim);font-style:normal;margin-left:5px;font-size:11px}
+.panel .close{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--dim);font-size:18px;cursor:pointer}
+.panel .close:hover{color:var(--grn)}
+.phantom{color:var(--dim);font-size:13px;padding:30px 6px;line-height:2}
+.phantom b{color:var(--grn)}
+
+/* step bar */
+.stepbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);background:rgba(8,16,12,.85);flex-wrap:wrap}
+.stepbar .sbtn{background:#0b1e14;border:1px solid var(--line2);color:var(--grn);padding:6px 12px;font-family:inherit;font-size:12.5px;cursor:pointer}
+.stepbar .sbtn:hover{border-color:var(--grn)}
+.stepbar .sbtn:disabled{opacity:.35;cursor:default}
+.stepbar .scount{font-size:12px;color:var(--amb);white-space:nowrap}
+.stepbar .stext{flex:1 1 320px;font-size:13px;color:var(--ink);min-width:220px}
+.stepbar .scode{color:var(--grn);font-weight:700;margin-right:6px}
+
+/* code chips in prose */
+.ck{display:inline-block;background:#0b1b12;border:1px solid var(--line2);color:var(--grn2);font-family:inherit;font-size:12.5px;padding:0 6px;margin:0 1px;cursor:pointer;line-height:1.5}
+.ck:hover{border-color:var(--grn);box-shadow:0 0 8px rgba(157,255,140,.3);color:var(--grn)}
+
+/* acts */
+.acts{display:grid;gap:14px}
+.act{border:1px solid var(--line);background:rgba(10,20,14,.6);padding:14px 18px}
+.act h3{margin-top:0}
+.act .step{counter-increment:step;position:relative;padding-left:34px;margin:9px 0;font-size:14px}
+.act ol{counter-reset:step;list-style:none;padding-left:0;margin:8px 0 0}
+.act .step::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:2px;font-size:11px;color:var(--bg);background:var(--grn);padding:0 4px;line-height:1.5}
+.act .q{color:var(--dim);font-size:12.5px;display:block}
+
+/* tables */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);background:rgba(8,16,12,.6)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th{background:#0f2419;color:var(--grn);font-weight:400;text-align:left;padding:7px 10px;border-bottom:1px solid var(--line2);letter-spacing:.06em;white-space:nowrap;font-size:12px}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:rgba(157,255,140,.05)}
+td.cd{white-space:nowrap;font-weight:700;color:var(--grn)}
+td.tt{color:var(--grn2)}
+td.mu{color:var(--dim);font-size:12px;white-space:nowrap}
+td.out{color:var(--cy);font-size:12px}
+details{border:1px solid var(--line);margin:8px 0;background:rgba(8,16,14,.45)}
+summary{cursor:pointer;padding:9px 12px;color:var(--grn);font-size:14px;letter-spacing:.03em}
+summary:hover{background:rgba(157,255,140,.06)}
+summary .n{color:var(--dim);font-size:12px;margin-left:8px}
+details[open] summary{border-bottom:1px solid var(--line)}
+
+/* endings */
+.endings{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.ending{border:1px solid var(--line);background:rgba(10,20,14,.7);padding:14px 16px;position:relative}
+.ending .id{font-size:20px;color:var(--amb);letter-spacing:.08em}
+.ending .nm{font-size:14px;color:var(--grn2);margin:2px 0 8px}
+.ending p{font-size:13px;margin:5px 0}
+.ending .del{color:var(--red)}
+.ending .good{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px;font-size:12.5px;color:var(--dim)}
+
+/* maze flow */
+.maze{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:12.5px}
+.maze .m{border:1px solid var(--yel);color:var(--yel);padding:3px 8px;background:rgba(60,50,10,.35)}
+.maze .ar{color:var(--dim)}
+.maze .bad{border-style:dashed;border-color:var(--dim);color:var(--dim);background:none}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--dim);font-size:12.5px}
+footer b{color:var(--grn)}
+
+@media(max-width:900px){
+  .rules{grid-template-columns:1fr}
+  .endings{grid-template-columns:1fr}
+  .panel{width:100%;max-width:100%;top:auto;bottom:0;height:62%;transform:translateY(104%);border-left:0;border-top:1px solid var(--line2)}
+  .panel.open{transform:none}
+  .mini{display:none}
+  .stage{height:62vh;min-height:420px}
+}
+</style>
+</head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+
+<div class="topbar"><div class="in">
+  <div class="brand">TR-49 <b>//</b> TEXTUAL REASSOCIATOR <b>//</b> 攻略终端</div>
+  <nav class="nav">
+    <a href="#rules">规则</a><a href="#graphsec">推理流程图</a><a href="#acts">分幕攻略</a>
+    <a href="#maze">迷宫</a><a href="#ending">密码与结局</a><a href="#index">全档案索引</a><a href="#codes">代码总表</a><a href="#ach">成就</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+<header class="hero">
+  <p style="margin:0 0 10px"><a href="guides.html" style="color:var(--cy);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:4px 12px;font-size:12.5px;display:inline-block">← 返回攻略站</a></p>
+  <div class="boot" id="boot"></div>
+  <h1 class="glitch"><small>INKLE · 2026 · 叙事推理</small>《TR-49》完整推理线路图</h1>
+  <p class="sub">二战密码机 TR-49、地下墓室、五十个被它吞掉的资料源。下面是 <b>121 份档案</b>的推理流程：每个代码从哪来、正文引到哪张卡、又推得出哪些卡；再按剧情顺序从 <span class="k">TR-49</span> 一路排到四个结局。</p>
+  <div class="tags">
+    <span class="tag">✓ 121 个档案节点</span><span class="tag">✓ 259 条推理边</span>
+    <span class="tag a">✓ 可拖拽 / 缩放 / 搜索 / 分篇章高亮</span><span class="tag c">✓ 全 4 结局 · 21 成就</span>
+  </div>
+  <div class="note"><b>操作：</b>拖动平移、滚轮缩放；点节点看依据与前后关联；可按篇章筛选，或用“主线步骤”顺序走一遍。正文里的代码按钮都可点击，会跳到图上并打开详情。</div>
+</header>
+
+<main>
+
+<!-- ============ 规则 ============ -->
+<section id="rules">
+  <h2><span class="no">01</span>先记住三条铁律：这游戏的代码是怎么算出来的</h2>
+  <p class="lead">TR-49 的每个代码都是「两个字母 + 两个数字」。绝大多数卡住的地方不是没读到线索，而是没把线索换算成代码。</p>
+  <div class="rules">
+    <div class="rule">
+      <h4>铁律一 · 出版物与日志</h4>
+      <p><b>作者/刊物首字母 + 年份后两位</b></p>
+      <p><span class="k">QL + 1918 → QL-18</span> <span class="k">CC + 1949 → CC-49</span></p>
+      <p><span class="k">AJ + 1926 → AJ-26</span> <span class="k">LR + 1900 → LR-00</span></p>
+      <small>年份可能是出版年、写作年，或日记的条目年。CC-49/59/69/76/79 就是“每十年一条”。</small>
+    </div>
+    <div class="rule">
+      <h4>铁律二 · 作者索引卡</h4>
+      <p><b>首字母 + 出生年</b>（不是出版年）</p>
+      <p>QL 死于 1924 年、享年 68 → 生于 1856 → <span class="k">QL-56</span></p>
+      <p>EM 生于 1909 → <span class="k">EM-09</span>（列出她全部著作）</p>
+      <small>这条规则在迷宫尽头 <span class="k">AC-70</span> 才明确告诉你：每位贡献者都有一张按<b>出生年</b>编号的索引卡。</small>
+    </div>
+    <div class="rule">
+      <h4>铁律三 · 四字暗码</h4>
+      <p><b>前两字母原样 + 后两字母按“七段数码字形”换成数字</b></p>
+      <p><span class="k">MAKE→MA-43</span> <span class="k">HEAL→HE-47</span> <span class="k">WIPE→WI-93</span> <span class="k">DEEP→DE-39</span></p>
+      <p><span class="k">WORD→WO-40</span> <span class="k">STOP→ST-09</span> <span class="k">EDIT→ED-17</span> <span class="k">LIST→LI-57</span></p>
+      <p><span class="k">LAST→LA-57</span> <span class="k">PREVIOUS→PR-37</span> <span class="k">ABBI→AB-81</span> <span class="k">ALIZ→AL-12</span></p>
+      <small>对应关系：O=0、I/L=1、Z=2、E=3、A/K=4、S=5、T=7、B=8、P=9。正文里加粗的四个字母多半是暗码。</small>
+    </div>
+  </div>
+
+  <h3>页面本身怎么读</h3>
+  <ul>
+    <li><b>乱码标题</b>：新条目打开时标题是打散的。把正文里<b>高亮加粗的词</b>拖进标题槽拼回去（拼对即“命名”，计入 TI 成就；拼错代价很小）。</li>
+    <li><b>正文批注</b>：每条由「资料源原文 + 上传者批注」组成，批注里常有年份、人名、书名与直接可点的链接。</li>
+    <li><b>底部链接</b>：可点的代码；旁边的四字母词（如 MAKE/WIPE）是暗码，要自己换算后<b>手动输入</b>。</li>
+    <li><b>私人代码</b>：<button class="ck" data-code="CC-11">CC-11</button><button class="ck" data-code="BE-47">BE-47</button><button class="ck" data-code="AL-12">AL-12</button> 是三位档案员各自的批注层，输入它们能看到某人对任意条目的旁批——也是大量隐藏线索的所在。</li>
+  </ul>
+
+  <h3>常用命令速查</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>代码</th><th>暗码 / 来源</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td class="cd">TR-49</td><td class="mu">开局输入</td><td>开机索引；给出 LA-57 / ED-17 / XX-00（成就 B0-07）</td></tr>
+      <tr><td class="cd">PR-37</td><td class="mu">PREVIOUS</td><td>返回上一个访问的条目</td></tr>
+      <tr><td class="cd">LA-57</td><td class="mu">LAST</td><td>跳到最后一个被创建的条目 → 开局即 ES-92</td></tr>
+      <tr><td class="cd">LI-57</td><td class="mu">LIST</td><td>列出该刊物/作者已发现的条目与期号（补 AJ / LR 年表用）</td></tr>
+      <tr><td class="cd">ED-17</td><td class="mu">EDIT</td><td>资料源控制：MAKE（MA-43）/ WIPE（WI-93）</td></tr>
+      <tr><td class="cd">MA-43</td><td class="mu">MAKE</td><td>资料源重组；输入 DE-39 打开深层存储 DEEP</td></tr>
+      <tr><td class="cd">WI-93</td><td class="mu">WIPE</td><td>剥离条目；需要口令 WO-40 → WI-11</td></tr>
+      <tr><td class="cd">HE-47</td><td class="mu">HEAL</td><td>修复乱码界面</td></tr>
+      <tr><td class="cd">WO-40 / DE-39 / DI-59</td><td class="mu">WORD / DEEP / DISPLAY</td><td>口令入口 / 深层存储 / 显示 50 源修订统计</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 交互图 ============ -->
+<section id="graphsec">
+  <h2><span class="no">02</span>可交互推理流程图：谁推理出谁</h2>
+  <p class="lead">横轴按年代或解锁先后，纵轴按书系与人物分轨。箭头方向就是推理方向：从 A 的正文或线索得到 B。线上的字是依据，悬停可见。</p>
+  <div class="gwrap">
+    <div class="toolbar">
+      <div class="searchbox">
+        <input id="q" autocomplete="off" placeholder="搜索：代码 / 书名 / 作者，如 CC-49、校准、艾玛">
+        <div class="sug" id="sug"></div>
+      </div>
+      <div class="zoombtns">
+        <button class="zbtn" id="zin" title="放大">＋</button>
+        <button class="zbtn" id="zout" title="缩小">－</button>
+        <button class="zbtn wide" id="zfit" title="适应窗口">适应</button>
+        <button class="zbtn wide" id="zstart" title="回到开机起点">起点</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="legend">
+      <span><i style="color:var(--grn)"></i>书籍 / 著作</span>
+      <span><i style="color:var(--cy)"></i>期刊 / 出版社</span>
+      <span><i style="color:var(--amb)"></i>日志 / 信件 / 私人批注</span>
+      <span><i style="color:var(--vio)"></i>作者索引卡</span>
+      <span><i style="color:var(--yel)"></i>迷宫</span>
+      <span><i style="color:var(--red)"></i>机器 / 系统</span>
+      <span><i style="color:var(--pink);border-style:dashed"></i>命令 / 选项码</span>
+    </div>
+    <div class="stage" id="stage">
+      <svg id="graph" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/>
+          </marker>
+        </defs>
+        <g id="world">
+          <g id="lanes"></g><g id="edges"></g><g id="elabels"></g><g id="nodes"></g>
+        </g>
+      </svg>
+      <svg class="mini" id="mini" preserveAspectRatio="xMidYMid meet"></svg>
+      <aside class="panel" id="panel"><button class="close" id="pclose">×</button><div id="pbody"></div></aside>
+    </div>
+    <div class="stepbar">
+      <button class="sbtn" id="sprev">◀ 上一步</button>
+      <span class="scount" id="scount">主线步骤 0 / 0</span>
+      <button class="sbtn" id="snext">下一步 ▶</button>
+      <div class="stext" id="stext">点“下一步”按主线顺序走一遍；每一步都会高亮对应的推理边。也可以直接点图上的节点自由探索。</div>
+    </div>
+  </div>
+  <div class="note">为什么有的线看着“跳”？比如 <b>ES-92 → CC-49</b>：ES-92 正文里点 CC 和 49 两处链接即可；<b>CC-49 → QL-18</b> 则要把“《校准》、QL、1918”拼成代码自己输。每条线都表示“读到 A 就能推出 B”；连线分正文直接链接（实线）与换算/年表/索引/系统（虚线或标注）。</div>
+</section>
+
+<!-- ============ 分幕攻略 ============ -->
+<section id="acts">
+  <h2><span class="no">03</span>按剧情进展的详细推理脉络</h2>
+  <p class="lead">下面是同一条主线的文字版（顺序即推荐推进顺序）。每一条里的代码都能点。</p>
+  <div class="acts">
+
+    <div class="act">
+      <h3>第一幕 · 开机与第一条链（0 → 第一个 10 来源）</h3>
+      <p>你（阿比）在地下墓室的机器前醒来，对讲机里是上面望风的利亚姆。此时机器只认代码，先按屏幕提示来：</p>
+      <ol>
+        <li class="step"><button class="ck" data-code="TR-49">TR-49</button> 开机（成就 B0-07）。页面里直接点 <button class="ck" data-code="LA-57">LA-57</button>、<button class="ck" data-code="ED-17">ED-17</button>、<button class="ck" data-code="XX-00">XX-00</button> 都行。<span class="q">这一页告诉你：所有代码都是 XX-00 形式；并出现了两个四字暗码 MAKE / WIPE 的影子。</span></li>
+        <li class="step"><b>LA-57</b> = LAST：跳到"最后一个条目" → <button class="ck" data-code="ES-92">ES-92</button>《碎码》。这是艾玛（ES）在 1999 年写的日志——但打开时标题是乱的，先把标题拼回去。</li>
+        <li class="step"><button class="ck" data-code="ES-92">ES-92</button> 正文里点 <b>CC</b> 与 <b>49</b> 两处链接 → <button class="ck" data-code="CC-49">CC-49</button>。<span class="q">依据：“父亲…在’49 年留下的词条”。</span></li>
+        <li class="step"><button class="ck" data-code="CC-49">CC-49</button>：基石之作《校准》，作者署名 QL，1918 年出版 → 手动输入 <button class="ck" data-code="QL-18">QL-18</button>。<span class="q">这是全游戏第一次“换算”：QL + 18。</span></li>
+        <li class="step"><button class="ck" data-code="QL-18">QL-18</button>：QL 在 1918 后六年去世，遗孀拍卖原稿；他死后两年（1926）《学院派期刊》评过这本书 → <button class="ck" data-code="QL-24">QL-24</button>、<button class="ck" data-code="AJ-26">AJ-26</button>。</li>
+        <li class="step"><button class="ck" data-code="QL-24">QL-24</button>：死于 68 岁 → 生年 1856 → <button class="ck" data-code="QL-56">QL-56</button>（作者索引，规则要等到 AC-70 才明说，但这里就能先猜）；文里提到肯德里克 1932 年的暗物质论文 → <button class="ck" data-code="PK-32">PK-32</button>；提到 <button class="ck" data-code="AJ-41">AJ-41</button>。</li>
+        <li class="step"><button class="ck" data-code="AJ-26">AJ-26</button>：1926 创刊号，每年一期；正文列了期号表 → <button class="ck" data-code="AJ-27">AJ-27</button> <button class="ck" data-code="AJ-30">AJ-30</button> <button class="ck" data-code="AJ-32">AJ-32</button> <button class="ck" data-code="AJ-35">AJ-35</button> <button class="ck" data-code="AJ-41">AJ-41</button> <button class="ck" data-code="AJ-45">AJ-45</button> <button class="ck" data-code="AJ-68">AJ-68</button> <button class="ck" data-code="AJ-70">AJ-70</button>；主编 <button class="ck" data-code="PL-72">PL-72</button>、其女 <button class="ck" data-code="UL-73">UL-73</button>。</li>
+        <li class="step"><b>10 个来源命名后</b>：机器第一次"用代码说话"——输入私人码 <button class="ck" data-code="CC-11">CC-11</button> 看塞西尔的旁批（成就 CC-11、UN-10）；<button class="ck" data-code="BE-47">BE-47</button>、<button class="ck" data-code="AL-12">AL-12</button> 是另两位档案员的批注层，后面才会用到。<span class="q">先看到的是 CC-11（塞西尔的私人批注）；由它再见到 BE-47，以及 TR-43 / QM-55。BE-47 埋下"密码藏在未出生孩子的名字后"的谜面。</span></li>
+      </ol>
+    </div>
+
+    <div class="act">
+      <h3>第二幕 · 三本刊物与书系（年表是最好用的工具）</h3>
+      <p>第一幕之后地图打开。三本刊物有固定出版节奏，先把"骨架"补齐，再顺着作者名/书名/年份推图书：</p>
+      <ol>
+        <li class="step"><b>《学院派期刊》AJ（1926–1970，共 37 期）</b>：已知 #1, #2, #5, #7, #10, #16（二战停刊后复刊，顺延 17）, #17, #36, #37。AJ-27 给 HP 线（<button class="ck" data-code="HP-06">HP-06</button>→<button class="ck" data-code="HP-08">HP-08</button><button class="ck" data-code="HP-09">HP-09</button><button class="ck" data-code="HP-22">HP-22</button><button class="ck" data-code="HP-56">HP-56</button>）；AJ-35 给 <button class="ck" data-code="JS-31">JS-31</button> 与 <button class="ck" data-code="LR-53">LR-53</button>；AJ-41 给 <button class="ck" data-code="PK-37">PK-37</button><button class="ck" data-code="PK-39">PK-39</button><button class="ck" data-code="TD-41">TD-41</button>；AJ-45 给 <button class="ck" data-code="IA-42">IA-42</button><button class="ck" data-code="PL-72">PL-72</button>；AJ-68/70 给 <button class="ck" data-code="DP-11">DP-11</button><button class="ck" data-code="DP-96">DP-96</button><button class="ck" data-code="CC-69">CC-69</button>。</li>
+        <li class="step"><b>《文学评论》LR（1900 起，两战停刊）</b>：用 <button class="ck" data-code="LI-57">LI-57</button> 对 LR 生成索引可一次看到 #1/#18/#44/#50/#56/#72/#90：<button class="ck" data-code="LR-00">LR-00</button>→<button class="ck" data-code="LR-22">LR-22</button>→<button class="ck" data-code="LR-53">LR-53</button>→<button class="ck" data-code="LR-59">LR-59</button>→<button class="ck" data-code="LR-65">LR-65</button>→<button class="ck" data-code="LR-81">LR-81</button>→<button class="ck" data-code="LR-99">LR-99</button>。LR-53 点破 PK 抄袭 JS-29 并引出 <button class="ck" data-code="PK-51">PK-51</button>；LR-65 评 <button class="ck" data-code="EK-65">EK-65</button>；LR-81 引出 <button class="ck" data-code="XY-78">XY-78</button>、<button class="ck" data-code="EM-09">EM-09</button>。</li>
+        <li class="step"><b>石锤出版社 HP（1906–1922，1956 被考德利买下重开）</b>：<button class="ck" data-code="HP-06">HP-06</button>《石锤宣言》→ <button class="ck" data-code="HP-08">HP-08</button>《末路理论》（与 DP-08 同年打对台）、<button class="ck" data-code="HP-09">HP-09</button>、<button class="ck" data-code="HP-22">HP-22</button>、<button class="ck" data-code="HP-56">HP-56</button>《迷离星界》（给出 <button class="ck" data-code="QL-11">QL-11</button> 与"MAKE 复印"的能力）。</li>
+        <li class="step"><b>《狂暴》七部曲 IA</b>：<button class="ck" data-code="JS-03">JS-03</button>（西尔弗顿索引）会把七卷全列出来：<button class="ck" data-code="IA-32">IA-32</button>→<button class="ck" data-code="IA-33">IA-33</button>→<button class="ck" data-code="IA-35">IA-35</button>→<button class="ck" data-code="IA-37">IA-37</button>→<button class="ck" data-code="IA-39">IA-39</button>→<button class="ck" data-code="IA-40">IA-40</button>→<button class="ck" data-code="IA-42">IA-42</button>。CC-59 说"IA-33 与 JS-38"确认了 IA 就是西尔弗顿的化名。</li>
+        <li class="step"><b>艾玛的改名与合名书名</b>：她婚后从 EM→EK、再 ES，但书名永远用"合名/生造词"（Deadvoice/Doomwild/Greenwalker/Endpeace/Confessionday/Breakcode）。用 <button class="ck" data-code="EM-09">EM-09</button> 一张索引看全：<button class="ck" data-code="EM-36">EM-36</button> <button class="ck" data-code="EM-39">EM-39</button> <button class="ck" data-code="EK-52">EK-52</button> <button class="ck" data-code="EK-65">EK-65</button> <button class="ck" data-code="EK-77">EK-77</button> <button class="ck" data-code="EM-80">EM-80</button> <button class="ck" data-code="ES-92">ES-92</button>。</li>
+      </ol>
+    </div>
+
+    <div class="act">
+      <h3>第三幕 · 作家群像、作者索引与"谁是谁"</h3>
+      <p>这一段的推理依据几乎都是"人物关系 + 年份"：</p>
+      <ol>
+        <li class="step"><b>多萝西娅·彭伯顿 DP</b>：<button class="ck" data-code="DP-00">DP-00</button>《水中倒影》（"宇宙只是池水表面"，CC-49 引用过）→ <button class="ck" data-code="DP-08">DP-08</button>《非理性之人》（1911 论文渊源，终局可删）→ <button class="ck" data-code="DP-11">DP-11</button>《绝笔》→ <button class="ck" data-code="DP-96">DP-96</button>《漫步，在我的梦中》（15 岁病中作 → 生年 1881 → <button class="ck" data-code="DP-81">DP-81</button>）。</li>
+        <li class="step"><b>平金·肯德里克 PK</b>：<button class="ck" data-code="PK-32">PK-32</button>《暗物质与帷幕》（1932 学术书）→ <button class="ck" data-code="PK-36">PK-36</button>《时间与时间性》（47 岁处女作 → 生年 1889 → <button class="ck" data-code="PK-89">PK-89</button>）→ <button class="ck" data-code="PK-37">PK-37</button>《时间性不等人》（终局可删）→ <button class="ck" data-code="PK-39">PK-39</button>《厄运降临象牙塔》→ <button class="ck" data-code="PK-51">PK-51</button>《字里行间的阴影》→ <button class="ck" data-code="PK-74">PK-74</button>《凡人皆食》。</li>
+        <li class="step"><b>乔舒亚·西尔弗顿 JS</b>：<button class="ck" data-code="JS-24">JS-24</button>《论符号学之断言》（21 岁之作）→ <button class="ck" data-code="JS-29">JS-29</button>《自然法则中的量子构想》（天才之作，被 PK 抄）→ <button class="ck" data-code="JS-31">JS-31</button>《伽利略之笔》（"江郎才尽"）→ <button class="ck" data-code="JS-38">JS-38</button> 给肯德里克的绝交信 → <button class="ck" data-code="EM-39">EM-39</button> 回信 → <button class="ck" data-code="JS-40">JS-40</button> 未拆的"最后作品"（终局可删）→ <button class="ck" data-code="JS-43">JS-43</button> 死亡证明（40 岁 → 生年 1903 → <button class="ck" data-code="JS-03">JS-03</button>）→ <button class="ck" data-code="JS-85">JS-85</button> 死后 42 年的怪信 → <button class="ck" data-code="RC-92">RC-92</button>。</li>
+        <li class="step"><b>其他人</b>：<button class="ck" data-code="RA-26">RA-26</button>《上帝啊，他在起舞》→ <button class="ck" data-code="GA-00">GA-00</button>《圣经》、<button class="ck" data-code="RA-63">RA-63</button>（活到 100 岁）；<button class="ck" data-code="PL-72">PL-72</button>《战时人生》→ <button class="ck" data-code="UL-73">UL-73</button>、<button class="ck" data-code="PL-98">PL-98</button>；<button class="ck" data-code="UL-42">UL-42</button>；<button class="ck" data-code="CE-32">CE-32</button> / <button class="ck" data-code="CE-74">CE-74</button> / <button class="ck" data-code="CE-14">CE-14</button>（塞西尔·厄斯特惠斯尔，烧掉 QL 遗稿的人）；<button class="ck" data-code="RC-89">RC-89</button> / <button class="ck" data-code="RC-92">RC-92</button>（狂暴基督教会）；<button class="ck" data-code="XY-78">XY-78</button> / <button class="ck" data-code="XY-55">XY-55</button> / <button class="ck" data-code="XY-99">XY-99</button>（夏维尔·杨曼：修订概念的源头；<b>两张都能删，是 HE-31 的钥匙</b>）。</li>
+        <li class="step"><b>阿莉兹与父亲</b>：<button class="ck" data-code="CC-59">CC-59</button>→<button class="ck" data-code="CC-69">CC-69</button>→<button class="ck" data-code="CC-76">CC-76</button>（"我越来越虚弱了"，提到 <button class="ck" data-code="AG-04">AG-04</button>、<button class="ck" data-code="AD-45">AD-45</button>）→<button class="ck" data-code="CC-79">CC-79</button>（执笔人换成碧翠丝：他长眠于海格特；女儿想接手）→<button class="ck" data-code="BC-61">BC-61</button>（1961 年阿莉兹出生）→<button class="ck" data-code="AC-81">AC-81</button>（她接手）→<button class="ck" data-code="AC-85">AC-85</button>（1985 撕书、离家去找威廉）→<button class="ck" data-code="BC-67">BC-67</button>（给儿子威廉）。</li>
+      </ol>
+    </div>
+
+    <div class="act">
+      <h3>第四幕 · 迷宫、深层存储与碧翠丝的密码</h3>
+      <ol>
+        <li class="step"><button class="ck" data-code="AL-12">AL-12</button>（阿莉兹的私人批注）里提到"迷宫里的牛头人"→ 进入 <button class="ck" data-code="MA-23">MA-23</button>。进去后先在房间里走几步，等文本出现“它朝你来了”，立刻走 <button class="ck" data-code="LO-57">LO-57</button>，再用 <button class="ck" data-code="HE-19">HE-19</button> 回起点，文本会变成“它迷路了！”。</li>
+        <li class="step">然后按固定路线：<button class="ck" data-code="PA-74">PA-74</button>（拱门）→ <button class="ck" data-code="NT-41">NT-41</button>（喷泉）→ <button class="ck" data-code="AK-37">AK-37</button>（拿钥匙）→ <button class="ck" data-code="PA-74">PA-74</button>（继续走）→ <button class="ck" data-code="TR-19">TR-19</button>（雕花门）→ <button class="ck" data-code="RO-40">RO-40</button>（用钥匙开右门）→ <button class="ck" data-code="EX-17">EX-17</button>（出口）→ 进入 <button class="ck" data-code="AC-70">AC-70</button>。</li>
+        <li class="step"><button class="ck" data-code="AC-70">AC-70</button>：迷宫尽头的讲台上有本初版书，扉页写着"爱你，月熊"。由此得到 <button class="ck" data-code="PO-01">PO-01</button>、<button class="ck" data-code="LC-65">LC-65</button>《爱丽丝梦游仙境》与 <button class="ck" data-code="MA-43">MA-43</button>；并学到<b>作者索引按出生年</b>。LC-65 里夹着塞西尔的纸条与<b>隐藏链接</b> → <button class="ck" data-code="AL-12">AL-12</button>。</li>
+        <li class="step"><button class="ck" data-code="AL-12">AL-12</button> 的留言给出 <button class="ck" data-code="HE-19">HE-19</button>、<button class="ck" data-code="KC-62">KC-62</button>，并直指 <button class="ck" data-code="AB-81">AB-81</button>"你是谁"与 <button class="ck" data-code="WI-93">WI-93</button> 的线索。</li>
+        <li class="step"><button class="ck" data-code="MA-43">MA-43</button>（MAKE）：输入 <button class="ck" data-code="DE-39">DE-39</button>（DEEP）打开深层存储，恢复 <button class="ck" data-code="BC-67">BC-67</button>——1967 年碧翠丝写给儿子<b>威廉</b>的卡片。</li>
+        <li class="step"><b>密码推导</b>：<button class="ck" data-code="WI-93">WI-93</button> 要求"碧翠丝的神奇咒语"（<button class="ck" data-code="WO-40">WO-40</button>），谜面是"两人各站一旁，一人居上，一人居内"。<button class="ck" data-code="BE-47">BE-47</button> 说：我把选项"藏在了我们尚未孕育的结晶之名后面"；<button class="ck" data-code="RS-83">RS-83</button> 说她会"用海盗的名字给孩子起名"——老大叫威廉·"小威"·彭斯；<button class="ck" data-code="BC-67">BC-67</button>、<button class="ck" data-code="JS-85">JS-85</button>、<button class="ck" data-code="RC-92">RC-92</button> 都出现"威廉"。儿子叫 <b>Will</b> → WILL = WI + L(1)L(1) = <button class="ck" data-code="WI-11">WI-11</button>。</li>
+      </ol>
+    </div>
+
+    <div class="act">
+      <h3>第五幕 · 50 个来源、Endpeace与四个结局</h3>
+      <ol>
+        <li class="step"><b>50 个来源</b>：把全部书目找齐并命名（标题可从索引卡/书评/正文的高亮词拼出）。<button class="ck" data-code="EM-09">EM-09</button> 是艾玛全集的钥匙；<button class="ck" data-code="AC-85">AC-85</button> 提到 <button class="ck" data-code="PK-74">PK-74</button>、<button class="ck" data-code="EK-52">EK-52</button>、<button class="ck" data-code="GA-00">GA-00</button>；<button class="ck" data-code="LR-81">LR-81</button> 提到 <button class="ck" data-code="XY-78">XY-78</button>、<button class="ck" data-code="PK-74">PK-74</button>；<button class="ck" data-code="AJ-68">AJ-68</button> 提到 <button class="ck" data-code="DP-96">DP-96</button>、<button class="ck" data-code="DP-11">DP-11</button>。</li>
+        <li class="step"><b>命名 Endpeace</b>：艾玛最后一部小说 <button class="ck" data-code="EK-77">EK-77</button>《终集》的"真名"要你自己填——所有涉及"复活/修订/复合词书名"的线索都指向同一个词：<b>ENDPEACE</b>。命名后成就 ENDPEACE。</li>
+        <li class="step">约 35 个来源时，机器反问"你是谁？"（选项 CC-11 / BE-47 / AL-12 / AB-81）→ <button class="ck" data-code="AB-81">AB-81</button>。50 个来源后可以在 AB-81 页用 <button class="ck" data-code="DI-59">DI-59</button> 看"修订统计"。</li>
+        <li class="step"><b>终局</b>：在 <button class="ck" data-code="WI-93">WI-93</button> 里输入 <button class="ck" data-code="WO-40">WO-40</button> 对应的口令 <button class="ck" data-code="WI-11">WI-11</button>，然后输入想"释放（删除）"的条目代码；每次结局后都能点<b>撤销上一步</b>重选（见下方结局表）。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 迷宫 ============ -->
+<section id="maze">
+  <h2><span class="no">04</span>MA-23 迷宫：怎么甩掉牛头人（详细）</h2>
+  <p class="lead">迷宫每个房间有两到四条出路，每条对应一个代码。里面有只牛头人：不甩掉它，走到喷泉就会被撞回起点。被撞不扣进度，也不影响成就。</p>
+
+  <h3>一、看文本判断状态</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>文本信号</th><th>说明</th><th>你该做什么</th></tr></thead>
+    <tbody>
+      <tr><td class="tt">“……<b>它朝你来了！</b>”（“那牛头人在一旁怒吼 / 嘶吼 / 咆哮”）</td><td>它被惊动了，正在追你。停留越久越危险。</td><td>立刻去 <button class="ck" data-code="LO-57">LO-57</button>，再走 <button class="ck" data-code="HE-19">HE-19</button>（把它引进去、你自己回起点）。</td></tr>
+      <tr><td class="tt">“牛头人径直朝你冲来，你的身躯骤然四分五裂！”<br>（另一种写法：“被径直冲来的牛头人顶得四分五裂！”）</td><td>你被撞碎了，被丢回起点。仅此而已。</td><td>不用怕，也不用读档。重新进迷宫，让它再次开始追。</td></tr>
+      <tr><td class="tt">“……<b>它迷路了！</b>”（“在远处发出绝望的咆哮”）</td><td>牛头人跟丢了，被卡在迷宫深处，不再追你。</td><td>成功了：去喷泉 <button class="ck" data-code="NT-41">NT-41</button> 看倒影、拿钥匙 <button class="ck" data-code="AK-37">AK-37</button>。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>二、甩掉牛头人：LO-57 → HE-19</h3>
+  <div class="maze">
+    <span class="m">① MA-23 进入</span><span class="ar">→</span><span class="m">② 走几个房间，等文本出现“它朝你来了”</span><span class="ar">→</span><span class="m">③ 立刻走 LO-57</span><span class="ar">→</span><span class="m">④ 走 HE-19 回起点</span><span class="ar">→</span><span class="m bad">“它迷路了！”——成功</span>
+  </div>
+  <ol>
+    <li><b>进迷宫：</b><button class="ck" data-code="MA-23">MA-23</button>（<button class="ck" data-code="AL-12">AL-12</button> 的留言里有“迷宫里的牛头人”，<button class="ck" data-code="AC-81">AC-81</button> 正文也提到迷宫入口）。刚进来它还没开始追，别急着冲喷泉。</li>
+    <li><b>让它开始追：</b>在迷宫里随便走几个房间（比如 <button class="ck" data-code="PA-74">PA-74</button> 拱廊，再随意挑出口），直到文本里出现“它朝你来了！”。走好几步都没动静就再多走几个房间，追逐会被触发。</li>
+    <li><b>把它引到 LO-57：</b>确认“它朝你来了”之后，立刻输 <button class="ck" data-code="LO-57">LO-57</button>。它跟进来却出不去。</li>
+    <li><b>自己回起点：</b>紧接着输 <button class="ck" data-code="HE-19">HE-19</button>（回起点的通道）。你回到起点，它没跟出来，文本变成“它迷路了！”。</li>
+  </ol>
+  <div class="tip"><b>先被撞一次也可以：</b>先让它撞回起点，再等它第二次追上来时走 LO-57 → HE-19。与上面四步效果相同。</div>
+  <div class="warn"><b>失败的情况：</b>文本里还没有“它朝你来了”就走 LO-57 → HE-19，它不会上当；若之后去喷泉仍被撞，重做第 3、4 步即可。</div>
+
+  <h3>三、拿钥匙</h3>
+  <div class="maze">
+    <span class="m">PA-74</span><span class="ar">→</span><span class="m">NT-41 看喷泉</span><span class="ar">→</span><span class="m">AK-37 探身入水拿钥匙</span>
+  </div>
+  <ul>
+    <li><button class="ck" data-code="PA-74">PA-74</button> 拱廊小径；<button class="ck" data-code="NT-41">NT-41</button> 看房间中央的喷泉：水中是你的倒影（“水中的少女似乎比你预想中的年长许多”），水底有东西闪光——那就是钥匙。</li>
+    <li><button class="ck" data-code="AK-37">AK-37</button> 探身入水拈起钥匙。文本提示“是时候找到这把钥匙能开启的门了”。</li>
+    <li>如果这一步被撞碎：说明牛头人还在追，回第二步重做 <button class="ck" data-code="LO-57">LO-57</button> → <button class="ck" data-code="HE-19">HE-19</button>。</li>
+  </ul>
+
+  <h3>四、通关路线</h3>
+  <div class="maze">
+    <span class="m">PA-74</span><span class="ar">→</span><span class="m">TR-19</span><span class="ar">→</span><span class="m">RO-40</span><span class="ar">→</span><span class="m">EX-17</span><span class="ar">→</span><span class="m">AC-70</span>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>代码</th><th>是什么</th><th>结果 / 注意</th></tr></thead>
+    <tbody>
+      <tr><td class="cd"><button class="ck" data-code="PA-74">PA-74</button></td><td>拱廊小径</td><td>从喷泉再走一次 PA-74，通往雕花门。</td></tr>
+      <tr><td class="cd"><button class="ck" data-code="TR-19">TR-19</button></td><td>沉重的雕花大门</td><td>没有钥匙时是“门上锁了！你只能返回了！”；有钥匙继续往右。</td></tr>
+      <tr><td class="cd"><button class="ck" data-code="RO-40">RO-40</button></td><td>右侧木门</td><td>“你用喷泉里捡到的钥匙打开了大门，走了进去。”门后是长满青苔的房间。</td></tr>
+      <tr><td class="cd"><button class="ck" data-code="EX-17">EX-17</button></td><td>出口</td><td>沿走廊走出去，走上台阶——顶端有只气球，进入 <button class="ck" data-code="AC-70">AC-70</button>。</td></tr>
+      <tr><td class="cd"><button class="ck" data-code="AC-70">AC-70</button></td><td>迷宫尽头</td><td>成就 <b>MA-23</b>。讲台在 <button class="ck" data-code="PO-01">PO-01</button>：看初版书 <button class="ck" data-code="LC-65">LC-65</button>、拿重组指令 <button class="ck" data-code="MA-43">MA-43</button>；LC-65 夹着纸条与隐藏链接 → <button class="ck" data-code="AL-12">AL-12</button>。</td></tr>
+      <tr><td class="cd"><button class="ck" data-code="MA-43">MA-43</button> → <button class="ck" data-code="DE-39">DE-39</button></td><td>MAKE → DEEP</td><td>在 MA-43 里输入 DE-39 打开深层存储，恢复 <button class="ck" data-code="BC-67">BC-67</button>（成就 <b>MA-43</b>）。这是威廉 / 口令线的关键线索。</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>其余出口只是岔路/回头路：<button class="ck" data-code="PA-55">PA-55</button>（一线岩缝，多半把你送回起点或死路）、<button class="ck" data-code="DO-43">DO-43</button>（转身回头）；<button class="ck" data-code="HE-19">HE-19</button> 是“回起点/被抓”的通道，除甩牛头人外不必用它。</li>
+    <li>房间布局与部分文本是随机生成的（两扇一模一样的木门、拱廊 / 台阶 / 岩缝 / 穹顶房间等），<b>不要背画面，认代码</b>；主线只用到 MA-23、LO-57、HE-19、PA-74、NT-41、AK-37、TR-19、RO-40、EX-17 这几个。</li>
+    <li>那只“羽毛鲜艳的鸟儿”飞进房间只是随机氛围文本，没有机制作用。</li>
+  </ul>
+</section>
+
+<!-- ============ 结局 ============ -->
+<section id="ending">
+  <h2><span class="no">05</span>碧翠丝的密码 & 四个结局（含删除清单）</h2>
+
+  <h3>WI-11 是怎么推出来的</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>线索</th><th>原文意思</th><th>推出</th></tr></thead>
+    <tbody>
+      <tr><td class="cd"><button class="ck" data-code="WI-93">WI-93</button></td><td>要销毁数据，请输入"碧翠丝的魔法咒语"，下方提示：<i>两人各站一旁，一人居上，一人居内。</i></td><td>密码是一个人名/一个词 → 交给 <button class="ck" data-code="WO-40">WO-40</button></td></tr>
+      <tr><td class="cd"><button class="ck" data-code="BE-47">BE-47</button></td><td>碧翠丝批注：我把那个选项封锁起来，藏在了<b>我们尚未孕育出来的结晶之名</b>后面。</td><td>密码 = 她未来孩子的名字</td></tr>
+      <tr><td class="cd"><button class="ck" data-code="RS-83">RS-83</button></td><td>《金银岛》是她最爱的书：她说要用海盗的名字给孩子起名——老大叫<b>威廉·"小威"·彭斯</b>，老二皮尤，老三高个儿约翰……但绝不要叫吉姆。</td><td>儿子叫 <b>Will / William</b></td></tr>
+      <tr><td class="cd"><button class="ck" data-code="BC-67">BC-67</button></td><td>1967 年写给"威廉"的卡片；<button class="ck" data-code="BC-61">BC-61</button>（1961，阿莉兹出生）里说"若生男孩，碧翠丝会坚持让他随曾祖父叫威尔"——头一个是女儿，儿子是弟弟。</td><td>确认威廉确有其人</td></tr>
+      <tr><td class="cd"><button class="ck" data-code="JS-85">JS-85</button> <button class="ck" data-code="RC-92">RC-92</button></td><td>1985 年那封死人笔迹的信、教会文件里都出现"威廉"。</td><td>反复确认 Will</td></tr>
+      <tr><td class="cd"><b>WILL</b></td><td>四字暗码：WI + L(1)L(1)。</td><td><b>WI-11</b> → 在 <button class="ck" data-code="WO-40">WO-40</button> 输入</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>顺序：</b>先拿到 <button class="ck" data-code="WI-93">WI-93</button> 并输入 <button class="ck" data-code="WO-40">WO-40</button> → 输入 <button class="ck" data-code="WI-11">WI-11</button> → 屏幕出现"请输入要释放的代码"，再输入下表中的删除目标，最后确认（<button class="ck" data-code="DO-17">DO-17</button>）。<b>删错无关条目会永久消失</b>（只能用 MA-43 从深层存储恢复），删之前存档或打完立刻用"撤销上一步"。</div>
+
+  <div class="endings">
+    <div class="ending">
+      <div class="id"><button class="ck" data-code="AB-81">AB-81</button></div>
+      <div class="nm">结局① 停用自己 · 未来被困</div>
+      <p>在 WI-93 页面输入 <b>AB-81</b>，确认 <span class="k">DO-17</span>。机器关机，字幕："Abbi has been destroyed. The future is trapped."（阿比被销毁，未来被困住。）</p>
+      <p class="del">删除目标：AB-81（联想型逐位插值单元 / 你自己）</p>
+      <div class="good">成就：<b>AB-81</b>（Deleted world）</div>
+    </div>
+    <div class="ending">
+      <div class="id"><button class="ck" data-code="ST-09">ST-09</button> / <button class="ck" data-code="QM-55">QM-55</button></div>
+      <div class="nm">结局② 毁掉 TR-49 本身</div>
+      <p>在 WI-93 输入 <b>QM-55</b>（机器的蓝图），确认 <span class="k">DO-17</span>。QM-55 页文字慢慢淡去，机器自我销毁，来源数归零："The machine is gone, the future is trapped."</p>
+      <p class="del">删除目标：QM-55（碧翠丝喂进去的自指蓝图）</p>
+      <div class="good">成就：<b>ST-09</b>（System down）</div>
+    </div>
+    <div class="ending">
+      <div class="id"><button class="ck" data-code="LI-44">LI-44</button></div>
+      <div class="nm">结局③ 阻止Endpeace诞生（利亚姆得救）</div>
+      <p>在 WI-93 输入以下<b>任意一本</b>：<b>DP-08</b>《非理性之人》 / <b>PK-37</b>《时间性不等人》 / <b>JS-40</b> 未拆的信。Endpeace无法被写出、塞西尔不会死，但"修订"概念仍在——有后日谈：时间线重开，重输 <button class="ck" data-code="TR-49">TR-49</button>，再走 <button class="ck" data-code="AC-85">AC-85</button> 启动程序；用 <button class="ck" data-code="LA-57">LA-57</button> 可读到塞西尔的新留言 <button class="ck" data-code="CC-84">CC-84</button>（"是时候了……把机器交给阿莉兹"）。</p>
+      <p class="del">删除目标：DP-08 / PK-37 / JS-40（三选一）</p>
+      <div class="good">成就：<b>LI-44</b>（Saved Liam）</div>
+    </div>
+    <div class="ending">
+      <div class="id"><button class="ck" data-code="HE-31">HE-31</button></div>
+      <div class="nm">结局④ 删掉"修订"概念本身（最好的结局）</div>
+      <p>在 WI-93 输入 <b>XY-55</b>《幽暗物质》或 <b>XY-78</b>《论物质的无形性》（夏维尔·杨曼，修订概念的源头）。文字从页面消失，塞西尔在机器里喊你，而你已无法回应——TR-49 变回一台普通的密码破译机。</p>
+      <p class="del">删除目标：XY-55 或 XY-78（二选一，别两本都删）</p>
+      <div class="good">成就：<b>HE-31</b>（Word healed）</div>
+    </div>
+  </div>
+
+  <h3>结局前的隐藏前置</h3>
+  <ul>
+    <li>触发终局需要：① 找到并命名 <b>Endpeace = EK-77</b>；② 知道 <b>WI-11</b>；③ 集齐 50 个来源（用于 AB-81/DI-59 与结局判定）。</li>
+    <li>不确定就回迷宫：<button class="ck" data-code="AC-70">AC-70</button> → <button class="ck" data-code="PO-01">PO-01</button> → <button class="ck" data-code="MA-43">MA-43</button> → <button class="ck" data-code="DE-39">DE-39</button> → <button class="ck" data-code="BC-67">BC-67</button>；<button class="ck" data-code="LC-65">LC-65</button> 里还有一次指向 <button class="ck" data-code="AL-12">AL-12</button> 的隐藏链接。</li>
+    <li>四个结局都可以在结局画面点"Rewind last action"回到删除之前，所以可以一个档看完四个（每次回退后重新输入 WI-93 → WI-11）。</li>
+  </ul>
+</section>
+
+<!-- ============ 索引表 ============ -->
+<section id="index">
+  <h2><span class="no">06</span>全档案索引：每一份文件的依据、关联与出口</h2>
+  <p class="lead">按书系分组，共 121 个游戏内档案 + 命令码。每行给出：代码、标题、作者与年份（作者索引卡为生年；命令与迷宫码标 —）、<b>推理依据</b>、<b>它引出的档案</b>。点代码可在上方图中定位。</p>
+<details open><summary>开机 · 系统命令<span class="n">9 项 · 系统/命令</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="TR49">TR-49</button></td><td class="tt">文本重组机 · 1949</td><td class="mu">TR-49 本机 · —</td><td>开局输入 TR + 49（机器名 1949）；或点页面里的链接</td><td class="out"><button class="ck" data-code="LA57">LA-57</button> <button class="ck" data-code="ED17">ED-17</button> <button class="ck" data-code="XX00">XX-00</button> <button class="ck" data-code="AT35">AT-35</button> <button class="ck" data-code="HE47">HE-47</button> <button class="ck" data-code="LI57">LI-57</button> <button class="ck" data-code="CC11">CC-11</button> <button class="ck" data-code="HW95">HW-95</button> <button class="ck" data-code="PR37">PR-37</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="PR37">PR-37</button></td><td class="tt">PREVIOUS 返回</td><td class="mu">返回命令 · —</td><td>四个字母暗码 PREVIOUS：PR + E(3)T(7)</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LA57">LA-57</button></td><td class="tt">LAST 末条</td><td class="mu">末条命令 · —</td><td>暗码 LAST：LA + S(5)T(7)；TR-49 页内链接</td><td class="out"><button class="ck" data-code="ES92">ES-92</button> <button class="ck" data-code="CC84">CC-84</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="LI57">LI-57</button></td><td class="tt">LIST 索引</td><td class="mu">索引命令 · —</td><td>暗码 LIST：LI + S(5)T(7)</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="ED17">ED-17</button></td><td class="tt">资料源控制</td><td class="mu">资料源控制 · —</td><td>暗码 EDIT：ED + I(1)T(7)；TR-49 页内链接</td><td class="out"><button class="ck" data-code="MA43">MA-43</button> <button class="ck" data-code="WI93">WI-93</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="HE47">HE-47</button></td><td class="tt">愈合界面</td><td class="mu">修复程序 · —</td><td>四个字母暗码 HEAL：HE + A(4)L(7)</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="XX00">XX-00</button></td><td class="tt">示例条目</td><td class="mu">示例条目 · —</td><td>TR-49 页内链接</td><td class="out"><button class="ck" data-code="BE47">BE-47</button> <button class="ck" data-code="CC11">CC-11</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AB81">AB-81</button></td><td class="tt">联想型逐位插值单元</td><td class="mu">AB-81 / 阿比 · —</td><td>约 35 个来源后机器反问“你是谁”，选项里出现；或直接猜出</td><td class="out"><button class="ck" data-code="DI59">DI-59</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="DI59">DI-59</button></td><td class="tt">DISPLAY 结果</td><td class="mu">显示命令 · —</td><td>AB-81 页面上的选项码（DISPLAY）</td><td class="out">—</td></tr></tbody></table></div></details>
+<details open><summary>迷宫 MA-23 · 深层存储<span class="n">17 项 · 迷宫/命令</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="MA23">MA-23</button></td><td class="tt">迷宫入口</td><td class="mu">迷宫程序 · —</td><td>AL-12 留言里的“迷宫里的牛头人”；或 AC-81 正文</td><td class="out"><button class="ck" data-code="PA74">PA-74</button> <button class="ck" data-code="LO57">LO-57</button> <button class="ck" data-code="PA55">PA-55</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="PA74">PA-74</button></td><td class="tt">拱门小径</td><td class="mu">迷宫·拱门 · —</td><td>迷宫内第一步：拱门</td><td class="out"><button class="ck" data-code="NT41">NT-41</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="PA55">PA-55</button></td><td class="tt">岔路（死路）</td><td class="mu">迷宫·拱门 · —</td><td>迷宫内岔路（跟 PA-74 只差一位）</td><td class="out"><button class="ck" data-code="DO43">DO-43</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="NT41">NT-41</button></td><td class="tt">中庭喷泉</td><td class="mu">迷宫·喷泉 · —</td><td>迷宫内：中间广场的喷泉</td><td class="out"><button class="ck" data-code="AK37">AK-37</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AK37">AK-37</button></td><td class="tt">钥匙</td><td class="mu">迷宫·钥匙 · —</td><td>迷宫内：喷泉旁拿到钥匙</td><td class="out"><button class="ck" data-code="TR19">TR-19</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="DO43">DO-43</button></td><td class="tt">回头路</td><td class="mu">确认选项 · —</td><td>迷宫内：转身/回头路</td><td class="out"><button class="ck" data-code="TR19">TR-19</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="LO57">LO-57</button></td><td class="tt">甩掉牛头人的路</td><td class="mu">迷宫·失落 · —</td><td>迷宫内：让牛头人跟丢的那条路（关键！）。要在它正在追你（文本“它朝你来了”）时走；紧接着走 HE-19 回起点</td><td class="out"><button class="ck" data-code="HE19">HE-19</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="TR19">TR-19</button></td><td class="tt">雕花重门</td><td class="mu">TR-49 本机 · —</td><td>迷宫内：那扇沉重雕花门</td><td class="out"><button class="ck" data-code="RO40">RO-40</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="RO40">RO-40</button></td><td class="tt">右侧木门</td><td class="mu">迷宫·木门 · —</td><td>迷宫内：右边木门 + 钥匙</td><td class="out"><button class="ck" data-code="EX17">EX-17</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="HE19">HE-19</button></td><td class="tt">回起点通道</td><td class="mu">修复程序 · —</td><td>迷宫内：回起点的通道；也是 AL-12 提到的目标</td><td class="out"><button class="ck" data-code="MA23">MA-23</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="EX17">EX-17</button></td><td class="tt">迷宫出口</td><td class="mu">迷宫·出口 · —</td><td>迷宫内：出口</td><td class="out"><button class="ck" data-code="AC70">AC-70</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="PO01">PO-01</button></td><td class="tt">讲台</td><td class="mu">迷宫·讲台 · —</td><td>AC-70 讲台上的书（PODIUM）</td><td class="out"><button class="ck" data-code="LC65">LC-65</button> <button class="ck" data-code="MA43">MA-43</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="MA43">MA-43</button></td><td class="tt">资料源重组</td><td class="mu">迷宫程序 · —</td><td>AC-70/PO-01 得到的 MAKE 指令；或暗码 MAKE：MA + K(4)E(3)</td><td class="out"><button class="ck" data-code="DE39">DE-39</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="WI93">WI-93</button></td><td class="tt">剥离数据源</td><td class="mu">剥离程序 · —</td><td>LC-65 页里塞西尔藏下的链接；或暗码 WIPE：WI + P(9)E(3)</td><td class="out"><button class="ck" data-code="WO40">WO-40</button> <button class="ck" data-code="AB81">AB-81</button> <button class="ck" data-code="QM55">QM-55</button> <button class="ck" data-code="JS40">JS-40</button> <button class="ck" data-code="PK37">PK-37</button> <button class="ck" data-code="DP08">DP-08</button> <button class="ck" data-code="XY55">XY-55</button> <button class="ck" data-code="XY78">XY-78</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="WO40">WO-40</button></td><td class="tt">WORD 口令</td><td class="mu">口令输入 · —</td><td>暗码 WORD：WO + R(4)D(0)</td><td class="out"><button class="ck" data-code="WI11">WI-11</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="DE39">DE-39</button></td><td class="tt">DEEP 深层存储</td><td class="mu">深层存储 · —</td><td>暗码 DEEP：DE + E(3)P(9)；在 MA-43 里输入</td><td class="out"><button class="ck" data-code="BC67">BC-67</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="WI11">WI-11</button></td><td class="tt">WILL 口令</td><td class="mu">口令 / 人名 · —</td><td>BE-47 的谜面“藏在我们尚未孕育的结晶之名后” + RS-83 的“用海盗名给孩子起名” → 儿子 Will → WILL = WI + L(1)L(1)</td><td class="out">—</td></tr></tbody></table></div></details>
+<details><summary>塞西尔 · 档案日志<span class="n">9 项 · 日志</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="CC49">CC-49</button></td><td class="tt">工作正式开始了！</td><td class="mu">塞西尔·考德利 · 1949</td><td>ES-92 正文点“CC”“49”两处链接；或直接输 CC-49</td><td class="out"><button class="ck" data-code="QL18">QL-18</button> <button class="ck" data-code="BD49">BD-49</button> <button class="ck" data-code="DP00">DP-00</button> <button class="ck" data-code="CC59">CC-59</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC59">CC-59</button></td><td class="tt">今天十岁了</td><td class="mu">塞西尔·考德利 · 1959</td><td>CC-49 提到“十年后”——塞西尔每十年一条：49→59</td><td class="out"><button class="ck" data-code="IA33">IA-33</button> <button class="ck" data-code="JS38">JS-38</button> <button class="ck" data-code="DP96">DP-96</button> <button class="ck" data-code="XY78">XY-78</button> <button class="ck" data-code="CC69">CC-69</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC69">CC-69</button></td><td class="tt">比不肯告诉我密码</td><td class="mu">塞西尔·考德利 · 1969</td><td>每十年一条：59→69</td><td class="out"><button class="ck" data-code="IA39">IA-39</button> <button class="ck" data-code="XY55">XY-55</button> <button class="ck" data-code="JS24">JS-24</button> <button class="ck" data-code="CC76">CC-76</button> <button class="ck" data-code="CC79">CC-79</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC76">CC-76</button></td><td class="tt">我越来越虚弱了</td><td class="mu">塞西尔·考德利 · 1976</td><td>每十年一条：69→76（提前写，“越来越虚弱”）</td><td class="out"><button class="ck" data-code="AG04">AG-04</button> <button class="ck" data-code="AD45">AD-45</button> <button class="ck" data-code="CC79">CC-79</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC79">CC-79</button></td><td class="tt">他长眠于上帝的档案库</td><td class="mu">碧翠丝 · 1979</td><td>每十年一条：76→79，但执笔人换成碧翠丝</td><td class="out"><button class="ck" data-code="AC81">AC-81</button> <button class="ck" data-code="BC61">BC-61</button> <button class="ck" data-code="CC76">CC-76</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC84">CC-84</button></td><td class="tt">是时候了（交接留言）</td><td class="mu">塞西尔·考德利 · 1984</td><td>结局重开时间线后 LA-57 显示的新“最后条目”</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC11">CC-11</button></td><td class="tt">塞西尔（私人代码）</td><td class="mu">塞西尔 · —</td><td>私人代码：Cecil；约 10 个来源后机器以代码说话时给出</td><td class="out"><button class="ck" data-code="TR43">TR-43</button> <button class="ck" data-code="BE47">BE-47</button> <button class="ck" data-code="QM55">QM-55</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="BE47">BE-47</button></td><td class="tt">碧翠丝（私人代码）</td><td class="mu">碧翠丝 · —</td><td>私人代码：Beatrice；CC-11 里出现</td><td class="out"><button class="ck" data-code="WO40">WO-40</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AL12">AL-12</button></td><td class="tt">阿莉兹（私人代码）</td><td class="mu">阿莉兹 · —</td><td>私人代码：Aliz；多张卡片（AT-35、AC-85、LC-65 等）里出现</td><td class="out"><button class="ck" data-code="MA23">MA-23</button> <button class="ck" data-code="HE19">HE-19</button> <button class="ck" data-code="KC62">KC-62</button></td></tr></tbody></table></div></details>
+<details><summary>碧翠丝 · 蓝图<span class="n">5 项 · 日志</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="BD49">BD-49</button></td><td class="tt">这也是我的项目！</td><td class="mu">碧翠丝·杜勒 · 1949</td><td>CC-49 批注：Bea 49 年也在工作 → BD + 49</td><td class="out"><button class="ck" data-code="BD61">BD-61</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="BD61">BD-61</button></td><td class="tt">（重定向）</td><td class="mu">塞西尔 · 1961</td><td>“（重定向）”卡片，指向 BC-61</td><td class="out"><button class="ck" data-code="BC61">BC-61</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="BC61">BC-61</button></td><td class="tt">重要的一天！</td><td class="mu">塞西尔 · 1961</td><td>1961 年重要一天：女儿阿莉兹出生（BC = 婚后姓 + 61）</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="BC67">BC-67</button></td><td class="tt">这片是给你的，威廉……</td><td class="mu">碧翠丝 · 1967</td><td>MA-43 + DE-39 深层存储；或 67 年给儿子威廉的卡片（BC-67）</td><td class="out"><button class="ck" data-code="WI11">WI-11</button> <button class="ck" data-code="QM55">QM-55</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="QM55">QM-55</button></td><td class="tt">它如今能理解自身了……</td><td class="mu">碧翠丝 · —</td><td>CC-11 批注提到 QM-55 蓝图；或由碧翠丝 1949 条目</td><td class="out">—</td></tr></tbody></table></div></details>
+<details><summary>阿莉兹 · 继承者<span class="n">3 项 · 迷宫</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="AC70">AC-70</button></td><td class="tt">迷宫尽头</td><td class="mu">阿莉兹·考德利 · —</td><td>迷宫尽头的出口 EX-17</td><td class="out"><button class="ck" data-code="PO01">PO-01</button> <button class="ck" data-code="LC65">LC-65</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AC81">AC-81</button></td><td class="tt">我决定接手父亲的工作</td><td class="mu">阿莉兹·考德利 · 1981</td><td>CC-79 说女儿想接手；或 AC70 后推 AC+81</td><td class="out"><button class="ck" data-code="LR81">LR-81</button> <button class="ck" data-code="AC85">AC-85</button> <button class="ck" data-code="MA23">MA-23</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AC85">AC-85</button></td><td class="tt">最蠢的那种……</td><td class="mu">阿莉兹·考德利 · 1985</td><td>AT-35 是 1985 年“最后一张卡”；ES-92 也说“我离开了” → AC+85</td><td class="out"><button class="ck" data-code="GA00">GA-00</button> <button class="ck" data-code="CC76">CC-76</button> <button class="ck" data-code="AC81">AC-81</button></td></tr></tbody></table></div></details>
+<details><summary>《学院派期刊》AJ<span class="n">9 项 · 期刊</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="AJ26">AJ-26</button></td><td class="tt">《学院派期刊》1期</td><td class="mu">《学院派期刊》 · 1926</td><td>QL-18 提到《学院派期刊》在 QL 死后两年（1926）评述；AJ = 期刊缩写</td><td class="out"><button class="ck" data-code="AJ27">AJ-27</button> <button class="ck" data-code="UL73">UL-73</button> <button class="ck" data-code="QL18">QL-18</button> <button class="ck" data-code="QL24">QL-24</button> <button class="ck" data-code="RC89">RC-89</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ27">AJ-27</button></td><td class="tt">《学院派期刊》2期</td><td class="mu">《学院派期刊》 · 1927</td><td>AJ-26 正文的“上一条目/下一期”</td><td class="out"><button class="ck" data-code="AJ30">AJ-30</button> <button class="ck" data-code="HP06">HP-06</button> <button class="ck" data-code="AJ32">AJ-32</button> <button class="ck" data-code="HP22">HP-22</button> <button class="ck" data-code="HP56">HP-56</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ32">AJ-32</button></td><td class="tt">《学院派期刊》7期</td><td class="mu">《学院派期刊》 · 1932</td><td>AJ-26 期号表；或 AJ-27 正文</td><td class="out"><button class="ck" data-code="AJ35">AJ-35</button> <button class="ck" data-code="AJ30">AJ-30</button> <button class="ck" data-code="AJ68">AJ-68</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ30">AJ-30</button></td><td class="tt">《学院派期刊》5期</td><td class="mu">《学院派期刊》 · 1930</td><td>AJ-26 的期号表（每卷只列 1,2,5,7,10,16…）</td><td class="out"><button class="ck" data-code="AJ32">AJ-32</button> <button class="ck" data-code="RA26">RA-26</button> <button class="ck" data-code="AJ41">AJ-41</button> <button class="ck" data-code="QL24">QL-24</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ35">AJ-35</button></td><td class="tt">《学院派期刊》10期</td><td class="mu">《学院派期刊》 · 1935</td><td>AJ-26 期号表；JS-31 亦提</td><td class="out"><button class="ck" data-code="AJ41">AJ-41</button> <button class="ck" data-code="JS31">JS-31</button> <button class="ck" data-code="LR53">LR-53</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ41">AJ-41</button></td><td class="tt">《学院派期刊》16期</td><td class="mu">《学院派期刊》 · 1941</td><td>QL-24 正文“去翻 AJ41”；AJ-26 期号表</td><td class="out"><button class="ck" data-code="AJ45">AJ-45</button> <button class="ck" data-code="PK37">PK-37</button> <button class="ck" data-code="PK39">PK-39</button> <button class="ck" data-code="TD41">TD-41</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ45">AJ-45</button></td><td class="tt">《学院派期刊》17期</td><td class="mu">《学院派期刊》 · 1945</td><td>AJ-26 期号表；AJ-41 顺延 17 期</td><td class="out"><button class="ck" data-code="AJ68">AJ-68</button> <button class="ck" data-code="IA42">IA-42</button> <button class="ck" data-code="PL72">PL-72</button> <button class="ck" data-code="AJ70">AJ-70</button> <button class="ck" data-code="TD41">TD-41</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ68">AJ-68</button></td><td class="tt">《学院派期刊》36期</td><td class="mu">《学院派期刊》 · 1968</td><td>AJ-26 期号表（36 期）；AJ-32 预告</td><td class="out"><button class="ck" data-code="AJ70">AJ-70</button> <button class="ck" data-code="UL73">UL-73</button> <button class="ck" data-code="DP11">DP-11</button> <button class="ck" data-code="DP96">DP-96</button> <button class="ck" data-code="UL42">UL-42</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ70">AJ-70</button></td><td class="tt">《学院派期刊》37期</td><td class="mu">《学院派期刊》 · 1970</td><td>AJ-26 期号表；AJ-68 续（37 期）</td><td class="out"><button class="ck" data-code="PL98">PL-98</button> <button class="ck" data-code="AJ68">AJ-68</button> <button class="ck" data-code="CC69">CC-69</button></td></tr></tbody></table></div></details>
+<details><summary>《文学评论》LR<span class="n">7 项 · 期刊</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="LR00">LR-00</button></td><td class="tt">《文学评论》#1</td><td class="mu">《文学评论》 · 1900</td><td>LR-53 说“本刊自 1900 年创刊”；或 CC-59 提到 LR</td><td class="out"><button class="ck" data-code="LR22">LR-22</button> <button class="ck" data-code="DP00">DP-00</button> <button class="ck" data-code="LR59">LR-59</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR22">LR-22</button></td><td class="tt">《文学评论》#18</td><td class="mu">《文学评论》 · 1922</td><td>LR-00 + LI-57 索引列表</td><td class="out"><button class="ck" data-code="LR53">LR-53</button> <button class="ck" data-code="DP08">DP-08</button> <button class="ck" data-code="DP11">DP-11</button> <button class="ck" data-code="HP22">HP-22</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR53">LR-53</button></td><td class="tt">《文学评论》#44</td><td class="mu">《文学评论》 · 1953</td><td>LR-00 + LI-57；或 AJ-35 提到“评论报过”</td><td class="out"><button class="ck" data-code="PK51">PK-51</button> <button class="ck" data-code="LR59">LR-59</button> <button class="ck" data-code="JS29">JS-29</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR59">LR-59</button></td><td class="tt">《文学评论》#50</td><td class="mu">《文学评论》 · 1959</td><td>LR-53 说“下一卷 50 期”；LR-00 + LI-57</td><td class="out"><button class="ck" data-code="LR65">LR-65</button> <button class="ck" data-code="CC59">CC-59</button> <button class="ck" data-code="HP56">HP-56</button> <button class="ck" data-code="LR00">LR-00</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR65">LR-65</button></td><td class="tt">《文学评论》#56</td><td class="mu">《文学评论》 · 1965</td><td>LR-00 + LI-57；EK-65 亦提</td><td class="out"><button class="ck" data-code="LR81">LR-81</button> <button class="ck" data-code="EK65">EK-65</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR81">LR-81</button></td><td class="tt">《文学评论》#72</td><td class="mu">《文学评论》 · 1981</td><td>LR-00 + LI-57</td><td class="out"><button class="ck" data-code="XY78">XY-78</button> <button class="ck" data-code="LR99">LR-99</button> <button class="ck" data-code="EM09">EM-09</button> <button class="ck" data-code="AC81">AC-81</button> <button class="ck" data-code="LR65">LR-65</button> <button class="ck" data-code="PK74">PK-74</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR99">LR-99</button></td><td class="tt">《文学评论》#90</td><td class="mu">《文学评论》 · 1999</td><td>LR-00 + LI-57；ES-92 提到</td><td class="out"><button class="ck" data-code="LR00">LR-00</button> <button class="ck" data-code="PL72">PL-72</button></td></tr></tbody></table></div></details>
+<details><summary>石锤出版社 HP<span class="n">5 项 · 期刊</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="HP06">HP-06</button></td><td class="tt">《石锤宣言》</td><td class="mu">石锤出版社 · 1906</td><td>AJ-27 提到 Hammerstone Press 创立 1906 → HP+06</td><td class="out"><button class="ck" data-code="HP08">HP-08</button> <button class="ck" data-code="DP08">DP-08</button> <button class="ck" data-code="HP09">HP-09</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="HP08">HP-08</button></td><td class="tt">《末路理论》</td><td class="mu">石锤出版社 · 1908</td><td>HP-06 提到的“08 年”匿名作家 → HP+08</td><td class="out"><button class="ck" data-code="DP08">DP-08</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="HP09">HP-09</button></td><td class="tt">《原始人：留存者》</td><td class="mu">石锤出版社 · 1909</td><td>HP-06 提到的后续 → HP+09</td><td class="out"><button class="ck" data-code="CC59">CC-59</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="HP22">HP-22</button></td><td class="tt">《触手可及的乌托邦》</td><td class="mu">石锤出版社 · 1922</td><td>AJ-27 说出版社 1922 年撑不下去 → HP+22</td><td class="out"><button class="ck" data-code="HP56">HP-56</button> <button class="ck" data-code="LR22">LR-22</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="HP56">HP-56</button></td><td class="tt">《迷离星界》</td><td class="mu">石锤出版社 · 1956</td><td>HP-22 预告 1956 重开；AJ-27 说“十年后复活”</td><td class="out"><button class="ck" data-code="QL11">QL-11</button> <button class="ck" data-code="HP08">HP-08</button> <button class="ck" data-code="HP09">HP-09</button> <button class="ck" data-code="HP22">HP-22</button></td></tr></tbody></table></div></details>
+<details><summary>昆汀·勒马尚 QL<span class="n">4 项 · 书籍</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="QL18">QL-18</button></td><td class="tt">《校准》</td><td class="mu">昆汀·勒马尚 · 1918</td><td>CC-49：基石之作，作者 QL，1918 年出版 → QL+18</td><td class="out"><button class="ck" data-code="QL24">QL-24</button> <button class="ck" data-code="AJ26">AJ-26</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="QL24">QL-24</button></td><td class="tt">《观测与手记》</td><td class="mu">昆汀·勒马尚 · 1924</td><td>QL-18 说“六年后去世，遗孀出版” → 1918+6=1924 → QL+24</td><td class="out"><button class="ck" data-code="AJ41">AJ-41</button> <button class="ck" data-code="PK32">PK-32</button> <button class="ck" data-code="QL56">QL-56</button> <button class="ck" data-code="AJ26">AJ-26</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="QL11">QL-11</button></td><td class="tt">《星界迷思》</td><td class="mu">昆汀·勒马尚 · 1911</td><td>HP-56 提到 QL 的早期著作《星界迷思》（1911）</td><td class="out"><button class="ck" data-code="QL24">QL-24</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="QL56">QL-56</button></td><td class="tt">作者索引 · QL-56</td><td class="mu">昆汀·勒马尚 · 1856</td><td>AC-70 学到的规则：作者索引 = 首字母 + 出生年；QL 死于 24 年、68 岁 → 1856</td><td class="out">—</td></tr></tbody></table></div></details>
+<details><summary>多萝西娅·彭伯顿 DP<span class="n">5 项 · 书籍</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="DP00">DP-00</button></td><td class="tt">《水中倒影》</td><td class="mu">多萝西娅·彭伯顿 · 1900</td><td>CC-49 引用的那句“宇宙只是池水表面”出自《水中倒影》；DP+00</td><td class="out"><button class="ck" data-code="DP96">DP-96</button> <button class="ck" data-code="RS83">RS-83</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="DP08">DP-08</button></td><td class="tt">《非理性之人》</td><td class="mu">多萝西娅·彭伯顿 · 1908</td><td>HP-08 同年对打；或 DP-81 索引</td><td class="out"><button class="ck" data-code="DP11">DP-11</button> <button class="ck" data-code="QL11">QL-11</button> <button class="ck" data-code="QL24">QL-24</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="DP11">DP-11</button></td><td class="tt">《绝笔》</td><td class="mu">多萝西娅·彭伯顿 · 1911</td><td>QL-24 提到的 1911 年论文；或 DP-81</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="DP96">DP-96</button></td><td class="tt">《漫步，在我的梦中》</td><td class="mu">多萝西娅·彭伯顿 · 1996</td><td>CC-59 引用“96 年《漫步》”→ DP+96</td><td class="out"><button class="ck" data-code="DP08">DP-08</button> <button class="ck" data-code="DP81">DP-81</button> <button class="ck" data-code="JS29">JS-29</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="DP81">DP-81</button></td><td class="tt">作者索引 · DP-81</td><td class="mu">多萝西娅·彭伯顿 · 1881</td><td>DP 生年：DP-96 时 15 岁 → 1881；或“生于 XY 去世那年”</td><td class="out">—</td></tr></tbody></table></div></details>
+<details><summary>平金·肯德里克 PK<span class="n">7 项 · 书籍</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="PK32">PK-32</button></td><td class="tt">《暗物质与帷幕》</td><td class="mu">平金·肯德里克 · 1932</td><td>QL-24 提到的“肯德里克 1932 年暗物质高论” → PK+32</td><td class="out"><button class="ck" data-code="PK36">PK-36</button> <button class="ck" data-code="AJ41">AJ-41</button> <button class="ck" data-code="JS29">JS-29</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK36">PK-36</button></td><td class="tt">《时间与时间性》</td><td class="mu">平金·肯德里克 · 1936</td><td>PK-32 之后；或 PK-89 索引</td><td class="out"><button class="ck" data-code="PK37">PK-37</button> <button class="ck" data-code="JA13">JA-13</button> <button class="ck" data-code="PK89">PK-89</button> <button class="ck" data-code="PK51">PK-51</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK37">PK-37</button></td><td class="tt">《时间性不等人》</td><td class="mu">平金·肯德里克 · 1937</td><td>AJ-41 评过；PK-36 续作</td><td class="out"><button class="ck" data-code="PK39">PK-39</button> <button class="ck" data-code="AT59">AT-59</button> <button class="ck" data-code="PK36">PK-36</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK39">PK-39</button></td><td class="tt">《厄运降临象牙塔》</td><td class="mu">平金·肯德里克 · 1939</td><td>PK-37 续作；PK-89</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK51">PK-51</button></td><td class="tt">《字里行间的阴影》</td><td class="mu">平金·肯德里克 · 1951</td><td>LR-53 的评论引出《字里行间的阴影》</td><td class="out"><button class="ck" data-code="LR53">LR-53</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK74">PK-74</button></td><td class="tt">《凡人皆食》</td><td class="mu">平金·肯德里克 · 1974</td><td>JS-40 提到；LR-81 提到；PK-89</td><td class="out"><button class="ck" data-code="AC85">AC-85</button> <button class="ck" data-code="EK77">EK-77</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK89">PK-89</button></td><td class="tt">作者索引 · PK-89</td><td class="mu">平金·肯德里克 · 1889</td><td>PK 生年：PK-36 时 47 岁 → 1889</td><td class="out">—</td></tr></tbody></table></div></details>
+<details><summary>乔舒亚·西尔弗顿 JS<span class="n">8 项 · 书籍</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="JS24">JS-24</button></td><td class="tt">《论符号学之断言》</td><td class="mu">乔舒亚·西尔弗顿 · 1924</td><td>CC-69 提到 JS-24；JS-03 索引</td><td class="out"><button class="ck" data-code="RA26">RA-26</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS29">JS-29</button></td><td class="tt">《自然法则中的量子构想》</td><td class="mu">乔舒亚·西尔弗顿 · 1929</td><td>JS-31 提到“两年前那篇”；DP-96 提到“29 年借用”</td><td class="out"><button class="ck" data-code="DP96">DP-96</button> <button class="ck" data-code="JS31">JS-31</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS31">JS-31</button></td><td class="tt">《伽利略之笔》</td><td class="mu">乔舒亚·西尔弗顿 · 1931</td><td>AJ-35 评过；JS-29 后续</td><td class="out"><button class="ck" data-code="JS29">JS-29</button> <button class="ck" data-code="AJ35">AJ-35</button> <button class="ck" data-code="JS24">JS-24</button> <button class="ck" data-code="PK32">PK-32</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS38">JS-38</button></td><td class="tt">给肯德里克的信</td><td class="mu">乔舒亚·西尔弗顿 · 1938</td><td>CC-59 提到“96 年《漫步》”旁的 JS-38；或由 1938 年信</td><td class="out"><button class="ck" data-code="EM39">EM-39</button> <button class="ck" data-code="JS40">JS-40</button> <button class="ck" data-code="JS43">JS-43</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS40">JS-40</button></td><td class="tt">最后的作品</td><td class="mu">乔舒亚·西尔弗顿 · 1940</td><td>EM-39 说“明年还有一封”；JS-38 续</td><td class="out"><button class="ck" data-code="JS43">JS-43</button> <button class="ck" data-code="PK74">PK-74</button> <button class="ck" data-code="JS85">JS-85</button> <button class="ck" data-code="JS03">JS-03</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS43">JS-43</button></td><td class="tt">死亡证明</td><td class="mu">乔舒亚·西尔弗顿 · 1943</td><td>JS-40 后“三年后去世” → 1943 死亡证明</td><td class="out"><button class="ck" data-code="JS03">JS-03</button> <button class="ck" data-code="JS29">JS-29</button> <button class="ck" data-code="JS31">JS-31</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS85">JS-85</button></td><td class="tt">亲爱的梅弗勒</td><td class="mu">乔舒亚·西尔弗顿 · 1985</td><td>EM-39/JS-40 线；或 ES-92 提到的信</td><td class="out"><button class="ck" data-code="RC92">RC-92</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS03">JS-03</button></td><td class="tt">作者索引 · JS-03</td><td class="mu">乔舒亚·西尔弗顿 · 1903</td><td>JS-40 说他 40 岁去世 → 1903；JS-43 死亡证明</td><td class="out">—</td></tr></tbody></table></div></details>
+<details><summary>伊桑巴德·阿尔克洛维奇 IA<span class="n">7 项 · 书籍</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="IA32">IA-32</button></td><td class="tt">《狂暴：剑影笼罩之月》</td><td class="mu">伊桑巴德·阿尔克洛维奇 · 1932</td><td>AT-35 提到；IA-42 回指第一卷</td><td class="out"><button class="ck" data-code="IA33">IA-33</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA33">IA-33</button></td><td class="tt">《狂暴：深空暗火》</td><td class="mu">伊桑巴德·阿尔克洛维奇 · 1933</td><td>CC-59 提到；IA-32 续</td><td class="out"><button class="ck" data-code="IA35">IA-35</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA35">IA-35</button></td><td class="tt">《狂暴：伽利略秘谷》</td><td class="mu">伊桑巴德·阿尔克洛维奇 · 1935</td><td>IA-33 续；JS-31</td><td class="out"><button class="ck" data-code="IA37">IA-37</button> <button class="ck" data-code="CE32">CE-32</button> <button class="ck" data-code="IA33">IA-33</button> <button class="ck" data-code="JS31">JS-31</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA37">IA-37</button></td><td class="tt">《狂暴：狂暴时刻！》</td><td class="mu">伊桑巴德·阿尔克洛维奇 · 1937</td><td>IA-32/AJ-39 提到；IA-33 续</td><td class="out"><button class="ck" data-code="IA39">IA-39</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA39">IA-39</button></td><td class="tt">《狂暴：方位角崛起！》</td><td class="mu">伊桑巴德·阿尔克洛维奇 · 1939</td><td>CC-69 提到；IA-37 续</td><td class="out"><button class="ck" data-code="IA40">IA-40</button> <button class="ck" data-code="IA42">IA-42</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA40">IA-40</button></td><td class="tt">《狂暴：异类分化》</td><td class="mu">伊桑巴德·阿尔克洛维奇 · 1940</td><td>IA-42 提；IA-39 续</td><td class="out"><button class="ck" data-code="IA42">IA-42</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA42">IA-42</button></td><td class="tt">《狂暴：月下归剑》</td><td class="mu">伊桑巴德·阿尔克洛维奇 · 1942</td><td>AJ-45 提到 IA 系列在 1942 年“最终卷”</td><td class="out"><button class="ck" data-code="IA32">IA-32</button></td></tr></tbody></table></div></details>
+<details><summary>艾玛 EM / EK / ES<span class="n">8 项 · 书籍</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="ES92">ES-92</button></td><td class="tt">《碎码》</td><td class="mu">艾玛·西尔弗顿 · 1992</td><td>开局 LA-57 显示的最后条目 → ES-92《Bretcode》</td><td class="out"><button class="ck" data-code="CC49">CC-49</button> <button class="ck" data-code="JS85">JS-85</button> <button class="ck" data-code="AC85">AC-85</button> <button class="ck" data-code="LR99">LR-99</button> <button class="ck" data-code="RC92">RC-92</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="EM36">EM-36</button></td><td class="tt">《冥语》</td><td class="mu">艾玛·梅弗勒 · 1936</td><td>EK-65 提到；EM-09 索引</td><td class="out"><button class="ck" data-code="EK52">EK-52</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="EM39">EM-39</button></td><td class="tt">艾玛的回信</td><td class="mu">艾玛·梅弗勒 · 1939</td><td>JS-38 次年回信（1939 → 索引 1975 归档）</td><td class="out"><button class="ck" data-code="JS40">JS-40</button> <button class="ck" data-code="LR53">LR-53</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="EK52">EK-52</button></td><td class="tt">《厄野》</td><td class="mu">艾玛·肯德里克 · 1952</td><td>AC-85 提到；EM-09 索引</td><td class="out"><button class="ck" data-code="EK65">EK-65</button> <button class="ck" data-code="PK51">PK-51</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="EK65">EK-65</button></td><td class="tt">《踏绿者》</td><td class="mu">艾玛·肯德里克 · 1965</td><td>CC-69 提到；LR-65 评过</td><td class="out"><button class="ck" data-code="EK77">EK-77</button> <button class="ck" data-code="EM36">EM-36</button> <button class="ck" data-code="LR65">LR-65</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="EK77">EK-77</button></td><td class="tt">《终集》</td><td class="mu">艾玛·肯德里克 · 1977</td><td>前 49 个来源齐后，LR-81/EM-09 指到最后一本小说</td><td class="out"><button class="ck" data-code="LR81">LR-81</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="EM80">EM-80</button></td><td class="tt">《忏悔日》</td><td class="mu">艾玛·梅弗勒 · 1980</td><td>PL-72 提到；PL-98 索引</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="EM09">EM-09</button></td><td class="tt">作者索引 · EM-09</td><td class="mu">艾玛·梅弗勒 · 1909</td><td>艾玛生年：LR-81 采访 72 岁（1981）→ 1909；或由 LR-81 推</td><td class="out"><button class="ck" data-code="EM36">EM-36</button> <button class="ck" data-code="EK52">EK-52</button> <button class="ck" data-code="EK65">EK-65</button> <button class="ck" data-code="EK77">EK-77</button> <button class="ck" data-code="EM80">EM-80</button> <button class="ck" data-code="ES92">ES-92</button></td></tr></tbody></table></div></details>
+<details><summary>其他人物 · 教会 · 索引<span class="n">17 项 · 书籍</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="RA26">RA-26</button></td><td class="tt">《上帝啊，他在起舞》</td><td class="mu">阿方索牧师 · 1926</td><td>AJ-30 评过阿方索牧师四年前（1926）的“杰作”</td><td class="out"><button class="ck" data-code="GA00">GA-00</button> <button class="ck" data-code="RA63">RA-63</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="RA63">RA-63</button></td><td class="tt">作者索引 · RA-63</td><td class="mu">阿方索牧师 · 1863</td><td>RA-26：RA 活到 100 岁、1963 年去世 → 生年 1863</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PL72">PL-72</button></td><td class="tt">《战时人生》</td><td class="mu">皮埃尔·勒图尔 · 1972</td><td>AJ-45 说主编 PL 死后一年出版回忆录 → 1972；UL-73 也提</td><td class="out"><button class="ck" data-code="EM80">EM-80</button> <button class="ck" data-code="PL98">PL-98</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="PL98">PL-98</button></td><td class="tt">作者索引 · PL-98</td><td class="mu">皮埃尔·勒图尔 · 1898</td><td>AJ-70：PL 72 岁去世 → 生年 1898</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="UL73">UL-73</button></td><td class="tt">《论未竟人生》</td><td class="mu">乌尔苏拉·勒图尔 · 1973</td><td>AJ-26 提到“PL 女儿两年后的小册子” → 1971+2=1973</td><td class="out"><button class="ck" data-code="PL72">PL-72</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="UL42">UL-42</button></td><td class="tt">作者索引 · UL-42</td><td class="mu">乌尔苏拉·勒图尔 · 1942</td><td>AJ-68：UL 1968 年 26 岁 → 生年 1942</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="TD41">TD-41</button></td><td class="tt">《内部审视》</td><td class="mu">撒迪厄斯·德策尔 · 1941</td><td>AJ-41/AJ-45 提到 TD-41（内部监督）</td><td class="out"><button class="ck" data-code="TD10">TD-10</button> <button class="ck" data-code="AJ45">AJ-45</button> <button class="ck" data-code="PK32">PK-32</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="TD10">TD-10</button></td><td class="tt">作者索引 · TD-10</td><td class="mu">撒迪厄斯·德策尔 · 1910</td><td>作者索引 = 缩写 + 出生年；TD 生于 1910 → TD-10</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CE32">CE-32</button></td><td class="tt">《致勒马尚的勘误》</td><td class="mu">塞西尔·厄斯特惠斯尔 · 1932</td><td>CC-69/CE 线：毁灭昆汀遗稿的“蝌蚪般的人”塞西尔·厄斯特惠斯尔</td><td class="out"><button class="ck" data-code="GA00">GA-00</button> <button class="ck" data-code="RC89">RC-89</button> <button class="ck" data-code="CE14">CE-14</button> <button class="ck" data-code="JS38">JS-38</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="CE74">CE-74</button></td><td class="tt">《致圣经读者》</td><td class="mu">塞西尔·厄斯特惠斯尔 · 1974</td><td>RC 教会线：厄斯特惠斯尔后来的文章（索引 1974）</td><td class="out"><button class="ck" data-code="GA00">GA-00</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="CE14">CE-14</button></td><td class="tt">作者索引 · CE-14</td><td class="mu">塞西尔·厄斯特惠斯尔 · 1914</td><td>作者索引 = 缩写 + 出生年；CE 生于 1914 → CE-14</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="XY78">XY-78</button></td><td class="tt">《论物质的无形性》</td><td class="mu">夏维尔·杨曼 · 1878</td><td>LR-81 提到 1878 年那本孤本 → XY+78</td><td class="out"><button class="ck" data-code="XY99">XY-99</button> <button class="ck" data-code="XY55">XY-55</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="XY55">XY-55</button></td><td class="tt">《幽暗物质》</td><td class="mu">夏维尔·杨曼 · 1855</td><td>XY-78 提到他的早期处女作；索引有 XY-99（生于 1799，1855 年出版）</td><td class="out"><button class="ck" data-code="XY99">XY-99</button> <button class="ck" data-code="CC69">CC-69</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="XY99">XY-99</button></td><td class="tt">作者索引 · XY-99</td><td class="mu">夏维尔·杨曼 · 1799</td><td>夏维尔·杨曼生卒：1799–1881，索引按出生年 → XY-99</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="RC89">RC-89</button></td><td class="tt">《基督不会赞同》</td><td class="mu">狂暴基督教会 · 1989</td><td>CC-11 / CE 线的“狂暴基督教会”文章（1974 归档）</td><td class="out"><button class="ck" data-code="CE74">CE-74</button> <button class="ck" data-code="CE32">CE-32</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="RC92">RC-92</button></td><td class="tt">《敌人的武器》</td><td class="mu">狂暴基督教会 · 1992</td><td>ES-92 提到“敌人的武器”被 RC 用过；JS-85 指向 RC-92</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="TR43">TR-43</button></td><td class="tt">TR-49 诞生于布莱切利园</td><td class="mu">TR-49 本机 · —</td><td>CC-11 提到“1943 年在布莱切利园动手” → TR+43；或 TR-49 前期</td><td class="out"><button class="ck" data-code="TR49">TR-49</button></td></tr></tbody></table></div></details>
+<details><summary>典籍 · 现实藏书<span class="n">10 项 · 书籍</span></summary><div class="tblwrap"><table><thead><tr><th>代码</th><th>标题</th><th>作者 · 年份</th><th>推理依据（代码/标题从哪来）</th><th>引出的档案</th></tr></thead><tbody><tr><td class="cd"><button class="ck" data-code="GA00">GA-00</button></td><td class="tt">《圣经》</td><td class="mu">《圣经》 · —</td><td>RA-26 提到《圣经》；或 AC-85 的 GA-00 批注</td><td class="out"><button class="ck" data-code="BE47">BE-47</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AT35">AT-35</button></td><td class="tt">《夏洛特姑娘》</td><td class="mu">阿莉兹 · —</td><td>IA-32 提到《夏洛特姑娘》；或 AC-85 的 AT-35</td><td class="out"><button class="ck" data-code="AC85">AC-85</button> <button class="ck" data-code="AT59">AT-59</button> <button class="ck" data-code="IA32">IA-32</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AT59">AT-59</button></td><td class="tt">《国王叙事诗》</td><td class="mu">塞西尔 · 1859</td><td>PK-37 提到灵感来源《国王叙事诗》；或 AT-35</td><td class="out"><button class="ck" data-code="AT35">AT-35</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="RS83">RS-83</button></td><td class="tt">《金银岛》</td><td class="mu">史蒂文森 · 1883</td><td>DP-00 提到《金银岛》→ RS-83</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="KC62">KC-62</button></td><td class="tt">畜牧业：实用指南</td><td class="mu">儿童读物 · 1962</td><td>CC-11 提到女儿出生的“小册子” 1966 → KC+62</td><td class="out"><button class="ck" data-code="AB81">AB-81</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="AD45">AD-45</button></td><td class="tt">《玛戈王后》</td><td class="mu">大仲马 · 1845</td><td>CC-76 提到大仲马《玛戈王后》→ AD-45</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AG04">AG-04</button></td><td class="tt">《一千零一夜》</td><td class="mu">《一千零一夜》 · 1704</td><td>CC-76 提到《一千零一夜》→ AG-04</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="JA13">JA-13</button></td><td class="tt">《傲慢与偏见》</td><td class="mu">简·奥斯汀 · 1813</td><td>CC-59/JS 线提到奥斯汀《傲慢与偏见》→ JA-13</td><td class="out"><button class="ck" data-code="EK65">EK-65</button></td></tr>
+<tr><td class="cd"><button class="ck" data-code="HW95">HW-95</button></td><td class="tt">《时间机器》</td><td class="mu">H.G.威尔斯 · 1895</td><td>现实书彩蛋：H.G. 威尔斯《时间机器》（1895）→ HW-95</td><td class="out">—</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LC65">LC-65</button></td><td class="tt">《爱丽丝梦游仙境》</td><td class="mu">刘易斯·卡罗尔 · 1865</td><td>AC-70/PO-01 得到的“初版书”《爱丽丝梦游仙境》→ LC+65</td><td class="out"><button class="ck" data-code="AL12">AL-12</button> <button class="ck" data-code="BC61">BC-61</button></td></tr></tbody></table></div></details>
+</section>
+
+<!-- ============ 成就 ============ -->
+<section id="codes">
+  <h2><span class="no">07</span>代码对照总表：全部代码怎么读、对应什么</h2>
+  <p class="lead">代码按“两字母 + 两位数字”。前两字母要么是人名、刊名、书名的缩写，要么是四字暗码的前半截；后两位是年份（日志/出版物 = 年份后两位；作者索引 = 出生年；现实书 = 出版年）。下表列出图中全部 130 个节点（121 份游戏档案 + 9 个界面/口令/交接码），以及 31 本现实书彩蛋。</p>
+  <details open><summary>游戏内档案与命令码<span class="n">130 项</span></summary><div class="tblwrap"><table>
+    <thead><tr><th>代码</th><th>中文对应</th><th>字母 / 词源</th><th>类型</th></tr></thead>
+    <tbody>
+<tr><td class="cd"><button class="ck" data-code="TR49">TR-49</button></td><td class="tt">文本重组机 · 1949</td><td>Textual Reassembler（文本重组机）· 1949</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PR37">PR-37</button></td><td class="tt">PREVIOUS 返回</td><td>PREVIOUS（返回）→ PR + E(3)T(7)</td><td class="mu">命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LA57">LA-57</button></td><td class="tt">LAST 末条</td><td>LAST（末条）→ LA + S(5)T(7)</td><td class="mu">命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LI57">LI-57</button></td><td class="tt">LIST 索引</td><td>LIST（索引）→ LI + S(5)T(7)</td><td class="mu">命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="ED17">ED-17</button></td><td class="tt">资料源控制</td><td>EDIT（编辑）→ ED + I(1)T(7)</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="HE47">HE-47</button></td><td class="tt">愈合界面</td><td>HEAL（修复）→ HE + A(4)L(7)</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="XX00">XX-00</button></td><td class="tt">示例条目</td><td>示例条目：不索引任何条目（只索引它自己）</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AB81">AB-81</button></td><td class="tt">联想型逐位插值单元</td><td>ABBI（阿比）→ AB + B(8)I(1)</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="DI59">DI-59</button></td><td class="tt">DISPLAY 结果</td><td>DISPLAY（显示）→ DI + S(5)P(9)</td><td class="mu">命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="MA23">MA-23</button></td><td class="tt">迷宫入口</td><td>MAZE（迷宫）→ MA + Z(2)E(3)</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PA74">PA-74</button></td><td class="tt">拱门小径</td><td>迷宫房间（拱门）</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PA55">PA-55</button></td><td class="tt">岔路（死路）</td><td>迷宫房间（岔路）</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="NT41">NT-41</button></td><td class="tt">中庭喷泉</td><td>迷宫房间（喷泉）</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AK37">AK-37</button></td><td class="tt">钥匙</td><td>迷宫房间（钥匙）</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="DO43">DO-43</button></td><td class="tt">回头路</td><td>迷宫·回头路</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LO57">LO-57</button></td><td class="tt">甩掉牛头人的路</td><td>LOST（失落）→ LO + S(5)T(7)</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="TR19">TR-19</button></td><td class="tt">雕花重门</td><td>迷宫房间（雕花门）</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="RO40">RO-40</button></td><td class="tt">右侧木门</td><td>ROAD（通道）→ RO + A(4)D(0)</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="HE19">HE-19</button></td><td class="tt">回起点通道</td><td>HELP（回起点）→ HE + L(1)P(9)</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="EX17">EX-17</button></td><td class="tt">迷宫出口</td><td>EXIT（出口）→ EX + I(1)T(7)</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PO01">PO-01</button></td><td class="tt">讲台</td><td>迷宫讲台</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="MA43">MA-43</button></td><td class="tt">资料源重组</td><td>MAKE（重组）→ MA + K(4)E(3)</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="WI93">WI-93</button></td><td class="tt">剥离数据源</td><td>WIPE（剥离）→ WI + P(9)E(3)</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="WO40">WO-40</button></td><td class="tt">WORD 口令</td><td>WORD（口令）→ WO + R(4)D(0)</td><td class="mu">命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="DE39">DE-39</button></td><td class="tt">DEEP 深层存储</td><td>DEEP（深层存储）→ DE + E(3)P(9)</td><td class="mu">命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="WI11">WI-11</button></td><td class="tt">WILL 口令</td><td>WILL（威廉）→ WI + L(1)L(1)</td><td class="mu">命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC49">CC-49</button></td><td class="tt">工作正式开始了！</td><td>塞西尔·考德利 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC59">CC-59</button></td><td class="tt">今天十岁了</td><td>塞西尔·考德利 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC69">CC-69</button></td><td class="tt">比不肯告诉我密码</td><td>塞西尔·考德利 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC76">CC-76</button></td><td class="tt">我越来越虚弱了</td><td>塞西尔·考德利 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC79">CC-79</button></td><td class="tt">他长眠于上帝的档案库</td><td>塞西尔·考德利 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC84">CC-84</button></td><td class="tt">是时候了（交接留言）</td><td>塞西尔·考德利 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CC11">CC-11</button></td><td class="tt">塞西尔（私人代码）</td><td>塞西尔·考德利 · 缩写 + 年份后两位</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="BE47">BE-47</button></td><td class="tt">碧翠丝（私人代码）</td><td>BE = 碧翠丝（私人代码）· 47</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AL12">AL-12</button></td><td class="tt">阿莉兹（私人代码）</td><td>ALIZ（阿莉兹）→ AL + I(1)Z(2)</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="BD49">BD-49</button></td><td class="tt">这也是我的项目！</td><td>碧翠丝·杜勒 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="BD61">BD-61</button></td><td class="tt">（重定向）</td><td>碧翠丝·杜勒 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="BC61">BC-61</button></td><td class="tt">重要的一天！</td><td>碧翠丝·考德利 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="BC67">BC-67</button></td><td class="tt">这片是给你的，威廉……</td><td>碧翠丝·考德利 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="QM55">QM-55</button></td><td class="tt">它如今能理解自身了……</td><td>QM = 蓝图（碧翠丝的条目）· 55</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AC70">AC-70</button></td><td class="tt">迷宫尽头</td><td>迷宫终点</td><td class="mu">迷宫</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AC81">AC-81</button></td><td class="tt">我决定接手父亲的工作</td><td>阿莉兹·考德利 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AC85">AC-85</button></td><td class="tt">最蠢的那种……</td><td>阿莉兹·考德利 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ26">AJ-26</button></td><td class="tt">《学院派期刊》1期</td><td>《学院派期刊》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ27">AJ-27</button></td><td class="tt">《学院派期刊》2期</td><td>《学院派期刊》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ32">AJ-32</button></td><td class="tt">《学院派期刊》7期</td><td>《学院派期刊》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ30">AJ-30</button></td><td class="tt">《学院派期刊》5期</td><td>《学院派期刊》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ35">AJ-35</button></td><td class="tt">《学院派期刊》10期</td><td>《学院派期刊》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ41">AJ-41</button></td><td class="tt">《学院派期刊》16期</td><td>《学院派期刊》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ45">AJ-45</button></td><td class="tt">《学院派期刊》17期</td><td>《学院派期刊》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ68">AJ-68</button></td><td class="tt">《学院派期刊》36期</td><td>《学院派期刊》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AJ70">AJ-70</button></td><td class="tt">《学院派期刊》37期</td><td>《学院派期刊》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR00">LR-00</button></td><td class="tt">《文学评论》#1</td><td>《文学评论》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR22">LR-22</button></td><td class="tt">《文学评论》#18</td><td>《文学评论》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR53">LR-53</button></td><td class="tt">《文学评论》#44</td><td>《文学评论》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR59">LR-59</button></td><td class="tt">《文学评论》#50</td><td>《文学评论》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR65">LR-65</button></td><td class="tt">《文学评论》#56</td><td>《文学评论》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR81">LR-81</button></td><td class="tt">《文学评论》#72</td><td>《文学评论》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LR99">LR-99</button></td><td class="tt">《文学评论》#90</td><td>《文学评论》 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="HP06">HP-06</button></td><td class="tt">《石锤宣言》</td><td>石锤出版社 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="HP08">HP-08</button></td><td class="tt">《末路理论》</td><td>石锤出版社 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="HP09">HP-09</button></td><td class="tt">《原始人：留存者》</td><td>石锤出版社 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="HP22">HP-22</button></td><td class="tt">《触手可及的乌托邦》</td><td>石锤出版社 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="HP56">HP-56</button></td><td class="tt">《迷离星界》</td><td>石锤出版社 · 缩写 + 年份后两位</td><td class="mu">期刊/出版社</td></tr>
+<tr><td class="cd"><button class="ck" data-code="QL18">QL-18</button></td><td class="tt">《校准》</td><td>昆汀·勒马尚 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="QL24">QL-24</button></td><td class="tt">《观测与手记》</td><td>昆汀·勒马尚 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="QL11">QL-11</button></td><td class="tt">《星界迷思》</td><td>昆汀·勒马尚 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="QL56">QL-56</button></td><td class="tt">作者索引 · QL-56</td><td>昆汀·勒马尚 · 缩写 + 出生年（1856）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="DP00">DP-00</button></td><td class="tt">《水中倒影》</td><td>多萝西娅·彭伯顿 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="DP08">DP-08</button></td><td class="tt">《非理性之人》</td><td>多萝西娅·彭伯顿 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="DP11">DP-11</button></td><td class="tt">《绝笔》</td><td>多萝西娅·彭伯顿 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="DP96">DP-96</button></td><td class="tt">《漫步，在我的梦中》</td><td>多萝西娅·彭伯顿 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="DP81">DP-81</button></td><td class="tt">作者索引 · DP-81</td><td>多萝西娅·彭伯顿 · 缩写 + 出生年（1881）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK32">PK-32</button></td><td class="tt">《暗物质与帷幕》</td><td>平金·肯德里克 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK36">PK-36</button></td><td class="tt">《时间与时间性》</td><td>平金·肯德里克 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK37">PK-37</button></td><td class="tt">《时间性不等人》</td><td>平金·肯德里克 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK39">PK-39</button></td><td class="tt">《厄运降临象牙塔》</td><td>平金·肯德里克 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK51">PK-51</button></td><td class="tt">《字里行间的阴影》</td><td>平金·肯德里克 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK74">PK-74</button></td><td class="tt">《凡人皆食》</td><td>平金·肯德里克 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PK89">PK-89</button></td><td class="tt">作者索引 · PK-89</td><td>平金·肯德里克 · 缩写 + 出生年（1889）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS24">JS-24</button></td><td class="tt">《论符号学之断言》</td><td>乔舒亚·西尔弗顿 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS29">JS-29</button></td><td class="tt">《自然法则中的量子构想》</td><td>乔舒亚·西尔弗顿 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS31">JS-31</button></td><td class="tt">《伽利略之笔》</td><td>乔舒亚·西尔弗顿 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS38">JS-38</button></td><td class="tt">给肯德里克的信</td><td>乔舒亚·西尔弗顿 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS40">JS-40</button></td><td class="tt">最后的作品</td><td>乔舒亚·西尔弗顿 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS43">JS-43</button></td><td class="tt">死亡证明</td><td>乔舒亚·西尔弗顿 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS85">JS-85</button></td><td class="tt">亲爱的梅弗勒</td><td>乔舒亚·西尔弗顿 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="JS03">JS-03</button></td><td class="tt">作者索引 · JS-03</td><td>乔舒亚·西尔弗顿 · 缩写 + 出生年（1903）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA32">IA-32</button></td><td class="tt">《狂暴：剑影笼罩之月》</td><td>伊桑巴德·阿尔克洛维奇 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA33">IA-33</button></td><td class="tt">《狂暴：深空暗火》</td><td>伊桑巴德·阿尔克洛维奇 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA35">IA-35</button></td><td class="tt">《狂暴：伽利略秘谷》</td><td>伊桑巴德·阿尔克洛维奇 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA37">IA-37</button></td><td class="tt">《狂暴：狂暴时刻！》</td><td>伊桑巴德·阿尔克洛维奇 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA39">IA-39</button></td><td class="tt">《狂暴：方位角崛起！》</td><td>伊桑巴德·阿尔克洛维奇 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA40">IA-40</button></td><td class="tt">《狂暴：异类分化》</td><td>伊桑巴德·阿尔克洛维奇 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="IA42">IA-42</button></td><td class="tt">《狂暴：月下归剑》</td><td>伊桑巴德·阿尔克洛维奇 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="ES92">ES-92</button></td><td class="tt">《碎码》</td><td>艾玛·西尔弗顿 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="EM36">EM-36</button></td><td class="tt">《冥语》</td><td>艾玛·梅弗勒 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="EM39">EM-39</button></td><td class="tt">艾玛的回信</td><td>艾玛·梅弗勒 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="EK52">EK-52</button></td><td class="tt">《厄野》</td><td>艾玛·肯德里克 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="EK65">EK-65</button></td><td class="tt">《踏绿者》</td><td>艾玛·肯德里克 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="EK77">EK-77</button></td><td class="tt">《终集》</td><td>艾玛·肯德里克 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="EM80">EM-80</button></td><td class="tt">《忏悔日》</td><td>艾玛·梅弗勒 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="EM09">EM-09</button></td><td class="tt">作者索引 · EM-09</td><td>艾玛·梅弗勒 · 缩写 + 出生年（1909）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="RA26">RA-26</button></td><td class="tt">《上帝啊，他在起舞》</td><td>阿方索牧师 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="RA63">RA-63</button></td><td class="tt">作者索引 · RA-63</td><td>阿方索牧师 · 缩写 + 出生年（1863）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PL72">PL-72</button></td><td class="tt">《战时人生》</td><td>皮埃尔·勒图尔 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="PL98">PL-98</button></td><td class="tt">作者索引 · PL-98</td><td>皮埃尔·勒图尔 · 缩写 + 出生年（1898）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="UL73">UL-73</button></td><td class="tt">《论未竟人生》</td><td>乌尔苏拉·勒图尔 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="UL42">UL-42</button></td><td class="tt">作者索引 · UL-42</td><td>乌尔苏拉·勒图尔 · 缩写 + 出生年（1942）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="TD41">TD-41</button></td><td class="tt">《内部审视》</td><td>撒迪厄斯·德策尔 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="TD10">TD-10</button></td><td class="tt">作者索引 · TD-10</td><td>撒迪厄斯·德策尔 · 缩写 + 出生年（1910）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CE32">CE-32</button></td><td class="tt">《致勒马尚的勘误》</td><td>塞西尔·厄斯特惠斯尔 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CE74">CE-74</button></td><td class="tt">《致圣经读者》</td><td>塞西尔·厄斯特惠斯尔 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="CE14">CE-14</button></td><td class="tt">作者索引 · CE-14</td><td>塞西尔·厄斯特惠斯尔 · 缩写 + 出生年（1914）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="XY78">XY-78</button></td><td class="tt">《论物质的无形性》</td><td>夏维尔·杨曼 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="XY55">XY-55</button></td><td class="tt">《幽暗物质》</td><td>夏维尔·杨曼 · 缩写 + 年份后两位</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="XY99">XY-99</button></td><td class="tt">作者索引 · XY-99</td><td>夏维尔·杨曼 · 缩写 + 出生年（1799）</td><td class="mu">索引卡</td></tr>
+<tr><td class="cd"><button class="ck" data-code="RC89">RC-89</button></td><td class="tt">《基督不会赞同》</td><td>狂暴基督教会 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="RC92">RC-92</button></td><td class="tt">《敌人的武器》</td><td>狂暴基督教会 · 缩写 + 年份后两位</td><td class="mu">日志</td></tr>
+<tr><td class="cd"><button class="ck" data-code="TR43">TR-43</button></td><td class="tt">TR-49 诞生于布莱切利园</td><td>系统/命令码</td><td class="mu">系统/命令</td></tr>
+<tr><td class="cd"><button class="ck" data-code="GA00">GA-00</button></td><td class="tt">《圣经》</td><td>《圣经》 · 缩写 + 年份</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AT35">AT-35</button></td><td class="tt">《夏洛特姑娘》</td><td>丁尼生 · 缩写 + 年份</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AT59">AT-59</button></td><td class="tt">《国王叙事诗》</td><td>丁尼生 · 缩写 + 年份</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="RS83">RS-83</button></td><td class="tt">《金银岛》</td><td>罗伯特·路易斯·史蒂文森 · 缩写 + 年份</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="KC62">KC-62</button></td><td class="tt">畜牧业：实用指南</td><td>KC = 儿童读物 · 62</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AD45">AD-45</button></td><td class="tt">《玛戈王后》</td><td>大仲马 · 缩写 + 年份</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="AG04">AG-04</button></td><td class="tt">《一千零一夜》</td><td>《一千零一夜》加朗法译本 · 缩写 + 年份</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="JA13">JA-13</button></td><td class="tt">《傲慢与偏见》</td><td>简·奥斯汀 · 缩写 + 年份</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="HW95">HW-95</button></td><td class="tt">《时间机器》</td><td>H.G. 威尔斯 · 缩写 + 年份</td><td class="mu">书籍</td></tr>
+<tr><td class="cd"><button class="ck" data-code="LC65">LC-65</button></td><td class="tt">《爱丽丝梦游仙境》</td><td>刘易斯·卡罗尔 · 缩写 + 年份</td><td class="mu">书籍</td></tr>
+    </tbody></table></div></details>
+  <details><summary>现实书彩蛋<span class="n">31 本</span></summary>
+    <p class="lead" style="margin:10px 0 0">这些码是现实里存在的书，与主线推理无关，属藏书/彩蛋内容。代码同样按“作者缩写 + 出版年”编排（如 LC-65 = Lewis Carroll《爱丽丝梦游仙境》1865）。另有 9 本现实书已编入正文档案：LC-65、RS-83、HW-95、AD-45、AG-04、AT-35、AT-59、JA-13、GA-00。</p>
+    <div class="tblwrap"><table>
+    <thead><tr><th>代码</th><th>书名</th><th>作者</th><th>类型</th></tr></thead>
+    <tbody>
+<tr><td class="cd">VH-31</td><td class="tt">《巴黎圣母院》</td><td>维克多·雨果</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">JJ-20</td><td class="tt">《尤利西斯》</td><td>詹姆斯·乔伊斯</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">RC-39</td><td class="tt">《长眠不醒》</td><td>雷蒙德·钱德勒</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">JC-99</td><td class="tt">《黑暗之心》</td><td>约瑟夫·康拉德</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">GG-55</td><td class="tt">《文静的美国人》</td><td>格雷厄姆·格林</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">WG-54</td><td class="tt">《蝇王》</td><td>威廉·戈尔丁</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">JH-61</td><td class="tt">《第22条军规》</td><td>约瑟夫·海勒</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">JT-54</td><td class="tt">《魔戒》</td><td>J.R.R. 托尔金</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">HM-51</td><td class="tt">《白鲸记》</td><td>赫尔曼·梅尔维尔</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">FF-25</td><td class="tt">《了不起的盖茨比》</td><td>F·斯科特·菲茨杰拉德</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">MS-18</td><td class="tt">《弗兰肯斯坦》</td><td>玛丽·雪莱</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">OW-90</td><td class="tt">《道林·格雷的画像》</td><td>奥斯卡·王尔德</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">JL-03</td><td class="tt">《野性的呼唤》</td><td>杰克·伦敦</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">GO-49</td><td class="tt">《1984》</td><td>乔治·奥威尔</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">EB-47</td><td class="tt">《呼啸山庄》</td><td>艾米莉·勃朗特</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">BS-97</td><td class="tt">《德古拉》</td><td>布拉姆·斯托克</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">JS-39</td><td class="tt">《愤怒的葡萄》</td><td>约翰·斯坦贝克</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">FD-66</td><td class="tt">《罪与罚》</td><td>费奥多尔·陀思妥耶夫斯基</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">NH-50</td><td class="tt">《红字》</td><td>纳撒尼尔·霍桑</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">FK-15</td><td class="tt">《变形记》</td><td>弗朗茨·卡夫卡</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">JS-51</td><td class="tt">《麦田里的守望者》</td><td>J·D·塞林格</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">LT-78</td><td class="tt">《安娜·卡列尼娜》</td><td>列夫·托尔斯泰</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">CB-47</td><td class="tt">《简·爱》</td><td>夏洛蒂·勃朗特</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">CD-61</td><td class="tt">《远大前程》</td><td>查尔斯·狄更斯</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">TH-91</td><td class="tt">《德伯家的苔丝》</td><td>托马斯·哈代</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">HW-98</td><td class="tt">《世界大战》</td><td>H.G. 威尔斯</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">AD-92</td><td class="tt">《福尔摩斯探案集》</td><td>阿瑟·柯南·道尔</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">AD-02</td><td class="tt">《巴斯克维尔的猎犬》</td><td>阿瑟·柯南·道尔</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">GE-71</td><td class="tt">《米德尔马契》</td><td>乔治·艾略特</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">AC-20</td><td class="tt">《斯泰尔斯庄园奇案》</td><td>阿加莎·克里斯蒂</td><td class="mu">现实书彩蛋</td></tr>
+<tr><td class="cd">PW-34</td><td class="tt">《晨光中的喜悦》</td><td>P.G. 伍德豪斯</td><td class="mu">现实书彩蛋</td></tr>
+    </tbody></table></div></details>
+</section>
+
+<section id="ach">
+  <h2><span class="no">08</span>21 项成就对照</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>成就</th><th>名称 / 条件</th><th>怎么拿</th></tr></thead>
+    <tbody>
+      <tr><td class="cd">B0-07</td><td>开机 / Power up</td><td>开局输入 <button class="ck" data-code="TR-49">TR-49</button></td></tr>
+      <tr><td class="cd">CC-11</td><td>Cecil speaks</td><td>命名 10 个来源后，机器第一次用代码说话 → 进 <button class="ck" data-code="CC-11">CC-11</button> 听塞西尔</td></tr>
+      <tr><td class="cd">MA-23</td><td>Maze solved</td><td>走通 MA-23 迷宫（到 AC-70）</td></tr>
+      <tr><td class="cd">MA-43</td><td>Book remade</td><td>AC-70 后用 MA-43 + DE-39 重建 <button class="ck" data-code="BC-67">BC-67</button></td></tr>
+      <tr><td class="cd">WO-40</td><td>Password</td><td>在 WI-93 输入 <button class="ck" data-code="WI-11">WI-11</button></td></tr>
+      <tr><td class="cd">ENDPEACE</td><td>Named the book</td><td>把 <button class="ck" data-code="EK-77">EK-77</button> 的标题拼成/命名为 <b>ENDPEACE</b></td></tr>
+      <tr><td class="cd">LI-48</td><td>First link</td><td>第一次完成“标题 ↔ 代码 ↔ 条目”的推理</td></tr>
+      <tr><td class="cd">UN-10</td><td>Archivist notes</td><td>读到档案员私人批注（<button class="ck" data-code="AL-12">AL-12</button>/<button class="ck" data-code="BE-47">BE-47</button>/<button class="ck" data-code="CC-11">CC-11</button> 任一）</td></tr>
+      <tr><td class="cd">TI-71 / TI-10 / TI-20 / TI-35 / TI-50</td><td>命名的标题数</td><td>1 / 10 / 20 / 35 / 50 个标题拼对</td></tr>
+      <tr><td class="cd">FO-10 / FO-20 / FO-35 / FO-50</td><td>找到的来源数</td><td>找到 10 / 20 / 35 / 50 个资料源</td></tr>
+      <tr><td class="cd">AB-81</td><td>Deleted world</td><td>终局 WI-93 删除 <button class="ck" data-code="AB-81">AB-81</button>（结局①）</td></tr>
+      <tr><td class="cd">ST-09</td><td>System down</td><td>终局 WI-93 删除 <button class="ck" data-code="QM-55">QM-55</button>（结局②）</td></tr>
+      <tr><td class="cd">LI-44</td><td>Saved Liam</td><td>终局 WI-93 删除 <button class="ck" data-code="DP-08">DP-08</button>/<button class="ck" data-code="PK-37">PK-37</button>/<button class="ck" data-code="JS-40">JS-40</button> 之一（结局③）</td></tr>
+      <tr><td class="cd">HE-31</td><td>Word healed</td><td>终局 WI-93 删除 <button class="ck" data-code="XY-55">XY-55</button>/<button class="ck" data-code="XY-78">XY-78</button> 之一（结局④）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead">成就内部共 21 项（另有首标题、确认口令等小项与上面合并说明）。</p>
+</section>
+
+<!-- ============ 来源 ============ -->
+<section id="src">
+  <h2><span class="no">09</span>译名与说明</h2>
+  <ul>
+    <li>标题、人物名、机构名以游戏简体中文版为准：考德利、碧翠丝、梅弗勒、乔舒亚·西尔弗顿、石锤出版社、阿尔克洛维奇、德策尔、乌尔苏拉、夏维尔·杨曼。</li>
+    <li>代码规则：出版物与日志 = 缩写 + 年份后两位；作者索引 = 缩写 + 出生年；四字暗码 = 前两字母 + 后两字母按七段数码字形换算。</li>
+    <li>图中每条边都有依据：正文里的可点链接、作者索引规则、期号年表或系统提示。正文链接来自游戏内名卡文本的 linkTo；其余推算边在标签里写明依据。</li>
+    <li>另有 31 本现实书（制作彩蛋）与 9 本正文内现实书，完整列表见“代码对照总表”。</li>
+  </ul>
+</section>
+
+</main>
+<footer><div class="wrap">
+  <b>TR-49 攻略终端</b> · 青灯不弈<br>
+  离线单文件，无外部依赖。游戏：《TR-49》（inkle，2026）。
+</div></footer>
+</div>
+
+<script>
+const D = {"nodes":[{"c":"TR49","t":"文本重组机 · 1949","a":"TR-49 本机","y":124,"k":"sys","b":"开局输入 TR + 49（机器名 1949）；或点页面里的链接","d":"开机索引：代码均为 XX-00 格式；给出 LA-57、ED-17、XX-00 三个链接。成就 B0-07。","x":170,"yr":"—"},{"c":"PR37","t":"PREVIOUS 返回","a":"返回命令","y":124,"k":"cmd","b":"四个字母暗码 PREVIOUS：PR + E(3)T(7)","d":"返回上一条目（每页底部都有）。","x":374,"yr":"—"},{"c":"LA57","t":"LAST 末条","a":"末条命令","y":124,"k":"cmd","b":"暗码 LAST：LA + S(5)T(7)；TR-49 页内链接","d":"最后一个被创建的条目 → 第一次读即 ES-92。","x":578,"yr":"—"},{"c":"LI57","t":"LIST 索引","a":"索引命令","y":124,"k":"cmd","b":"暗码 LIST：LI + S(5)T(7)","d":"列出当前某刊物/作者已发现的全部条目与期号（用在 AJ/LR 上补年表）。","x":782,"yr":"—"},{"c":"ED17","t":"资料源控制","a":"资料源控制","y":124,"k":"sys","b":"暗码 EDIT：ED + I(1)T(7)；TR-49 页内链接","d":"资料源控制台：MAKE(MA-43) / WIPE(WI-93)，需先有指令。","x":986,"yr":"—"},{"c":"HE47","t":"愈合界面","a":"修复程序","y":124,"k":"sys","b":"四个字母暗码 HEAL：HE + A(4)L(7)","d":"修复乱码界面（文字被搅乱时随时可用）。","x":1190,"yr":"—"},{"c":"XX00","t":"示例条目","a":"示例条目","y":124,"k":"sys","b":"TR-49 页内链接","d":"示例条目：解释此代码不索引任何东西——除了它自己（悖论）。","x":1394,"yr":"—"},{"c":"AB81","t":"联想型逐位插值单元","a":"AB-81 / 阿比","y":124,"k":"sys","b":"约 35 个来源后机器反问“你是谁”，选项里出现；或直接猜出","d":"AB-81：本作主角/玩家真相，联想型逐位插值单元；可用 ST-09 停用、DI-59 看结果。","x":1598,"yr":"—"},{"c":"DI59","t":"DISPLAY 结果","a":"显示命令","y":124,"k":"cmd","b":"AB-81 页面上的选项码（DISPLAY）","d":"显示 50 个来源的修订统计（需全部来源归档）。","x":1802,"yr":"—"},{"c":"MA23","t":"迷宫入口","a":"迷宫程序","y":252,"k":"maze","b":"AL-12 留言里的“迷宫里的牛头人”；或 AC-81 正文","d":"迷宫程序入口：一段文字冒险，终点是 AC-70。","x":170,"yr":"—"},{"c":"PA74","t":"拱门小径","a":"迷宫·拱门","y":252,"k":"maze","b":"迷宫内第一步：拱门","d":"沿拱门小径前进；可反复走到岔口。","x":374,"yr":"—"},{"c":"PA55","t":"岔路（死路）","a":"迷宫·拱门","y":252,"k":"maze","b":"迷宫内岔路（跟 PA-74 只差一位）","d":"死路/被牛头人抓回起点；用于试探路。","x":578,"yr":"—"},{"c":"NT41","t":"中庭喷泉","a":"迷宫·喷泉","y":252,"k":"maze","b":"迷宫内：中间广场的喷泉","d":"看一眼喷泉（NT-41），得下一步提示。","x":782,"yr":"—"},{"c":"AK37","t":"钥匙","a":"迷宫·钥匙","y":252,"k":"maze","b":"迷宫内：喷泉旁拿到钥匙","d":"拿到钥匙（AK-37），后面开 RO-40。","x":986,"yr":"—"},{"c":"DO43","t":"回头路","a":"确认选项","y":252,"k":"maze","b":"迷宫内：转身/回头路","d":"回头走，回岔路。","x":1190,"yr":"—"},{"c":"LO57","t":"甩掉牛头人的路","a":"迷宫·失落","y":252,"k":"maze","b":"迷宫内：让牛头人跟丢的那条路（关键！）。要在它正在追你（文本“它朝你来了”）时走；紧接着走 HE-19 回起点","d":"牛头人跟进来却出不去，卡在迷宫深处（文本“它迷路了！”）。","x":1394,"yr":"—"},{"c":"TR19","t":"雕花重门","a":"TR-49 本机","y":252,"k":"maze","b":"迷宫内：那扇沉重雕花门","d":"从 PA-74 走到雕花门 TR-19。","x":1598,"yr":"—"},{"c":"RO40","t":"右侧木门","a":"迷宫·木门","y":252,"k":"maze","b":"迷宫内：右边木门 + 钥匙","d":"用 AK-37 的钥匙开右边门 RO-40。","x":1802,"yr":"—"},{"c":"HE19","t":"回起点通道","a":"修复程序","y":252,"k":"maze","b":"迷宫内：回起点的通道；也是 AL-12 提到的目标","d":"带走回起点/被牛头人抓回；先 LO-57 再 HE-19 可甩掉它。","x":2006,"yr":"—"},{"c":"EX17","t":"迷宫出口","a":"迷宫·出口","y":252,"k":"maze","b":"迷宫内：出口","d":"从 RO-40 走向出口 EX-17，进入 AC-70。","x":2210,"yr":"—"},{"c":"PO01","t":"讲台","a":"迷宫·讲台","y":252,"k":"maze","b":"AC-70 讲台上的书（PODIUM）","d":"查看讲台：缺失的书，并给出 MA-43 与 LC-65。","x":2414,"yr":"—"},{"c":"MA43","t":"资料源重组","a":"迷宫程序","y":252,"k":"sys","b":"AC-70/PO-01 得到的 MAKE 指令；或暗码 MAKE：MA + K(4)E(3)","d":"资料源重组/打印：输入 DEEP 密码 DE-39 可取出深层封存的条目（如 BC-67）。","x":2618,"yr":"—"},{"c":"WI93","t":"剥离数据源","a":"剥离程序","y":252,"k":"sys","b":"LC-65 页里塞西尔藏下的链接；或暗码 WIPE：WI + P(9)E(3)","d":"剥离数据源：需口令 WO-40；输入任意代码即可永久删除该条目（终局用）。","x":2822,"yr":"—"},{"c":"WO40","t":"WORD 口令","a":"口令输入","y":252,"k":"cmd","b":"暗码 WORD：WO + R(4)D(0)","d":"口令入口：WI-93 的“碧翠丝的神奇咒语”。","x":3026,"yr":"—"},{"c":"DE39","t":"DEEP 深层存储","a":"深层存储","y":252,"k":"cmd","b":"暗码 DEEP：DE + E(3)P(9)；在 MA-43 里输入","d":"打开深层存储（DEEP Storage），恢复被剥离/封存的 BC-67。","x":3230,"yr":"—"},{"c":"WI11","t":"WILL 口令","a":"口令 / 人名","y":252,"k":"cmd","b":"BE-47 的谜面“藏在我们尚未孕育的结晶之名后” + RS-83 的“用海盗名给孩子起名” → 儿子 Will → WILL = WI + L(1)L(1)","d":"WI-93 的口令（WO-40 执行）。","x":3434,"yr":"—"},{"c":"CC49","t":"工作正式开始了！","a":"塞西尔·考德利","y":380,"k":"log","b":"ES-92 正文点“CC”“49”两处链接；或直接输 CC-49","d":"塞西尔 1949 首篇：以《校准》(QL-18) 为基石；批注提到 Bea 同年也在工作。","x":170,"yr":"1949"},{"c":"CC59","t":"今天十岁了","a":"塞西尔·考德利","y":380,"k":"log","b":"CC-49 提到“十年后”——塞西尔每十年一条：49→59","d":"十周年：提到 IA-33、JS-38、DP-96、XY-78。","x":374,"yr":"1959"},{"c":"CC69","t":"比不肯告诉我密码","a":"塞西尔·考德利","y":380,"k":"log","b":"每十年一条：59→69","d":"二十周年：提到 IA-39、JS-24、XY-55；说密码“早该知道”。","x":578,"yr":"1969"},{"c":"CC76","t":"我越来越虚弱了","a":"塞西尔·考德利","y":380,"k":"log","b":"每十年一条：69→76（提前写，“越来越虚弱”）","d":"最后的日记：AG-04、AD-45；暗示文字有“化为现实的潜能”。","x":782,"yr":"1976"},{"c":"CC79","t":"他长眠于上帝的档案库","a":"碧翠丝","y":380,"k":"log","b":"每十年一条：76→79，但执笔人换成碧翠丝","d":"悼亡：他长眠于海格特；女儿阿莉兹想接手；提到 BC-61、CC-76、AC-81。","x":986,"yr":"1979"},{"c":"CC84","t":"是时候了（交接留言）","a":"塞西尔·考德利","y":380,"k":"log","b":"结局重开时间线后 LA-57 显示的新“最后条目”","d":"1984 年给阿莉兹的交接留言；重开时间线后由 LA-57 读到。","x":1190,"yr":"1984"},{"c":"CC11","t":"塞西尔（私人代码）","a":"塞西尔","y":380,"k":"sys","b":"私人代码：Cecil；约 10 个来源后机器以代码说话时给出","d":"塞西尔的私人批注：1943 年动手造机；TR-43、BE-47、QM-55。","x":1394,"yr":"—"},{"c":"BE47","t":"碧翠丝（私人代码）","a":"碧翠丝","y":380,"k":"sys","b":"私人代码：Beatrice；CC-11 里出现","d":"碧翠丝的批注：她把删除指令锁进了“尚未诞生的结晶”——密码谜面的起点。","x":1598,"yr":"—"},{"c":"AL12","t":"阿莉兹（私人代码）","a":"阿莉兹","y":380,"k":"sys","b":"私人代码：Aliz；多张卡片（AT-35、AC-85、LC-65 等）里出现","d":"阿莉兹的留言：父亲，我试过了，找不到它……提到迷宫 MA-23、HE-19、KC-62 与 AB-81。","x":1802,"yr":"—"},{"c":"BD49","t":"这也是我的项目！","a":"碧翠丝·杜勒","y":508,"k":"log","b":"CC-49 批注：Bea 49 年也在工作 → BD + 49","d":"1949 年：“这也是我的项目！”——碧翠丝也在读这台机器；喂进一本现实书 OW-90。","x":170,"yr":"1949"},{"c":"BD61","t":"（重定向）","a":"塞西尔","y":508,"k":"log","b":"“（重定向）”卡片，指向 BC-61","d":"只有一句：请看 BC-61。","x":374,"yr":"1961"},{"c":"BC61","t":"重要的一天！","a":"塞西尔","y":508,"k":"log","b":"1961 年重要一天：女儿阿莉兹出生（BC = 婚后姓 + 61）","d":"庆祝阿莉兹出生：“我们家头一个”；推知她生于 1961（AC-61/AC-70）。","x":578,"yr":"1961"},{"c":"BC67","t":"这片是给你的，威廉……","a":"碧翠丝","y":508,"k":"log","b":"MA-43 + DE-39 深层存储；或 67 年给儿子威廉的卡片（BC-67）","d":"写给儿子威廉的寄语（全档案最关键的“威廉”线索）；也通向 QM-55。","x":782,"yr":"1967"},{"c":"QM55","t":"它如今能理解自身了……","a":"碧翠丝","y":508,"k":"sys","b":"CC-11 批注提到 QM-55 蓝图；或由碧翠丝 1949 条目","d":"把机器自己的蓝图喂进去 → DME 效应“它能运行是因为它能运行”。终局删除它=毁掉 TR-49。","x":986,"yr":"—"},{"c":"AC70","t":"迷宫尽头","a":"阿莉兹·考德利","y":636,"k":"maze","b":"迷宫尽头的出口 EX-17","d":"迷宫终点：讲台上有本初版书，写着“爱你，月熊”；由此得 PO-01、LC-65、MA-43，并学会“作者索引按出生年”规则。","x":170,"yr":"—"},{"c":"AC81","t":"我决定接手父亲的工作","a":"阿莉兹·考德利","y":636,"k":"log","b":"CC-79 说女儿想接手；或 AC70 后推 AC+81","d":"阿莉兹接手：该收录什么、不收录什么；引出迷宫 MA-23 与 LR-81。","x":374,"yr":"1981"},{"c":"AC85","t":"最蠢的那种……","a":"阿莉兹·考德利","y":636,"k":"log","b":"AT-35 是 1985 年“最后一张卡”；ES-92 也说“我离开了” → AC+85","d":"1985 年：撕书喂机器、离家去找威廉；提到 GA-00、CC-76；说“我已经在这待了四年”。","x":578,"yr":"1985"},{"c":"AJ26","t":"《学院派期刊》1期","a":"《学院派期刊》","y":764,"k":"journal","b":"QL-18 提到《学院派期刊》在 QL 死后两年（1926）评述；AJ = 期刊缩写","d":"创刊号：QL-18、QL-24、UL-73，并预告后续期号。","x":170,"yr":"1926"},{"c":"AJ27","t":"《学院派期刊》2期","a":"《学院派期刊》","y":764,"k":"journal","b":"AJ-26 正文的“上一条目/下一期”","d":"第 2 期：石锤 HP-06/HP-22/HP-56，Tarnsbridge 塔恩斯布里奇；提到 HP 出版社。","x":374,"yr":"1927"},{"c":"AJ32","t":"《学院派期刊》7期","a":"《学院派期刊》","y":764,"k":"journal","b":"AJ-26 期号表；或 AJ-27 正文","d":"第 7 期：塔恩斯布里奇消失、DME；引出 AJ-68。","x":578,"yr":"1932"},{"c":"AJ30","t":"《学院派期刊》5期","a":"《学院派期刊》","y":764,"k":"journal","b":"AJ-26 的期号表（每卷只列 1,2,5,7,10,16…）","d":"第 5 期：评 RA-26《上帝啊，他在起舞》；提到 QL-24、AJ-41。","x":782,"yr":"1930"},{"c":"AJ35","t":"《学院派期刊》10期","a":"《学院派期刊》","y":764,"k":"journal","b":"AJ-26 期号表；JS-31 亦提","d":"第 10 期：评 JS-31 与 LR-53。","x":986,"yr":"1935"},{"c":"AJ41","t":"《学院派期刊》16期","a":"《学院派期刊》","y":764,"k":"journal","b":"QL-24 正文“去翻 AJ41”；AJ-26 期号表","d":"第 16 期（二战停刊后）：PK-37、PK-39、TD-41。","x":1190,"yr":"1941"},{"c":"AJ45","t":"《学院派期刊》17期","a":"《学院派期刊》","y":764,"k":"journal","b":"AJ-26 期号表；AJ-41 顺延 17 期","d":"第 17 期（光复后）：IA-42、PL-72、TD-41、AJ-70。","x":1394,"yr":"1945"},{"c":"AJ68","t":"《学院派期刊》36期","a":"《学院派期刊》","y":764,"k":"journal","b":"AJ-26 期号表（36 期）；AJ-32 预告","d":"第 36 期：PL 女儿 UL 26 岁博士、DP-96/DP-11、登月预言。","x":1598,"yr":"1968"},{"c":"AJ70","t":"《学院派期刊》37期","a":"《学院派期刊》","y":764,"k":"journal","b":"AJ-26 期号表；AJ-68 续（37 期）","d":"第 37 期（终刊）：PL 72 岁次年去世 → PL-72/PL-98；CC-69。","x":1802,"yr":"1970"},{"c":"LR00","t":"《文学评论》#1","a":"《文学评论》","y":892,"k":"journal","b":"LR-53 说“本刊自 1900 年创刊”；或 CC-59 提到 LR","d":"《文学评论》第 1 卷：年刊、两战停刊；用 LI-57 可列出 LR-22/53/59/65/81/99。","x":170,"yr":"1900"},{"c":"LR22","t":"《文学评论》#18","a":"《文学评论》","y":892,"k":"journal","b":"LR-00 + LI-57 索引列表","d":"第 18 卷（1922）：HP 出版社末路、DP 遗作线索。","x":374,"yr":"1922"},{"c":"LR53","t":"《文学评论》#44","a":"《文学评论》","y":892,"k":"journal","b":"LR-00 + LI-57；或 AJ-35 提到“评论报过”","d":"第 44 卷：点破 PK 抄袭 JS-29；PK-51 与 LR-59。","x":578,"yr":"1953"},{"c":"LR59","t":"《文学评论》#50","a":"《文学评论》","y":892,"k":"journal","b":"LR-53 说“下一卷 50 期”；LR-00 + LI-57","d":"第 50 卷：新宗旨、点名 QL-18、HP-56。","x":782,"yr":"1959"},{"c":"LR65","t":"《文学评论》#56","a":"《文学评论》","y":892,"k":"journal","b":"LR-00 + LI-57；EK-65 亦提","d":"第 56 卷：评 EK-65《踏绿者》；确认艾玛婚后仍用旧缩写？","x":986,"yr":"1965"},{"c":"LR81","t":"《文学评论》#72","a":"《文学评论》","y":892,"k":"journal","b":"LR-00 + LI-57","d":"第 72 卷：采访艾玛，点出 XY-78 孤本；EM-09、PK-74。","x":1190,"yr":"1981"},{"c":"LR99","t":"《文学评论》#90","a":"《文学评论》","y":892,"k":"journal","b":"LR-00 + LI-57；ES-92 提到","d":"第 90 卷（1999）：一个世纪的吹捧，藏着 ES-92 的伏笔。","x":1394,"yr":"1999"},{"c":"HP06","t":"《石锤宣言》","a":"石锤出版社","y":1020,"k":"journal","b":"AJ-27 提到 Hammerstone Press 创立 1906 → HP+06","d":"《石锤宣言》：匿名出版起家；提到 HP-08、HP-09、DP-08。","x":170,"yr":"1906"},{"c":"HP08","t":"《末路理论》","a":"石锤出版社","y":1020,"k":"journal","b":"HP-06 提到的“08 年”匿名作家 → HP+08","d":"《末路理论》：与 DP-08 同年打对台。","x":374,"yr":"1908"},{"c":"HP09","t":"《原始人：留存者》","a":"石锤出版社","y":1020,"k":"journal","b":"HP-06 提到的后续 → HP+09","d":"《原始人：留存者》：十周年，CC-59 提及。","x":578,"yr":"1909"},{"c":"HP22","t":"《触手可及的乌托邦》","a":"石锤出版社","y":1020,"k":"journal","b":"AJ-27 说出版社 1922 年撑不下去 → HP+22","d":"《触手可及的乌托邦》：出版社末卷；HP-56、LR-22。","x":782,"yr":"1922"},{"c":"HP56","t":"《迷离星界》","a":"石锤出版社","y":1020,"k":"journal","b":"HP-22 预告 1956 重开；AJ-27 说“十年后复活”","d":"《迷离星界》：被考德利买下重开；提到 QL-11。","x":986,"yr":"1956"},{"c":"QL18","t":"《校准》","a":"昆汀·勒马尚","y":1148,"k":"book","b":"CC-49：基石之作，作者 QL，1918 年出版 → QL+18","d":"《校准》：1918 原稿，遗孀拍卖；“修订”概念源头；AJ-26 在 QL 死后两年评它。","x":170,"yr":"1918"},{"c":"QL24","t":"《观测与手记》","a":"昆汀·勒马尚","y":1148,"k":"log","b":"QL-18 说“六年后去世，遗孀出版” → 1918+6=1924 → QL+24","d":"《观测与手记》：遗作；提到 PK-32、AJ-41；死于 68 岁 → 生年 1856 → QL-56。","x":374,"yr":"1924"},{"c":"QL11","t":"《星界迷思》","a":"昆汀·勒马尚","y":1148,"k":"book","b":"HP-56 提到 QL 的早期著作《星界迷思》（1911）","d":"《星界迷思》：DME 可“成规模”实现的危险说法；QL-24。","x":578,"yr":"1911"},{"c":"QL56","t":"作者索引 · QL-56","a":"昆汀·勒马尚","y":1148,"k":"idx","b":"AC-70 学到的规则：作者索引 = 首字母 + 出生年；QL 死于 24 年、68 岁 → 1856","d":"勒马尚作者索引：生平 + 全部著作清单（QL-11/18/24）。","x":782,"yr":"1856"},{"c":"DP00","t":"《水中倒影》","a":"多萝西娅·彭伯顿","y":1276,"k":"book","b":"CC-49 引用的那句“宇宙只是池水表面”出自《水中倒影》；DP+00","d":"《水中倒影》：多萝西娅第二本书；伤寒；RS-83 与 DP-96。","x":170,"yr":"1900"},{"c":"DP08","t":"《非理性之人》","a":"多萝西娅·彭伯顿","y":1276,"k":"book","b":"HP-08 同年对打；或 DP-81 索引","d":"《非理性之人》：DP 最后的疯狂；QL-11、DP-11、QL-24。终局可删（LI-44）。","x":374,"yr":"1908"},{"c":"DP11","t":"《绝笔》","a":"多萝西娅·彭伯顿","y":1276,"k":"book","b":"QL-24 提到的 1911 年论文；或 DP-81","d":"《绝笔》：1911 年临终之作；DP-96。","x":578,"yr":"1911"},{"c":"DP96","t":"《漫步，在我的梦中》","a":"多萝西娅·彭伯顿","y":1276,"k":"book","b":"CC-59 引用“96 年《漫步》”→ DP+96","d":"《漫步，在我的梦中》：15 岁重病时写；DP-08、JS-29、DP-81。","x":782,"yr":"1996"},{"c":"DP81","t":"作者索引 · DP-81","a":"多萝西娅·彭伯顿","y":1276,"k":"idx","b":"DP 生年：DP-96 时 15 岁 → 1881；或“生于 XY 去世那年”","d":"彭伯顿作者索引（1881–1911）：DP-00/08/11/96。","x":986,"yr":"1881"},{"c":"PK32","t":"《暗物质与帷幕》","a":"平金·肯德里克","y":1404,"k":"book","b":"QL-24 提到的“肯德里克 1932 年暗物质高论” → PK+32","d":"《暗物质与帷幕》：PK 首部学术书；PK-36、PK-37、JS-29。","x":170,"yr":"1932"},{"c":"PK36","t":"《时间与时间性》","a":"平金·肯德里克","y":1404,"k":"book","b":"PK-32 之后；或 PK-89 索引","d":"《时间与时间性》：PK 处女作小说（47 岁）；AJ-41 评过它。","x":374,"yr":"1936"},{"c":"PK37","t":"《时间性不等人》","a":"平金·肯德里克","y":1404,"k":"book","b":"AJ-41 评过；PK-36 续作","d":"《时间性不等人》：AT-59 灵感；PK-39。终局可删（LI-44）。","x":578,"yr":"1937"},{"c":"PK39","t":"《厄运降临象牙塔》","a":"平金·肯德里克","y":1404,"k":"book","b":"PK-37 续作；PK-89","d":"《厄运降临象牙塔》：影射学界窃稿；AL-12 批注。","x":782,"yr":"1939"},{"c":"PK51","t":"《字里行间的阴影》","a":"平金·肯德里克","y":1404,"k":"book","b":"LR-53 的评论引出《字里行间的阴影》","d":"《字里行间的阴影》：影射 PK 与学生的恋情；LR-53 的评论点过名。","x":986,"yr":"1951"},{"c":"PK74","t":"《凡人皆食》","a":"平金·肯德里克","y":1404,"k":"book","b":"JS-40 提到；LR-81 提到；PK-89","d":"《凡人皆食》：教授读“书即武器”而疯；PK 1975 入精神病院。","x":1190,"yr":"1974"},{"c":"PK89","t":"作者索引 · PK-89","a":"平金·肯德里克","y":1404,"k":"idx","b":"PK 生年：PK-36 时 47 岁 → 1889","d":"肯德里克作者索引（1889–1980）。","x":1394,"yr":"1889"},{"c":"JS24","t":"《论符号学之断言》","a":"乔舒亚·西尔弗顿","y":1532,"k":"book","b":"CC-69 提到 JS-24；JS-03 索引","d":"《论符号学之断言》：21 岁 JS 之作；RA-26。","x":170,"yr":"1924"},{"c":"JS29","t":"《自然法则中的量子构想》","a":"乔舒亚·西尔弗顿","y":1532,"k":"book","b":"JS-31 提到“两年前那篇”；DP-96 提到“29 年借用”","d":"《自然法则中的量子构想》：DME 天才之作；PK-32 抄袭对象。","x":374,"yr":"1929"},{"c":"JS31","t":"《伽利略之笔》","a":"乔舒亚·西尔弗顿","y":1532,"k":"book","b":"AJ-35 评过；JS-29 后续","d":"《伽利略之笔》：被评“江郎才尽”；JS-24、PK-32。","x":578,"yr":"1931"},{"c":"JS38","t":"给肯德里克的信","a":"乔舒亚·西尔弗顿","y":1532,"k":"log","b":"CC-59 提到“96 年《漫步》”旁的 JS-38；或由 1938 年信","d":"1938 年写给肯德里克的绝交信（“那混蛋……”）；EM-39 回信、JS-40、JS-43。","x":782,"yr":"1938"},{"c":"JS40","t":"最后的作品","a":"乔舒亚·西尔弗顿","y":1532,"k":"log","b":"EM-39 说“明年还有一封”；JS-38 续","d":"最后的作品：写给 PK 的未拆信；PK-74、JS-85、JS-03。终局可删（LI-44）。","x":986,"yr":"1940"},{"c":"JS43","t":"死亡证明","a":"乔舒亚·西尔弗顿","y":1532,"k":"log","b":"JS-40 后“三年后去世” → 1943 死亡证明","d":"死亡证明：43 岁去世（’43）；JS-29、JS-31。","x":1190,"yr":"1943"},{"c":"JS85","t":"亲爱的梅弗勒","a":"乔舒亚·西尔弗顿","y":1532,"k":"log","b":"EM-39/JS-40 线；或 ES-92 提到的信","d":"1985 年写给“亲爱的梅弗勒”的怪信（死人笔迹）→ RC-92。","x":1394,"yr":"1985"},{"c":"JS03","t":"作者索引 · JS-03","a":"乔舒亚·西尔弗顿","y":1532,"k":"idx","b":"JS-40 说他 40 岁去世 → 1903；JS-43 死亡证明","d":"西尔弗顿作者索引（1903–1943）：全部 JS/IA 著作。","x":1598,"yr":"1903"},{"c":"IA32","t":"《狂暴：剑影笼罩之月》","a":"伊桑巴德·阿尔克洛维奇","y":1660,"k":"book","b":"AT-35 提到；IA-42 回指第一卷","d":"《狂暴》卷一《剑影笼罩之月》（1957）。","x":170,"yr":"1932"},{"c":"IA33","t":"《狂暴：深空暗火》","a":"伊桑巴德·阿尔克洛维奇","y":1660,"k":"book","b":"CC-59 提到；IA-32 续","d":"《狂暴》卷二《狂暴：深空暗火》（1958）；AJ-35 之后。","x":374,"yr":"1933"},{"c":"IA35","t":"《狂暴：伽利略秘谷》","a":"伊桑巴德·阿尔克洛维奇","y":1660,"k":"book","b":"IA-33 续；JS-31","d":"《狂暴》卷三《狂暴：伽利略秘谷》（1965）。","x":578,"yr":"1935"},{"c":"IA37","t":"《狂暴：狂暴时刻！》","a":"伊桑巴德·阿尔克洛维奇","y":1660,"k":"book","b":"IA-32/AJ-39 提到；IA-33 续","d":"《狂暴》卷四《狂暴：狂暴时刻！》（1960）。","x":782,"yr":"1937"},{"c":"IA39","t":"《狂暴：方位角崛起！》","a":"伊桑巴德·阿尔克洛维奇","y":1660,"k":"book","b":"CC-69 提到；IA-37 续","d":"《狂暴》卷五《狂暴：方位角崛起！》（1961）。","x":986,"yr":"1939"},{"c":"IA40","t":"《狂暴：异类分化》","a":"伊桑巴德·阿尔克洛维奇","y":1660,"k":"book","b":"IA-42 提；IA-39 续","d":"《狂暴》卷六《狂暴：异类分化》（1961）。","x":1190,"yr":"1940"},{"c":"IA42","t":"《狂暴：月下归剑》","a":"伊桑巴德·阿尔克洛维奇","y":1660,"k":"book","b":"AJ-45 提到 IA 系列在 1942 年“最终卷”","d":"《狂暴》卷七《月下归剑》：七部曲终卷。","x":1394,"yr":"1942"},{"c":"ES92","t":"《碎码》","a":"艾玛·西尔弗顿","y":1788,"k":"book","b":"开局 LA-57 显示的最后条目 → ES-92《Bretcode》","d":"艾玛的《碎码》（1999，ES）：女儿阿莉兹发现父亲在书里；点 CC/49 → CC-49。","x":170,"yr":"1992"},{"c":"EM36","t":"《冥语》","a":"艾玛·梅弗勒","y":1788,"k":"book","b":"EK-65 提到；EM-09 索引","d":"《冥语》（1936，婚前 EM）：灵媒救死者、时间悖论。","x":374,"yr":"1936"},{"c":"EM39","t":"艾玛的回信","a":"艾玛·梅弗勒","y":1788,"k":"log","b":"JS-38 次年回信（1939 → 索引 1975 归档）","d":"艾玛的回信：“我不否认，我们曾经很亲近……”→ JS-40、LR-53。","x":578,"yr":"1939"},{"c":"EK52","t":"《厄野》","a":"艾玛·肯德里克","y":1788,"k":"book","b":"AC-85 提到；EM-09 索引","d":"《厄野》（1952，EK）：婚后第一部，痛批丈夫。","x":782,"yr":"1952"},{"c":"EK65","t":"《踏绿者》","a":"艾玛·肯德里克","y":1788,"k":"book","b":"CC-69 提到；LR-65 评过","d":"《踏绿者》（1965）：写中国移民在林中见美；LR 说是代笔，书名已说明一切。","x":986,"yr":"1965"},{"c":"EK77","t":"《终集》","a":"艾玛·肯德里克","y":1788,"k":"book","b":"前 49 个来源齐后，LR-81/EM-09 指到最后一本小说","d":"《终集》= ENDPEACE（1977）；“我把它喂进去，他就回来了”——Endpeace本体！","x":1190,"yr":"1977"},{"c":"EM80","t":"《忏悔日》","a":"艾玛·梅弗勒","y":1788,"k":"book","b":"PL-72 提到；PL-98 索引","d":"《忏悔日》（1980）：1938 年潜入法国；DME 证据。","x":1394,"yr":"1980"},{"c":"EM09","t":"作者索引 · EM-09","a":"艾玛·梅弗勒","y":1788,"k":"idx","b":"艾玛生年：LR-81 采访 72 岁（1981）→ 1909；或由 LR-81 推","d":"艾玛作者索引（1909–）：EM/EK/ES 全部著作。","x":1598,"yr":"1909"},{"c":"RA26","t":"《上帝啊，他在起舞》","a":"阿方索牧师","y":1916,"k":"book","b":"AJ-30 评过阿方索牧师四年前（1926）的“杰作”","d":"《上帝啊，他在起舞》：把暗物质纠缠与神学混在一起；给出 GA-00；活到 100 岁 → RA-63。","x":170,"yr":"1926"},{"c":"RA63","t":"作者索引 · RA-63","a":"阿方索牧师","y":1916,"k":"idx","b":"RA-26：RA 活到 100 岁、1963 年去世 → 生年 1863","d":"阿方索作者索引（1863–1963）。","x":374,"yr":"1863"},{"c":"PL72","t":"《战时人生》","a":"皮埃尔·勒图尔","y":1916,"k":"book","b":"AJ-45 说主编 PL 死后一年出版回忆录 → 1972；UL-73 也提","d":"《战时人生》：回忆录，自夸抵抗组织/DME 武器化；EM-80。","x":578,"yr":"1972"},{"c":"PL98","t":"作者索引 · PL-98","a":"皮埃尔·勒图尔","y":1916,"k":"idx","b":"AJ-70：PL 72 岁去世 → 生年 1898","d":"勒图尔作者索引（1898–1971）。","x":782,"yr":"1898"},{"c":"UL73","t":"《论未竟人生》","a":"乌尔苏拉·勒图尔","y":1916,"k":"book","b":"AJ-26 提到“PL 女儿两年后的小册子” → 1971+2=1973","d":"《论未竟人生》：女儿乌尔苏拉怒斥父亲；提到 PL-72。","x":986,"yr":"1973"},{"c":"UL42","t":"作者索引 · UL-42","a":"乌尔苏拉·勒图尔","y":1916,"k":"idx","b":"AJ-68：UL 1968 年 26 岁 → 生年 1942","d":"乌尔苏拉作者索引（1942–）。","x":1190,"yr":"1942"},{"c":"TD41","t":"《内部审视》","a":"撒迪厄斯·德策尔","y":1916,"k":"log","b":"AJ-41/AJ-45 提到 TD-41（内部监督）","d":"《内部审视》：AJ 的前编辑？给 AJ-45、PK-32 的线索。","x":1394,"yr":"1941"},{"c":"TD10","t":"作者索引 · TD-10","a":"撒迪厄斯·德策尔","y":1916,"k":"idx","b":"作者索引 = 缩写 + 出生年；TD 生于 1910 → TD-10","d":"撒迪厄斯·德策尔的作者索引。","x":1598,"yr":"1910"},{"c":"CE32","t":"《致勒马尚的勘误》","a":"塞西尔·厄斯特惠斯尔","y":1916,"k":"log","b":"CC-69/CE 线：毁灭昆汀遗稿的“蝌蚪般的人”塞西尔·厄斯特惠斯尔","d":"CE 的小册子：毁掉 QL 的杰作；QL-18、JS-38。","x":1802,"yr":"1932"},{"c":"CE74","t":"《致圣经读者》","a":"塞西尔·厄斯特惠斯尔","y":1916,"k":"log","b":"RC 教会线：厄斯特惠斯尔后来的文章（索引 1974）","d":"“一日为蠢货，终身为蠢货”；GA-00 的批注。","x":2006,"yr":"1974"},{"c":"CE14","t":"作者索引 · CE-14","a":"塞西尔·厄斯特惠斯尔","y":1916,"k":"idx","b":"作者索引 = 缩写 + 出生年；CE 生于 1914 → CE-14","d":"塞西尔·厄斯特惠斯尔的作者索引。","x":2210,"yr":"1914"},{"c":"XY78","t":"《论物质的无形性》","a":"夏维尔·杨曼","y":1916,"k":"book","b":"LR-81 提到 1878 年那本孤本 → XY+78","d":"《论物质的无形性》：夏维尔·杨曼晚期著作（索引 1959 年归档）；XY-55。终局可删（HE-31）。","x":2414,"yr":"1878"},{"c":"XY55","t":"《幽暗物质》","a":"夏维尔·杨曼","y":1916,"k":"book","b":"XY-78 提到他的早期处女作；索引有 XY-99（生于 1799，1855 年出版）","d":"《幽暗物质》：夏维尔·杨曼首作，“修订”概念的源头；XY-99 索引。终局可删（HE-31）。","x":2618,"yr":"1855"},{"c":"XY99","t":"作者索引 · XY-99","a":"夏维尔·杨曼","y":1916,"k":"idx","b":"夏维尔·杨曼生卒：1799–1881，索引按出生年 → XY-99","d":"杨曼作者索引（1799–1881）：XY-55、XY-78。","x":2822,"yr":"1799"},{"c":"RC89","t":"《基督不会赞同》","a":"狂暴基督教会","y":1916,"k":"log","b":"CC-11 / CE 线的“狂暴基督教会”文章（1974 归档）","d":"教会小册子：反科学、毁知识；CE-32、CE-74。","x":3026,"yr":"1989"},{"c":"RC92","t":"《敌人的武器》","a":"狂暴基督教会","y":1916,"k":"log","b":"ES-92 提到“敌人的武器”被 RC 用过；JS-85 指向 RC-92","d":"《敌人的武器》：教会为何要毁书；终局伏笔。","x":3230,"yr":"1992"},{"c":"TR43","t":"TR-49 诞生于布莱切利园","a":"TR-49 本机","y":1916,"k":"sys","b":"CC-11 提到“1943 年在布莱切利园动手” → TR+43；或 TR-49 前期","d":"TR-49 原本：1943 年的布莱切利园小屋里的文本重组机。","x":3434,"yr":"—"},{"c":"GA00","t":"《圣经》","a":"《圣经》","y":2044,"k":"book","b":"RA-26 提到《圣经》；或 AC-85 的 GA-00 批注","d":"《圣经》：考德利伪造作者/日期喂进去；有死者复活。","x":170,"yr":"—"},{"c":"AT35","t":"《夏洛特姑娘》","a":"阿莉兹","y":2044,"k":"book","b":"IA-32 提到《夏洛特姑娘》；或 AC-85 的 AT-35","d":"丁尼生《夏洛特姑娘》（AC-85 的“最后一卡”）；AT-59。","x":374,"yr":"—"},{"c":"AT59","t":"《国王叙事诗》","a":"塞西尔","y":2044,"k":"book","b":"PK-37 提到灵感来源《国王叙事诗》；或 AT-35","d":"丁尼生《国王叙事诗》：亚瑟王传奇 → IA 的《狂暴》系列蓝本。","x":578,"yr":"1859"},{"c":"RS83","t":"《金银岛》","a":"史蒂文森","y":2044,"k":"book","b":"DP-00 提到《金银岛》→ RS-83","d":"史蒂文森《金银岛》：碧翠丝最爱的书（用海盗名给孩子起名 → Will/William 线索）；CC-11。","x":782,"yr":"1883"},{"c":"KC62","t":"畜牧业：实用指南","a":"儿童读物","y":2044,"k":"book","b":"CC-11 提到女儿出生的“小册子” 1966 → KC+62","d":"《畜牧业：实用指南》：阿莉兹的儿童读物；CC-11/AL-12 线。","x":986,"yr":"1962"},{"c":"AD45","t":"《玛戈王后》","a":"大仲马","y":2044,"k":"book","b":"CC-76 提到大仲马《玛戈王后》→ AD-45","d":"大仲马《玛戈王后》：CC-76 的消遣读物。","x":1190,"yr":"1845"},{"c":"AG04","t":"《一千零一夜》","a":"《一千零一夜》","y":2044,"k":"book","b":"CC-76 提到《一千零一夜》→ AG-04","d":"《一千零一夜》：考德利把它挂在欧洲译者名下并入档。","x":1394,"yr":"1704"},{"c":"JA13","t":"《傲慢与偏见》","a":"简·奥斯汀","y":2044,"k":"book","b":"CC-59/JS 线提到奥斯汀《傲慢与偏见》→ JA-13","d":"简·奥斯汀《傲慢与偏见》：影响 PK-36 的书名。","x":1598,"yr":"1813"},{"c":"HW95","t":"《时间机器》","a":"H.G.威尔斯","y":2044,"k":"book","b":"现实书彩蛋：H.G. 威尔斯《时间机器》（1895）→ HW-95","d":"H.G. 威尔斯《时间机器》；同为威尔斯的现实书还有 HW-98《世界大战》。","x":1802,"yr":"1895"},{"c":"LC65","t":"《爱丽丝梦游仙境》","a":"刘易斯·卡罗尔","y":2044,"k":"book","b":"AC-70/PO-01 得到的“初版书”《爱丽丝梦游仙境》→ LC+65","d":"《爱丽丝梦游仙境》：书里夹着考德利写给阿莉兹的纸条，隐藏链接 → AL-12。","x":2006,"yr":"1865"}],"edges":[{"s":"TR49","d":"LA57","l":"点击页内链接（LAST）","m":1},{"s":"LA57","d":"ES92","l":"最后条目 = ES-92《碎码》","m":1},{"s":"ES92","d":"CC49","l":"正文“父亲在 ’49 年留下词条”→ 点 CC/49","m":1},{"s":"CC49","d":"QL18","l":"基石《校准》：QL + 1918","m":1},{"s":"QL18","d":"QL24","l":"QL 于 1918 后六年去世，遗孀出版 → 1924","m":1},{"s":"QL18","d":"AJ26","l":"QL 死后两年（1926）《学院派期刊》评述它","m":1},{"s":"QL24","d":"AJ41","l":"正文“去翻 AJ41 吧，那里面有…”","m":1},{"s":"QL24","d":"PK32","l":"正文提到 PK 教授与 1932 年的暗物质高论 → PK+32","m":1},{"s":"QL24","d":"QL56","l":"死于 68 岁 → 生年 1856 → 索引 QL-56（规则见 AC-70）","m":1},{"s":"AJ26","d":"AJ27","l":"正文“上一条目/下一期”→ 期号 2","m":1},{"s":"AJ27","d":"AJ30","l":"每年 1 期：2→5（AJ-26 期号表）","m":1},{"s":"AJ30","d":"AJ32","l":"期号表 5→7","m":1},{"s":"AJ32","d":"AJ35","l":"期号表 7→10","m":1},{"s":"AJ35","d":"AJ41","l":"期号表 10→16","m":1},{"s":"AJ41","d":"AJ45","l":"二战停刊后光复，顺延 17 期","m":1},{"s":"AJ45","d":"AJ68","l":"期号表 17→36","m":1},{"s":"AJ68","d":"AJ70","l":"续刊：36→37（终刊）","m":1},{"s":"AJ26","d":"UL73","l":"提到其女乌尔苏拉 2 年后的小册子","m":1},{"s":"AJ27","d":"HP06","l":"石锤 1906 年创立 → HP+06","m":1},{"s":"HP06","d":"HP08","l":"“从 08 年开始匿名出版”→ HP+08","m":1},{"s":"HP22","d":"HP56","l":"HP 末卷预告 1956 重开 → HP+56","m":1},{"s":"AJ35","d":"JS31","l":"AJ 评《伽利略之笔》","m":1},{"s":"AJ35","d":"LR53","l":"“《评论》以前报道过”→ LR+53","m":1},{"s":"CC49","d":"BD49","l":"批注：Bea 49 年也在做这个项目","m":1},{"s":"CC11","d":"TR43","l":"1943 年在布莱切利园动手 → TR+43","m":1},{"s":"CC11","d":"BE47","l":"私人批注：碧翠丝 → BE-47","m":1},{"s":"CC11","d":"QM55","l":"批注：蓝图 QM-55","m":1},{"s":"BE47","d":"WO40","l":"“锁在我们尚未孕育的结晶之名后”→ 口令谜面","m":1},{"s":"AC70","d":"PO01","l":"迷宫的讲台 → PO-01","m":1},{"s":"PO01","d":"LC65","l":"讲台上的初版《爱丽丝》→ LC-65","m":1},{"s":"PO01","d":"MA43","l":"得到重组指令 MAKE → MA-43","m":1},{"s":"LC65","d":"AL12","l":"书页纸条的隐藏链接 → AL-12","m":1},{"s":"AL12","d":"MA23","l":"留言里的“迷宫里的牛头人” → MA-23","m":1},{"s":"AL12","d":"HE19","l":"必须做的最后一件事：HE-19","m":1},{"s":"MA43","d":"DE39","l":"输入 DEEP 密码 → DE-39","m":1},{"s":"DE39","d":"BC67","l":"深层存储里的 BC-67","m":1},{"s":"BC67","d":"WI11","l":"写给威廉 → Will → WILL = WI-11","m":1},{"s":"WI93","d":"WO40","l":"进入口令输入 → WO-40","m":1},{"s":"WO40","d":"WI11","l":"输入密码 WI-11","m":1},{"s":"AB81","d":"DI59","l":"50 个来源后：显示结果 DI-59","m":1},{"s":"ES92","d":"JS85","l":"艾玛提到 1985 年的信 → JS-85","m":0},{"s":"JS85","d":"RC92","l":"信里指到《敌人的武器》","m":0},{"s":"EM09","d":"EM36","l":"索引列出《冥语》","m":0},{"s":"EM09","d":"EK52","l":"索引列出《厄野》","m":0},{"s":"EM09","d":"EK65","l":"索引列出《踏绿者》","m":0},{"s":"EM09","d":"EK77","l":"索引列出最后一部《终集》= Endpeace","m":0},{"s":"EM09","d":"EM80","l":"索引列出《忏悔日》","m":0},{"s":"EM09","d":"ES92","l":"索引列出《碎码》","m":0},{"s":"EM36","d":"EK52","l":"八年后改嫁 K（EM→EK）","m":0},{"s":"EK52","d":"EK65","l":"下一部小说","m":0},{"s":"EK65","d":"EK77","l":"“最后一本写得更好”→ EK-77","m":0},{"s":"LR53","d":"PK51","l":"《评论》点破抄袭 → PK-51","m":0},{"s":"PK37","d":"PK39","l":"续作《厄运降临象牙塔》","m":0},{"s":"PK36","d":"PK37","l":"次年的续作","m":0},{"s":"PK32","d":"PK36","l":"学术书之后的处女作小说","m":0},{"s":"JS31","d":"JS29","l":"“两年前那篇” → JS-29","m":0},{"s":"JS38","d":"EM39","l":"1938 年信 → 次年回信","m":0},{"s":"EM39","d":"JS40","l":"“明年还有一封” → JS-40","m":0},{"s":"JS40","d":"JS43","l":"三年后去世 → 死亡证明","m":0},{"s":"JS40","d":"PK74","l":"信被 PK 在 73 年发现","m":0},{"s":"JS43","d":"JS03","l":"40 岁去世 → 生年 1903","m":0},{"s":"IA32","d":"IA33","l":"系列第二部","m":0},{"s":"IA33","d":"IA35","l":"系列第三部","m":0},{"s":"IA37","d":"IA39","l":"系列第五部","m":0},{"s":"DP00","d":"DP96","l":"伤寒与后遗症","m":0},{"s":"DP08","d":"DP11","l":"遗作 → 绝笔","m":0},{"s":"DP96","d":"DP08","l":"“1911 年论文”指 DP-08","m":0},{"s":"DP96","d":"DP81","l":"15 岁 → 生年 1881","m":0},{"s":"DP96","d":"JS29","l":"JS-29 借用了她的思想","m":0},{"s":"HP56","d":"QL11","l":"HP 批注里提到 QL-11","m":0},{"s":"QL11","d":"QL24","l":"早期 DME 说法","m":0},{"s":"RA26","d":"GA00","l":"RA 引用《圣经》","m":0},{"s":"RA26","d":"RA63","l":"活到 100 岁，1963 年去世","m":0},{"s":"PL72","d":"EM80","l":"回忆录提到 1938 年潜入法国的人","m":0},{"s":"AJ68","d":"UL73","l":"UL 26 岁博士","m":0},{"s":"CC79","d":"AC81","l":"女儿阿莉兹想接手","m":0},{"s":"CC79","d":"BC61","l":"提到 1961 年阿莉兹出生","m":0},{"s":"CC79","d":"CC76","l":"提到先夫最后一张卡","m":0},{"s":"AC81","d":"LR81","l":"阿莉兹接手后的第一步：LR-81","m":0},{"s":"AC85","d":"GA00","l":"撕书喂机器：GA-00","m":0},{"s":"AC85","d":"CC76","l":"“看看他去世前一年写的那张卡”","m":0},{"s":"AT35","d":"AC85","l":"“最后一张卡片” → AC-85","m":0},{"s":"PK36","d":"JA13","l":"书名影射 JA-13","m":0},{"s":"JA13","d":"EK65","l":"影响艾玛的书名","m":0},{"s":"CC59","d":"IA33","l":"十周年：提到 IA-33","m":0},{"s":"CC59","d":"JS38","l":"提到 JS-38","m":0},{"s":"CC59","d":"DP96","l":"引用《漫步》","m":0},{"s":"CC59","d":"XY78","l":"提到 XY-78","m":0},{"s":"CC69","d":"IA39","l":"提到 IA-39","m":0},{"s":"CC69","d":"XY55","l":"提到 XY-55","m":0},{"s":"CC69","d":"JS24","l":"提到 JS-24","m":0},{"s":"CC76","d":"AG04","l":"提到 AG-04","m":0},{"s":"CC76","d":"AD45","l":"提到 AD-45","m":0},{"s":"CC49","d":"DP00","l":"引用 DP-00 的“池水表面”","m":0},{"s":"TR43","d":"TR49","l":"同一台机器的两个名字","m":0},{"s":"TR49","d":"ED17","l":"页内链接：资料源控制","m":0},{"s":"TR49","d":"XX00","l":"页内链接：示例条目","m":0},{"s":"TR49","d":"AT35","l":"页内链接：你最爱的那首诗？","m":0},{"s":"ED17","d":"MA43","l":"MAKE 指令","m":0},{"s":"ED17","d":"WI93","l":"WIPE 指令","m":0},{"s":"MA23","d":"PA74","l":"拱门","m":0},{"s":"PA74","d":"NT41","l":"喷泉","m":0},{"s":"NT41","d":"AK37","l":"钥匙","m":0},{"s":"AK37","d":"TR19","l":"走到雕花门","m":0},{"s":"TR19","d":"RO40","l":"右边木门","m":0},{"s":"RO40","d":"EX17","l":"出口","m":0},{"s":"EX17","d":"AC70","l":"到迷宫终点 AC-70","m":0},{"s":"MA23","d":"LO57","l":"让它开始追（“它朝你来了”）后走这条路","m":0},{"s":"LO57","d":"HE19","l":"紧接 HE-19 回起点，牛头人跟丢","m":0},{"s":"MA23","d":"PA55","l":"岔路","m":0},{"s":"PA55","d":"DO43","l":"回头","m":0},{"s":"DO43","d":"TR19","l":"绕回主路","m":0},{"s":"HE19","d":"MA23","l":"回起点","m":0},{"s":"WI93","d":"AB81","l":"可删除 AB-81（结局①）","m":0},{"s":"WI93","d":"QM55","l":"可删除 QM-55（结局②）","m":0},{"s":"WI93","d":"JS40","l":"可删除 JS-40（结局③）","m":0},{"s":"WI93","d":"PK37","l":"可删除 PK-37（结局③）","m":0},{"s":"WI93","d":"DP08","l":"可删除 DP-08（结局③）","m":0},{"s":"WI93","d":"XY55","l":"可删除 XY-55（结局④）","m":0},{"s":"WI93","d":"XY78","l":"可删除 XY-78（结局④）","m":0},{"s":"XY55","d":"XY99","l":"作者索引 XY-99","m":0},{"s":"XY78","d":"XY99","l":"作者索引 XY-99","m":0},{"s":"XY78","d":"XY55","l":"早年首作","m":0},{"s":"LR81","d":"XY78","l":"提到 1878 年的孤本","m":0},{"s":"CE32","d":"GA00","l":"CE-32 批注","m":0},{"s":"CE32","d":"RC89","l":"狂暴基督教会","m":0},{"s":"RC89","d":"CE74","l":"教会与 CE","m":0},{"s":"BC67","d":"QM55","l":"妻子给丈夫的卡片提到蓝图","m":0},{"s":"CC49","d":"CC59","l":"每十年一条：49→59","m":0},{"s":"CC59","d":"CC69","l":"每十年一条：59→69","m":0},{"s":"CC69","d":"CC76","l":"每十年一条：69→76","m":0},{"s":"CC76","d":"CC79","l":"最后一张：76→79（执笔人换成碧翠丝）","m":0},{"s":"AC81","d":"AC85","l":"1981 年接手 → 1985 年“最后一张卡”","m":0},{"s":"LR00","d":"LR22","l":"LI-57 列出第 18 卷（1922）","m":0},{"s":"LR22","d":"LR53","l":"LI-57 列出第 44 卷（1953）","m":0},{"s":"LR53","d":"LR59","l":"下一卷：第 50 卷","m":0},{"s":"LR59","d":"LR65","l":"LI-57 第 56 卷","m":0},{"s":"LR65","d":"LR81","l":"LI-57 第 72 卷","m":0},{"s":"LR81","d":"LR99","l":"LI-57 第 90 卷（1999）","m":0},{"s":"LR65","d":"EK65","l":"评《踏绿者》","m":0},{"s":"LR81","d":"EM09","l":"采访 72 岁 → 生年 1909 → 索引","m":0},{"s":"AJ41","d":"PK37","l":"AJ-41 的书评","m":0},{"s":"AJ41","d":"PK39","l":"续作书评","m":0},{"s":"AJ41","d":"TD41","l":"TD-41 线索","m":0},{"s":"AJ45","d":"IA42","l":"提到 IA-42","m":0},{"s":"AJ45","d":"PL72","l":"PL 停刊后出书","m":0},{"s":"AJ68","d":"DP11","l":"DP 线的 1911 论文 / 遗作","m":0},{"s":"AJ68","d":"DP96","l":"提到《漫步，在我的梦中》","m":0},{"s":"IA39","d":"IA40","l":"卷五→卷六","m":0},{"s":"IA40","d":"IA42","l":"卷六→卷七","m":0},{"s":"JS40","d":"JS85","l":"死后 42 年（1985）的怪信","m":0},{"s":"AL12","d":"KC62","l":"AL-12 留言里提到的童年读物","m":0},{"s":"TR49","d":"HE47","l":"暗码 HEAL：界面乱码时随时可用的修复命令","m":0},{"s":"TR49","d":"LI57","l":"暗码 LIST：列出某刊已发现的条目（手动输入）","m":0},{"s":"LA57","d":"CC84","l":"结局重开时间线后：LA-57 的新“最后条目”","m":0},{"s":"AJ70","d":"PL98","l":"PL 72 岁去世 → 生年 1898 → PL-98","m":0},{"s":"PL72","d":"PL98","l":"作者索引：PL 生于 1898","m":0},{"s":"TD41","d":"TD10","l":"作者索引：TD 生于 1910 → TD-10","m":0},{"s":"CE32","d":"CE14","l":"作者索引：CE 生于 1914 → CE-14","m":0},{"s":"BD49","d":"BD61","l":"同年的重定向卡片","m":0},{"s":"BD61","d":"BC61","l":"重定向 → BC-61","m":0},{"s":"PK36","d":"PK89","l":"47 岁 → 生年 1889 → PK-89","m":0},{"s":"AT35","d":"AT59","l":"同一位诗人的另一首（丁尼生）","m":0},{"s":"IA35","d":"IA37","l":"系列第四部","m":0},{"s":"AJ30","d":"RA26","l":"AJ-30 评《上帝啊，他在起舞》","m":0},{"s":"AC70","d":"LC65","l":"正文提到《爱丽丝梦游仙境》","m":0},{"s":"AC81","d":"MA23","l":"正文提到「迷宫入口」","m":0},{"s":"AC85","d":"AC81","l":"正文提到「我决定接手父亲的工作」","m":0},{"s":"AJ26","d":"QL18","l":"正文提到《校准》","m":0},{"s":"AJ26","d":"QL24","l":"正文提到《观测与手记》","m":0},{"s":"AJ26","d":"RC89","l":"正文提到《基督不会赞同》","m":0},{"s":"AJ27","d":"AJ32","l":"正文提到《学院派期刊》7期","m":0},{"s":"AJ27","d":"HP22","l":"正文提到《触手可及的乌托邦》","m":0},{"s":"AJ27","d":"HP56","l":"正文提到《迷离星界》","m":0},{"s":"AJ30","d":"AJ41","l":"正文提到《学院派期刊》16期","m":0},{"s":"AJ30","d":"QL24","l":"正文提到《观测与手记》","m":0},{"s":"AJ32","d":"AJ30","l":"正文提到《学院派期刊》5期","m":0},{"s":"AJ32","d":"AJ68","l":"正文提到《学院派期刊》36期","m":0},{"s":"AJ45","d":"AJ70","l":"正文提到《学院派期刊》37期","m":0},{"s":"AJ45","d":"TD41","l":"正文提到《内部审视》","m":0},{"s":"AJ70","d":"AJ68","l":"正文提到《学院派期刊》36期","m":0},{"s":"AJ70","d":"CC69","l":"正文提到「比不肯告诉我密码」","m":0},{"s":"AT35","d":"IA32","l":"正文提到《狂暴：剑影笼罩之月》","m":0},{"s":"AT59","d":"AT35","l":"正文提到《夏洛特姑娘》","m":0},{"s":"CC69","d":"CC79","l":"正文提到「他长眠于上帝的档案库」","m":0},{"s":"CE32","d":"JS38","l":"正文提到「给肯德里克的信」","m":0},{"s":"CE74","d":"GA00","l":"正文提到《圣经》","m":0},{"s":"DP00","d":"RS83","l":"正文提到《金银岛》","m":0},{"s":"DP08","d":"QL11","l":"正文提到《星界迷思》","m":0},{"s":"DP08","d":"QL24","l":"正文提到《观测与手记》","m":0},{"s":"EK52","d":"PK51","l":"正文提到《字里行间的阴影》","m":0},{"s":"EK65","d":"EM36","l":"正文提到《冥语》","m":0},{"s":"EK65","d":"LR65","l":"正文提到《文学评论》#56","m":0},{"s":"EK77","d":"LR81","l":"正文提到《文学评论》#72","m":0},{"s":"EM39","d":"LR53","l":"正文提到《文学评论》#44","m":0},{"s":"ES92","d":"AC85","l":"正文提到「最蠢的那种……」","m":0},{"s":"ES92","d":"LR99","l":"正文提到《文学评论》#90","m":0},{"s":"ES92","d":"RC92","l":"正文提到《敌人的武器》","m":0},{"s":"GA00","d":"BE47","l":"正文提到「碧翠丝（私人代码）」","m":0},{"s":"HP06","d":"DP08","l":"正文提到《非理性之人》","m":0},{"s":"HP06","d":"HP09","l":"正文提到《原始人：留存者》","m":0},{"s":"HP08","d":"DP08","l":"正文提到《非理性之人》","m":0},{"s":"HP09","d":"CC59","l":"正文提到「今天十岁了」","m":0},{"s":"HP22","d":"LR22","l":"正文提到《文学评论》#18","m":0},{"s":"HP56","d":"HP08","l":"正文提到《末路理论》","m":0},{"s":"HP56","d":"HP09","l":"正文提到《原始人：留存者》","m":0},{"s":"HP56","d":"HP22","l":"正文提到《触手可及的乌托邦》","m":0},{"s":"IA35","d":"CE32","l":"正文提到《致勒马尚的勘误》","m":0},{"s":"IA35","d":"IA33","l":"正文提到《狂暴：深空暗火》","m":0},{"s":"IA35","d":"JS31","l":"正文提到《伽利略之笔》","m":0},{"s":"IA39","d":"IA42","l":"正文提到《狂暴：月下归剑》","m":0},{"s":"IA42","d":"IA32","l":"正文提到《狂暴：剑影笼罩之月》","m":0},{"s":"JS24","d":"RA26","l":"正文提到《上帝啊，他在起舞》","m":0},{"s":"JS29","d":"DP96","l":"正文提到《漫步，在我的梦中》","m":0},{"s":"JS29","d":"JS31","l":"正文提到《伽利略之笔》","m":0},{"s":"JS31","d":"AJ35","l":"正文提到《学院派期刊》10期","m":0},{"s":"JS31","d":"JS24","l":"正文提到《论符号学之断言》","m":0},{"s":"JS31","d":"PK32","l":"正文提到《暗物质与帷幕》","m":0},{"s":"JS38","d":"JS40","l":"正文提到「最后的作品」","m":0},{"s":"JS38","d":"JS43","l":"正文提到「死亡证明」","m":0},{"s":"JS40","d":"JS03","l":"正文提到「作者索引 · JS-03」","m":0},{"s":"JS43","d":"JS29","l":"正文提到《自然法则中的量子构想》","m":0},{"s":"JS43","d":"JS31","l":"正文提到《伽利略之笔》","m":0},{"s":"KC62","d":"AB81","l":"正文提到「联想型逐位插值单元」","m":0},{"s":"LC65","d":"BC61","l":"正文提到「重要的一天！」","m":0},{"s":"LR00","d":"DP00","l":"正文提到《水中倒影》","m":0},{"s":"LR00","d":"LR59","l":"正文提到《文学评论》#50","m":0},{"s":"LR22","d":"DP08","l":"正文提到《非理性之人》","m":0},{"s":"LR22","d":"DP11","l":"正文提到《绝笔》","m":0},{"s":"LR22","d":"HP22","l":"正文提到《触手可及的乌托邦》","m":0},{"s":"LR53","d":"JS29","l":"正文提到《自然法则中的量子构想》","m":0},{"s":"LR59","d":"CC59","l":"正文提到「今天十岁了」","m":0},{"s":"LR59","d":"HP56","l":"正文提到《迷离星界》","m":0},{"s":"LR59","d":"LR00","l":"正文提到《文学评论》#1","m":0},{"s":"LR81","d":"AC81","l":"正文提到「我决定接手父亲的工作」","m":0},{"s":"LR81","d":"LR65","l":"正文提到《文学评论》#56","m":0},{"s":"LR81","d":"PK74","l":"正文提到《凡人皆食》","m":0},{"s":"LR99","d":"LR00","l":"正文提到《文学评论》#1","m":0},{"s":"LR99","d":"PL72","l":"正文提到《战时人生》","m":0},{"s":"PK32","d":"AJ41","l":"正文提到《学院派期刊》16期","m":0},{"s":"PK32","d":"JS29","l":"正文提到《自然法则中的量子构想》","m":0},{"s":"PK36","d":"PK51","l":"正文提到《字里行间的阴影》","m":0},{"s":"PK37","d":"AT59","l":"正文提到《国王叙事诗》","m":0},{"s":"PK37","d":"PK36","l":"正文提到《时间与时间性》","m":0},{"s":"PK51","d":"LR53","l":"正文提到《文学评论》#44","m":0},{"s":"PK74","d":"AC85","l":"正文提到「最蠢的那种……」","m":0},{"s":"PK74","d":"EK77","l":"正文提到《终集》","m":0},{"s":"QL24","d":"AJ26","l":"正文提到《学院派期刊》1期","m":0},{"s":"RC89","d":"CE32","l":"正文提到《致勒马尚的勘误》","m":0},{"s":"TD41","d":"AJ45","l":"正文提到《学院派期刊》17期","m":0},{"s":"TD41","d":"PK32","l":"正文提到《暗物质与帷幕》","m":0},{"s":"UL73","d":"PL72","l":"正文提到《战时人生》","m":0},{"s":"XX00","d":"BE47","l":"正文提到「碧翠丝（私人代码）」","m":0},{"s":"XX00","d":"CC11","l":"正文提到「塞西尔（私人代码）」","m":0},{"s":"XY55","d":"CC69","l":"正文提到「比不肯告诉我密码」","m":0},{"s":"TR49","d":"CC11","l":"命名 10 个来源后机器以代码说话：私人码 CC-11","m":0},{"s":"AJ68","d":"UL42","l":"AJ-68：1968 年 26 岁的女儿 → 生年 1942 → UL-42","m":0},{"s":"TR49","d":"HW95","l":"现实书彩蛋：H.G. 威尔斯《时间机器》(1895) → HW-95","m":0},{"s":"TR49","d":"PR37","l":"暗码 PREVIOUS：返回上一条","m":0}],"lanes":[{"id":"boot","n":"开机 · 系统命令"},{"id":"maze","n":"迷宫 MA-23 · 深层存储"},{"id":"cc","n":"塞西尔 · 档案日志"},{"id":"bea","n":"碧翠丝 · 蓝图"},{"id":"ac","n":"阿莉兹 · 继承者"},{"id":"aj","n":"《学院派期刊》AJ"},{"id":"lr","n":"《文学评论》LR"},{"id":"hp","n":"石锤出版社 HP"},{"id":"ql","n":"昆汀·勒马尚 QL"},{"id":"dp","n":"多萝西娅·彭伯顿 DP"},{"id":"pk","n":"平金·肯德里克 PK"},{"id":"js","n":"乔舒亚·西尔弗顿 JS"},{"id":"ia","n":"伊桑巴德·阿尔克洛维奇 IA"},{"id":"em","n":"艾玛 EM / EK / ES"},{"id":"auth","n":"其他人物 · 教会 · 索引"},{"id":"books","n":"典籍 · 现实藏书"}],"laneY":[90,218,346,474,602,730,858,986,1114,1242,1370,1498,1626,1754,1882,2010],"w":3698,"h":2172,"chapters":[{"name":"全部","codes":[]},{"name":"① 开局 · 教会输入代码","codes":["TR49","PR37","LA57","LI57","ED17","HE19","HE47","XX00","ES92","CC49","QL18","QL24","QL11","QL56","AJ26","BD49","CC11","BE47","TR43"]},{"name":"② 期刊与出版（AJ/LR/HP）","codes":["AJ26","AJ27","AJ30","AJ32","AJ35","AJ41","AJ45","AJ68","AJ70","LR00","LR22","LR53","LR59","LR65","LR81","LR99","HP06","HP08","HP09","HP22","HP56","QL11","QL56","PL72","PL98","UL73","UL42","TD41","TD10","RA26","RA63","GA00"]},{"name":"③ 作家群像（DP/PK/JS/IA/EM）","codes":["DP00","DP08","DP11","DP96","DP81","PK32","PK36","PK37","PK39","PK51","PK74","PK89","JS24","JS29","JS31","JS38","JS40","JS43","JS85","JS03","IA32","IA33","IA35","IA37","IA39","IA40","IA42","EM36","EM39","EK52","EK65","EK77","EM80","ES92","EM09"]},{"name":"④ 迷宫 · 索引 · 密码","codes":["MA23","PA74","PA55","NT41","AK37","DO43","LO57","TR19","RO40","HE19","EX17","AC70","PO01","MA43","DE39","BC67","LC65","AL12","WI93","WO40","WI11","WI11","AB81","DI59","CC79","AC81","AC85","BC61"]},{"name":"⑤ 终局 · 删除与四结局","codes":["WI93","WO40","WI11","AB81","DI59","QM55","ST09","JS40","PK37","DP08","XY55","XY78","CC84"]}],"steps":[{"c":"TR49","l":"TR-49","t":"输入 TR-49 开机。屏幕显示代码格式 XX-00，并给出 LA-57 / ED-17 / XX-00 三个链接。成就 B0-07。"},{"c":"LA57","l":"LA-57","t":"点页内 LAST（或输入 LA-57）：跳到最后一个条目——ES-92《碎码》。"},{"c":"ES92","l":"ES-92","t":"把标题《碎码》拖好命名（TI-71）。正文里点 CC 和 49 两个链接 → CC-49。"},{"c":"CC49","l":"CC-49","t":"塞西尔 1949 年首篇。正文基石之作《校准》，作者 QL，1918 年出版 → 自己输入 QL-18。"},{"c":"QL18","l":"QL-18","t":"《校准》1918 原稿：QL 六年后去世、遗孀拍卖；QL 死后两年（1926）《学院派期刊》评过它 → QL-24、AJ-26。"},{"c":"QL24","l":"QL-24","t":"《观测与手记》：QL 死于 68 岁（生年 1856 → QL-56）；提到肯德里克 1932 年论文（→ PK-32）与 AJ-41。"},{"c":"AJ26","l":"AJ-26","t":"《学院派期刊》1926 创刊号：期号每年 +1，列出 AJ-27/30/32/35/41/45/68/70；提到其女 UL-73、RC-89。"},{"c":"AJ27","l":"AJ-27","t":"第 2 期：石锤出版社 1906 年创立 → HP-06；HP 线（HP-08/09/22/56）。"},{"c":"AJ35","l":"AJ-35","t":"第 10 期：评 JS-31《伽利略之笔》；提到《文学评论》→ LR-53。"},{"c":"LR00","l":"LR-00","t":"《文学评论》1900 年创刊，两战停刊；用 LI-57 列出 LR-22/53/59/65/81/99。"},{"c":"CC11","l":"CC-11","t":"命名 10 个来源后，机器开始用代码说话：输入私人码 CC-11 → 塞西尔批注；引出 TR-43、BE-47、QM-55。"},{"c":"BE47","l":"BE-47","t":"碧翠丝批注：她把删除指令锁在了“我们尚未孕育的结晶之名”后面（密码谜面）。"},{"c":"AC81","l":"AC-81","t":"阿莉兹接手父亲工作（1981）：该收录什么、不收录什么；正文提到迷宫入口 → MA-23。"},{"c":"AC85","l":"AC-85","t":"阿莉兹 1985 年“最后一张卡”：撕书喂机器、离家找威廉（AT-35 也在找威廉）。"},{"c":"MA23","l":"MA-23","t":"迷宫：先让它开始追（文本出现“它朝你来了”），趁它在追时走 LO-57 再走 HE-19 回起点，把它甩掉（文本“它迷路了！”）；随后 PA-74 → NT-41 → AK-37 → PA-74 → TR-19 → RO-40 → EX-17 → AC-70。"},{"c":"AC70","l":"AC-70","t":"迷宫终点：讲台上有初版《爱丽丝》(LC-65)，并给出 MA-43；在此学到“作者索引按出生年”的规则。"},{"c":"PO01","l":"PO-01","t":"查看讲台：拿到 LC-65 与 MA-43；LC-65 里有塞西尔的纸条与隐藏链接 → AL-12。"},{"c":"AL12","l":"AL-12","t":"阿莉兹留言：父亲，我试过了……提到 MA-23、HE-19、KC-62、AB-81。AL-12 也是解锁墓碑留言的私人码。"},{"c":"MA43","l":"MA-43","t":"输入 MA-43：需 DEEP 口令 DE-39；进入深层存储恢复 BC-67（给儿子威廉的卡片）。"},{"c":"BC67","l":"BC-67","t":"写给威廉的卡片 + RS-83“用海盗名给孩子起名” → 儿子叫 Will → WILL = WI-11（WO-40 输入）。"},{"c":"WI93","l":"WI-93","t":"LC-65 纸条给出 WIPE 指令 WI-93 → 进入 WO-40 口令页 → 输入 WI-11。"},{"c":"DI59","l":"DI-59","t":"集齐 50 个来源（并按 EM-09 索引补齐），机器问“你是谁？”→ AB-81；DI-59 显示修订统计；EK-77 的真名是 ENDPEACE。"},{"c":"WI93","l":"WI-93","t":"终局：在 WI-93 里输入目标代码：QM-55→ST-09；AB-81→结局①；DP-08/JS-40/PK-37→LI-44；XY-55/XY-78→HE-31。每次后可“撤销上一步”重选。"}]};
+(function(){
+  const W=176,H=58,NS='http://www.w3.org/2000/svg';
+  const stage=document.getElementById('stage'), svg=document.getElementById('graph'),
+        world=document.getElementById('world'), gL=document.getElementById('lanes'),
+        gE=document.getElementById('edges'), gT=document.getElementById('elabels'),
+        gN=document.getElementById('nodes'), panel=document.getElementById('panel'),
+        pbody=document.getElementById('pbody'), mini=document.getElementById('mini');
+  const by={}; D.nodes.forEach(n=>by[n.c]=n);
+  const outMap={}, inMap={};
+  D.nodes.forEach(n=>{outMap[n.c]=[];inMap[n.c]=[];});
+  D.edges.forEach(e=>{ if(outMap[e.s]&&inMap[e.d]){outMap[e.s].push(e);inMap[e.d].push(e);} });
+  let view={x:18,y:14,k:.66}, sel=null, chap='全部', step=-1;
+  const CHAPTERS={}; D.chapters.forEach(c=>CHAPTERS[c.name]=c.codes);
+  const KIND={book:'书籍/著作',journal:'期刊/出版社',log:'日志/信件',idx:'作者索引',maze:'迷宫',sys:'机器/系统',cmd:'命令/选项'};
+
+  const el=(t,a)=>{const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e;};
+
+  // lanes
+  D.lanes.forEach((L,i)=>{
+    const t=el('text',{class:'lane',x:8,y:D.laneY[i]+24});
+    t.textContent=L.n; gL.appendChild(t);
+    const t2=el('text',{class:'lane',x:8,y:D.laneY[i]+40,style:'font-size:10px;fill:#355e47'});
+    t2.textContent='#'+(i+1); gL.appendChild(t2);
+  });
+
+  // edges
+  const edgeEls=[];
+  D.edges.forEach(e=>{
+    const a=by[e.s], b=by[e.d]; if(!a||!b) return;
+    let x1,y1,x2,y2,back=false;
+    if(b.x>a.x+W-30){ x1=a.x+W; y1=a.y+H/2; x2=b.x-4; y2=b.y+H/2; }
+    else { x1=a.x; y1=a.y+H/2; x2=b.x+W+4; y2=b.y+H/2; back=true; if(Math.abs(b.y-a.y)<6){y1+=8;y2+=8;} }
+    const dx=x2-x1, bend=Math.max(40,Math.abs(dx)*.5);
+    let c1,c2;
+    if(!back){ c1=x1+dx*.45; c2=x2-dx*.45; } else { c1=x1-Math.abs(dx)*.25-50; c2=x2+Math.abs(dx)*.25+50; }
+    const p=el('path',{class:'edge'+(back?' back':''),d:`M${x1},${y1} C${c1},${y1} ${c2},${y2} ${x2},${y2}`,'marker-end':'url(#ar)'});
+    gE.appendChild(p);
+    const mx=(x1+3*c1+3*c2+x2)/8, my=(y1+3*y1+3*y2+y2)/8;
+    const tx=el('text',{class:'elabel',x:mx,y:my-4,'text-anchor':'middle'});
+    tx.textContent=e.l; gT.appendChild(tx);
+    const o={e,p,tx}; edgeEls.push(o);
+  });
+
+  // nodes
+  const nodeEls={};
+  D.nodes.forEach(n=>{
+    const g=el('g',{class:'node k-'+n.k,'data-c':n.c,transform:`translate(${n.x},${n.y})`});
+    g.appendChild(el('rect',{class:'nb',width:W,height:H,rx:2}));
+    g.appendChild(el('rect',{class:'ac',width:4,height:H,x:0,y:0}));
+    const ct=el('text',{class:'c',x:13,y:21}); ct.textContent=n.c; g.appendChild(ct);
+    const tt=el('text',{class:'t',x:13,y:41}); tt.textContent=n.t.length>12?n.t.slice(0,12)+'…':n.t; g.appendChild(tt);
+    const ti=el('title'); ti.textContent=n.c+' '+n.t+' · '+(n.a||'')+' '+(n.yr||''); g.appendChild(ti);
+    gN.appendChild(g); nodeEls[n.c]=g;
+  });
+
+  function apply(){
+    world.setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);
+    updateMini();
+  }
+  function center(code,k){
+    const n=by[code]; if(!n) return;
+    const r=stage.getBoundingClientRect(); k=k||Math.max(view.k,.9);
+    view.k=k; view.x=r.width/2-(n.x+W/2)*k; view.y=r.height/2-(n.y+H/2)*k; apply();
+  }
+  function fit(){
+    const r=stage.getBoundingClientRect(); const k=Math.min(r.width/D.w,r.height/D.h)*.96;
+    view.k=k; view.x=(r.width-D.w*k)/2; view.y=(r.height-D.h*k)/2; apply();
+  }
+  // pan
+  let drag=null;
+  svg.addEventListener('pointerdown',ev=>{ if(ev.target.closest('.node')) return; drag={x:ev.clientX,y:ev.clientY,vx:view.x,vy:view.y}; svg.classList.add('grabbing'); svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener('pointermove',ev=>{ if(!drag) return; view.x=drag.vx+ev.clientX-drag.x; view.y=drag.vy+ev.clientY-drag.y; apply(); });
+  const endDrag=ev=>{ drag=null; svg.classList.remove('grabbing'); };
+  svg.addEventListener('pointerup',endDrag); svg.addEventListener('pointercancel',endDrag);
+  svg.addEventListener('wheel',ev=>{ ev.preventDefault(); const r=stage.getBoundingClientRect(); const mx=ev.clientX-r.left,my=ev.clientY-r.top;
+    const k2=Math.min(1.9,Math.max(.2,view.k*Math.exp(-ev.deltaY*.0013)));
+    const wx=(mx-view.x)/view.k, wy=(my-view.y)/view.k; view.k=k2; view.x=mx-wx*k2; view.y=my-wy*k2; apply(); },{passive:false});
+
+  // minimap
+  const mk=Math.min(160/D.w,98/D.h), mw=D.w*mk, mh=D.h*mk;
+  mini.setAttribute('viewBox',`0 0 ${D.w} ${D.h}`);
+  const vp=el('rect',{id:'vp',x:0,y:0,width:100,height:100}); 
+  D.nodes.forEach(n=>{ const r=el('rect',{class:'d',x:n.x,y:n.y,width:W,height:H,fill:KCOL(n.k),opacity:.7}); mini.appendChild(r); });
+  mini.appendChild(vp);
+  function KCOL(k){return {book:'#57b46a',journal:'#3aa6c4',log:'#c48a2b',idx:'#8f6fd0',maze:'#c4b53a',sys:'#c4524a',cmd:'#c46aa5'}[k]||'#57b46a';}
+  function updateMini(){
+    const r=stage.getBoundingClientRect();
+    const wx=-view.x/view.k, wy=-view.y/view.k, ww=r.width/view.k, wh=r.height/view.k;
+    vp.setAttribute('x',wx); vp.setAttribute('y',wy); vp.setAttribute('width',ww); vp.setAttribute('height',wh);
+  }
+  mini.addEventListener('pointerdown',ev=>{ const r=mini.getBoundingClientRect(); const wx=(ev.clientX-r.left)/r.width*D.w, wy=(ev.clientY-r.top)/r.height*D.h;
+    const s=stage.getBoundingClientRect(); view.x=s.width/2-wx*view.k; view.y=s.height/2-wy*view.k; apply(); });
+
+  // panels
+  function chips(list,dir){
+    return list.map(e=>{const o=dir==='out'?e.d:e.s; const n=by[o]; if(!n) return '';
+      return `<button data-go="${o}" title="${e.l}">${o}<i>${n.t}</i></button>`;}).join('');
+  }
+  function renderPanel(){
+    if(!sel){ panel.classList.remove('open'); return; }
+    const n=by[sel];
+    pbody.innerHTML=`
+      <div class="ph">ARCHIVE ENTRY // ${n.k.toUpperCase()}</div>
+      <div class="pcode">${n.c}</div>
+      <div class="ptitle">${n.t}</div>
+      <div class="pmeta"><span class="pkind">${KIND[n.k]||n.k}</span>${n.a||'—'} · ${n.yr||'—'}</div>
+      <dl>
+        <dt>推理依据 · 这个代码怎么来的</dt><dd>${n.b}</dd>
+        <dt>内容 / 作用</dt><dd>${n.d}</dd>
+        <dt>它推理出的档案（${(outMap[sel]||[]).length}）</dt>
+        <dd><div class="rel">${chips(outMap[sel],'out')||'<span style="color:#5e9a74">（无）</span>'}</div></dd>
+        <dt>被谁提到 / 由谁推出（${(inMap[sel]||[]).length}）</dt>
+        <dd><div class="rel">${chips(inMap[sel],'in')||'<span style="color:#5e9a74">（无）</span>'}</div></dd>
+      </dl>`;
+    panel.classList.add('open');
+    pbody.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>{ select(b.dataset.go,true); });
+  }
+  function updateClasses(){
+    const members=chap==='全部'?null:new Set(CHAPTERS[chap]||[]);
+    const near=new Set();
+    if(sel){ (outMap[sel]||[]).forEach(e=>near.add(e.d)); (inMap[sel]||[]).forEach(e=>near.add(e.s)); }
+    D.nodes.forEach(n=>{
+      const g=nodeEls[n.c];
+      g.classList.toggle('sel',n.c===sel);
+      g.classList.toggle('near',n.c!==sel&&near.has(n.c));
+      g.classList.toggle('dim', !!(members && !members.has(n.c)));
+    });
+    edgeEls.forEach(({e,p,tx})=>{
+      const hot = sel && (e.s===sel||e.d===sel);
+      const dim = members && (!members.has(e.s)||!members.has(e.d));
+      p.classList.toggle('hot',!!hot); tx.classList.toggle('on',!!hot);
+      p.classList.toggle('dim',!!dim && !hot);
+    });
+  }
+  function select(code,doCenter){
+    if(!by[code]) return;
+    sel=code; renderPanel(); updateClasses();
+    if(doCenter) center(code, Math.max(view.k,.9));
+    history.replaceState(null,'','#'+code);
+  }
+  gN.addEventListener('click',ev=>{ const g=ev.target.closest('.node'); if(g){ select(g.dataset.c); } });
+  svg.addEventListener('click',ev=>{ if(!ev.target.closest('.node') && !drag){ sel=null; renderPanel(); updateClasses(); history.replaceState(null,'','#graphsec'); } });
+  document.getElementById('pclose').onclick=()=>{ sel=null; renderPanel(); updateClasses(); };
+
+  // zoom buttons
+  document.getElementById('zin').onclick=()=>{ const r=stage.getBoundingClientRect(); zoomAt(r.width/2,r.height/2,1.25); };
+  document.getElementById('zout').onclick=()=>{ const r=stage.getBoundingClientRect(); zoomAt(r.width/2,r.height/2,.8); };
+  document.getElementById('zfit').onclick=fit;
+  document.getElementById('zstart').onclick=()=>{ select('TR-49',true); };
+  function zoomAt(mx,my,f){ const k2=Math.min(1.9,Math.max(.2,view.k*f)); const wx=(mx-view.x)/view.k, wy=(my-view.y)/view.k; view.k=k2; view.x=mx-wx*k2; view.y=my-wy*k2; apply(); }
+
+  // chapters
+  const chipsBox=document.getElementById('chips');
+  D.chapters.forEach(c=>{ const b=document.createElement('button'); b.className='chip'+(c.name===chap?' on':''); b.textContent=c.name; b.onclick=()=>{ chap=c.name; chipsBox.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b)); updateClasses(); }; chipsBox.appendChild(b); });
+
+  // steps
+  const SB={prev:document.getElementById('sprev'),next:document.getElementById('snext'),count:document.getElementById('scount'),text:document.getElementById('stext')};
+  function setStep(i){
+    step=Math.max(0,Math.min(D.steps.length-1,i));
+    const s=D.steps[step];
+    SB.count.textContent=`主线步骤 ${step+1} / ${D.steps.length}`;
+    SB.text.innerHTML=`<span class="scode">${s.l||s.c}</span>${s.t}`;
+    SB.prev.disabled=(step===0); SB.next.disabled=(step===D.steps.length-1);
+    select(s.c,true);
+  }
+  SB.prev.onclick=()=>setStep(step-1); SB.next.onclick=()=>setStep(step+1);
+
+  // search
+  const q=document.getElementById('q'), sug=document.getElementById('sug');
+  function norm(s){ return (s||'').toUpperCase().replace(/[^A-Z0-9\u4e00-\u9fff]/g,''); }
+  q.addEventListener('input',()=>{
+    const v=norm(q.value); if(!v){ sug.classList.remove('on'); sug.innerHTML=''; return; }
+    const hits=D.nodes.filter(n=>norm(n.c).includes(v)||n.t.toUpperCase().includes(q.value.trim().toUpperCase())||(n.a||'').includes(q.value.trim())).slice(0,10);
+    sug.innerHTML=hits.map(n=>`<button data-go="${n.c}"><b>${n.c}</b>${n.t} <span style="color:#5e9a74">${n.a||''}</span></button>`).join('')||'<button disabled>无匹配</button>';
+    sug.classList.add('on');
+    sug.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>{ select(b.dataset.go,true); sug.classList.remove('on'); q.value=''; });
+  });
+  q.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ const b=sug.querySelector('button[data-go]'); if(b){ b.click(); } } if(ev.key==='Escape'){ sug.classList.remove('on'); } });
+  document.addEventListener('click',ev=>{ if(!ev.target.closest('.searchbox')) sug.classList.remove('on'); });
+
+  // prose code chips
+  document.querySelectorAll('button.ck[data-code], .ck[data-code]').forEach(b=>b.addEventListener('click',()=>{
+    const c=b.dataset.code; document.getElementById('graphsec').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(()=>select(c,true),260);
+  }));
+
+  // boot log typing
+  (function(){
+    const box=document.getElementById('boot'); if(!box) return;
+    const lines=[
+      ['TR-49 // TEXTUAL REASSOCIATOR','  boot sequence'],
+      ['> power on .................... ','OK'],
+      ['> loading archive index ....... ','121 entries'],
+      ['> cipher: XX-00 (2 letters + 2 digits)',''],
+      ['> last entry ............. ','ES-92'],
+      ['> who is speaking? ............ ','???'],
+      ['> ready. tune the dial, archivist.','']
+    ];
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+      box.innerHTML=lines.map(l=>'<b>'+l[0]+'</b>'+(l[1]?'<span class="ok"> '+l[1]+'</span>':'')).join('\n'); return;
+    }
+    let li=0,ci=0,out='';
+    const tick=()=>{
+      if(li>=lines.length){ box.innerHTML=out; return; }
+      const src=lines[li][0], extra=lines[li][1];
+      ci++;
+      if(ci<=src.length){ box.innerHTML=out+'<b>'+src.slice(0,ci)+'</b>'; setTimeout(tick, 11); }
+      else{
+        out+='<b>'+src+'</b>'+(extra?'<span class="ok"> '+extra+'</span>':'')+'\n';
+        box.innerHTML=out; li++; ci=0; setTimeout(tick, 90);
+      }
+    };
+    tick();
+  })();
+
+  // init
+  apply();
+  const h=decodeURIComponent(location.hash.replace('#',''));
+  if(by[h]) select(h,true);
+})();
+</script>
+</body>
+</html>

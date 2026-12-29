@@ -1,5 +1,5 @@
 import { mountToolbox } from "./toolbox.js";
-import { mountGuestbookWhenIdle } from "./guestbook.js?v=20261127.2";
+import { mountGuestbookWhenIdle } from "./guestbook.js?v=20261228.2";
 // app.js (ESM)
 // Data source: ./data.json
 
@@ -590,7 +590,7 @@ function netdiskCell(r){
           ? `<span class="ndTo" title="失效后由本站重新建过分享，补档地址直接写在网页补档里，点开详情就能拿到">网页补档</span>`
           : ((au.video || {}).bvid && au.video.url
               ? `<a class="ndTo" href="${escapeHtml(au.video.url)}" target="_blank" rel="noopener"
-                     title="链接写在视频简介或评论区，去发布处自己拿">去发布处 ↗</a>`
+                     title="链接写在视频简介或评论区，解压密码在视频简介中，去发布处自己拿">去发布处 ↗</a>`
               : (au.video && au.video.url
                   ? `<a class="ndTo" href="${escapeHtml(au.video.url)}" target="_blank" rel="noopener">去原发布处 ↗</a>`
                   : ""))) +
@@ -627,6 +627,9 @@ function ndDialogHtml(name, au){
   const [cls, text] = ND_STATE_TEXT[au.state] || ND_STATE_TEXT.ok;
   const v = au.video || {};
   const parts = [];
+  // 提取码是网盘的，解压密码写不到台面上（每作不同），统一在拿链接的地方提醒去简介里翻
+  const pwdTip = v.bvid ? "解压密码在视频简介中" : "解压密码见发布处说明";
+  const pwdTipHtml = `<span class="ndPwdTip">${pwdTip}</span>`;
   parts.push(`<h3 class="ndT">《${escapeHtml(name)}》网盘状态</h3>`);
   parts.push(`<p class="ndSub"><span class="ndState ${cls}">${text}</span>` +
     `<span class="ndTime">数据更新于 ${escapeHtml(safeText((state.autofill.meta || {}).generated_at) || "—")}</span></p>`);
@@ -638,8 +641,9 @@ function ndDialogHtml(name, au){
     parts.push(`<div class="ndRow ndRow--go"><span class="ndRowK">取链接</span><div>
       <a class="ndGo ndGo--big" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">` +
       `<span class="ndGoIcon" aria-hidden="true">↗</span><span class="ndGoPlat">去视频发布处</span></a>
+      ${pwdTipHtml}
       <span class="ndRowNote">${directReshare
-        ? `本站补档的新链接直接写在本页（见下方「补档首选」），不再发到视频评论区。`
+        ? `本站补档的新链接直接写在本页（见下方「补档首选」），不再发到视频评论区`
         : `链接与提取码由 UP 主写在${escapeHtml(
             (au.active && au.active.where) || "视频简介 / 置顶评论")}里，本页不转存、不外链网盘地址`}${
         v.pubdate ? `；视频发布于 ${escapeHtml(v.pubdate)}` : ""}。</span>
@@ -650,6 +654,7 @@ function ndDialogHtml(name, au){
     parts.push(`<div class="ndRow ndRow--go"><span class="ndRowK">原发布处</span><div>
       <a class="ndTo" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">` +
       `去${escapeHtml(v.title || "原发布处")} ↗</a>
+      ${pwdTipHtml}
       <span class="ndRowNote">这里没有可以回写链接的地方，补档地址由本站直接给出（见下方）。</span>
     </div></div>`);
   }
@@ -671,6 +676,7 @@ function ndDialogHtml(name, au){
       (a.url ? `<a class="ndGo ndGo--big" href="${escapeHtml(a.url)}" target="_blank" rel="noopener">` +
         `<span class="ndGoIcon" aria-hidden="true">↗</span>` +
         `<span class="ndGoPlat">打开${escapeHtml(a.platform_name || "网盘")}</span></a>` : "") +
+      (a.url ? pwdTipHtml : "") +
       `<span class="ndRowNote">${escapeHtml(from)}</span></div></div>`);
   }
 
@@ -688,6 +694,7 @@ function ndDialogHtml(name, au){
           ? `<a class="ndGo ndGo--big" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">` +
             `<span class="ndGoIcon" aria-hidden="true">↗</span>` +
             `<span class="ndGoPlat">打开${escapeHtml(r.platform_name || r.platform)}</span></a>` +
+            pwdTipHtml +
             `<span class="ndRowNote">${escapeHtml(r.where || "网页补档")}` +
               `${r.detail ? ` · ${escapeHtml(r.detail)}` : ""}` +
               `${r.at ? ` · ${escapeHtml(r.at)}` : ""}</span>`

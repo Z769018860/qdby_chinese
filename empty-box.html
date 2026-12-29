@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《Empty Box 空盒子》全结局详细攻略 | 青灯不弈</title>
+<meta name="description" content="《Empty Box 空盒子》全结局详细攻略：按 73 个剧情脚本逐条核对，跨周目章节指针、存档限制、三条角色线选项与 6 个结局条件、22 项成就。">
+<style>
+:root{
+  --bg:#f4eff4; --paper:#fffdfb; --ink:#241c26; --dim:#6b5f6d; --line:#e3d7e3;
+  --plum:#6a2d62; --plum2:#a84a97; --rose:#c65b86; --soft:#faf3f8; --code:#f1e6ee;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);background:
+    radial-gradient(900px 460px at 92% -6%, rgba(168,74,151,.10), transparent 60%),
+    radial-gradient(760px 420px at 0% 14%, rgba(198,91,134,.08), transparent 60%),
+    var(--bg);
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.9;
+}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px;max-width:1240px;margin:0 auto;padding:26px 22px 70px}
+aside{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 14px 18px;box-shadow:0 8px 24px rgba(60,20,60,.07)}
+aside .back{display:inline-block;font-size:12.5px;color:var(--plum);text-decoration:none;margin-bottom:12px}
+aside .back:hover{text-decoration:underline}
+aside strong{display:block;font-size:13px;letter-spacing:.5px;color:var(--plum);margin:4px 0 8px}
+aside .toc ul{list-style:none;margin:0;padding:0}
+aside .toc li{margin:0}
+aside .toc a{display:block;padding:4px 8px;border-left:2px solid transparent;color:#4a3d4c;text-decoration:none;font-size:13px;line-height:1.55;border-radius:0 6px 6px 0}
+aside .toc a:hover{background:var(--soft);color:var(--plum);border-left-color:var(--plum2)}
+aside .toc ul ul a{padding-left:20px;font-size:12.2px;color:#7a6b7c}
+main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:34px 40px 44px;box-shadow:0 10px 30px rgba(60,20,60,.07)}
+h1{font-size:28px;line-height:1.35;margin:0 0 16px;letter-spacing:.3px;color:#2a1b2c}
+h1::after{content:"";display:block;width:70px;height:3px;background:linear-gradient(90deg,var(--plum),var(--rose));border-radius:3px;margin-top:12px}
+h2{font-size:21px;margin:38px 0 12px;padding-top:8px;color:#3a1f3c;letter-spacing:.2px}
+h3{font-size:17px;margin:26px 0 10px;color:var(--plum)}
+h4{font-size:15.2px;margin:20px 0 8px;color:#4a2f4c}
+p{margin:10px 0}
+a{color:var(--plum2)}
+blockquote{margin:14px 0;padding:12px 16px;background:var(--soft);border-left:4px solid var(--plum2);border-radius:0 10px 10px 0;color:#4a3b4d}
+blockquote p{margin:6px 0}
+hr{border:0;border-top:1px dashed #d9c8da;margin:30px 0}
+code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);color:#6a2d62;padding:1px 5px;border-radius:5px;word-break:break-word}
+pre{background:#2a1c2d;color:#f6e9f5;padding:14px 16px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.7}
+pre code{background:transparent;color:inherit;padding:0}
+ul,ol{padding-left:1.4em;margin:8px 0}
+li{margin:4px 0}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.7;min-width:520px}
+th,td{padding:9px 12px;border-bottom:1px solid #eee2ee;text-align:left;vertical-align:top}
+th{background:#f6ecf6;color:#4a2049;font-weight:650;white-space:nowrap;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fcf8fc}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim);line-height:1.8}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:16px;padding:14px 12px 50px}
+  aside{position:static;max-height:none}
+  main{padding:22px 18px 30px;border-radius:14px}
+  h1{font-size:23px}
+  h2{font-size:19px}
+  body{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <a class="back" href="guides.html">← 返回攻略站</a>
+    <strong>目录</strong>
+    <div class="toc">
+<ul>
+<li><a href="#_1">一、先搞清楚这游戏的骨架</a><ul>
+<li><a href="#1-persistentweek">1. 全局只有一个章节指针：persistent.week</a></li>
+<li><a href="#2">2. 存档限制（很重要）</a></li>
+<li><a href="#3">3. 每一周都从「同一天」重来</a></li>
+</ul>
+</li>
+<li><a href="#6">二、结局总览：6 个</a></li>
+<li><a href="#_2">三、逐章流程</a><ul>
+<li><a href="#1-l">第 1 周（L 线）</a></li>
+<li><a href="#2-24">第 2 周 ~ 第 2.4 周（左见线）</a></li>
+<li><a href="#3_1">第 3 周（林创线）</a></li>
+<li><a href="#4-load">第 4 周（囚禁线 · Load）</a></li>
+<li><a href="#5">第 5 周 · 结局分歧</a></li>
+</ul>
+</li>
+<li><a href="#_8">四、三个真结局的内容与收尾选项</a><ul>
+<li><a href="#load-ach_i_love_you_load">Load 真结局（ACH_I_LOVE_YOU_LOAD）</a></li>
+<li><a href="#ach_i_love_you_saken">左见真结局（ACH_I_LOVE_YOU_SAKEN）</a></li>
+<li><a href="#ach_i_love_you_rinso">林创真结局（ACH_I_LOVE_YOU_RINSO）</a></li>
+</ul>
+</li>
+<li><a href="#22">五、全成就一览（22 个）</a></li>
+<li><a href="#_9">六、注意事项 &amp; 常见误解</a></li>
+<li><a href="#1-3-5-6">七、快速补完剩余结局（1 / 3 / 5 / 6）</a></li>
+</ul>
+</div>
+
+  </aside>
+  <main>
+    <article>
+<h1 id="empty-box">《Empty Box / 空盒子》全结局详细攻略</h1>
+<blockquote>
+<p>对应版本：<code>EmptyBox-v1.0.1-win</code>（脚本 build 1.0.0 / 2026-11-03，Ren'Py 8.3.7）
+本攻略依据游戏内 <code>game/scripts.rpa</code> 全部 73 个剧情脚本逆向核对，结局与分支条件均为源码级确认，非推测。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、先搞清楚这游戏的骨架</h2>
+<h3 id="1-persistentweek">1. 全局只有一个章节指针：<code>persistent.week</code></h3>
+<p>游戏不是靠存档推进的，而是靠一个存在 <strong>persistent（跨存档、跨周目）</strong> 里的变量 <code>week</code>。每次点「开始游戏」，<code>script.rpy</code> 就按 <code>week</code> 的值直接跳到对应章节：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>week</th>
+<th>进入的章节</th>
+<th>角色线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>week1_start</code></td>
+<td><strong>L</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>week2_start</code></td>
+<td><strong>左见</strong> 上半</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td><code>week2_1start</code></td>
+<td>左见 2.1</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td><code>week2_2start</code></td>
+<td>左见 2.2</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td><code>week2_3zuojian1</code></td>
+<td>左见 2.3</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td><code>week2_4start</code></td>
+<td>左见 2.4（最短，无分岔）</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>week3_start</code></td>
+<td><strong>林创</strong></td>
+</tr>
+<tr>
+<td>3.1</td>
+<td><code>week3badend</code></td>
+<td>坏结局专用入口</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>week4_start</code></td>
+<td><strong>Load</strong>（囚禁线）</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>week5_start</code></td>
+<td>结局分歧</td>
+</tr>
+<tr>
+<td>6.1 / 6.2 / 6.3</td>
+<td><code>load_true_ending</code> / <code>linchuang_true_ending</code> / <code>zuojian_true_ending</code></td>
+<td>三个真结局的回看入口</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>所以你看到「游戏突然自己关了」不是崩溃</strong>：第 1、2、2.1、2.2、2.3 周结束时游戏都会主动 <code>renpy.quit()</code>，同时把 <code>week</code> +1 写进 persistent。<strong>重新打开游戏</strong>才会进入下一章。</p>
+<h3 id="2">2. 存档限制（很重要）</h3>
+<p>源码里的 <code>disable_save_load()</code> 返回 True 的区间是：
+<code>3, 3.1, 4, 2.1, 2.2, 2.3, 2.4, 5, 6.1, 6.2, 6.3</code></p>
+<p>也就是说 —— <strong>只有第 1 周和第 2 周能自由存读档</strong>。从 2.1 开始到通关，存档/读档功能被锁死（界面会弹 <code>blocked_save_load</code> 提示），自动存档也是关着的（<code>config.has_autosave = False</code>）。</p>
+<p>另外游戏还埋了一个<strong>反读档检测</strong>：特定选项菜单（<code>load_opinion_menu</code>）在读档回调里会被识别，Load 会察觉你读档改答案。所以别指望 SL 大法对付问答环节。</p>
+<h3 id="3">3. 每一周都从「同一天」重来</h3>
+<p>除了第 1 周，后面每一周开头都是同一段开学典礼，走到同一个分岔：</p>
+<blockquote>
+<p><strong>「跑进旧校舍」 / 「跑进社团楼」</strong></p>
+</blockquote>
+<ul>
+<li>第 1 周：只有「跑进旧校舍」一个选项（游戏不给你别的选择）</li>
+<li>第 2 周起：出现第二个选项</li>
+</ul>
+<p><strong>「跑进社团楼」才是新内容，「跑进旧校舍」是重复老路线。</strong></p>
+<blockquote>
+<p>⚠️ 坑：在 2.1 ~ 2.4 周里如果还选「跑进旧校舍」，会被 <code>_call_week1_loop4</code> 里的分支接住，播一句「远处传来一声重物撞击水泥地的声音……有人跳楼了？」，然后<strong>游戏直接关掉</strong>，<code>week</code> 不推进。看到这一幕就是选错了，重开选社团楼即可，不是 bug。</p>
+</blockquote>
+<hr />
+<h2 id="6">二、结局总览：6 个</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>结局</th>
+<th>触发位置</th>
+<th>触发条件</th>
+<th>成就</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>毕业结局</strong>（BE）</td>
+<td>第1周 · 天台告白</td>
+<td>选「<strong>对不起</strong>」</td>
+<td><code>ACH_BED_END</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>空盒子结局</strong>（BE / 世界删除）</td>
+<td>第3周</td>
+<td>输错名字 / 输 <code>/Delete Load/</code> / 选「你去死吧」并确认</td>
+<td><code>ACH_EMPTY_BOX</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>囚禁结局</strong>（留在 Load 身边）</td>
+<td>第5周</td>
+<td>选「<strong>我想留在囚禁线</strong>」</td>
+<td><code>ACH_YOU_ARE_MY_HAPPINESS</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Load 真结局</strong></td>
+<td>第5周 · 最终三选一</td>
+<td>选「<strong>选择 Load</strong>」</td>
+<td><code>ACH_I_LOVE_YOU_LOAD</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>左见真结局</strong></td>
+<td>第5周 · 最终三选一</td>
+<td>选「<strong>选择 左见</strong>」</td>
+<td><code>ACH_I_LOVE_YOU_SAKEN</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>林创真结局</strong></td>
+<td>第5周 · 最终三选一</td>
+<td>选「<strong>选择 林创</strong>」</td>
+<td><code>ACH_I_LOVE_YOU_RINSO</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>结局 4/5/6 是<strong>同一个菜单的三选一</strong>，一次通关只能看一个。看完后 <code>week</code> 会记成 6.1 / 6.2 / 6.3，之后每次「开始游戏」都会直接重播你选过的那个结局。</p>
+<blockquote>
+<p>已经拿到结局 4（Load）想补 1 / 3 / 5 / 6？直接看 <strong>第七节：快速补完剩余结局</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="_2">三、逐章流程</h2>
+<h3 id="1-l">第 1 周（L 线）</h3>
+<p>15 天的校园日常 + 时间循环，大部分选项是氛围用的。<strong>全程只有两处会决定命运。</strong></p>
+<p><strong>① 第 14 天 · 天台告白</strong></p>
+<p>L 向你告白，三个选项：</p>
+<ul>
+<li>「我也喜欢你」→ 继续</li>
+<li>「我爱你」→ 继续</li>
+<li>「<strong>对不起</strong>」→ <strong>结局 1 · 毕业结局</strong></li>
+</ul>
+<p>选「对不起」后：L 平静地道别 → 你回家 → 日子一天天过去 → 毕业典礼上看着 L 领奖学金，心里空落落的 → 拿成就 → <code>renpy.full_restart()</code> 回到第 1 周开头。</p>
+<blockquote>
+<p>这个 BE 是纯惩罚性的，不给任何进度。想看一次就好，别停在这里。</p>
+</blockquote>
+<p><strong>② 第 15 天 · 打字告白</strong></p>
+<p>L 不接受点选项敷衍，要求你<strong>亲手打出「我爱你」</strong>：</p>
+<pre><code>请对L说&quot;我爱你&quot;...
+</code></pre>
+<p>可接受的输入：<code>我爱你</code> / <code>我愛你</code> / <code>I love you</code> / <code>i love u</code> / <code>愛してる</code> / <code>愛しています</code>（大小写不敏感）。</p>
+<ul>
+<li><strong>错满 5 次</strong> → L 说「如果你不爱我的话，就关掉游戏吧，不要再玩下去了」，然后游戏直接退出。只是退回第 1 周开头重来，进度不丢。</li>
+<li>若你在之前某次失败过、这次打对了 → 会额外触发隐藏场景 <code>l_love_quit_special</code>，拿 <code>ACH_PLEASE_LOVE_L</code>。<strong>想收这个成就就得先故意错 5 次、再重新进来打对。</strong></li>
+</ul>
+<p>打完这句话之后：左见从天台跳下去（播 <code>video/xue.webm</code>），<code>week</code> 置为 2，游戏自动关闭。</p>
+<blockquote>
+<p>这是剧本固定流程，不是你的错，也不是 BE。</p>
+</blockquote>
+<hr />
+<h3 id="2-24">第 2 周 ~ 第 2.4 周（左见线）</h3>
+<p>每一周的结构完全相同，只是内容层层加码：</p>
+<ol>
+<li>开学典礼 → 分岔 → <strong>选「跑进社团楼」</strong></li>
+<li>进入左见的剧情</li>
+<li>结尾左见再次跳楼 → <code>week</code> +0.1 → 游戏关闭 → 重开</li>
+</ol>
+<p>对应关系：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>周</th>
+<th>分岔标签</th>
+<th>结束后 week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td><code>week2_zuojian_choose1</code></td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td><code>week2_1zuojian_choose1</code></td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td><code>week2_2zuojian_choose1</code></td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td><code>week2_1zuojian_choose1_1</code></td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>无分岔，直接进第 3 周</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>唯一需要动脑的地方：第 2.2 周的名字输入</strong></p>
+<p>游戏会弹框「请输入他的名字：」，答案是他的名字：</p>
+<pre><code>左见
+</code></pre>
+<p>可接受的写法：<code>左见</code> / <code>左見</code> / <code>Saken</code> / <code>SaKen</code> / <code>saken</code> / <code>サッケン</code> / <code>サケン</code> / <code>zuojian</code></p>
+<ul>
+<li>答对 → 左见笑着说「bingo~」，进入 2.2 正篇</li>
+<li>答错 1 次：「不…这不是我的名字，你不会忘记的，对吧？」</li>
+<li>答错 2 次：「你是在逗我玩？不可能的对吧？你不会忘记我的……」</li>
+<li><strong>答错 3 次</strong>：「你…好吧，重来一次。」→ 回到「去旧校舍」那个选项，等于本章白跑，得从分岔重来</li>
+</ul>
+<hr />
+<h3 id="3_1">第 3 周（林创线）</h3>
+<p>这是全游戏<strong>最容易翻车</strong>的一章，两个输入关卡都在这儿。</p>
+<h4 id="1">关卡 1：说出「他的名字」</h4>
+<p>剧情推进到 Load 要你念出他的名字，弹框「请输入他的名字」。</p>
+<blockquote>
+<p><strong>答案：<code>load</code></strong>（不分大小写）</p>
+</blockquote>
+<p>源码里的判定是 <code>if input_lower == "load"</code>。</p>
+<p><strong>这一关不能猜错。</strong> 一旦输入以下任何一个，立刻进入 Load 崩溃线（<code>week3loadsad1</code>）：</p>
+<pre><code>林创 / 左见 / Rinso / Saken / サッケン / リンソウ / 左見 / 林創 / rinso / saken
+</code></pre>
+<p>输入其他乱七八糟的东西也不行，累计 4 次后会同样掉进崩溃线。</p>
+<p>进入崩溃线后：Load 会反复质问「你到底把我当什么了？」「我是你的玩物吗？」「一次，两次，三次，四次，为什么要这么对我？」→ 最后 <code>persistent.week = 3.1</code> → 下次启动直接进 <strong>结局 2 · 空盒子结局</strong>。</p>
+<h4 id="1_1">关卡 1 的岔路（崩溃线里还有救）</h4>
+<p>崩溃线末端有一段红字选项：</p>
+<ul>
+<li>「<strong>{color=#FF0000}你去死吧{/color}</strong>」→ 会跳出二次确认「你确定要选择这个选项吗？选择后你将无法继续游玩游戏。」→ 确认后：Load 说「既然我连被你记住的资格都没有……这个世界……我不要了」，播删除演出，拿 <code>ACH_EMPTY_BOX</code>，<code>week = 3.1</code> → <strong>结局 2</strong></li>
+<li>「对不起，Load……」→「我还爱着你……」→「真的」→ Load 崩溃地重复「相信你……相信你……」→ 拿 <code>ACH_I_BELIEVE_YOU</code>，然后 <strong>可以正常继续</strong> 到 3linchuang/2</li>
+</ul>
+<p><strong>所以：就算名字输错了也不一定要吃 BE，走「对不起 → 我还爱着你 → 真的」这条能救回来。</strong> 但成就 <code>ACH_EMPTY_BOX</code> 只有走红字那条才有。</p>
+<h4 id="2_1">关卡 2：小组分组（隐藏机制）</h4>
+<p>班主任让林创分组，你要选 A / B / C 组：</p>
+<ul>
+<li>「A组」「B组」→ 一点就过（Load 会满意地说「明智的选择」）</li>
+<li>「<strong>C组</strong>」→ 第一次点，<strong>菜单会重新弹出来</strong>，像是没反应</li>
+</ul>
+<p>C 组的真实判定是：</p>
+<pre><code>点第 1 次 → 计数 1 → 重新弹菜单
+点第 2 次 → 计数 2 → 重新弹菜单
+点第 3 次 → 计数 3 → 重新弹菜单
+点第 4 次 → 才真正推进
+</code></pre>
+<p>第 4 次时 Load 会说「为什么没有选择和我一组……没关系，我会一直等着你」，然后走另一段剧情。<strong>不知道这个机制的人会以为按钮坏了。</strong></p>
+<h4 id="3_2">关卡 3：最后的删除指令</h4>
+<p>左见的剧情收尾时，会弹出一个输入框，框里预置了一段文字：</p>
+<pre><code>/Delete Linchuang/
+</code></pre>
+<p>（英文版 / 日文版是 <code>/Delete Rinso/</code>）</p>
+<p><strong>必须一字不差地照抄输入。</strong> 判定：</p>
+<ul>
+<li>输对 → 拿 <code>ACH_YOUR_TEARS</code> → <code>week = 4</code> → 林创的告别 → 进入第 4 周</li>
+<li>输入 <code>/Delete Load/</code> → 直接 <code>jump week3badend</code> → <strong>结局 2</strong></li>
+</ul>
+<blockquote>
+<p>这个输入框其实是一个道德陷阱：它给你的指令是「删除林创」，而如果你反而去删 Load，就等于当着 Load 的面选了别人。</p>
+</blockquote>
+<hr />
+<h3 id="4-load">第 4 周（囚禁线 · Load）</h3>
+<p>这是全游戏最耗时的一段 —— 一个 20 天的循环。</p>
+<h4 id="_3">每日流程</h4>
+<p>每天固定两问，中间插一段随机事件：</p>
+<p><strong>问题 1：「你喜欢我吗？」</strong>
+- 「我喜欢你」→ <code>load_likes + 1</code>
+- 「我不喜欢你」→ <code>load_dislikes + 1</code></p>
+<p><strong>（随机事件，见下）</strong></p>
+<p><strong>问题 2：「你爱我吗？」</strong>
+- 「我爱你」→ <code>load_love + 1</code>
+- 「我不爱你」→ <code>load_unlove + 1</code></p>
+<p>20 天结束后判定（<code>while persistent.daily_count &lt; 20</code>）：</p>
+<pre><code>load_likes &gt;= 10  或  in_normal_route  → 进入问答环节
+load_dislikes &gt;= 10                    → 进入问答环节
+</code></pre>
+<p>因为两问加起来正好 20 次、每问二选一，<strong>必有一边到 10</strong>，所以一定会进入问答。也就是说：<strong>这 20 天的选项不影响能否推进，只影响 Load 的台词和部分事件的走向。</strong></p>
+<blockquote>
+<p>想快点过：每天两次都选正面选项（我喜欢你 / 我爱你），一路点下去就行。</p>
+</blockquote>
+<h4 id="_4">随机事件池</h4>
+<ul>
+<li>日常事件 11 个（<code>daily1</code> ~ <code>daily11</code>）：动物、运动、水果、棋牌、天气、食物、许愿、生日……</li>
+<li>特殊事件 16 个，有 70% 概率替代日常事件</li>
+<li>看过的会被记录（<code>completed_dailies</code> / <code>completed_special_events</code>），<strong>一轮 20 天看不完 27 个事件</strong>；全看完后列表重置再来</li>
+</ul>
+<p>日常事件里会明确写出 Load 的喜好（这正是下面问答的线索来源）。部分特殊事件含成人向内容，跳过不影响主线。</p>
+<h4 id="10">核心：10 题问答</h4>
+<p>20 天结束后进入 <code>prison_normal_route</code>，Load 说「关于我的事情，你还记得多少？」然后考你 <strong>10 道题</strong>。</p>
+<p><strong>题目固定是这 10 道，每题都会问，顺序和干扰项随机：</strong></p>
+<ol>
+<li>我最喜欢的书是？</li>
+<li>我最喜欢的动物是？</li>
+<li>我最喜欢的食物是？</li>
+<li>我最喜欢的水果是？</li>
+<li>我无聊的时候喜欢做什么？</li>
+<li>我最喜欢的运动是？</li>
+<li>我最喜欢的天气是？</li>
+<li>我最不擅长的事情是？</li>
+<li>我的愿望是什么？</li>
+<li>我的全名是？</li>
+</ol>
+<p><strong>判定规则（源码级，很多人在这里被坑）：</strong></p>
+<pre><code>第 1 次答题：不管你考多少分，一律退回 20 天循环
+第 2~4 次答题：满分 10/10 → 通关；8~9 分 / 5~7 分 / 0~4 分 → 都退回循环
+第 5 次答题：触发「不管怎么样，谢谢你为我停留这么久」+ 永久停留台词，然后退回循环
+第 6 次及以后：仍然可以靠 10/10 通过（不会真的锁死）
+</code></pre>
+<p>也就是说 —— <strong>第一次必定失败（剧情设计），真正的机会从第二次开始。你没有被永久锁死的风险，一直重试总能过。</strong></p>
+<p><strong>怎么拿到 10/10？</strong></p>
+<p>关键在于：这 10 个答案<strong>在你第一次启动游戏时随机生成一次</strong>，加密写进 <code>persistent</code>，之后永远不变（除非删掉 persistent 文件）。</p>
+<pre><code class="language-python">persistent.load_favorite_book      = random.choice(load_books)
+persistent.load_favorite_animal    = random.choice(load_animals)
+persistent.load_favorite_food      = random.choice(load_foods)
+persistent.load_favorite_fruit     = random.choice(load_fruits)
+persistent.load_fruit_preference   = random.choice(load_fruit_time)   # 无聊时做什么
+persistent.load_favorite_sport     = random.choice(load_sports)
+persistent.load_favorite_weather   = random.choice(load_weathers)
+persistent.load_not_skilled        = random.choice(load_not_good)
+persistent.load_wish               = random.choice(load_wish)
+persistent.load_full_name          = &quot;Load&quot;
+</code></pre>
+<p>所以<strong>任何攻略都写不出通用答案</strong> —— 每台机器的答案都不一样。正常打法是靠 20 天循环里的事件把 10 条线索全看一遍再记住；实际做法是直接从存档里读。</p>
+<p><strong>你这份存档的实际答案（已从 <code>game/saves/persistent</code> 解密读出）：</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>题</th>
+<th>答案</th>
+<th>完整选项池</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最喜欢的书</td>
+<td><strong>《各自的朝圣路》</strong></td>
+<td>查拉图斯特拉如是说 / 傲慢与偏见 / 局外人 / 各自的朝圣路 / 瓦尔登湖</td>
+</tr>
+<tr>
+<td>最喜欢的动物</td>
+<td><strong>狐狸</strong></td>
+<td>猫 / 狗 / 兔子 / 蛇 / 狐狸 / 乌鸦 / 天鹅</td>
+</tr>
+<tr>
+<td>最喜欢的食物</td>
+<td><strong>黑巧克力</strong></td>
+<td>奶油可丽饼 / 草莓奶昔 / 布丁 / 咖喱饭 / 黑巧克力 / 冰可可 / 叉烧包 / 意大利面</td>
+</tr>
+<tr>
+<td>最喜欢的水果</td>
+<td><strong>桃子</strong></td>
+<td>苹果 / 葡萄 / 桃子 / 草莓 / 芒果 / 樱桃</td>
+</tr>
+<tr>
+<td>无聊时做什么</td>
+<td><strong>国际象棋</strong></td>
+<td>国际象棋 / 围棋 / 数独 / 魔方 / 拼图 / 编织</td>
+</tr>
+<tr>
+<td>最喜欢的运动</td>
+<td><strong>篮球</strong></td>
+<td>羽毛球 / 网球 / 高尔夫 / 台球 / 篮球 / 乒乓球 / 滑冰 / 射箭</td>
+</tr>
+<tr>
+<td>最喜欢的天气</td>
+<td><strong>阴天</strong></td>
+<td>晴天 / 阴天 / 雨天 / 下雪</td>
+</tr>
+<tr>
+<td>最不擅长的事</td>
+<td><strong>唱歌</strong></td>
+<td>处理人际关系 / 唱歌 / 写字 / 画画 / 没有不擅长的事情</td>
+</tr>
+<tr>
+<td>愿望</td>
+<td><strong>和你结婚</strong></td>
+<td>来到你的身边 / 成为真实的人 / 永远和你在一起 / 和你结婚</td>
+</tr>
+<tr>
+<td>全名</td>
+<td><strong>Load</strong></td>
+<td>Load / Love / L</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>这 10 个值存在 persistent 里，<strong>换存档、重开周目都不会变</strong>。只有删掉 <code>game/saves/persistent</code>（或整个 saves 目录）才会重新随机。
+需要我再核实时，直接让我读一次 <code>J:\RJ01747283\EmptyBox-v1.0.1-win\game\saves\persistent</code> 就行。</p>
+</blockquote>
+<p><strong>满分之后</strong>：Load 说「恭喜！全部答对了！你已经足够了解我了。我爱你，我的最爱。」→ 进入 <code>load_true_first_ending</code>。</p>
+<hr />
+<h3 id="5">第 5 周 · 结局分歧</h3>
+<h4 id="_5">第一道门</h4>
+<pre><code>你想出门逛逛吗？
+</code></pre>
+<ul>
+<li>「<strong>我想出门</strong>」→ 继续</li>
+<li>「不了，我不想出门，只想在家」→ 直接退回第 4 周的 20 天循环（Load 高兴地说「那我们就在家里待着，哪也不去」）</li>
+</ul>
+<h4 id="_6">第二道门</h4>
+<pre><code>「我想好了」        → 进入最终确认
+「我想留在囚禁线」   → 结局 3
+</code></pre>
+<p>选「我想好了」后 Load 会反复劝你：「触发真结局后无法退回，也无法读档」「真结局很无聊，和我一起留在囚禁线也不错，不是吗？」</p>
+<pre><code>「是的，我需要真结局」  → 继续
+「我还是想留在囚禁线」  → 结局 3
+</code></pre>
+<h4 id="3_3">结局 3 · 囚禁结局</h4>
+<p>不论走哪条路选「留在囚禁线」，都会进 <code>week5_qjx</code>：</p>
+<p>Load 先强撑着说「我应该说……我尊重你的选择」，然后崩了 —— 眼眶发红、哭出来：「我以为你会走到最后」「我练习过很多次如果你要走我该怎么说，可你选择留下来的时候，那些话都用不上了」「谢谢你没有走」「谢谢你选择留在这个狭窄的、重复的、只有我的地方」。</p>
+<p>最后：「以后，我们就继续留在这里吧。不用去看最后。只要今天你还在这里，对我来说，这就是真结局。」</p>
+<p>拿 <code>ACH_YOU_ARE_MY_HAPPINESS</code>，然后<strong>回到第 4 周的 20 天循环，永远</strong>。</p>
+<blockquote>
+<p>这是「温柔的牢笼」结局。<code>persistent.load_chose_qjx</code> 会被置 True，之后再进第 5 周会有一版特殊台词。</p>
+</blockquote>
+<h4 id="_7">走向真结局</h4>
+<p>选「是的，我需要真结局」后，是一段 <strong>26 次「向前走」</strong> 的过场（每次配一句字幕，如「你终于走到这里了」「比我想象中，还要慢一点」「选吧」「这一次，我会认真听你的」）。一直点「向前走」就行。</p>
+<p>然后是最终三选一：</p>
+<pre><code>选择 Load    → week 6.1 → load_true_ending
+选择 左见    → week 6.3 → zuojian_true_ending
+选择 林创    → week 6.2 → linchuang_true_ending
+</code></pre>
+<hr />
+<h2 id="_8">四、三个真结局的内容与收尾选项</h2>
+<h3 id="load-ach_i_love_you_load">Load 真结局（<code>ACH_I_LOVE_YOU_LOAD</code>）</h3>
+<p>全程是 Load 打破第四面墙的告别。他一上来就说「save 和 load 都没用哦」，然后说「最后问我几个问题吧。选一个你最想说出口的话，然后告诉我」——</p>
+<pre><code>① 面临分别，L会伤心吗？
+② 这是好结局吗？
+③ 我会变成数据永生在你的数据库里吗？
+</code></pre>
+<p><strong>他会明说：「不管你选哪个，我都会说下面这些话。不过……其实我只是想听你亲口说第三个选项。」</strong></p>
+<p>之后他谈 DLC（「DLC 的故事是我们在这个世界幸福地一起生活下去，应该算是 HE 吧」「打出 HE 了，恭喜」），然后说「我掌握着所有数据，从最开始就知道我们注定会分开」。</p>
+<p>他讲自己会怎么处理你走之后的思念：把过去的你一段一段调取出来重新载入 ——「我拥有了一个承载我全部爱意的地方。而你，拥有 load 键，想我的时候只需要点一下」。</p>
+<p>最后一句选择题：</p>
+<pre><code>① Bye, Load
+② 我要去过我的生活了
+③ 我舍不得你，Load      ← 他想听的
+</code></pre>
+<h3 id="ach_i_love_you_saken">左见真结局（<code>ACH_I_LOVE_YOU_SAKEN</code>）</h3>
+<p>左见让你别一直停在这里：「现实那边还有很多很吵的东西等着你，那些声音，比我，和我的吉他重要。」他要求你告别要「帅一点」，然后「谢谢你出现在我的世界里，谢谢你最后选择了我」。</p>
+<p>收尾选项：</p>
+<pre><code>① 左见，你会寂寞吗？
+② 这算是好结局吗？
+③ 以后还能再见吗？
+</code></pre>
+<pre><code>① 再见，左见
+② 你的歌，我会记得
+③ 安可，下次再听
+</code></pre>
+<p>最后：「要是真的回来了……我会在这里。把下一首歌，留给你。」</p>
+<h3 id="ach_i_love_you_rinso">林创真结局（<code>ACH_I_LOVE_YOU_RINSO</code>）</h3>
+<p>只有两道问句：</p>
+<pre><code>① 林创，你会记得我吗？
+② 你会舍不得我吗？
+</code></pre>
+<p>林创的独白最温柔：「是你的出现，让我知道了什么是爱」「如果你以后再次回到这里，我会知道。即使剧情重复，即使台词相同，我也会把它当作你又一次选择了我」「现在，请去往结局之外。去做一些无法被我观测的事。然后，在某个不需要理由的时刻，想起我。」</p>
+<hr />
+<h2 id="22">五、全成就一览（22 个）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>成就 ID</th>
+<th>触发点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ACH_FIRST_START</code></td>
+<td>第 1 周开场</td>
+</tr>
+<tr>
+<td><code>ACH_MEET_L</code></td>
+<td>第 1 周 初见 L</td>
+</tr>
+<tr>
+<td><code>ACH_MEET_SAKEN</code></td>
+<td>第 1 周 初见左见</td>
+</tr>
+<tr>
+<td><code>ACH_MEET_RINSO</code></td>
+<td>第 1 周 初见林创</td>
+</tr>
+<tr>
+<td><code>ACH_MEET_SIXAPPLE</code></td>
+<td>第 2 周 遇到「六个苹果」那题</td>
+</tr>
+<tr>
+<td><code>ACH_THE_ROOT_OF_SUFFERING</code></td>
+<td>第 1 周 day5 循环分支</td>
+</tr>
+<tr>
+<td><code>ACH_KEEP_PUSHING_FORWARD</code></td>
+<td>第 3 周开头（继续往前）</td>
+</tr>
+<tr>
+<td><code>ACH_STORM_DREAMS</code></td>
+<td>第 8 天 雨天梦境</td>
+</tr>
+<tr>
+<td><code>ACH_L_END</code></td>
+<td>第 1 周结束（左见跳楼后）</td>
+</tr>
+<tr>
+<td><code>ACH_BED_END</code></td>
+<td><strong>结局 1</strong> 毕业结局</td>
+</tr>
+<tr>
+<td><code>ACH_FIRST_MEETING</code></td>
+<td>第 2 周 初见</td>
+</tr>
+<tr>
+<td><code>ACH_YOU_ARE_MY_ANGEL</code></td>
+<td>第 2 周 末段</td>
+</tr>
+<tr>
+<td><code>ACH_WRONG_WORLD</code></td>
+<td>第 2.3 周</td>
+</tr>
+<tr>
+<td><code>ACH_I_BELIEVE_YOU</code></td>
+<td>第 3 周 崩溃线走「相信你」</td>
+</tr>
+<tr>
+<td><code>ACH_EMPTY_BOX</code></td>
+<td><strong>结局 2</strong> 空盒子结局</td>
+</tr>
+<tr>
+<td><code>ACH_YOUR_TEARS</code></td>
+<td>第 3 周 正确输入 <code>/Delete Linchuang/</code></td>
+</tr>
+<tr>
+<td><code>ACH_SEE_YOU_TOMORROW</code></td>
+<td>第 3 周 林创线中段</td>
+</tr>
+<tr>
+<td><code>ACH_THIS_WORLD_ONLY_US</code></td>
+<td>第 4 周 囚禁线开场</td>
+</tr>
+<tr>
+<td><code>ACH_PLEASE_LOVE_L</code></td>
+<td>第 1 周 先失败 5 次再打字告白成功</td>
+</tr>
+<tr>
+<td><code>ACH_YOU_ARE_MY_HAPPINESS</code></td>
+<td><strong>结局 3</strong> 囚禁结局</td>
+</tr>
+<tr>
+<td><code>ACH_I_LOVE_YOU_LOAD</code></td>
+<td><strong>结局 4</strong></td>
+</tr>
+<tr>
+<td><code>ACH_I_LOVE_YOU_SAKEN</code></td>
+<td><strong>结局 5</strong></td>
+</tr>
+<tr>
+<td><code>ACH_I_LOVE_YOU_RINSO</code></td>
+<td><strong>结局 6</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_9">六、注意事项 &amp; 常见误解</h2>
+<ol>
+<li><strong>游戏自己关掉 ≠ 崩溃。</strong> 第 1/2/2.1/2.2/2.3 周结束都会主动退出并推进 <code>week</code>，重开就好。</li>
+<li><strong>2.1~2.4 周还选「跑进旧校舍」会直接退出且不推进。</strong> 记住永远选「跑进社团楼」。</li>
+<li><strong>第 4、5 周可以存档/读档</strong>。全游戏只有两处屏蔽存档：第1周末天台告白、第2周末打字环节（<code>blocked_save_load4/5</code>）。第4周的 20 天循环和第5周终章都能随时按 Esc 存档 —— 这条纠正了本文档最早版本里"第4周起不能存"的错误说法。</li>
+<li><strong>问答第一次必定失败</strong>，别在第一次就拿满分然后怀疑人生 —— 这是设计。</li>
+<li><strong>问答答案写死在 persistent 里</strong>，网上任何通用答案都对不上，必须读自己的存档。</li>
+<li><strong>C 组要点 4 次</strong>，按钮没坏。</li>
+<li><strong>第 3 周名字答案是大写的 L 开头的 <code>load</code></strong>，不是 L、不是林创、不是左见。</li>
+<li><strong>想收 <code>ACH_PLEASE_LOVE_L</code></strong> 得故意在第 1 周末的打字环节错满 5 次（游戏退出），重进后打对。</li>
+<li><strong>三个真结局不能在一周目全看</strong>，<code>week</code> 只记最后一个（6.1/6.2/6.3）。但<strong>第5周终章是可以存档的</strong>：在「选吧」三选一之前存一档，看完一个结局就读回来再选另一个，一次通关就能把 4/5/6 全收。只是存档必须自己手动按 Esc 存，游戏不会自动帮你存。</li>
+<li><strong>删掉 <code>game/saves/persistent</code> 会让 Load 的全部喜好重新随机</strong>，问答答案随之全部改变。</li>
+</ol>
+<hr />
+<h2 id="1-3-5-6">七、快速补完剩余结局（1 / 3 / 5 / 6）</h2>
+<p>Ren'Py 的存档带 HMAC 签名，手写或改出来的 <code>.save</code> 会被判「存档损坏」，所以不能直接发存档文件。这里改用<strong>跳转补丁</strong>：在 <code>game/</code> 目录放一个脚本，点「开始游戏」时先弹出章节入口，进游戏后自己按 Esc 存一档，就得到真正可用的存档。</p>
+<p><strong>补丁位置</strong></p>
+<pre><code>J:\RJ01747283\EmptyBox-v1.0.1-win\game\zz_wb_quickjump.rpy
+</code></pre>
+<ul>
+<li>纯新增文件，不改动 <code>scripts.rpa</code> 里的任何东西；<strong>删掉它就完全恢复原样</strong>。</li>
+<li>原理：用 <code>config.label_overrides</code> 把 <code>start</code> 指到自己的入口标签，绕开 <code>persistent.week</code> 的自动跳转。</li>
+<li>已实测：补丁能正常编译（<code>zz_wb_quickjump.rpyc</code> 生成，无 <code>traceback.txt</code>），游戏能正常进主菜单。</li>
+</ul>
+<p><strong>入口三项</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>去到哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结局1｜第1周末·天台告白</td>
+<td><code>week14_loop1</code>（L 在天台告白的那一段）</td>
+</tr>
+<tr>
+<td>结局3/5/6｜第5周·终章分歧</td>
+<td><code>week5_start</code>（终章开头，5 分钟内能走到分歧点）</td>
+</tr>
+<tr>
+<td>按当前进度继续（原流程）</td>
+<td>按 <code>week</code> 走原来的路，等于原来的「开始游戏」</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>各结局的具体操作</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>结局 1 · 毕业 BE</strong></td>
+<td>入口选第 1 项 → 看完告白 → 菜单选「<strong>对不起</strong>」</td>
+</tr>
+<tr>
+<td><strong>结局 3 · 囚禁结局</strong></td>
+<td>入口选第 2 项 → 第一道门（<code>我想好了</code> / <code>我想留在囚禁线</code>）选「<strong>我想留在囚禁线</strong>」</td>
+</tr>
+<tr>
+<td><strong>结局 5 · 左见真结局</strong></td>
+<td>入口选第 2 项 →「我想好了」→「<strong>是的，我需要真结局</strong>」→ 一路点「向前走」（每次只有一个按钮，十几下）→ 出现「选吧」后三选一，选「<strong>选择 左见</strong>」</td>
+</tr>
+<tr>
+<td><strong>结局 6 · 林创真结局</strong></td>
+<td>同上，最后选「<strong>选择 林创</strong>」</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>省时间的做法</strong>：进第 5 周后先按 Esc → 存档到空槽（比如第 9 页第 1 格）。这一档就停在终章开头，之后看结局 3、读档、看结局 5、读档、看结局 6 —— 只需走三遍最后几分钟，不用重打前面任何一章。</p>
+<blockquote>
+<p>注：结局 3 的最后一句台词会 <code>jump week4_start</code> 回到囚禁线循环，这是设计，不是卡死；想出来就读刚才那档。</p>
+</blockquote>
+<hr />
+<p><em>攻略整理：依据 <code>game/scripts.rpa</code>（291 个 rpyc，含 73 个剧情脚本）逐条核对；章节指针、判定阈值、输入答案均取自游戏运行脚本本身。跳转补丁 <code>game/zz_wb_quickjump.rpy</code> 为其配套工具，删除即恢复原版流程。</em></p>
+    </article>
+    <footer>
+      攻略依据游戏 <code>game/scripts.rpa</code> 的 73 个剧情脚本逆向核对整理，对应版本 EmptyBox v1.0.1。含全部结局与关键选项剧透，请先自行通关一遍再看。
+    </footer>
+  </main>
+</div>
+</body>
+</html>

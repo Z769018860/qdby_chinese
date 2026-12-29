@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《外星来信》1–7 章剧透攻略：翻译 · 答案 · 路线</title>
+<style>
+  :root{
+    --bg:#0f1115; --bg2:#161a21; --card:#1a1f27; --line:#2a313c;
+    --tx:#e8ecf2; --tx2:#a9b4c2; --tx3:#78838f;
+    --acc:#7dd3c0; --acc2:#f0b429; --red:#e8705f; --blue:#7aa7f0; --vio:#b39ddb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--tx);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.78; font-size:16px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px 110px}
+  header.hero{
+    padding:70px 0 38px;border-bottom:1px solid var(--line);margin-bottom:40px;
+    background:radial-gradient(900px 320px at 12% -10%, rgba(125,211,192,.10), transparent 70%);
+  }
+  .kicker{font-size:13px;letter-spacing:.22em;color:var(--acc);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:39px;line-height:1.28;margin:0 0 10px;letter-spacing:-.01em}
+  h1 small{display:block;font-size:16.5px;color:var(--tx3);font-weight:400;letter-spacing:.02em;margin-top:12px;line-height:1.7}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .chip{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--tx2)}
+  .chip b{color:var(--tx);font-weight:600}
+  h2{font-size:24px;margin:66px 0 6px;letter-spacing:-.01em;padding-top:22px;border-top:1px solid var(--line)}
+  h2 .num{color:var(--acc);font-size:14px;font-weight:600;margin-right:10px;letter-spacing:.12em}
+  h3{font-size:19px;margin:36px 0 8px;color:var(--tx)}
+  h4{font-size:15px;margin:22px 0 6px;color:var(--acc)}
+  p{margin:12px 0;color:var(--tx2)}
+  p strong,li strong{color:var(--tx)}
+  ul,ol{color:var(--tx2);padding-left:22px;margin:12px 0}
+  li{margin:7px 0}
+  a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(125,211,192,.3)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#11151b;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:14px;color:var(--acc2)}
+  .lead{font-size:17px;color:var(--tx2)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:22px 0}
+  .card.tip{border-left:3px solid var(--acc)}
+  .card.warn{border-left:3px solid var(--red)}
+  .card.note{border-left:3px solid var(--acc2)}
+  .card.vio{border-left:3px solid var(--vio)}
+  .card h4{margin-top:0}
+  .card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--tx3);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--bg2)}
+  tbody tr:hover{background:rgba(125,211,192,.04)}
+  td b{color:var(--tx)}
+  td.n{white-space:nowrap;color:var(--tx3);font-variant-numeric:tabular-nums}
+  .r{color:var(--acc2);font-variant-numeric:tabular-nums;font-weight:600}
+  .hi{color:var(--red);font-weight:600}
+  .ok{color:var(--acc);font-weight:600}
+  .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:5px;border:1px solid var(--line);color:var(--tx2);background:var(--bg2);margin-right:6px;vertical-align:1px}
+  .tag.g{color:var(--acc);border-color:rgba(125,211,192,.35)}
+  .tag.y{color:var(--acc2);border-color:rgba(240,180,41,.35)}
+  .tag.r{color:var(--red);border-color:rgba(232,112,95,.35)}
+  details{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:0 18px;margin:16px 0}
+  details[open]{padding-bottom:14px}
+  summary{cursor:pointer;padding:13px 0;font-weight:600;color:var(--acc2);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:before{content:"▸ ";color:var(--tx3)}
+  details[open] summary:before{content:"▾ "}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+  .mini{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .mini h4{margin:0 0 6px;color:var(--tx)}
+  .mini p{margin:0;font-size:14px;color:var(--tx3)}
+  .quote{border-left:2px solid var(--line);padding:4px 0 4px 16px;margin:14px 0;color:var(--tx2);font-style:normal}
+  .quote b{color:var(--tx)}
+  .toc{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 24px;margin:26px 0}
+  .toc ol{margin:0;padding-left:20px}
+  .toc li{margin:5px 0;font-size:15px}
+  .toc a{border:none}
+  .foot{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--tx3);font-size:13.5px}
+  @media (max-width:640px){
+    h1{font-size:29px} .wrap{padding:0 18px 80px} table{font-size:13.5px}
+    th,td{padding:7px 8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+    <p style="margin:0 0 12px"><a href="guides.html" style="font-size:13px;text-decoration:none;color:var(--acc,#7dd3c0)">← 返回攻略站</a></p>
+  <div class="kicker">Spoiler Walkthrough · Chapters 1–7</div>
+  <h1>《外星来信》1–7 章剧透攻略
+    <small>逐章内容翻译 · 全部题目答案 · 一条可执行的翻译路线<br>数据来自游戏资源包、本机运行日志、Steam 成就接口与社区攻略交叉核对（2026-11-07）</small>
+  </h1>
+  <div class="chips">
+    <span class="chip">7 主章 <b>C1–C7</b></span>
+    <span class="chip">7 应用学科 <b>S1–S7</b></span>
+    <span class="chip">7 小游戏 <b>G1–G7</b></span>
+    <span class="chip">29 成就</span>
+    <span class="chip">通关率 <b>2.3%</b></span>
+    <span class="chip">第一章通过率 <b>29.7%</b></span>
+  </div>
+</header>
+
+<div class="toc">
+  <h4 style="margin-top:0">目录</h4>
+  <ol>
+    <li><a href="#how">这份文档怎么用（可信度标注）</a></li>
+    <li><a href="#map">章节地图：C1–C7 / S1–S7 / G1–G7 / 尾声</a></li>
+    <li><a href="#c1">第一章 算术 —— 七进制与左结合的陷阱</a></li>
+    <li><a href="#c2">第二章 几何 —— 全游分水岭</a></li>
+    <li><a href="#c3">第三章 力学 —— 单位换算是本作最硬的墙</a></li>
+    <li><a href="#c4">第四章 天文 —— 红矮星与七颗行星</a></li>
+    <li><a href="#c5">第五章 地学 —— 潮汐锁定下的海洋文明</a></li>
+    <li><a href="#c6">第六章 人类信息 —— 他们在解读我们</a></li>
+    <li><a href="#c7">第七章 历史与语言 —— 皇帝、诗歌、笑话</a></li>
+    <li><a href="#end">尾声：十四封信与最终谜题</a></li>
+    <li><a href="#route">翻译路线：三阶段 + 每章必译词</a></li>
+    <li><a href="#ach">成就表与达成条件</a></li>
+  </ol>
+</div>
+
+<h2 id="how"><span class="num">00</span>这份文档怎么用</h2>
+<p class="lead">先看清标注，再决定信多少。这份文档里，我把"确认过的"和"推出来的"严格分开。</p>
+
+<table>
+  <tr><th style="width:130px">标注</th><th>含义</th></tr>
+  <tr><td><span class="tag g">确认</span></td><td>两个及以上独立来源一致（社区攻略 + 游戏数据 + 成就接口），或能由游戏内文本自身闭环推出。</td></tr>
+  <tr><td><span class="tag y">推断</span></td><td>由题目条件本身可算出，但没看到游戏原文的空格排布，答案可能差一个位置或符号。</td></tr>
+  <tr><td><span class="tag r">缺口</span></td><td>社区尚无公开答案，我不编。给出解题路径和所需常数。</td></tr>
+</table>
+
+<div class="card warn">
+  <h4>一句实话，先说在前面</h4>
+  <p>这游戏 11 月 2 日发售，到本文写作时只有 5 天，全网只有 8 篇社区指南，全部集中在<b>第一章到第三章</b>。第四章之后（天文 / 地学 / 人类信息 / 历史）目前<b>没有任何公开的逐题答案</b>。</p>
+  <p>所以本文对 C1–C3 给出的是完整答案表；对 C4–C7 给出的是<b>章节结构、会读到的内容、可确认的世界设定数值、以及每道题该用什么方法算</b>。凡是空格答案，能算的我都算出来并标 <span class="tag y">推断</span>；算不出的标 <span class="tag r">缺口</span>。宁可少写，不给你错答案。</p>
+</div>
+
+<h2 id="map"><span class="num">01</span>章节地图</h2>
+<p>游戏一共四层内容，进度是按"完成本章所有题目"来放行的。这也解释了成就代号：<code>C1–C7</code> 主章、<code>S1–S7</code> 应用学科、<code>G1–G7</code> 小游戏、<code>W1–W4</code> 词典词数、<code>END</code> / <code>ALL</code> / <code>JOKE</code> / <code>QUIT</code> 杂项。</p>
+
+<table>
+  <tr><th style="width:78px">编号</th><th style="width:150px">章节</th><th>内容与解锁奖励</th><th style="width:78px">成就率</th></tr>
+  <tr><td class="n">C1</td><td><b>算术</b></td><td>七进制数字、四则运算、余数、分数、循环小数、指数、集合、逻辑。通关奖励：<b>数值自动换算</b></td><td class="n">29.7%</td></tr>
+  <tr><td class="n">C2</td><td><b>几何</b></td><td>圆与 π、点线、角（弧度制）、四边形、向量、立体、坐标、全等相似、圆锥曲线。奖励：<b>小游戏 G2「增量」</b> + <b>书签</b></td><td class="n">19.3%</td></tr>
+  <tr><td class="n">C3</td><td><b>力学</b></td><td>位移时刻、速度加速度、力与摩擦、浮力压力、能量、碰撞、周期、角速度、重力。奖励：<b>单位自动换算</b> + 开放多门应用学科</td><td class="n">8.1%</td></tr>
+  <tr><td class="n">C4</td><td><b>天文</b></td><td>七行星系统、红矮星、潮汐锁定、行星温度与距离</td><td class="n">7.1%</td></tr>
+  <tr><td class="n">C5</td><td><b>地学</b></td><td>海洋分层、洋流、磁极、地质与生态</td><td class="n">6.8%</td></tr>
+  <tr><td class="n">C6</td><td><b>人类信息</b></td><td>他们如何破译人类的金唱片式信息：质数、二进制、元素、DNA、人口、太阳系</td><td class="n">5.5%</td></tr>
+  <tr><td class="n">C7</td><td><b>历史与语言</b></td><td>帝国史、语言统一、诗歌、笑话、语言的哲学问题</td><td class="n">4.3%</td></tr>
+  <tr><td class="n">S1–S7</td><td><b>应用学科</b></td><td>化学、物理、热学、光学、进阶数学、力学Ⅱ、人类学（彼此不强制顺序，但建议按"化学→物理→热学→光学"读）</td><td class="n">4.0–11.4%</td></tr>
+  <tr><td class="n">G1–G7</td><td><b>小游戏</b></td><td>标题画面进入，全部用外星语写规则；其中一个是"扫雷 + 比较"，一个是"增量"</td><td class="n">2.0–32.3%</td></tr>
+  <tr><td class="n">END</td><td><b>尾声</b></td><td>十四封信 + 最终谜题</td><td class="n">2.3%</td></tr>
+</table>
+
+<div class="card tip">
+  <h4>节奏判断：什么时候会卡死</h4>
+  <p>29.7% → 19.3% → 8.1%：<b>第一章刷掉七成人，第三章再刷掉一半</b>。第一章的墙是"七进制 + 不按先乘除后加减"，第三章的墙是"单位换算"（第一章那道题要用光学、化学、力学三处的物理常数反推）。第四章之后反而平缓——因为到那时你已经能自己读词典了。</p>
+</div>
+
+<h2 id="c1"><span class="num">02</span>第一章 算术</h2>
+<p>本章 27 篇文本、12 道题，全部围绕一件事：<b>他们的数字系统</b>。把这一章吃透，后面七章的数字都自动能读。</p>
+
+<h3>三条必须先立的规则</h3>
+<div class="grid">
+  <div class="mini"><h4>① 变则七进制</h4><p>1–6 用相应笔画数的单字；<b>7 是独立的一个字</b>；8 没有单字，写成"7 和 1"；11 写成"7 和 4"。位值是 7 的幂：<code>1, 7, 49, 343…</code></p></div>
+  <div class="mini"><h4>② 严格从左往右算</h4><p>乘除<b>不</b>优先于加减。只有平方、立方、开方、一半这类函数符号会抢先计算。"为了/for"这个字还兼作左括号。</p></div>
+  <div class="mini"><h4>③ 分母只有 7 的幂</h4><p>他们的分数世界里不存在 1/3、1/5 这种分母。<code>1/2 = 0.333…</code>（七进制），8 字形符号表示"循环"。</p></div>
+</div>
+
+<h3>文本逐篇（内容翻译）</h3>
+<table>
+  <tr><th style="width:56px">篇</th><th style="width:120px">主题</th><th>讲了什么（剧透）</th></tr>
+  <tr><td class="n">1</td><td>加法</td><td>用算式教"＝"和"≠"；注意两者混排，别把"不等于"当"等于"。</td></tr>
+  <tr><td class="n">2</td><td>减法</td><td>"减去"与"负数"是两个不同的字，混了后面全乱。</td></tr>
+  <tr><td class="n">3</td><td>乘法</td><td>第一次露出七进制：<code>6＋5</code> 写成 <b>"7 4"</b>，即 7＋4＝11。</td></tr>
+  <tr><td class="n">4</td><td>除法</td><td>除号与"每"同源，暗含"分成几份"。</td></tr>
+  <tr><td class="n">5</td><td>余数</td><td>"剩下"是独立字，与除法配合出场。</td></tr>
+  <tr><td class="n">6</td><td>变量 / 条件</td><td>出现"如果…那么…"，以及"某个数"这种占位说法。</td></tr>
+  <tr><td class="n">7</td><td>分数</td><td>分母只能是 7 的幂；同时定义"整数 / 非整数"。</td></tr>
+  <tr><td class="n">8</td><td>比较</td><td>上下带横线的字形相当于"＝ / ≠"，用来比较两个对象；出现"大 / 小 / 多"。</td></tr>
+  <tr><td class="n">9</td><td>循环小数</td><td>全章最难。8 字形符号＝"重复"，所以 <code>1/2</code> 写成 <code>0.333…</code>。</td></tr>
+  <tr><td class="n">10</td><td>顺序</td><td>"在…之中""是""第 n 个""前""后"——后面每一章都要用。</td></tr>
+  <tr><td class="n">11</td><td>最大最小</td><td>形状上就能类推出"大 / 小"的派生；末句是给后面埋伏笔。</td></tr>
+  <tr><td class="n">12</td><td>真伪</td><td>"是 / 否"两个字在这里首次明确。</td></tr>
+  <tr><td class="n">13</td><td>与 / 或</td><td>逻辑与、逻辑或；集合题的语法基础。</td></tr>
+  <tr><td class="n">14</td><td>数 / 数字</td><td>"字"这个字单独出现——它在第七章会变成标题级概念。</td></tr>
+  <tr><td class="n">15</td><td>集合与"物"</td><td><b>关键篇</b>：<code>日</code>形＝"物"，<code>H</code>形＝"量"。极抽象、极易漏，但全游通用。</td></tr>
+  <tr><td class="n">16</td><td>包含 / 不含</td><td>"在…之中"的反义"不在…之中"，也是"包含"。</td></tr>
+  <tr><td class="n">17</td><td>单复数</td><td>单数 / 复数 / "成对的"。</td></tr>
+  <tr><td class="n">18</td><td>全称与特称</td><td>"所有""某些""不包括""以外的"。</td></tr>
+  <tr><td class="n">19</td><td>幂</td><td>平方、立方各有单字。</td></tr>
+  <tr><td class="n">20</td><td>对数</td><td>log；与第 19 篇互为逆运算。</td></tr>
+  <tr><td class="n">21</td><td>一半 / 三分之一</td><td>为"0.5 次方＝开方"做铺垫，因此出现一半、三分之一，但没有立方根。</td></tr>
+  <tr><td class="n">22</td><td>7 的指数记法</td><td>相当于地球的 <code>2.997E8</code> 里的那个 E，写成"×7^"。</td></tr>
+  <tr><td class="n">23</td><td>近似值</td><td>"≈"。<b>务必译准</b>，第二章第一题靠它破。</td></tr>
+  <tr><td class="n">24</td><td>从 / 到</td><td>游戏英文标题 <i>Message <b>from</b> Aliens</i> 的第二个字，开局就能确认。</td></tr>
+  <tr><td class="n">25</td><td>为了 / 通过</td><td>语序是主-谓-宾，所以"为了"从句在后，翻译时可以倒过来读。</td></tr>
+  <tr><td class="n">26</td><td>增 / 减</td><td>与"变化"同源。</td></tr>
+  <tr><td class="n">27</td><td>计算顺序</td><td><b>全章钥匙</b>：左右方向、左结合、"for"＝左括号、函数优先。</td></tr>
+</table>
+
+<h3>十二题答案</h3>
+<table>
+  <tr><th style="width:56px">题</th><th style="width:210px">题干大意</th><th style="width:190px">答案</th><th>说明</th></tr>
+  <tr><td class="n">1</td><td>用一个符号表示公差为 1 的等差数列</td><td class="r">第二个选项（‖）</td><td>三个候选任选其一，试一遍即可；此时不需要读懂题干。</td></tr>
+  <tr><td class="n">2</td><td>?−2＝3，?＋2＝3</td><td class="r">5、1</td><td>热身。</td></tr>
+  <tr><td class="n">3</td><td>26÷3＝?? 余 ?</td><td class="r">「7 1」（即 8）、2</td><td>商 8 在七进制里是 7＋1，没有"8"这个字。</td></tr>
+  <tr><td class="n">4</td><td>1.?…＝2</td><td class="r">6</td><td>七进制的 1.666…＝1＋6/7＋6/49…＝2，和十进制 1.999…＝2 同理。</td></tr>
+  <tr><td class="n">5</td><td>X 在 Y 之后、X 在 Z 之前，则 Y 在 ? 之前</td><td class="r">X、Z、Y</td><td>纯语序题。</td></tr>
+  <tr><td class="n">6</td><td>"是"的否定、"否"的否定、"＜"的否定、"＞"的否定</td><td class="r">是、是、不是、不是</td><td>"不是"首次出现，靠字形猜（否定前缀）。</td></tr>
+  <tr><td class="n">7</td><td>集合 {1…7} 中，比 3 大的量、比 3 小的量、最大、最小</td><td class="r">4、2、7、1</td><td>第一章总决算，考"量"和"数"的区别。</td></tr>
+  <tr><td class="n">8</td><td>集合 A＝{2,4,6}，B＝{3,6}，求交集、A 独有、B 独有</td><td class="r">6、2、4、3</td><td>注意"在其中 / 不在其中"的字形。</td></tr>
+  <tr><td class="n">9</td><td>?²＝?³＋1</td><td class="r">3、2</td><td>3²＝2³＋1。</td></tr>
+  <tr><td class="n">10</td><td>X^Y＝Z，则 log_? ? ＝ ?</td><td class="r">Z、X、Y</td><td>即 log_X Z＝Y。</td></tr>
+  <tr><td class="n">11</td><td>√2≈1＋?，√3≈1＋?</td><td class="r">3/7、5/7</td><td>1.414≈1.4286＝1＋3/7；1.732≈1.714＝1＋5/7。</td></tr>
+  <tr><td class="n">12</td><td>1 ? 2 ? 3 ? 4＝14</td><td class="r">÷、＋、×</td><td>左结合：(1÷2＋3)×4＝14。用地球顺序会解不出来。</td></tr>
+</table>
+
+<div class="card note">
+  <h4>第一章唯一需要背的东西</h4>
+  <p>不是单词，是<b>顺序</b>。第 12 题是这个游戏给所有玩家的第一次警告：你的算术直觉在这里是错的。</p>
+</div>
+
+<h2 id="c2"><span class="num">03</span>第二章 几何</h2>
+<p>本章 11 篇文本、7 道题。它是全游的分水岭——不是因为它难，而是因为它第一次要求你"用已知反推未知"。</p>
+
+<h3>第 1 篇：怎么破"看不懂的第一页"</h3>
+<div class="card tip">
+  <p>整页看不懂是正常的，只做一件事：<b>在最后一行找到 <code>≈ 22/7</code></b>。22/7 是 π 的约率，于是最后一行最左边那个字＝<b>圆周率</b>。有了这个锚，从下往上逐句反推：</p>
+  <ul>
+    <li>圆是"线循环相连"形成的图形</li>
+    <li>半径＝从圆上所有点到中心的线</li>
+    <li>长度是"线的量"，面积是"图形的量"</li>
+    <li>周长＝π×半径×2；面积＝π×半径²</li>
+  </ul>
+  <p>顺带一个语法点：<b>尖帽形 <code>^</code> 的字＝"的"</b>，作用是把前一个词变成修饰语。这个字不译出来，后面所有复合词都读不顺。</p>
+</div>
+
+<h3>文本逐篇</h3>
+<table>
+  <tr><th style="width:56px">篇</th><th style="width:120px">主题</th><th>讲了什么</th></tr>
+  <tr><td class="n">1</td><td>圆与 π</td><td>见上。章名"几何"在此揭晓。</td></tr>
+  <tr><td class="n">2</td><td>点与线</td><td>无限小、无限大、曲线、直线、起点、终点、平行。<b>注意</b>：他们的"直线"＝地球的"线段"。</td></tr>
+  <tr><td class="n">3</td><td>角</td><td>半＋直线＝射线；无限＋直线＝（真正的）直线；出现"角度""正交"。<b>他们用弧度制</b>，一圈＝2π 而不是 360°。</td></tr>
+  <tr><td class="n">4</td><td>四边形</td><td>更准确是"四边图形"；还有正多边形，以及动词"压扁"——"压扁＋正多边形＋四边"＝长方形。</td></tr>
+  <tr><td class="n">5</td><td>向量</td><td>上下左右前后、反向。<b>末页藏着全游最重要的操作</b>：读懂之后，"指南"按钮里的说明就能看了——<b>右键点任何字都能开词典，而且在哪里都能点</b>。这意味着你能从题目里、从词典释义里继续往下追，词典从此变成一棵树。</td></tr>
+  <tr><td class="n">6</td><td>三维图形</td><td>三维、空间、面、体积；角＋点＝顶点；图形＋物＝立体图形。后几页讲正方体与长方体。</td></tr>
+  <tr><td class="n">7</td><td>柱与锥</td><td>圆＋柱＋物＝圆柱；单字"柱"＝柱子，"锥"单字＝尖的；出现"斜的"。</td></tr>
+  <tr><td class="n">8</td><td>直角三角形</td><td>正交＋角＋三角＝直角三角形；讲勾股定理。</td></tr>
+  <tr><td class="n">9</td><td>坐标</td><td>部首规律在此明确：L 形＝图形，含向量＝方向，□＝场所。"物＋场所"＝位置，"场所＋数"＝坐标。</td></tr>
+  <tr><td class="n">10</td><td>全等与相似</td><td>乘＋量＝比例。最后两行是物理伏笔，先猜一下，到第三章会轻松很多。</td></tr>
+  <tr><td class="n">11</td><td>椭圆</td><td>压扁的圆，两个焦点（"焦点"在光学里还会出现）。第二页较难：抛物线＝"抛＋的＋轨迹"，双曲线＝"除＋曲线"。</td></tr>
+</table>
+
+<h3>七题答案</h3>
+<table>
+  <tr><th style="width:56px">题</th><th style="width:230px">题干大意</th><th style="width:170px">答案</th><th>说明</th></tr>
+  <tr><td class="n">1</td><td>半径 1 的圆周长＝π?；周长 π 的圆面积＝π?</td><td class="r">×2、÷4</td><td>周长 2πr；面积 π(π/2π)²＝π/4。</td></tr>
+  <tr><td class="n">2</td><td>正三角形：周长＝边长?、内角＝π?、面积＝边长²×√3?</td><td class="r">×3、÷3、÷4</td><td>内角 π/3，面积 √3/4·a²。别写成 60。</td></tr>
+  <tr><td class="n">3</td><td>加法的逆、乘法的逆、幂的逆</td><td class="r">−、÷、对数</td><td>字形上就是加一笔的镜像。</td></tr>
+  <tr><td class="n">4</td><td>球的体积＝半径?×?×π÷?；表面积＝半径?×?×π</td><td class="r">3、4、3 / 2、4<span class="tag y">推断</span></td><td>V＝4/3πr³，S＝4πr²。社区攻略没给这题的空格排布，按公式填。</td></tr>
+  <tr><td class="n">5</td><td>正三角形/正方形/正五边形构成的多面体各几面</td><td class="r">4、8、20、6、12</td><td>正四/八/二十面体、正六面体、正十二面体。</td></tr>
+  <tr><td class="n">6</td><td>从 (0,0) 到某整数坐标的距离</td><td class="r">3、4、5</td><td>勾股数。</td></tr>
+  <tr><td class="n">7</td><td>长径 2、短径 1 的椭圆，中心到焦点距离</td><td class="r">√3 ÷ 2（≈0.866）<span class="tag y">推断</span></td><td>a＝1，b＝0.5，c＝√(a²−b²)＝√0.75＝√3/2。攻略记作"3 与平方根"，若空格是两个，就填 √3 和 ÷2。</td></tr>
+</table>
+
+<div class="card tip">
+  <h4>第 7 题还顺手教了一个字</h4>
+  <p>那道题里反复出现的<b>↖ 形字＝"这"</b>——形状就是鼠标指针。这个字后面每章都会出现，早认早轻松。</p>
+</div>
+
+<h2 id="c3"><span class="num">04</span>第三章 力学</h2>
+<p>本章 17 篇文本、5 道题。到这里，外星球的物理设定开始露出来：<b>重力加速度 g＝2</b>（地球是 9.8），单位制是自成一体的"外星米/外星千克/外星秒"。</p>
+
+<h3>文本逐篇</h3>
+<table>
+  <tr><th style="width:56px">篇</th><th style="width:130px">主题</th><th>讲了什么</th></tr>
+  <tr><td class="n">1</td><td>移动</td><td>移动＝位置变化；起点、终点、距离；出现"单位"。第二个字"又"形在这里被解出，意思是<b>变化</b>。</td></tr>
+  <tr><td class="n">2</td><td>时刻</td><td>时刻是力学的轴，不是几何的轴；人不动，时刻也在增加；"前"＝过去的时刻，"后"＝未来的时刻。同一个符号重复＝比较级，所以"前＋前"＝以前、"后＋后"＝以后。起止时刻之差＝"时间"。</td></tr>
+  <tr><td class="n">3</td><td>匀速直线运动</td><td>"又"倒过来＝不变。速度＝单位时间的位移；例子：3 秒走 6 米，速度是 2。第三页涉及光速常数——记住位置，第 5 题要用。</td></tr>
+  <tr><td class="n">4</td><td>接触</td><td>两人同处一地即接触；"停"＝位置不变。追及问题的语言基础。</td></tr>
+  <tr><td class="n">5</td><td>加速</td><td>加速度定义与单位（每秒每秒米）。</td></tr>
+  <tr><td class="n">6</td><td>落下 / 上升</td><td>重力。这里藏了一个设定伏笔：定义是从"水面以上"开始讲的——<b>他们是水生生物</b>。</td></tr>
+  <tr><td class="n">7</td><td>投掷</td><td>抛物线，呼应第二章第 11 篇。</td></tr>
+  <tr><td class="n">8</td><td>力</td><td>第二页的公式里能挖出质量、重量、力的单位、质量的单位。</td></tr>
+  <tr><td class="n">9</td><td>阻力</td><td>"抗"是首次出现，但作为部首早就见过。摩擦力＝"起伏＋力"，粘性阻力＝"粘＋力"；还有"系数"。</td></tr>
+  <tr><td class="n">10</td><td>浮力</td><td>体积、密度、立方单位。建议先去读化学，会顺很多。</td></tr>
+  <tr><td class="n">11</td><td>压力</td><td>深度、压强单位。</td></tr>
+  <tr><td class="n">12</td><td>能量与功</td><td>动能、势能、能量单位、动量及其单位。</td></tr>
+  <tr><td class="n">13</td><td>碰撞</td><td>"正＋碰撞物"＝完全弹性碰撞体。</td></tr>
+  <tr><td class="n">14</td><td>周期</td><td>公转、绳、推——单摆。</td></tr>
+  <tr><td class="n">15</td><td>圆周运动</td><td>离心力＝"中心＋力"。</td></tr>
+  <tr><td class="n">16</td><td>角速度</td><td>与第 14、15 篇配套。</td></tr>
+  <tr><td class="n">17</td><td>重力</td><td>万有引力；"回"形字＝附近。</td></tr>
+</table>
+
+<h3>五题答案</h3>
+<table>
+  <tr><th style="width:56px">题</th><th style="width:250px">题干大意</th><th style="width:165px">答案</th><th>说明</th></tr>
+  <tr><td class="n">1</td><td>A 在 B 左 6 米；A 以 1/秒向左、B 以 2/秒向左；几秒接触？若 A 反向呢？</td><td class="r">6、2</td><td>经典追及。</td></tr>
+  <tr><td class="n">2</td><td>从水面以某角度抛物，飞得最远的角度＝π?</td><td class="r">1 ÷ 4</td><td>45°，写成 π/4。别填 45。</td></tr>
+  <tr><td class="n">3</td><td>摩擦系数 0.5、初速 6，滑行几秒、多远</td><td class="r">6 秒、18 米<span class="tag y">推断</span></td><td>a＝μg＝0.5×2＝1；t＝v/a＝6；s＝v²/2a＝18。攻略记作"6、14、4(18)"，第三空按公式应为 18。</td></tr>
+  <tr><td class="n">4</td><td>1kg 以 6 撞静止的 2kg，完全弹性碰撞后各自速度方向与大小</td><td class="r">左 2、右 4</td><td>v₁′＝(m₁−m₂)/(m₁+m₂)·v＝−2；v₂′＝2m₁/(m₁+m₂)·v＝4。</td></tr>
+  <tr><td class="n">5</td><td>1 外星米＝? m，1 外星千克＝? kg，1 外星秒＝?＋3/49 秒</td><td class="r">见下<span class="tag r">缺口</span></td><td>全游最硬的一题，社区至今没贴出三个空的具体数字。</td></tr>
+</table>
+
+<div class="card warn">
+  <h4>第 5 题（单位换算）怎么做</h4>
+  <p>它不考你物理，考你"在哪个章节能找到哪个常数"。三个锚点：</p>
+  <ul>
+    <li><b>光速</b>（力学第 3 篇）：他们的光速数值 ÷ 你的 2.99792458×10⁸ m/s ＝ 米的比例</li>
+    <li><b>钠灯波长</b>（应用学科·光学 第 4 篇）：用来交叉校验长度比例</li>
+    <li><b>质子质量</b>（应用学科·化学 第 1 篇）：给出质量比例</li>
+  </ul>
+  <p>"1 外星秒＝?＋3/49 秒"这个形式说明他们把秒定义成了某个物理过程的周期，答案是个分数。10 月 3 日的补丁专门提高了常数的显示位数，就是为了让这题不再因为精度而算不出来——如果你算出来差一点点，去把常数多读几位。</p>
+</div>
+
+<h2 id="c4"><span class="num">05</span>第四章 天文</h2>
+<p>从这里开始，游戏从"数学课"变成"文明档案"。第四章讲他们的太阳系，也是全篇最重要的一块设定——因为<b>最终谜题的答案就藏在这一章</b>。</p>
+
+<h3>这一章会告诉你的事</h3>
+<table>
+  <tr><th style="width:150px">要点</th><th>内容</th><th style="width:74px">可信度</th></tr>
+  <tr><td>行星数</td><td>主序有 <b>7 颗</b>主要行星</td><td><span class="tag g">确认</span></td></tr>
+  <tr><td>母星位置</td><td>母星是<b>从内往外第 4 颗</b>；第 3 颗被他们先登陆，且<b>没有海</b></td><td><span class="tag g">确认</span></td></tr>
+  <tr><td>恒星类型</td><td>红色、表面温度很低、体积小——由"红"字的释义 + 行星距离可判定是<b>红矮星</b>（不是红巨星）</td><td><span class="tag g">确认</span></td></tr>
+  <tr><td>恒星名（人类侧）</td><td><b>TRAPPIST-1</b>，40.66 光年 / 12.47 秒差距，宝瓶座；七颗行星编号 b–h</td><td><span class="tag g">确认</span></td></tr>
+  <tr><td>母星名（人类侧）</td><td><b>TRAPPIST-1e</b></td><td><span class="tag g">确认</span></td></tr>
+  <tr><td>自转</td><td><b>被潮汐锁定</b>：一面永朝恒星（热极），一面永背（冷极），中间是"变温环"，生命在环带与"常温海"里</td><td><span class="tag g">确认</span></td></tr>
+</table>
+
+<div class="card note">
+  <h4>整章最有用的一句话</h4>
+  <p>"红"这个字，你只能在一个地方确认它是红色：<b>设置里的字体颜色选项</b>。那是全游戏唯一把颜色和字直接对照的地方。等到最终谜题要你判断恒星类型时，这条线索是唯一的支点。</p>
+</div>
+
+<h3>题目会考什么 / 怎么算</h3>
+<table>
+  <tr><th style="width:170px">题型</th><th>解法</th><th style="width:74px">状态</th></tr>
+  <tr><td>行星编号与位置</td><td>数"第几颗"；注意方向词（从内往外 / 从外往内）在这一章会反复用到</td><td><span class="tag y">推断</span></td></tr>
+  <tr><td>轨道周期与距离</td><td>开普勒第三定律：T²∝a³，用他们自己给的比例算，不要换成地球单位</td><td><span class="tag y">推断</span></td></tr>
+  <tr><td>表面温度 / 宜居带</td><td>用恒星光度与距离反推；他们给的是比例而非绝对值，答案通常是个分数</td><td><span class="tag y">推断</span></td></tr>
+  <tr><td>潮汐锁定</td><td>概念题，答案多为"是 / 否 + 一个词"，注意"永远""同一面"这类字的写法</td><td><span class="tag y">推断</span></td></tr>
+</table>
+<p style="color:var(--tx3);font-size:14px">这一章之后的逐题空格答案，目前全网没有公开记录，我不做填空式的猜测。</p>
+
+<h2 id="c5"><span class="num">06</span>第五章 地学</h2>
+<p>第五章把镜头拉到海面以下。这一章的信息量其实大半藏在"十四封信"里——农夫、牧民、教士三个人的信，几乎就是这一章的口语版。</p>
+
+<h3>这个世界长什么样（剧透汇总）</h3>
+<ul>
+  <li><b>整颗星球是海</b>。没有真正的陆地，只有漂浮的"种植盘"和柱状的海上建筑。</li>
+  <li><b>栽培柱</b>是核心农业设施，从下往上分五层：贝壳养殖层（最底）→ 新芽层 → 中间层 → 离体层（漂在海面的盘）→ 陆地层（种果实，最值钱）。孢子层在最顶，接收光和热。</li>
+  <li>海草不是从海床往上长，而是<b>沿着绳子从浮盘往中间水平生长</b>，因为水平方向光照更多。</li>
+  <li>海里有<b>羊鱼</b>（牧民的"羊"）、<b>海马</b>（拉牧船）、<b>猎鱼</b>（帮人捕猎）、<b>猎鹰</b>（预测海浪）。牧民住在移动的牧船上，因为"牧船停下的地方不会有猛兽"。</li>
+  <li>地理上的两个极点叫<b>正磁极 / 负磁极</b>，中间是"常温海"。他们的纪年从"皇帝在负磁极加冕"开始。</li>
+</ul>
+
+<div class="card tip">
+  <h4>和第四章对上的一个细节</h4>
+  <p>作家写的小说《自转行星》里，主角住在一个"不被潮汐锁定"的星球，必须沿着<b>明暗交界带</b>飞行才能保持常温——这其实是把他们的真实处境反过来写。读懂这层反讽，第五章末尾的文化部分就通了。</p>
+</div>
+
+<h3>题目会考什么 / 怎么算</h3>
+<table>
+  <tr><th style="width:170px">题型</th><th>解法</th><th style="width:74px">状态</th></tr>
+  <tr><td>深度与压强</td><td>p＝ρgh，用他们自己的密度与重力（g＝2）</td><td><span class="tag y">推断</span></td></tr>
+  <tr><td>分层与浮力</td><td>哪一层浮、哪一层沉，考的是密度比较；注意"离体层"这个词的构词</td><td><span class="tag y">推断</span></td></tr>
+  <tr><td>洋流 / 环流</td><td>多半是"从哪到哪"的路径题，答案靠方向词</td><td><span class="tag y">推断</span></td></tr>
+  <tr><td>磁极与纪年</td><td>纯记忆题，答案在正文里，别去算</td><td><span class="tag y">推断</span></td></tr>
+</table>
+
+<h2 id="c6"><span class="num">07</span>第六章 人类信息</h2>
+<p>这一章是本作叙事上最妙的一章：<b>他们开始逐行解读人类发过去的那张"金唱片"</b>。你突然从"译者"变成"被翻译的对象"。</p>
+
+<h3>他们会读出什么（也是本章内容）</h3>
+<table>
+  <tr><th style="width:180px">人类信息里的东西</th><th>他们的解读</th></tr>
+  <tr><td>最上面四行二进制 1–10</td><td>数制，先确认我们也是"数得清的文明"</td></tr>
+  <tr><td>一个"两个质数之积"</td><td>他们花了点时间才明白这是半导体的意思——这是人类信息的第一道门锁</td></tr>
+  <tr><td>氢、碳、氮、氧、磷</td><td>人类细胞的组成元素，与兴人部分重合</td></tr>
+  <tr><td>DNA 双螺旋</td><td>他们把这个形状当成了"人类"这个词的字源</td></tr>
+  <tr><td>4.3×10⁹</td><td>人类人口</td></tr>
+  <tr><td>太阳系九点图，第三点抬高</td><td>"他们想标出第三颗行星"——即地球</td></tr>
+  <tr><td>最下方那个凹面图形</td><td>众说纷纭：交流机器（凹面镜）、人的形状（两根"触手"对应二进制），甚至有学者认为是"宇宙大喙鱼在吃你们的星系"。真相是<b>射电望远镜</b></td></tr>
+</table>
+
+<div class="card vio">
+  <h4>这一章真正的题眼</h4>
+  <p>物理学家在信里承认：<b>他们至今没搞懂人类左侧那个图形是什么</b>——是问候的手势、一串未知的二进制，还是某种器官？这个问题在游戏里没有答案，它是留给玩家的。你要是想拿满词典，这是最值得反复琢磨的一个字。</p>
+</div>
+
+<h3>题目会考什么</h3>
+<p>本章题目偏"阅读理解"而非计算：给出一段对人类信息的描述，让你填"他们以为这是什么"。答案都能在正文里找到，<b>不要用地球常识硬套</b>——他们的误解本身就是答案。补丁说明里提到"第六章加了一道题"，所以本章题数比其他章多一道。</p>
+
+<h2 id="c7"><span class="num">08</span>第七章 历史与语言</h2>
+<p>最后一章不再教科学，教<b>人</b>。三个板块：帝国史、诗歌、笑话。</p>
+
+<h3>帝国史：一个字撑起一个王朝</h3>
+<ul>
+  <li>最初只有"王"，王管官员，官员管聚落。</li>
+  <li><b>王朝 0 年</b>，皇帝在负磁极给常温海国的储君加冕；前半生统一常温海，<b>王朝 16 年</b>加冕为常温海皇帝，诸国合为帝国。</li>
+  <li>后半生继续扩张，并<b>强迫所有人写同一种语言、读同一种历史</b>，其他语言违法，教师贬为奴隶。</li>
+  <li>旧例是王 28 岁传位、然后受精繁殖；皇帝没有传位。<b>王朝 37 年</b>他死了，死前命奴隶修水泥塔，想把自己保存在里面等复活。</li>
+  <li>继任者在位没几天也死了（有史家认为是第二任暗杀了第二任）；第三任因为下棋输了把棋盘砸死对手，随后大战四起，帝国灭亡。革命军打进水泥塔时，皇帝的尸体只剩一层干皮。</li>
+  <li>但所有人至今仍在写皇帝的语言、用皇帝的纪年。<b>"皇帝不因水泥塔而永存，但因语言而永存。"</b></li>
+</ul>
+<p>这一句是全作的题眼，也是"我们为什么要翻译他们的语言"的答案。</p>
+
+<h3>诗歌（三首，可直译）</h3>
+<div class="quote">
+  <b>无题</b><br>
+  往者虽逝功犹在，新胞正孕未来春。<br>
+  莫道天公收手去，人间代代自开新。
+</div>
+<div class="quote">
+  <b>见映像</b><br>
+  风是天上河，云是天上鱼，日是天上火，谁是天上我？
+</div>
+<div class="quote">
+  <b>文字游戏</b><br>
+  水连天绿 / 绿水连天 / 日暗星明 / 明日暗星
+</div>
+<p>第三首是回文式的字序游戏，也是"他们的文字可以只靠排列产生意义"的证明。还有一首残诗："圣人乘虹去，皇尸空留皮。我今无所有，唯诗身后遗。"——把皇帝、宗教、诗歌三件事串在四句里。</p>
+
+<h3>笑话：全游最阴的一个谜题</h3>
+<div class="card warn">
+  <p>喜剧演员说：帮我个忙，把"<b>笑话</b>"翻译成"<b>复活的</b>"，把"<b>艺术家</b>"翻译成"<b>皇帝</b>"，然后跟你们的头儿说一声——复活的皇帝命令所有人类开始笑，不然就开战。</p>
+  <p>这是成就 <code>JOKE</code>（1.2%）的解法：<b>把"艺术家"和"皇帝"两个字的笔记，写成完全一样的一个词</b>。写什么都行，只要两处完全一致。游戏不判对错，只判"这两个是不是同一个词"。</p>
+</div>
+<p>笑话里另一个梗是"鱼老师的监护人"——在他们的世界里这是一个家喻户晓的笑话（类似地球的"我爸是王老爷子"），所以喜剧演员抱怨：跟人类讲这个纯粹浪费带宽。</p>
+
+<h3>最后一章的题目</h3>
+<p>语言学家列了七个问题，就是本章的题：</p>
+<ol>
+  <li>为什么"兴"这个字长成"兴"的样子？</li>
+  <li>很多字的一部分是"触手"，触手为什么在上方或下方？</li>
+  <li>"物体"最早是哪个字？还有哪些字用了同样的构字法？</li>
+  <li>哪两个字合起来变成"循环"？还有别的例子吗？</li>
+  <li>为什么"大概率"＝"不珍珠"，"小概率"＝"是珍珠"？</li>
+  <li>为什么"问候"是这个字？还有哪些字同理？</li>
+  <li>情感字（幸福、厌恶、愤怒、多愁善感、嫉妒、爱、冷漠、恐惧、高兴、好奇）的<b>右半边</b>表示什么？</li>
+</ol>
+<p>这七问没有"填空答案"，它们是在验证你有没有真的理解这套文字的造字逻辑。答完（或译完相关字）即可推进尾声。</p>
+
+<h2 id="end"><span class="num">09</span>尾声：十四封信与最终谜题</h2>
+<p>通关后解锁的不是 CG，是<b>十四封回信</b>——地球上十四位不同身份的人写给外星人的信，和兴人十四位不同身份的人的回信。这也是全部剧透的正餐。</p>
+
+<h3>十四封信在讲什么（每封一句）</h3>
+<table>
+  <tr><th style="width:150px">写信人</th><th>内容</th></tr>
+  <tr><td>联合国发言人 暖洋</td><td>正式回函：感谢人类的信息，它改变了我们对宇宙的看法；我们是兴人，住在太阳正数第四颗行星 Trappist 1e；2039 年收到信息，三年后建成交流机器。</td></tr>
+  <tr><td>小学生 学铁</td><td>被老师逼着写的作业：希望外星人来炸学校；如果做不到，就别回信了，免得外星小孩也要加作业。</td></tr>
+  <tr><td>海草农夫 田甲</td><td>讲解栽培柱五层结构：孢子层、新芽层、中间层、离体层、贝壳层、陆地层；工作是每天把种植盘在各层之间搬来搬去，"这工作没有乐趣，但所有兴人都要吃饭"。</td></tr>
+  <tr><td>第一教士 光永信</td><td>信仰唯一至高的创造者；列举境内并存的轮回、祖先、泛灵、镜像等信仰，说他们曾彼此征战，如今和谐相处。</td></tr>
+  <tr><td>牧民 丁珍珠</td><td>没有固定的家，随洋流漂；羊鱼、海马、猎鱼、猎鹰都是朋友；"动物是我们的朋友和老师"。</td></tr>
+  <tr><td>将军 金六</td><td>反对在合著信息里删掉"武器""杀""战争"这些字：掩盖秘密带来的不是和平。给出三条不打仗的理由——距离太远、科学不可预测、光速是天然屏障。</td></tr>
+  <tr><td>作家 育新</td><td>"外星人"一词原意是"看平静海面时看到的自己的倒影"；介绍自己的小说《自转行星》；附三首诗。</td></tr>
+  <tr><td>宇航员 劲腕士</td><td>第一个登陆"水星"（第三颗行星）的人；以前的诗人以为那颗星的海里住着人，可那里没有海。他说自己只是挤在水胶囊里等待，"等待是最容易做到的，也是最难做到的"。</td></tr>
+  <tr><td>游戏设计师（反艺术者）</td><td>游戏是兴人最主要的艺术；道歉说"如果你们没有游戏，那我为这个游戏缺乏艺术而道歉"；担心人类玩了"七星牌对战"会引发战争——"这是胡扯，游戏只是游戏"。</td></tr>
+  <tr><td>数学家 恒石</td><td>列了七个让全兴人快乐的数学成果：不存在奇完全数、费马大定理、四色定理、冰雹猜想、孪生质数、哥德巴赫、[x²,(x+1)²] 内必有质数。没写证明，"人类可以自己去证"。</td></tr>
+  <tr><td>物理学家 池民</td><td>替数学家道歉；然后复盘他们如何破译人类信息（见第六章）。</td></tr>
+  <tr><td>语言学家 鸟尽存</td><td>抱怨"你们的信息全是物理和化学，没有真正的语言"；提出七个关于兴语构字的问题（见第七章）。</td></tr>
+  <tr><td>历史学家 习巨树</td><td>写下第一位皇帝的故事；结论："皇帝不因水泥塔而永存，但皇帝因其语言永存。通过把信发往宇宙，兴人也因语言而永存了。"</td></tr>
+  <tr><td>喜剧演员 溪打鱼</td><td>讲笑话；被数学家一句"你不用来了，那个小孩写得更有乐子"顶回来；最后被派去干别的活。</td></tr>
+</table>
+
+<div class="card tip">
+  <h4>看完这十四封信，整个故事才闭合</h4>
+  <p>他们不是来征服的，也不是来求救的——他们是在<b>确认自己不会被遗忘</b>。皇帝靠语言活下去，兴人也打算靠语言活下去。你做的翻译，就是他们活下去的方式。</p>
+</div>
+
+<h3>最终谜题：一步到位</h3>
+<div class="card">
+  <ol>
+    <li>最终题要你在母星下方那个人类语言的框里，填<b>母星在地球语里的名字</b>。</li>
+    <li>线索链：天文章说七颗行星 → "红"字释义说恒星是红的、且离得近，所以是红矮星而不是红巨星 → 七颗类地行星 + 红矮星，唯一对得上的是 <b>TRAPPIST-1</b>。</li>
+    <li>行星按 b–h 编号，母星是第 4 颗 → <b>TRAPPIST-1e</b>。</li>
+    <li>直接填 <code>TRAPPIST-1e</code>（大小写不敏感，但别写成 TRAPPIST-1 e）。</li>
+  </ol>
+</div>
+
+<h2 id="route"><span class="num">10</span>翻译路线</h2>
+<p class="lead">通关不需要译完全部两万字。真正高效的路线是三段式：先把"数与量"打穿，再补"科学词"，最后才碰"社会词"。</p>
+
+<h3>阶段一：数与量（第 1 章，必须 100%）</h3>
+<p>这一段的词是所有后续章节的地基，一个都不能跳：数字 1–6、7 的写法、位值、＝ ≠ ＜ ＞ ≤ ≥、＋ − × ÷、余、平方、立方、开方、一半、对数、分数、≈、变/不变、"的"、物、量、集合、内/外、全部/部分、前/后、第 n 个。</p>
+<p><b>判断标准</b>：能不看笔记把第 12 题做完，就算过关。</p>
+
+<h3>阶段二：几何与力学（第 2–3 章）</h3>
+<table>
+  <tr><th style="width:100px">章</th><th>优先译这 10 个</th></tr>
+  <tr><td>C2</td><td>圆、半径、π、周长、面积、角、度（弧度）、正交、平行、相似</td></tr>
+  <tr><td>C3</td><td>移动、时刻、速度、加速、力、质量、摩擦、功、能量、重力</td></tr>
+</table>
+<p>这两章有一个共同技巧：<b>先译"量"和"单位"，再译形容词</b>。因为他们的名词大量是"X＋的＋Y"的复合，形容词不译，句子就断不开。</p>
+
+<h3>阶段三：跨学科（第 4–7 章 + 应用学科）</h3>
+<table>
+  <tr><th style="width:100px">章</th><th>优先译这 10 个</th></tr>
+  <tr><td>C4</td><td>行星、恒星、轨道、公转、距离、温度、红、锁定、面、附近</td></tr>
+  <tr><td>C5</td><td>海、层、深度、密度、浮、流、磁极、常温、栽培、贝壳</td></tr>
+  <tr><td>C6</td><td>人类、细胞、元素、人口、星系、机器、看（观测）、形状、器官、问候</td></tr>
+  <tr><td>C7</td><td>皇帝、王、奴隶、语言、历史、诗、笑、情感、复活、永存</td></tr>
+</table>
+
+<h3>四个通用手法</h3>
+<div class="grid">
+  <div class="mini"><h4>右键递归</h4><p>第二章第 5 篇解锁后，<b>任何位置右键都能开词典</b>，包括题目里、释义里。一条词条能顺着往下挖三层。</p></div>
+  <div class="mini"><h4>部首表</h4><p>L 形＝图形，□＝场所，触手＝施动/方向，含向量＝朝向。看到不认识的复合字，先拆部首。</p></div>
+  <div class="mini"><h4>重复＝比较级</h4><p>同一个符号写两遍就是比较级："前前"＝以前，"后后"＝以后。这条规则几乎每章都出现。</p></div>
+  <div class="mini"><h4>先跳后补</h4><p>每章都有"这一页现在读不懂"的文本（C1 第 15 篇、C2 第 11 篇第二页、C3 第 6 篇第三页）。标记它，读完本章再回来。</p></div>
+</div>
+
+<h2 id="ach"><span class="num">11</span>成就表</h2>
+<table>
+  <tr><th style="width:74px">成就</th><th style="width:88px">解锁率</th><th>条件</th></tr>
+  <tr><td class="n">QUIT</td><td class="n">89.3%</td><td>点过右上角那个"退出"按钮（几乎人人有）</td></tr>
+  <tr><td class="n">W1</td><td class="n">92.6%</td><td>词典里译出 7 个词</td></tr>
+  <tr><td class="n">W2</td><td class="n">72.7%</td><td>译出 49 个词（7²）</td></tr>
+  <tr><td class="n">W3</td><td class="n">12.3%</td><td>译出 343 个词（7³）</td></tr>
+  <tr><td class="n">W4</td><td class="n">1.0%</td><td>译出 2401 个词（7⁴）</td></tr>
+  <tr><td class="n">C1–C7</td><td class="n">29.7 → 4.3%</td><td>通关各主章</td></tr>
+  <tr><td class="n">S1–S7</td><td class="n">11.4 → 4.0%</td><td>通关各应用学科</td></tr>
+  <tr><td class="n">G1–G7</td><td class="n">32.3 → 2.0%</td><td>通关各小游戏（G1 最简单，G6 最难）</td></tr>
+  <tr><td class="n">JOKE</td><td class="n">1.2%</td><td>把"艺术家"和"皇帝"译成同一个词（见第七章）</td></tr>
+  <tr><td class="n">END</td><td class="n">2.3%</td><td>到达结局</td></tr>
+  <tr><td class="n">ALL</td><td class="n">1.3%</td><td>全成就</td></tr>
+</table>
+
+<div class="card note">
+  <h4>想刷满词典（W4）的现实建议</h4>
+  <p>2401 个词意味着几乎全译。最省力的顺序是：先把七章正文全部译完（约 1500–1800 词），再回头吃"应用学科"和十四封信（那里有大量只出现一次的文化词）。小游戏 G1 的通关率 32.3%，是唯一"顺手就能拿"的一个。</p>
+</div>
+
+<div class="foot">
+  <p>本文的答案部分：C1–C3 由社区攻略（日文初盘指南、英文第一章/第二章流程）与游戏内章节结构、成就数据交叉核对，可信度高；C2 第 4、7 题与 C3 第 3 题为公式推算，已标注。C4–C7 的逐题填空答案目前无公开来源，文中只给结构、已知设定数值与解法。</p>
+  <p>游戏于 2026-11-02 发售，11-05 有过一次影响存档路径与第六章题数的更新，之后社区攻略可能继续补齐。若你需要，我可以按你实际卡住的那一页再单独拆。</p>
+</div>
+
+</div>
+</body>
+</html>

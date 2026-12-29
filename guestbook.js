@@ -1,35 +1,27 @@
 // 通用留言板挂载（Waline）：汉化站内联区与视频站弹窗共用同一套逻辑
 export const WALINE_SERVER = 'https://morimens.qingdengbuyi.top/api/waline';
 
+// 留言板评论实际存在旧 GitHub Pages 项目路径 /qdby_chinese（不是首页 /）。
+// 以前靠 type=recent 猜最频繁的 path：融灾社区补充提交（/__morimens_dzone_submissions__）多起来后
+// 会把留言板带偏到错误列表，而且每次还要多花约 2 秒 + 200KB。这里直接固定。
+export const GUESTBOOK_PATH = '/qdby_chinese';
+
+// 客户端改用仓库内 vendor/waline（@waline/client@3.17.0）：
+//   · 3.18.0 起客户端要求评论分页响应必须带 totalPages，兼容层没返回就会抛
+//     "Invalid comment response"，留言列表整块渲染不出来；3.17.0 不做这项校验。
+//   · unpkg 在国内又慢又不稳（330KB 实测 11 秒），本地文件走站点自身缓存快得多。
+const WALINE_CLIENT = new URL('./vendor/waline/waline.js?v=20261228.2', import.meta.url).href;
+const WALINE_CSS = new URL('./vendor/waline/waline.css?v=20261228.2', import.meta.url).href;
+
 export async function resolveGuestbookPath(){
-  try{
-    const response = await fetch(`${WALINE_SERVER}/api/comment?type=recent&count=50`, { cache: 'no-store' });
-    if(!response.ok) throw new Error(`HTTP ${response.status}`);
-    const payload = await response.json();
-    if(payload && payload.errno) throw new Error(payload.errmsg || `Waline errno ${payload.errno}`);
-    const rows = Array.isArray(payload?.data)
-      ? payload.data
-      : Array.isArray(payload?.data?.data) ? payload.data.data : [];
-    const counts = new Map();
-    for(const row of rows){
-      const path = String(row?.url || row?.path || '').trim();
-      if(!path || path.startsWith('/__qdby_site_views__/') || path.startsWith('/__morimens_assist_submissions__/')) continue;
-      counts.set(path, (counts.get(path) || 0) + 1);
-    }
-    const preferred = ['/', '/index.html', '/guestbook', '/comments', '/message'];
-    for(const path of preferred){ if(counts.has(path)) return path; }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '/';
-  }catch(error){
-    console.warn('Waline guestbook path discovery failed, fallback to /', error);
-    return '/';
-  }
+  return GUESTBOOK_PATH;
 }
 
 function ensureWalineCss(){
   if(document.querySelector('link[data-waline-css]')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'https://unpkg.com/@waline/client@v3/dist/waline.css';
+  link.href = WALINE_CSS;
   link.dataset.walineCss = '1';
   document.head.appendChild(link);
 }
@@ -61,7 +53,7 @@ export async function mountGuestbook({ el, fallbackEl } = {}){
 
   try{
     const [{ init }, { MORIMENS_EMOJI_PRESET }, guestbookPath] = await Promise.all([
-      import('https://unpkg.com/@waline/client@v3/dist/waline.js'),
+      import(WALINE_CLIENT),
       import('./waline-morimens-emoji.js?v=20260920.2'),
       resolveGuestbookPath(),
     ]);

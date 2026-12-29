@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area-X 完整中文线路攻略</title>
+<style>
+:root{
+  --ink:#23272f; --paper:#fffdf9; --bg:#efe9df; --red:#7a1f1f; --red2:#a6382f;
+  --teal:#1f4e5f; --gold:#c69a52; --line:#ddd2c4; --soft:#f8f1e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Source Han Sans SC",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.page{max-width:1020px;margin:36px auto;padding:52px 62px 60px;background:var(--paper);
+  border-radius:14px;box-shadow:0 10px 40px rgba(70,45,20,.14)}
+h1{font-size:34px;line-height:1.35;color:var(--red);margin:0 0 18px;padding-bottom:16px;
+  border-bottom:3px solid var(--red);letter-spacing:.5px}
+h2{font-size:24px;color:var(--red);margin:48px 0 18px;padding:6px 0 6px 14px;
+  border-left:6px solid var(--red2);background:linear-gradient(90deg,#fbf1ea,rgba(251,241,234,0));border-radius:3px}
+h3{font-size:19px;color:var(--teal);margin:30px 0 12px;padding-bottom:5px;border-bottom:1px dashed #c9d8dd}
+h4{font-size:16.5px;color:#5b3a1e;margin:22px 0 8px}
+p{margin:10px 0}
+a{color:var(--teal);text-decoration:none;border-bottom:1px dotted #9fb9c3}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--soft);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;color:#5b4a36;font-size:14.5px}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:26px;margin:10px 0}
+li{margin:5px 0}
+strong{color:#1c1c1c;font-weight:700}
+em{color:var(--red2);font-style:normal;font-weight:600}
+hr{border:0;height:1px;background:linear-gradient(90deg,#e3d7c7,rgba(227,215,199,0));margin:40px 0}
+code{font-family:Consolas,"Cascadia Mono","Courier New",monospace;background:#f1e7d8;
+  color:var(--red);padding:2px 7px;border-radius:5px;font-size:.92em;letter-spacing:.3px}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:14.5px;background:#fff}
+th{background:var(--red);color:#fff;font-weight:600;padding:9px 12px;text-align:left;
+  border:1px solid #6a1919;white-space:nowrap}
+td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#faf4ec}
+tbody tr:hover{background:#f5e9da}
+img{display:block;max-width:100%;height:auto;margin:16px auto 8px;border:1px solid var(--line);
+  border-radius:10px;box-shadow:0 6px 18px rgba(70,45,20,.16);background:#fff}
+p > img + em, p:has(> img){text-align:center}
+.toc{background:var(--soft);border:1px solid #e6d8c5;border-radius:12px;padding:16px 26px 14px;margin:26px 0 8px}
+.toc .toctitle{font-size:15px;font-weight:700;color:var(--red);letter-spacing:2px;margin:0 0 6px}
+.toc ul{list-style:none;padding-left:0;margin:0;columns:2;column-gap:34px}
+.toc ul ul{padding-left:16px;columns:1;margin:2px 0}
+.toc li{margin:3px 0;break-inside:avoid;font-size:14px}
+.toc > ul > li{break-inside:avoid;margin-bottom:6px}
+.toc a{border:0;color:#3d3a35}
+.toc a:hover{color:var(--red2)}
+.spoiler-warn{background:#fff4f1;border:2px solid #c94a33;border-left:8px solid #c94a33;
+  border-radius:10px;padding:16px 22px;margin:22px 0 6px;font-size:15px;line-height:1.8;color:#5a2418}
+.spoiler-warn strong{color:#b3341f}
+.spoiler-warn > strong:first-child{font-size:16.5px;letter-spacing:1px;margin-right:6px}
+.footer-note{font-size:13px;color:#8a7c6b;margin-top:34px;text-align:center}
+@media (max-width:760px){
+  .page{margin:0;border-radius:0;padding:28px 20px 40px}
+  h1{font-size:27px} h2{font-size:21px}
+  .toc ul{columns:1}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  td,th{white-space:normal}
+}
+@media print{
+  body{background:#fff}
+  .page{box-shadow:none;margin:0;max-width:none;padding:0}
+  h2{break-after:avoid} table,img{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<p style="margin:0 0 12px"><a href="guides.html" style="font-size:13px;text-decoration:none;color:#7a1f1f">← 返回攻略站</a></p>
+<h1 id="area-x">《Area-X》完整中文线路攻略</h1>
+<blockquote>
+<p><strong>对应游戏</strong>：Zeiva Inc《Area-X》（Steam 版，视觉小说 / 穿越悬疑 / 全年龄）<br />
+<strong>内容范围</strong>：5 条角色线、全部 9 个编号结局、Puppy / Yuon 变体、任务 I–V 谜题答案、全部路线与章节密码及获取途径，以及海洋线 / 天空线追加场景与 5 段结局后日谈的密码直达攻略。地点名、选项名均为本汉化版译文，括号内附英文原文，方便对照。</p>
+</blockquote>
+<p><strong>汉化制作者</strong>：青灯不弈<br />
+<strong>攻略制作者</strong>：b站 @青灯不弈 · 主页：<a href="https://space.bilibili.com/95687310">https://space.bilibili.com/95687310</a><br />
+<strong>汉化站</strong>：<a href="https://qingdengbuyi.top">https://qingdengbuyi.top</a></p>
+<div class="spoiler-warn">
+<strong>⚠️ 剧透预警</strong>：本攻略是<strong>全流程完整剧透</strong>——包含 5 条角色线、全部 9 个结局（含真结局结局 9「我之上的天空」）的剧情走向、隐藏角色身份、坏结局条件、任务 I–V 的全部谜题答案，以及海洋线 / 天空线追加场景与结局后日谈的内容说明。<br>
+还没通关、想保留悬疑感的玩家，建议先自己玩到结局再读；只想查某一章卡关，请只跳读对应章节。本作的核心体验高度依赖「时间与身份」的揭示，被剧透会明显影响观感。
+</div>
+
+<div class="toc"><span class="toctitle">目录</span><ul>
+<li><a href="#_1">一、路线解锁与推荐顺序</a></li>
+<li><a href="#_2">二、开始之前（重要须知）</a></li>
+<li><a href="#_3">三、共通线：第一章、第二章</a><ul>
+<li><a href="#chapter-1-corridor-of-time">第一章：时之回廊（Chapter 1: Corridor of Time）</a></li>
+<li><a href="#chapter-2-lost-in-time">第二章：迷失时境（Chapter 2: Lost in Time）</a></li>
+</ul>
+</li>
+<li><a href="#belph-ending-1-ending-2">四、Belph 线（Ending 1 / Ending 2）</a><ul>
+<li><a href="#_4">第三章：时之囚徒</a></li>
+<li><a href="#_5">第四章：时之迷宫</a></li>
+<li><a href="#_6">第五章：时之诡计</a></li>
+<li><a href="#_7">第六章：时之记忆</a></li>
+<li><a href="#ending-2">Ending 2（坏结局）条件</a></li>
+</ul>
+</li>
+<li><a href="#yuras-ending-3-ending-4">五、Yuras 线（Ending 3 / Ending 4）</a><ul>
+<li><a href="#_8">第三章：时之囚徒</a></li>
+<li><a href="#_9">第四章：时之迷宫</a></li>
+<li><a href="#_10">第五章：时之诡计</a></li>
+<li><a href="#_11">第六章：时之记忆</a></li>
+</ul>
+</li>
+<li><a href="#rexus-ending-5-ending-6">六、Rexus 线（Ending 5 / Ending 6）</a><ul>
+<li><a href="#_12">第三章：时之囚徒</a></li>
+<li><a href="#_13">第四章：时之迷宫</a></li>
+<li><a href="#_14">第五章：时之诡计</a></li>
+<li><a href="#_15">第六章：时之记忆</a></li>
+<li><a href="#ending-6">Ending 6（坏结局）条件</a></li>
+</ul>
+</li>
+<li><a href="#livan-ending-7-ending-8">七、Livan 线（Ending 7 / Ending 8）</a><ul>
+<li><a href="#_16">第三章：时之囚徒</a></li>
+<li><a href="#_17">第四章：时之迷宫</a></li>
+<li><a href="#_18">第五章：时之诡计</a></li>
+<li><a href="#_19">第六章：时之记忆</a></li>
+<li><a href="#ending-8">Ending 8（坏结局）条件</a></li>
+</ul>
+</li>
+<li><a href="#ferim-ending-9">八、Ferim 线（Ending 9，真结局线）</a><ul>
+<li><a href="#_20">第三章：时之囚徒</a></li>
+<li><a href="#_21">第四章：时之迷宫（六段记忆）</a></li>
+<li><a href="#_22">第五章：时之诡计</a></li>
+<li><a href="#_23">第六章：时之记忆</a></li>
+</ul>
+</li>
+<li><a href="#mission-iv">九、任务谜题答案（Mission I–V）</a><ul>
+<li><a href="#mission-i">Mission I：时间之塔充能（星期顺序）</a></li>
+<li><a href="#mission-ii">Mission II：寻找黄色方块</a></li>
+<li><a href="#mission-iii">Mission III：四个房间找证据 / 生火材料</a></li>
+<li><a href="#mission-iv_1">Mission IV</a></li>
+<li><a href="#mission-v">Mission V</a></li>
+</ul>
+</li>
+<li><a href="#_24">十、全章节密码表</a><ul>
+<li><a href="#_25">路线解锁密码（任意时刻可输入）</a></li>
+<li><a href="#land">大地之路（LAND）</a></li>
+<li><a href="#sea">海洋之路（SEA）</a></li>
+<li><a href="#sky">天空之路（SKY）</a></li>
+</ul>
+</li>
+<li><a href="#_26">十一、海洋线 / 天空线追加场景与后日谈速查（密码直达）</a><ul>
+<li><a href="#1-5">1. 结局后日谈（5 段，各对应一个角色）</a></li>
+<li><a href="#2">2. 章节内追加场景（海洋线 / 天空线）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<hr />
+<h2 id="_1">一、路线解锁与推荐顺序</h2>
+<p>游戏标题页只有「开始游戏（Play）」「继续游戏（Continue）」「更多游戏（More Games）」。路线（Path）靠通关后得到的密码解锁，也可以直接输入完整密码开启。</p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>解锁方式</th>
+<th>可攻略角色 / 内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>大地之路（LAND）</strong></td>
+<td>默认，标题页点「开始游戏」</td>
+<td><strong>Belph</strong>、<strong>Yuras</strong></td>
+</tr>
+<tr>
+<td><strong>海洋之路（SEA）</strong></td>
+<td>通关大地线 Belph 与 Yuras 的好、坏共 4 个结局，收集拼出密码；或直接输入 <strong><code>SEAMARIS</code></strong></td>
+<td><strong>Rexus</strong>、<strong>Livan</strong>；重玩 Belph / Yuras 线可看追加场景</td>
+</tr>
+<tr>
+<td><strong>天空之路（SKY）</strong></td>
+<td>通关海洋线 Rexus 与 Livan 的 4 个结局，收集拼出密码；或直接输入 <strong><code>SKYDIVUM</code></strong></td>
+<td>全部 4 名角色 + <strong>Ferim</strong>；追加场景最多</td>
+</tr>
+<tr>
+<td><strong>支线《Memory of Ice》</strong></td>
+<td>通关天空线后获得密码；或输入 <strong><code>ICEGELUS</code></strong></td>
+<td>额外支线剧情</td>
+</tr>
+<tr>
+<td><strong>额外画廊（Extra Gallery）</strong></td>
+<td>通关支线后获得密码；或输入 <strong><code>ARGENTUM</code></strong></td>
+<td>设定 / 图鉴（需安装免费 DLC「Extra Gallery」）</td>
+</tr>
+<tr>
+<td><strong>X-Note 额外画廊（彩蛋）</strong></td>
+<td>在另一作《X-Note》里输入 <strong><code>EMIRAGER</code></strong></td>
+<td>与《Area-X》无关的联动彩蛋</td>
+</tr>
+</tbody>
+</table>
+<p><strong>输入密码的位置</strong>：标题页 →「继续游戏（Continue）」→「输入密码（Enter Password）」。</p>
+<p><strong>推荐攻略顺序</strong>：</p>
+<ol>
+<li><strong>大地线</strong>：先走 Belph 或 Yuras，熟悉系统并拿第一个解锁密码。</li>
+<li><strong>海洋线</strong>：Rexus、Livan。</li>
+<li><strong>天空线</strong>：Ferim（剧情核心 / 真结局线）。天空线还会给前四条角色线追加大量场景、状态词条和道具，想全收集可以在这里重玩前四条线。</li>
+<li><strong>支线《Memory of Ice》</strong>（<code>ICEGELUS</code>）。</li>
+<li><strong>额外画廊</strong>（<code>ARGENTUM</code>）。</li>
+</ol>
+<blockquote>
+<p>说明：大地线的 Belph / Yuras 在海洋、天空线也能走；海洋线的 Rexus / Livan 在天空线也能走。区别是 <strong>天空线追加内容最多</strong>，所以建议按 大地 → 海洋 → 天空 的顺序推进。</p>
+</blockquote>
+<hr />
+<h2 id="_2">二、开始之前（重要须知）</h2>
+<ul>
+<li><strong>多存档</strong>：任务（Mission）进行中不能存档，进任务前先存一个档；解谜失败可以读档重来。</li>
+<li><strong>状态（Status）</strong>：本攻略中的「状态：XXX」表示该角色 / 条目的状态信息会追加到「状态菜单（STATUS）」，不是必须执行的动作，但建议每章都翻开看看，有时会更新线索。</li>
+<li><strong>选项写法</strong>：<code>地点 →「选项」</code> 表示前往该地点并选择对应选项；没有引号的动作（如「与酒保交谈」「检查电视」）是直接点击人物或场景物件。</li>
+<li><strong>地点译名</strong>：未来 = Future，现代 = Present，中世纪 = Middle Ages，冰河时代 = Ice Age。全部地点名见下文。</li>
+<li><strong>第一章的两个变体</strong>：<strong>Rexus-Yuon</strong>（普通）与 <strong>Rexus-Puppy</strong>（第一章隐藏步骤）。两者<strong>不影响任何结局</strong>，只影响少量剧情、场景和状态词条（Elcia III / Puppy 互换）。想看全可以按第一章的 Puppy 流程走；漏了就会自动进入 Yuon 变体，不会卡关。</li>
+<li><strong>任务（Mission）</strong>：共 I–V，每个角色线各有一套。完整答案见第九节。其中 Belph 任务 IV、Yuras 任务 IV 只有示意图，攻略附规则说明。</li>
+</ul>
+<hr />
+<h2 id="_3">三、共通线：第一章、第二章</h2>
+<h3 id="chapter-1-corridor-of-time">第一章：时之回廊（Chapter 1: Corridor of Time）</h3>
+<p><strong>普通流程（Rexus-Yuon 变体）</strong></p>
+<ol>
+<li>在「开始游戏」（默认大地之路）开始新游戏。</li>
+<li><strong>未来：操作室</strong> → 与 Belph 交谈。（状态追加：Irina、Belph）</li>
+<li><strong>未来：发射场</strong> → 选择「机器人A」或「机器人B」→「是的，我准备好了！」。（状态追加：Rexus &amp; Yuon）</li>
+<li><strong>现代：ORZ集团</strong> →「进入建筑」。（状态追加：Ursin）</li>
+<li><strong>中世纪：Pedoe庄园</strong> →「进入庄园」。（状态追加：Livan）</li>
+<li>进入第二章。</li>
+</ol>
+<p><strong>隐藏变体：Rexus-Puppy（第一章限定）</strong></p>
+<p>在进入 ORZ 集团大楼<strong>之前</strong>，先完成以下额外步骤：</p>
+<ol>
+<li><strong>现代：麦幻劳</strong> → 与「？？？」交谈。</li>
+<li><strong>现代：哥巴克</strong> → 与「老大」交谈 →「你究竟是想扮成鸡、扮成牛，还是扮成猪？」</li>
+<li><strong>现代：ORZ集团</strong> →「进入建筑」→（状态追加：Ursin）。</li>
+<li><strong>中世纪：小镇</strong> →「查看城镇」→「投一枚硬币」。</li>
+<li><strong>中世纪：Pedoe庄园</strong> →「进入庄园」→（状态追加：Livan）。</li>
+<li>进入第二章时会走 <strong>Rexus-Puppy</strong> 变体；没做上述步骤则自动进入普通的 <strong>Rexus-Yuon</strong> 变体。两者结局完全相同。</li>
+</ol>
+<h3 id="chapter-2-lost-in-time">第二章：迷失时境（Chapter 2: Lost in Time）</h3>
+<ol>
+<li><strong>未来：发射场</strong> →「机器人A」或「机器人B」→「是的，我准备好了！」。（状态：Belph）</li>
+<li><strong>天空线（SKY）限定</strong>：在对应选项出现时选择「我们以前见过吗？」→ 这是进入 <strong>Ferim 线</strong>的必要条件（状态追加：Ferim、Elcia II、Belph）。</li>
+<li><strong>海洋线（SEA）或天空线（SKY）</strong>：系统问你要去哪个时代时——
+   - 走 <strong>Rexus 线</strong> → 选「现代」；
+   - 走 <strong>Livan 线</strong> → 选「中世纪」。
+   - 这个选择<strong>不影响</strong>大地线已确定的路线。</li>
+<li>按所选角色推进：
+   - <strong>Rexus 线</strong>：<strong>现代：街道</strong> →「查看街道」（状态：Rexus-Yuon 追加 Elcia III；Rexus-Puppy 追加 Puppy）；<strong>现代：ORZ集团</strong> →「查看建筑」（状态：Elcia IV、Yuras）。
+   - <strong>Livan 线</strong>：<strong>中世纪：Pedoe庄园</strong> → 与女仆A或女仆B交谈（状态：Elcia V）；<strong>中世纪：卧室</strong> → 与 Pedoe 交谈（状态：Pedoe &amp; Memme、Yuras）。</li>
+<li>进入第三章。<strong>从第三章开始，你前面的选择会真正决定角色路线和结局。</strong></li>
+</ol>
+<hr />
+<h2 id="belph-ending-1-ending-2">四、Belph 线（Ending 1 / Ending 2）</h2>
+<p><strong>结局</strong>：好结局 <strong>Ending 1</strong>；坏结局 <strong>Ending 2</strong>。<br />
+<strong>进入条件</strong>：大地线（LAND）即可；海洋、天空线也可重玩。全程按下列步骤走，<strong>不要漏掉任何一项</strong>。</p>
+<h3 id="_4">第三章：时之囚徒</h3>
+<ol>
+<li><strong>未来：家</strong> →「寻找Belph」</li>
+<li><strong>未来：家</strong> → 开灯 → 检查电视</li>
+<li><strong>未来：休息室</strong> → 与酒保交谈</li>
+<li><strong>未来：天文馆</strong> →「搜查天文馆」（状态追加：Elcia VI）</li>
+<li>选择「其实没有。」（状态追加：Elcia VII）</li>
+<li><strong>未来：休息室</strong> → 与 Belph 交谈</li>
+<li><strong>未来：家</strong> → 开灯 → 检查电视</li>
+<li>进入第四章。</li>
+</ol>
+<h3 id="_5">第四章：时之迷宫</h3>
+<ol>
+<li>状态追加：Trole</li>
+<li><strong>未来：植物园</strong> → 选「我不在乎。」</li>
+<li><strong>未来：工作站</strong> → 与探员D交谈</li>
+<li><strong>未来：工作站</strong> →「浏览数据库」→「尸检报告」</li>
+<li><strong>未来：ORZ总部</strong> → 与探员B交谈</li>
+<li><strong>未来：植物园</strong> → 与 Belph 交谈</li>
+<li><strong>未来：塞拉</strong> →「前往ORZ总部」</li>
+<li><strong>未来：休息室</strong> → 与酒保交谈（天空线可以问出酒保的名字）</li>
+<li><strong>未来：塞拉</strong> →「前往ORZ总部」</li>
+<li>进入第五章。</li>
+</ol>
+<h3 id="_6">第五章：时之诡计</h3>
+<ol>
+<li><strong>未来：红森林</strong> → 选「我从一开始就知道。」（状态追加：Elcia IX、Elcia X）</li>
+<li>进入第六章。</li>
+</ol>
+<h3 id="_7">第六章：时之记忆</h3>
+<ul>
+<li>完成本章 → <strong>Ending 1（好结局）</strong>。</li>
+<li><strong>追加场景 / 后日谈</strong>：仅在海洋线（SEA）或天空线（SKY）可看（含结局后日谈；直达密码见第十一节）。</li>
+</ul>
+<h3 id="ending-2">Ending 2（坏结局）条件</h3>
+<ul>
+<li>漏掉关键事件（尤其是<strong>休息室与酒保交谈</strong>、天文馆「搜查天文馆」与「其实没有。」、第二次<strong>检查电视</strong>、<strong>植物园与 Belph 交谈</strong>等）→ 第五章后直接进入 Ending 2。</li>
+<li>休息室 / 酒保这段是早期就能把好结局路线单独破坏掉的节点。漏了就从第三章读档重走。</li>
+</ul>
+<hr />
+<h2 id="yuras-ending-3-ending-4">五、Yuras 线（Ending 3 / Ending 4）</h2>
+<p><strong>结局</strong>：好结局 <strong>Ending 3</strong>；坏结局 <strong>Ending 4</strong>。<br />
+<strong>进入条件</strong>：大地线（LAND）即可；海洋、天空线也可重玩。<br />
+<strong>关键点</strong>：长老对话、两次「搜索信号」、Ciera 对话、村门「等待Yuras」一个都不能漏；漏了会被分到坏结局分支（Path II）。</p>
+<h3 id="_8">第三章：时之囚徒</h3>
+<ol>
+<li><strong>未来：家</strong> →「待在家里」</li>
+<li>状态追加：Ciera</li>
+<li><strong>冰河时代：露天竞技场</strong> → 与长老交谈 → 选「桑托为什么讨厌外人？」</li>
+<li><strong>冰河时代：露天竞技场</strong> → 再次与长老交谈 → 选「你头上那坨是巨大的便便吗？」</li>
+<li><strong>冰河时代：露天竞技场</strong> → 继续与长老交谈，<strong>再交谈两次</strong>，直到他抛出额外话题。</li>
+<li><strong>冰河时代：村门</strong> → 与 Yuras 交谈 →「当然可以！」</li>
+<li><strong>冰河时代：雪原</strong> →「搜索信号」</li>
+<li><strong>冰河时代：山顶</strong> →「搜索信号」（状态追加：Elcia XI）</li>
+<li>进入第四章。</li>
+</ol>
+<h3 id="_9">第四章：时之迷宫</h3>
+<ol>
+<li>状态追加：Brash、Elcia XII</li>
+<li><strong>冰河时代：露天竞技场</strong> → 与长老交谈 →「千年人参长什么样？」</li>
+<li><strong>冰河时代：小屋</strong> → 与 Ciera 交谈</li>
+<li><strong>冰河时代：村门</strong> →「等待Yuras」</li>
+<li><strong>冰河时代：雪原</strong> → 选「当然！」</li>
+<li>状态追加：Elcia XIII、Oure</li>
+<li>进入第五章。</li>
+</ol>
+<h3 id="_10">第五章：时之诡计</h3>
+<ul>
+<li><strong>Path I（好结局线）</strong>：<strong>冰河时代：主厅</strong> → 选「是的。」（状态追加：Elcia XIV、Elcia XV）→ 进入第六章 → <strong>Ending 3</strong>。</li>
+<li><strong>Path II（坏结局线）</strong>：如果前面漏掉关键事件，会被分到这条路：
+  1. <strong>冰河时代：操作室</strong> →「检查房间」
+  2. <strong>冰河时代：食堂</strong> →「检查房间」（天空线再检查一次有追加场景）
+  3. <strong>冰河时代：发射场</strong> →「检查房间」（需要输入密码；与 Belph 线工作站里拿到的第一个密码相同，即 <strong><code>BUSINESS</code></strong>；若你拿到的是 <code>MEGACORP</code> 则试另一个）
+  4. 进入第六章 → <strong>Ending 4</strong>。</li>
+</ul>
+<h3 id="_11">第六章：时之记忆</h3>
+<ul>
+<li>完成本章 → <strong>Ending 3</strong>（走 Path I）或 <strong>Ending 4</strong>（走 Path II）。</li>
+<li><strong>追加场景 / 后日谈</strong>：仅在海洋线（SEA）或天空线（SKY）可看（直达密码见第十一节）。</li>
+</ul>
+<hr />
+<h2 id="rexus-ending-5-ending-6">六、Rexus 线（Ending 5 / Ending 6）</h2>
+<p><strong>结局</strong>：好结局 <strong>Ending 5</strong>；坏结局 <strong>Ending 6</strong>。<br />
+<strong>进入条件</strong>：先解锁海洋线（SEA）；第二章选「现代」，并完成街道「查看街道」、ORZ集团「查看建筑」。Puppy / Yuon 变体<strong>不影响</strong>结局。<br />
+<strong>关键点</strong>：第三章在 ORZ 集团大楼里<strong>最多只能行动 5 次</strong>；第四章<strong>绝不能选「去找Loil」</strong>。</p>
+<h3 id="_12">第三章：时之囚徒</h3>
+<ol>
+<li><strong>未来：家</strong> →「自己调查」（状态追加：Elcia XVI；Yuon 变体还会追加 Scid）</li>
+<li><strong>现代：ORZ集团</strong> →「原地在这里换衣服」</li>
+<li><strong>现代：计算机实验室</strong> →「浏览数据库」</li>
+<li><strong>现代：Loil的办公室</strong> →「检查办公室」→「检查桌子」（天空线会追加选项，可收下 Loil 的日记）</li>
+<li><strong>现代：楼梯</strong> →「使用楼梯」</li>
+<li>进入第四章。</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>行动次数限制</strong>：在 ORZ 集团大楼内总共只能行动 5 次。上面正好是 5 个动作，按顺序做完就离开，不要多点别的调查或对话。</p>
+</blockquote>
+<h3 id="_13">第四章：时之迷宫</h3>
+<ol>
+<li><strong>现代：ORZ集团</strong> → 与员工B交谈 → 选「不。」（No.）</li>
+<li><strong>现代：麦幻劳</strong> 或 <strong>现代：哥巴克</strong> →「就在这儿吃吧！」</li>
+<li><strong>现代：街道</strong> →
+   - Yuon 变体：「去找Yuon」
+   - Puppy 变体：「去找小狗」</li>
+<li><strong>现代：Rexus的家</strong> →「更加执着」（Puppy 变体还会追加状态：Elcia XVII；共通追加 Elcia XVIII）</li>
+<li>进入第五章。</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>不要选「去找Loil」</strong>：选了虽然会追加 Acia、Loil 的状态词条，但会直接锁定 <strong>Ending 6（坏结局）</strong>。</p>
+</blockquote>
+<h3 id="_14">第五章：时之诡计</h3>
+<ol>
+<li><strong>现代：海</strong> → 选「我相信命运。」（状态追加：Elcia XIX、Elcia XX）</li>
+<li>进入第六章。</li>
+</ol>
+<h3 id="_15">第六章：时之记忆</h3>
+<ul>
+<li>完成本章 → <strong>Ending 5（好结局）</strong>。</li>
+<li><strong>追加场景 / 后日谈</strong>：仅在天空线（SKY）可看；天空线还可以读 Loil 的日记（直达密码见第十一节）。</li>
+</ul>
+<h3 id="ending-6">Ending 6（坏结局）条件</h3>
+<ul>
+<li>第四章选了「去找Loil」，或漏掉其他必要事件（未在 ORZ 集团门口拒绝员工B / 没吃饭 / 没去找 Yuon 或小狗 / 没选「更加执着」等）→ Ending 6。</li>
+</ul>
+<hr />
+<h2 id="livan-ending-7-ending-8">七、Livan 线（Ending 7 / Ending 8）</h2>
+<p><strong>结局</strong>：好结局 <strong>Ending 7</strong>；坏结局 <strong>Ending 8</strong>。<br />
+<strong>进入条件</strong>：先解锁海洋线（SEA）；第二章选「中世纪」，并在 Pedoe庄园与女仆、卧室与 Pedoe 交谈。<br />
+<strong>关键点</strong>：第三章与人们交谈<strong>合计 12 次</strong>、第三章与第四章各「查看城镇」<strong>三次</strong>、Pedoe 公园、装没事发生、城堡「算了……」、卧室 Memme、餐厅 Livan、第五章「自己尝试」——全部做到才是好结局。</p>
+<h3 id="_16">第三章：时之囚徒</h3>
+<ol>
+<li><strong>未来：家</strong> →「自己调查」（状态追加：Elcia XVI）</li>
+<li>在 <strong>中世纪：小镇 / 奥尔泽亚城堡 / Pedoe庄园 / 银之山</strong> 与人们交谈，<strong>合计 12 次</strong>（四个地点来回走，见人就点；累计满 12 次即可）</li>
+<li><strong>中世纪：小镇</strong> →「查看城镇」<strong>三次</strong></li>
+<li><strong>中世纪：Pedoe庄园</strong> →「前往Pedoe公园」</li>
+<li><strong>中世纪：小镇</strong> →「装作没事发生」（状态追加：Elcia XXI）</li>
+<li>进入第四章。</li>
+</ol>
+<h3 id="_17">第四章：时之迷宫</h3>
+<ol>
+<li>状态追加：Orzea</li>
+<li><strong>中世纪：小镇</strong> →「查看城镇」<strong>三次</strong></li>
+<li><strong>中世纪：奥尔泽亚城堡</strong> →「进入城堡」→ 选「算了……」</li>
+<li><strong>中世纪：卧室</strong> → 与 Memme 交谈</li>
+<li><strong>中世纪：餐厅</strong> → 与 Livan 交谈（状态追加：Elcia XXII）</li>
+<li>进入第五章。</li>
+</ol>
+<h3 id="_18">第五章：时之诡计</h3>
+<ol>
+<li><strong>中世纪：新区域「？？？」</strong> →「自己尝试」（状态追加：Elcia XXIII、Elcia XXIV）</li>
+<li>进入第六章。</li>
+</ol>
+<h3 id="_19">第六章：时之记忆</h3>
+<ul>
+<li>完成本章 → <strong>Ending 7（好结局）</strong>。</li>
+<li><strong>追加场景 / 后日谈</strong>：天空线可在 <strong>中世纪：海港</strong> 看追加剧情（直达密码见第十一节）。</li>
+</ul>
+<h3 id="ending-8">Ending 8（坏结局）条件</h3>
+<ul>
+<li>12 次对话不满、少一次「查看城镇」、没去 Pedoe 公园、没选「装作没事发生」、城堡没选「算了……」、漏了 Memme 或 Livan、或第五章没选「自己尝试」→ Ending 8。</li>
+<li>漏项无法在第五章补，最稳的做法是从第三章读档重走。天空线重玩时可在海港看追加场景。</li>
+</ul>
+<hr />
+<h2 id="ferim-ending-9">八、Ferim 线（Ending 9，真结局线）</h2>
+<p><strong>结局</strong>：<strong>Ending 9</strong>（唯一编号结局，无好坏之分）。<br />
+<strong>进入条件</strong>：必须已解锁天空线（SKY）；第二章选择「我们以前见过吗？」。<br />
+<strong>核心内容</strong>：第四章按顺序收集 <strong>6 段记忆（Memory 1–6）</strong>，第六章完成终章任务 Mission V（七宗罪顺序）。</p>
+<h3 id="_20">第三章：时之囚徒</h3>
+<ul>
+<li><strong>未来：家</strong> →「自己调查」（状态追加：Elcia XXVI）</li>
+<li>进入第四章。</li>
+</ul>
+<h3 id="_21">第四章：时之迷宫（六段记忆）</h3>
+<p>按以下顺序推进：</p>
+<ol>
+<li><strong>未来：秘密实验室</strong> →「前往主厅」</li>
+<li><strong>未来：食堂</strong> →「检查房间」（<strong>Memory 1</strong>）</li>
+<li><strong>未来：主厅</strong> →「前往塞拉」</li>
+<li><strong>未来：休息室</strong> → 与酒保交谈（<strong>Memory 2</strong>）</li>
+<li><strong>未来：塞拉</strong> →「前往主厅」</li>
+<li><strong>未来：主厅</strong> →「检查房间」（<strong>Memory 3</strong>）</li>
+<li><strong>未来：塞拉</strong> →「前往ORZ集团」</li>
+<li><strong>未来：工作站</strong> → 与探员D交谈</li>
+<li><strong>未来：工作站</strong> →「浏览数据库」→「红森林」</li>
+<li><strong>未来：ORZ总部</strong> → 与探员A交谈（<strong>Memory 4</strong>）</li>
+<li><strong>未来：ORZ总部</strong> →「前往塞拉」</li>
+<li><strong>未来：塞拉</strong> →「前往主厅」</li>
+<li><strong>未来：主厅</strong> →「前往秘密实验室」</li>
+<li><strong>未来：秘密实验室</strong> → 传送（WARP）→ <strong>中世纪</strong></li>
+<li><strong>中世纪：小镇</strong> →「查看城镇」（<strong>Memory 5</strong>）</li>
+<li><strong>中世纪：小镇</strong> → 传送（WARP）→ <strong>冰河时代</strong></li>
+<li><strong>冰河时代：洞穴</strong> →「检查洞穴」（<strong>Memory 6</strong>）</li>
+</ol>
+<p><strong>可选事件（根据你第二章的 Rexus 变体 / 路线）</strong></p>
+<ul>
+<li><strong>Path I（Rexus-Yuon）</strong>：现代：ORZ集团 → 与员工A交谈；现代：街道 →「跟着指示走」；中世纪：银之山 →「检查山」。</li>
+<li><strong>Path II（Rexus-Puppy）</strong>：现代：ORZ集团 → 与员工A交谈；现代：街道 →「跟着指示走」；（状态追加：Essi）；中世纪：银之山 →「检查山」。</li>
+<li><strong>Path III（Livan 变体）</strong>：未来：塞拉 → 与市民B交谈；现代：ORZ集团 → 与员工A交谈；现代：街道 →「跟着指示走」；中世纪：银之山 →「检查山」。</li>
+</ul>
+<h3 id="_22">第五章：时之诡计</h3>
+<ul>
+<li>完成本章（状态追加：Elcia XXVIII）。</li>
+</ul>
+<h3 id="_23">第六章：时之记忆</h3>
+<ul>
+<li>先确认 6 段记忆全部拿到（Memory 1–6）。</li>
+<li>终章任务 <strong>Mission V</strong> 按「七宗罪」顺序解：<strong>傲慢 → 贪婪 → 色欲 → 嫉妒 → 暴食 → 愤怒 → 懒惰</strong>（详见第九节）。</li>
+<li>完成本章 → <strong>Ending 9</strong>。</li>
+</ul>
+<hr />
+<h2 id="mission-iv">九、任务谜题答案（Mission I–V）</h2>
+<blockquote>
+<p>任务（Mission）出现时通常无法存档，进任务前请先存。下面按 Mission 编号汇总，未写到的角色即该角色没有对应任务。</p>
+</blockquote>
+<h3 id="mission-i">Mission I：时间之塔充能（星期顺序）</h3>
+<p>按以下顺序排列 / 点击星期：</p>
+<p><strong>周四 → 周五 → 周六 → 周日 → 周一 → 周二 → 周三</strong></p>
+<p>（英文原文：Thursday → Friday → Saturday → Sunday → Monday → Tuesday → Wednesday）</p>
+<h3 id="mission-ii">Mission II：寻找黄色方块</h3>
+<p>在画面中搜索信号 / 方块：<strong>点击颜色与周围不同的那个黄色方块</strong>。任务说明提到「点击画面各处揭示信号，再次点击可查看信号强度」，按此找到目标格即可。</p>
+<h3 id="mission-iii">Mission III：四个房间找证据 / 生火材料</h3>
+<p><strong>Belph</strong></p>
+<table>
+<thead>
+<tr>
+<th>房间</th>
+<th>要拿的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主厅</td>
+<td>纸 + 血（Paper &amp; Blood）</td>
+</tr>
+<tr>
+<td>操作室</td>
+<td>金属丝（Wire）</td>
+</tr>
+<tr>
+<td>发射场</td>
+<td>玻璃（Glass）</td>
+</tr>
+<tr>
+<td>食堂</td>
+<td>食物 + 软垫（Food &amp; Pad；软垫在桌子下面）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yuras（生火材料）</strong></p>
+<table>
+<thead>
+<tr>
+<th>道具</th>
+<th>选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打击石（Striker）</td>
+<td>铁矿石（Iron）</td>
+</tr>
+<tr>
+<td>引火物（Tinder）</td>
+<td>菌类（Fungus）</td>
+</tr>
+<tr>
+<td>底石（Holder）</td>
+<td>镍黄铁矿（Pentlandite）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rexus / Livan / Ferim</strong></p>
+<table>
+<thead>
+<tr>
+<th>房间</th>
+<th>要拿的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主厅</td>
+<td>纸 + 血</td>
+</tr>
+<tr>
+<td>操作室</td>
+<td>金属丝</td>
+</tr>
+<tr>
+<td>发射场</td>
+<td>玻璃 + 资料（要检查两次 / 两样都拿）</td>
+</tr>
+<tr>
+<td>食堂</td>
+<td>食物 + 软垫（软垫在桌子下面）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mission-iv_1">Mission IV</h3>
+<h4 id="belph50">Belph：在废土中寻找红森林（50 步内）</h4>
+<ul>
+<li>玩法：点击方向箭头在废土中移动，<strong>50 步内</strong>找到红森林；小心死路，走错可重置 / 读档。</li>
+<li>下图是示意图（红格为起点 / 当前格，左侧装置为辅助提示），没有文字走法，对照游戏画面逐格尝试即可。</li>
+</ul>
+<p><img alt="Mission IV Belph 示意图（废土找红森林）" src="guide-assets/area-x/guide_01.jpg" /></p>
+<h4 id="yuras">Yuras：寻找歌声的方位</h4>
+<ul>
+<li>玩法：查看声波频率，把「歌声」与其他声音区分开，从而判断歌声所在位置；在网格上点击可移动 Elcia，确认后点「CONFIRM」。</li>
+<li>没有文字答案。进任务前先存档，按频率提示多试几格；目标是找到与歌声对应的位置。</li>
+</ul>
+<p><img alt="Mission IV Yuras 示意图（寻找歌声）" src="guide-assets/area-x/guide_02.jpg" /></p>
+<h4 id="rexusrexus">Rexus：Rexus 房间找线索</h4>
+<ul>
+<li>点击房间里的物件收集线索；<strong>同一处可以重复点击</strong>，有些线索要点第二次才会出现。</li>
+<li>先找到前 5 件物品；第 6 件（最后一件）会出现在<strong>房间地板左侧</strong>。找到全部即可。</li>
+</ul>
+<h4 id="livan">Livan：烤「奥尔泽亚国王」曲奇</h4>
+<ul>
+<li>按 Note 里的配方操作；<strong>不要加入金色粉末（Golden Powder）</strong>。</li>
+<li>火力与时间三选一（任一组合都算成功）：</li>
+<li>火力：<strong>中等偏下</strong> ＋ 时间：<strong>50 分钟</strong></li>
+<li>火力：<strong>中等</strong> ＋ 时间：<strong>40 分钟</strong></li>
+<li>火力：<strong>中等偏上</strong> ＋ 时间：<strong>30 分钟</strong></li>
+</ul>
+<h4 id="ferim">Ferim：六个维度的记忆</h4>
+<ul>
+<li>不是独立小游戏，就是 Ferim 线第四章的 6 段记忆流程，见第八节。用「传送（WARP）」在维度间移动，和 Belph 对话 / 联系 Belph 获取提示，集齐 Memory 1–6。</li>
+</ul>
+<h3 id="mission-v">Mission V</h3>
+<h4 id="belph">Belph：钢琴谜题</h4>
+<ul>
+<li>钢琴上共有 <strong>26 个黑键</strong>，代表 26 个英文字母。</li>
+<li>输入 <strong><code>GYMNOPÉDIES</code></strong>（游戏内 Belph 提到的拼写；若输入框只接受英文字母，则输入 <strong><code>GYMNOPEDIES</code></strong>，即去掉 É 上的重音符号）。</li>
+</ul>
+<h4 id="yuras_1">Yuras：五图案拉丁方阵</h4>
+<ul>
+<li>规则（游戏内 Note 原文）：<strong>每一行、每一列都必须包含全部 5 种图案</strong>，填完后点「CONFIRM」。</li>
+<li>答案是下面这个已经完成的 5×5 方阵（按此摆放即可）：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>第1列</th>
+<th>第2列</th>
+<th>第3列</th>
+<th>第4列</th>
+<th>第5列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>第1行</strong></td>
+<td>波浪</td>
+<td>圆</td>
+<td>十字</td>
+<td>方块</td>
+<td>星</td>
+</tr>
+<tr>
+<td><strong>第2行</strong></td>
+<td>方块</td>
+<td>十字</td>
+<td>星</td>
+<td>圆</td>
+<td>波浪</td>
+</tr>
+<tr>
+<td><strong>第3行</strong></td>
+<td>星</td>
+<td>波浪</td>
+<td>方块</td>
+<td>十字</td>
+<td>圆</td>
+</tr>
+<tr>
+<td><strong>第4行</strong></td>
+<td>十字</td>
+<td>星</td>
+<td>圆</td>
+<td>波浪</td>
+<td>方块</td>
+</tr>
+<tr>
+<td><strong>第5行</strong></td>
+<td>圆</td>
+<td>方块</td>
+<td>波浪</td>
+<td>星</td>
+<td>十字</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Mission V Yuras 已完成方阵示意图" src="guide-assets/area-x/guide_03.jpg" /></p>
+<h4 id="rexus">Rexus：颜色顺序</h4>
+<ul>
+<li>每种颜色的首字母组成变位词 <strong>BY VIRGO</strong>，正确顺序为：</li>
+</ul>
+<p><strong>蓝 → 黄 → 紫 → 靛 → 红 → 绿 → 橙</strong></p>
+<p>（Blue → Yellow → Violet → Indigo → Red → Green → Orange）</p>
+<h4 id="livan_1">Livan：床柱上的四只熊</h4>
+<ul>
+<li>读左下架子上的图画书（风车插图），把床柱顶部的四只熊旋转到与书中风车一致的方向。</li>
+</ul>
+<h4 id="ferim_1">Ferim：七宗罪顺序</h4>
+<p>按以下顺序输入 / 点击：</p>
+<p><strong>傲慢 → 贪婪 → 色欲 → 嫉妒 → 暴食 → 愤怒 → 懒惰</strong></p>
+<p>（记忆口诀首字母 <strong>SALIGIA</strong>：Superbia 傲慢、Avaritia 贪婪、Luxuria 色欲、Invidia 嫉妒、Gula 暴食、Ira 愤怒、Acedia 懒惰）</p>
+<hr />
+<h2 id="_24">十、全章节密码表</h2>
+<blockquote>
+<p>密码<strong>不区分输入大小写</strong>（全大写或全小写均可，不能大小写混写）。输入位置：标题页 →「继续游戏（Continue）」→「输入密码（Enter Password）」。</p>
+<p><strong>密码怎么来</strong>：每章通关时，结算画面会显示本章的密码；同一章节点在游戏数据里存在多组等效密码（下表「同节点其它密码」列），它们跳到的章节、路线完全相同，只是个别状态标记略有差别，任何一组都能用。想跳哪一章，输哪一行的密码就行。</p>
+<p><strong>带「海洋线重玩 / 天空线重玩」的密码</strong>：会让游戏以海洋线（SEA）或天空线（SKY）状态进入该角色那一章——重玩旧线、看追加场景、直达结局后日谈都靠它（见第十一节）。</p>
+</blockquote>
+<h3 id="_25">路线解锁密码（任意时刻可输入）</h3>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>密码</th>
+<th>获取途径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解锁海洋之路（SEA）</td>
+<td><code>SEAMARIS</code></td>
+<td>打通大地之路的 4 个结局（Ending 1–4），每个结局结算画面给出一个字母，集齐拼出密码</td>
+</tr>
+<tr>
+<td>解锁天空之路（SKY）</td>
+<td><code>SKYDIVUM</code></td>
+<td>打通海洋之路的 4 个结局（Ending 5–8），集齐字母拼出密码</td>
+</tr>
+<tr>
+<td>解锁支线故事《Memory of Ice》</td>
+<td><code>ICEGELUS</code></td>
+<td>打通天空之路（Ending 9「我之上的天空」）后，结算画面直接给出</td>
+</tr>
+<tr>
+<td>解锁额外画廊（Extra Gallery）</td>
+<td><code>ARGENTUM</code></td>
+<td>打通支线故事后给出，在《Area-X - 额外画廊》程序中输入（需安装免费 DLC）</td>
+</tr>
+<tr>
+<td>《X-Note》额外画廊彩蛋</td>
+<td><code>EMIRAGER</code></td>
+<td>在另一作《X-Note》里输入（与《Area-X》本体的联动彩蛋）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>解锁提示：拿到 <code>SEAMARIS</code> / <code>SKYDIVUM</code> 后，游戏会提示「新路线从第三章开始解锁」——即重玩时不再需要从第一章走起，第三章开头会出现分线选项。</p>
+</blockquote>
+<h3 id="land">大地之路（LAND）</h3>
+<table>
+<thead>
+<tr>
+<th>章节 / 路线</th>
+<th>密码</th>
+<th>同节点其它密码</th>
+<th>获取途径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一章后 → 第二章</td>
+<td><code>AIRSHORE</code></td>
+<td><code>BALLFIRE</code></td>
+<td>通关第一章，结算画面显示</td>
+</tr>
+<tr>
+<td>第二章后 → 第三章</td>
+<td><code>IMAGINAS</code></td>
+<td><code>GALERINA</code>、<code>HANDWAVE</code></td>
+<td>通关第二章，结算画面显示</td>
+</tr>
+<tr>
+<td>Belph 第三章后 → 第四章</td>
+<td><code>SAERULUM</code></td>
+<td><code>ALTIMATE</code></td>
+<td>通关 Belph 第三章，结算画面显示</td>
+</tr>
+<tr>
+<td>Belph 第四章后 → 第五章</td>
+<td><code>FIRETREE</code></td>
+<td><code>GAMERAGE</code></td>
+<td>通关 Belph 第四章，结算画面显示</td>
+</tr>
+<tr>
+<td>Belph 第五章后 → 第六章</td>
+<td><code>LAVATION</code></td>
+<td>—</td>
+<td>通关 Belph 第五章，结算画面显示</td>
+</tr>
+<tr>
+<td>Yuras 第三章后 → 第四章</td>
+<td><code>ONEDREAM</code></td>
+<td><code>PINOCHIO</code></td>
+<td>通关 Yuras 第三章，结算画面显示</td>
+</tr>
+<tr>
+<td>Yuras 第四章后 → 第五章</td>
+<td><code>BELADINO</code></td>
+<td><code>CERAPHIM</code></td>
+<td>通关 Yuras 第四章，结算画面显示</td>
+</tr>
+<tr>
+<td>Yuras 第五章后 → 第六章</td>
+<td><code>HIGHRACE</code></td>
+<td>—</td>
+<td>通关 Yuras 第五章，结算画面显示（进入结局 3 / 4）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sea">海洋之路（SEA）</h3>
+<table>
+<thead>
+<tr>
+<th>章节 / 路线</th>
+<th>密码</th>
+<th>同节点其它密码</th>
+<th>获取途径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一章后 → 第二章</td>
+<td><code>CAPETOWN</code></td>
+<td><code>DARKDICE</code></td>
+<td>通关第一章，结算画面显示</td>
+</tr>
+<tr>
+<td>Rexus 第二章后 → 第三章</td>
+<td><code>JAHARDIE</code></td>
+<td><code>KADEMIAN</code></td>
+<td>通关 Rexus 第二章，结算画面显示</td>
+</tr>
+<tr>
+<td>Livan 第二章后 → 第三章</td>
+<td><code>LAMINATE</code></td>
+<td><code>KADEMIAN</code></td>
+<td>通关 Livan 第二章，结算画面显示</td>
+</tr>
+<tr>
+<td>Rexus 第三章后 → 第四章</td>
+<td><code>LEVISION</code></td>
+<td><code>KALIYUTA</code>、<code>MARTINNO</code>、<code>NEVEREND</code>、<code>ORANGINO</code>、<code>PLAYLAND</code>、<code>QUARTIER</code>、<code>RAVANAYA</code></td>
+<td>通关 Rexus 第三章，结算画面显示</td>
+</tr>
+<tr>
+<td>Rexus 第四章后 → 第五章</td>
+<td><code>KEYBLAZE</code></td>
+<td><code>HIMARAYA</code>、<code>IONVAPOR</code>、<code>JIMAGINA</code>、<code>LIMEDUST</code>、<code>MELTDOWN</code>、<code>NIGHTIME</code>、<code>ORGANISM</code>、<code>POCKETON</code>、<code>QUEBERRA</code>、<code>REDTHORN</code>、<code>SOULFATE</code>、<code>ASHAWISH</code>、<code>BLOODSEA</code>、<code>CICADIAN</code>、<code>DUCALION</code></td>
+<td>通关 Rexus 第四章，结算画面显示</td>
+</tr>
+<tr>
+<td>Rexus 第五章后 → 第六章</td>
+<td><code>COLDMIND</code></td>
+<td>—</td>
+<td>通关 Rexus 第五章，结算画面显示（进入结局 5 / 6）</td>
+</tr>
+<tr>
+<td>Livan 第三章后 → 第四章</td>
+<td><code>EXELLION</code></td>
+<td><code>FULLBLOW</code></td>
+<td>通关 Livan 第三章，结算画面显示</td>
+</tr>
+<tr>
+<td>Livan 第四章后 → 第五章</td>
+<td><code>ISOTOPES</code></td>
+<td><code>JUNEJULY</code></td>
+<td>通关 Livan 第四章，结算画面显示</td>
+</tr>
+<tr>
+<td>Livan 第五章后 → 第六章</td>
+<td><code>MITHOPIA</code></td>
+<td>—</td>
+<td>通关 Livan 第五章，结算画面显示（进入结局 7 / 8）</td>
+</tr>
+<tr>
+<td>海洋线重玩 · Belph 第四章</td>
+<td><code>BAMNIGHT</code></td>
+<td><code>CAVEWIND</code></td>
+<td>在海洋线上走 Belph 线，通关第三章结算时给出</td>
+</tr>
+<tr>
+<td>海洋线重玩 · Belph 第五章</td>
+<td><code>HEXAGONE</code></td>
+<td><code>INSIGNIA</code></td>
+<td>在海洋线上走 Belph 线，通关第四章结算时给出</td>
+</tr>
+<tr>
+<td>海洋线重玩 · Belph 第六章</td>
+<td><code>MAGNETIS</code></td>
+<td>—</td>
+<td>在海洋线上走 Belph 线，通关第五章结算时给出（进入结局 1 / 2）</td>
+</tr>
+<tr>
+<td>海洋线重玩 · Yuras 第四章</td>
+<td><code>QUANTIME</code></td>
+<td><code>RAKAISER</code></td>
+<td>在海洋线上走 Yuras 线，通关第三章结算时给出</td>
+</tr>
+<tr>
+<td>海洋线重玩 · Yuras 第五章</td>
+<td><code>DOOMLIST</code></td>
+<td><code>ECHOMORE</code></td>
+<td>在海洋线上走 Yuras 线，通关第四章结算时给出</td>
+</tr>
+<tr>
+<td>海洋线重玩 · Yuras 第六章</td>
+<td><code>INVINITY</code></td>
+<td>—</td>
+<td>在海洋线上走 Yuras 线，通关第五章结算时给出（进入结局 3 / 4）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：部分社区版本把 Rexus 第四章后的密码写成 <code>KEYBLADE</code>，但游戏数据中实际是 <strong><code>KEYBLAZE</code></strong>（<code>KEYBLADE</code> 检索不到），请用 <code>KEYBLAZE</code>。</p>
+</blockquote>
+<h3 id="sky">天空之路（SKY）</h3>
+<table>
+<thead>
+<tr>
+<th>章节 / 路线</th>
+<th>密码</th>
+<th>同节点其它密码</th>
+<th>获取途径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一章后 → 第二章</td>
+<td><code>EARBLOOM</code></td>
+<td><code>FABURAMA</code></td>
+<td>通关第一章，结算画面显示</td>
+</tr>
+<tr>
+<td>Rexus 第二章后 → 第三章</td>
+<td><code>MAGICITE</code></td>
+<td><code>NEEDLESS</code>、<code>OCEANITE</code>、<code>PACKLIES</code></td>
+<td>通关 Rexus 第二章，结算画面显示</td>
+</tr>
+<tr>
+<td>Livan 第二章后 → 第三章</td>
+<td><code>QUADREAM</code></td>
+<td><code>RAINROAD</code></td>
+<td>通关 Livan 第二章，结算画面显示</td>
+</tr>
+<tr>
+<td>Ferim 第二章后（Rexus-Yuon 变体）</td>
+<td><code>NEEDLESS</code></td>
+<td>—</td>
+<td>第二章选「我们以前见过吗？」且走 Rexus-Yuon 变体，通关第二章显示</td>
+</tr>
+<tr>
+<td>Ferim 第二章后（Livan 变体）</td>
+<td><code>RAINROAD</code></td>
+<td>—</td>
+<td>第二章选「我们以前见过吗？」且走 Rexus-Puppy / Livan 变体，通关第二章显示</td>
+</tr>
+<tr>
+<td>Rexus 第三章后 → 第四章</td>
+<td><code>SOMERSET</code></td>
+<td><code>ANGERINE</code>、<code>BELLOVER</code>、<code>CHILLING</code>、<code>DOOROPEN</code>、<code>ENDPAPER</code>、<code>FLOWSAND</code>、<code>GLEAMING</code></td>
+<td>通关 Rexus 第三章，结算画面显示</td>
+</tr>
+<tr>
+<td>Rexus 第四章后 → 第五章</td>
+<td><code>FUNSHADE</code></td>
+<td><code>EURASIAN</code>、<code>GODLIGHT</code>、<code>HOLDMIST</code>、<code>IRCADIAN</code>、<code>JOKERJOY</code>、<code>KINGFISH</code>、<code>LOCKLITE</code>、<code>METARICA</code>、<code>NITROGEN</code>、<code>ORIGINAL</code>、<code>POPCANDY</code>、<code>QUEENION</code>、<code>RIONNITE</code>、<code>STARGLOW</code>、<code>BOLUTION</code></td>
+<td>通关 Rexus 第四章，结算画面显示</td>
+</tr>
+<tr>
+<td>Rexus 第五章后 → 第六章</td>
+<td><code>DUSTDIVE</code></td>
+<td>—</td>
+<td>通关 Rexus 第五章，结算画面显示（进入结局 5 / 6）</td>
+</tr>
+<tr>
+<td>Livan 第三章后 → 第四章</td>
+<td><code>GOLDTREE</code></td>
+<td><code>HOLOGRAM</code></td>
+<td>通关 Livan 第三章，结算画面显示</td>
+</tr>
+<tr>
+<td>Livan 第四章后 → 第五章</td>
+<td><code>KORNIATA</code></td>
+<td><code>LUMINATI</code></td>
+<td>通关 Livan 第四章，结算画面显示</td>
+</tr>
+<tr>
+<td>Livan 第五章后 → 第六章</td>
+<td><code>NOPRINCE</code></td>
+<td>—</td>
+<td>通关 Livan 第五章，结算画面显示（进入结局 7 / 8）</td>
+</tr>
+<tr>
+<td>Ferim 第三章后 → 第四章</td>
+<td><code>OVERKILL</code></td>
+<td><code>PUNTAMIN</code>、<code>QUOTINEN</code></td>
+<td>通关 Ferim 第三章，结算画面显示</td>
+</tr>
+<tr>
+<td>Ferim 第四章后 → 第五章</td>
+<td><code>RUNEMOON</code></td>
+<td>—</td>
+<td>通关 Ferim 第四章，结算画面显示</td>
+</tr>
+<tr>
+<td>Ferim 第五章后 → 第六章</td>
+<td><code>SUNARROW</code></td>
+<td>—</td>
+<td>通关 Ferim 第五章，结算画面显示（进入结局 9）</td>
+</tr>
+<tr>
+<td>天空线重玩 · Belph 第四章</td>
+<td><code>DISCOMET</code></td>
+<td><code>EASTWALL</code></td>
+<td>在天空线上走 Belph 线，通关第三章结算时给出</td>
+</tr>
+<tr>
+<td>天空线重玩 · Belph 第五章</td>
+<td><code>JAYABAYA</code></td>
+<td><code>KALAMITY</code></td>
+<td>在天空线上走 Belph 线，通关第四章结算时给出</td>
+</tr>
+<tr>
+<td>天空线重玩 · Belph 第六章</td>
+<td><code>NEPHRITE</code></td>
+<td>—</td>
+<td>在天空线上走 Belph 线，通关第五章结算时给出（进入结局 1 / 2）</td>
+</tr>
+<tr>
+<td>天空线重玩 · Yuras 第四章</td>
+<td><code>SNOWATER</code></td>
+<td><code>ANDHARVA</code></td>
+<td>在天空线上走 Yuras 线，通关第三章结算时给出</td>
+</tr>
+<tr>
+<td>天空线重玩 · Yuras 第五章</td>
+<td><code>FLAMINGO</code></td>
+<td><code>GLASSLIT</code></td>
+<td>在天空线上走 Yuras 线，通关第四章结算时给出</td>
+</tr>
+<tr>
+<td>天空线重玩 · Yuras 第六章</td>
+<td><code>JETBLACK</code></td>
+<td>—</td>
+<td>在天空线上走 Yuras 线，通关第五章结算时给出（进入结局 3 / 4）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_26">十一、海洋线 / 天空线追加场景与后日谈速查（密码直达）</h2>
+<p>解锁海洋线（SEA）与天空线（SKY）之后，游戏才真正完整：</p>
+<ul>
+<li><strong>结局后日谈</strong>：5 个角色各多出一段结局后日谈（都以「然后……」开头，播完才出现结局标题与「完」），<strong>只有结局是在海洋线 / 天空线状态下达成时才会播放</strong>；</li>
+<li><strong>章节内追加场景</strong>：重玩旧线或在海洋线 / 天空线走对应角色章节时，多出只在特定路线才有的对话、选项与小场景（酒保的名字、Loil 的日记、中世纪：海港、食堂二次检查等）。</li>
+</ul>
+<p><strong>快速到达的做法</strong>：标题页 →「继续游戏」→「输入密码」→ 输入下表「直达密码」列的任意一个密码 → 直接以对应路线状态落到那一章的开头 → 照正常流程走完这一章，就能看到该章的追加内容；走到结局就会放后日谈。想跳章再快一点，也可以直接输该角色<strong>第六章</strong>的密码（<code>NEPHRITE</code> / <code>MAGNETIS</code> / <code>JETBLACK</code> / <code>INVINITY</code> / <code>DUSTDIVE</code> / <code>COLDMIND</code> / <code>NOPRINCE</code> / <code>MITHOPIA</code> / <code>SUNARROW</code>），进去就能走到结局。</p>
+<h3 id="1-5">1. 结局后日谈（5 段，各对应一个角色）</h3>
+<table>
+<thead>
+<tr>
+<th>后日谈</th>
+<th>内容</th>
+<th>直达办法（输密码 → 走完第六章 → 看结局）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Belph</strong>（结局 01「最大的谎言」之后）</td>
+<td>Elcia 和 Belph 逃出塞拉这座「牢笼」，在 ORZ 集团统治的世界里寻找容身之处；自称乐观的 Belph 与刚炸掉中央发电厂的 Elcia</td>
+<td>海洋线：<code>MAGNETIS</code>；天空线：<code>NEPHRITE</code></td>
+</tr>
+<tr>
+<td><strong>Yuras</strong>（结局 03「我希望」之后）</td>
+<td>长老请 Yuras 接任桑托的下一任酋长；Yuras 提出条件：消除桑托与阿克罗特之分、禁止自相残杀的仪式</td>
+<td>海洋线：<code>INVINITY</code>；天空线：<code>JETBLACK</code></td>
+</tr>
+<tr>
+<td><strong>Rexus</strong>（结局 05「这是一个约定」之后）</td>
+<td>Ferim 留下最后的话退场；Rexus 一边找 Essi 一边和 Belph 斗嘴，最后是留给 Elcia 的约定</td>
+<td>海洋线：<code>COLDMIND</code>；天空线：<code>DUSTDIVE</code></td>
+</tr>
+<tr>
+<td><strong>Livan</strong>（结局 07「我会找到你」之后）</td>
+<td>海边小镇的日常：Ursin 与 Cobra 的集市表演、Memme 在集市帮忙，以及重逢</td>
+<td>海洋线：<code>MITHOPIA</code>；天空线：<code>NOPRINCE</code></td>
+</tr>
+<tr>
+<td><strong>Ferim</strong>（结局 09「我之上的天空」之后）</td>
+<td>雪原上的雪崩短剧（Rexus、Livan 把 Elcia 从雪里挖出来）；之后是 09/09 通关画面，并给出支线故事密码</td>
+<td>天空线：<code>SUNARROW</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>后日谈是接着结局播的，不能单独选看；所以「直达」就是用带海洋线 / 天空线状态的第六章密码跳到最后一段流程。</p>
+</blockquote>
+<h3 id="2">2. 章节内追加场景（海洋线 / 天空线）</h3>
+<table>
+<thead>
+<tr>
+<th>追加内容</th>
+<th>出现在</th>
+<th>直达密码（路线 → 章节）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问出<strong>酒保的名字</strong>（未来：休息室，与酒保交谈时追加选项）</td>
+<td>Belph 第四章</td>
+<td>天空线：<code>DISCOMET</code>（或 <code>EASTWALL</code>）</td>
+</tr>
+<tr>
+<td><strong>食堂「检查房间」再检查一次</strong>的追加场景</td>
+<td>Yuras 坏结局线 Path II（第五章）</td>
+<td>天空线：<code>FLAMINGO</code>（或 <code>GLASSLIT</code>）——须走到 Path II 才有追加检查</td>
+</tr>
+<tr>
+<td>收下 <strong>Loil 的日记</strong>（Loil 的办公室 →「检查办公室」→「检查桌子」追加选项）</td>
+<td>Rexus 第三章</td>
+<td>天空线：<code>SOMERSET</code>（或 <code>ANGERINE</code> / <code>BELLOVER</code> / <code>CHILLING</code> 等，落到同一章）</td>
+</tr>
+<tr>
+<td><strong>阅读 Loil 的日记</strong></td>
+<td>Rexus 线第五、六章</td>
+<td>天空线：<code>FUNSHADE</code>（第五章）、<code>DUSTDIVE</code>（第六章）</td>
+</tr>
+<tr>
+<td><strong>中世纪：海港</strong>追加剧情（Livan 提议去海港的段落，及第六章海港告别）</td>
+<td>Livan 线第四～六章</td>
+<td>天空线：<code>GOLDTREE</code>（第四章）、<code>KORNIATA</code>（第五章）、<code>NOPRINCE</code>（第六章）</td>
+</tr>
+<tr>
+<td>Belph / Yuras 在<strong>海洋线</strong>的专属追加对话与后日谈铺垫</td>
+<td>Belph、Yuras 线第四～六章</td>
+<td>海洋线：<code>BAMNIGHT</code> / <code>HEXAGONE</code> / <code>MAGNETIS</code>（Belph）；<code>QUANTIME</code> / <code>DOOMLIST</code> / <code>INVINITY</code>（Yuras）</td>
+</tr>
+<tr>
+<td>Rexus / Livan 在<strong>天空线</strong>的专属追加对话</td>
+<td>Rexus、Livan 线第四～六章</td>
+<td>天空线：<code>SOMERSET</code> / <code>FUNSHADE</code> / <code>DUSTDIVE</code>（Rexus）；<code>GOLDTREE</code> / <code>KORNIATA</code> / <code>NOPRINCE</code>（Livan）</td>
+</tr>
+<tr>
+<td>Ferim 第四章的额外选项（随第二章的 Rexus 变体 / 路线不同）</td>
+<td>Ferim 第四章</td>
+<td>天空线：<code>OVERKILL</code>（或 <code>PUNTAMIN</code> / <code>QUOTINEN</code>）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>小提示：</p>
+<ul>
+<li>输入密码后如果章节开头有大量已读内容，右上角出现三个灰色圆点时按<strong>回车</strong>即可跳过场景。</li>
+<li>追加场景只要落到对应章节就能看到，不必重打前面的章节；想看「没有追加内容」的原版流程，用第十节密码表里不带「海洋线重玩 / 天空线重玩」标记的密码（大地线）即可。</li>
+<li>同一行里括号外的密码是首选，括号内是跳同一章的等效密码，哪一个能用就用哪一个。</li>
+</ul>
+</blockquote>
+<hr />
+<p><strong>汉化制作者</strong>：青灯不弈<br />
+<strong>攻略制作者</strong>：b站 @青灯不弈 · 主页：<a href="https://space.bilibili.com/95687310">https://space.bilibili.com/95687310</a><br />
+<strong>汉化站</strong>：<a href="https://qingdengbuyi.top">https://qingdengbuyi.top</a></p>
+<p><em>本攻略仅供玩家参考，流程与选项以游戏内实际显示为准。</em></p>
+</div>
+</body>
+</html>

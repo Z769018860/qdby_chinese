@@ -604,19 +604,29 @@ def load_prev_status(path=None):
     return out
 
 
+# 旧版沿用判定时会把这句反复拼进 detail（一天一层），越滚越长；现在只保留原始原因
+DEAD_SUFFIX_RE = re.compile(r'｜?已失效，不再重复核验(?:（--recheck-dead 可强制复检）)?')
+
+
+def clean_dead_detail(detail):
+    """去掉旧版本一天天叠上去的「已失效，不再重复核验…」，只留最初判死的原因"""
+    s = DEAD_SUFFIX_RE.sub('', detail or '')
+    return s.strip('｜ ').strip()
+
+
 def apply_dead_skip(links, prev):
     """上一轮已判死的链接本轮不再发请求，直接沿用旧判定。
 
     返回仍需核验的链接列表；被跳过的链接会带上 skip_recheck 标记，
     写台账时保留原来的 checked_at（反映的是真正判死那次的时间）。
+    detail 只保留最初的失效原因，不再往后追加「不再重复核验」之类的尾巴。
     """
     keep = []
     for L in links:
         p = prev.get((L.get('platform'), L.get('url')))
         if p and p.get('status') == 'dead':
             L['status'] = 'dead'
-            L['detail'] = ((p.get('detail') or '此前已判定失效')
-                           + '｜已失效，不再重复核验（--recheck-dead 可强制复检）')
+            L['detail'] = clean_dead_detail(p.get('detail')) or '此前已判定失效'
             L['status_text'] = STATUS_LABEL['dead']
             L['checked_at'] = p.get('checked_at') or ''
             L['skip_recheck'] = True
@@ -735,6 +745,11 @@ def classify_spa(item):
 def write_outputs(games, checked=True):
     os.makedirs(DATA_DIR, exist_ok=True)
     now = time.strftime('%Y-%m-%d %H:%M')
+    # 落盘前统一清理历史遗留的重复后缀，保证台账 / 页面里的说明都是短短一句
+    for g in games:
+        for L in g.get('links') or []:
+            if L.get('detail'):
+                L['detail'] = clean_dead_detail(L['detail'])
     total = sum(len(g['links']) for g in games)
     uniq = len({(L['platform'], L['url']) for g in games for L in g['links']})
     summary = Counter(L.get('status', 'unknown') for g in games for L in g['links'])

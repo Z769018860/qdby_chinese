@@ -2,7 +2,9 @@
   const SERVER='https://morimens.qingdengbuyi.top/api/waline';
   const PATH_PREFIX='/__morimens_love_rank__/';
   const STORAGE_KEY='morimens.love-ranking.votes.v1';
-  const CHUNK_SIZE=30;
+  const CHUNK_SIZE=50; // 服务端 /article 单次最多查 50 个 path（ART_MAX=50）
+  const CACHE_KEY='morimens.love-ranking.counters.v1';
+  const CACHE_FRESH_MS=60000; // 60 秒内视为新鲜，直接复用缓存不再打接口
   let initialized=false;
   let loading=false;
   let rows=[];
@@ -33,8 +35,10 @@
 
   async function getCounters(ids){
     const result=new Map(ids.map(id=>[id,{likes:0,dislikes:0}]));
-    for(let i=0;i<ids.length;i+=CHUNK_SIZE){
-      const chunk=ids.slice(i,i+CHUNK_SIZE);
+    const chunks=[];
+    for(let i=0;i<ids.length;i+=CHUNK_SIZE)chunks.push(ids.slice(i,i+CHUNK_SIZE));
+    // 分片并发：EdgeOne 边缘函数一次要 2~4 秒，原先串行 3 片 + 两个特殊条目要 12 秒上下
+    await Promise.all(chunks.map(async chunk=>{
       const paths=chunk.map(votePath);
       const url=`${SERVER}/api/article?path=${encodeURIComponent(paths.join(','))}&type=${encodeURIComponent('reaction0,reaction1')}&lang=zh-CN`;
       const response=await fetch(url,{cache:'no-cache'});
@@ -44,8 +48,27 @@
         const row=data[index]||{};
         result.set(id,{likes:Math.max(0,num(row.reaction0)),dislikes:Math.max(0,num(row.reaction1))});
       });
-    }
+    }));
     return result;
+  }
+
+  function readCounterCache(){
+    try{
+      const raw=localStorage.getItem(CACHE_KEY);
+      const parsed=raw?JSON.parse(raw):null;
+      if(parsed&&parsed.at&&parsed.counters&&typeof parsed.counters==='object')return parsed;
+    }catch{}
+    return null;
+  }
+  function writeCounterCache(counters){
+    try{
+      const obj={};
+      for(const [id,c] of counters)obj[id]=[c.likes,c.dislikes];
+      localStorage.setItem(CACHE_KEY,JSON.stringify({at:Date.now(),counters:obj}));
+    }catch{}
+  }
+  function rowsFromCounters(list,counters){
+    return list.map(x=>{const c=counters.get(x.id)||{likes:0,dislikes:0};return {...x,...c,score:c.likes-c.dislikes}});
   }
 
   async function updateCounter(id,type,action){
@@ -178,28 +201,39 @@
     if(loading)return;
     loading=true;
     const status=$('morimensLoveRankingStatus');
-    if(status)status.textContent=ui('正在载入角色与投票数据……','Loading character and vote data…');
+    if(!initialized&&status)status.textContent=ui('正在载入角色与投票数据……','Loading character and vote data…');
     try{
       const characters=resolveCharacters();
       if(!characters.length)throw new Error(ui('角色资料尚未加载','Character data has not loaded yet'));
-      const counters=await getCounters(characters.map(x=>x.id));
-      rows=characters.map(x=>{const c=counters.get(x.id)||{likes:0,dislikes:0};return {...x,...c,score:c.likes-c.dislikes}});
-      for(const sp of specials){
-        try{
-          const specialCounters=await getCounters([sp.id]);
-          const c=specialCounters.get(sp.id)||{likes:0,dislikes:0};
-          rows.push({...sp,...c,score:c.likes-c.dislikes});
-        }catch(error){
-          console.warn(sp.name+' 投票计数加载失败，使用 0 票占位，不影响原榜单',error);
-          rows.push({...sp,likes:0,dislikes:0,score:0});
-        }
-      }
+      const all=[...characters,...specials];
+      const counters=await getCounters(all.map(x=>x.id));
+      rows=rowsFromCounters(all,counters);
       render();
       initialized=true;
+      writeCounterCache(counters);
     }catch(error){
       console.error('爱的节奏榜加载失败',error);
-      if(status)status.textContent=ui('爱的节奏榜加载失败，请稍后重试。','Failed to load Love Rhythm Ranking. Please try again later.');
+      if(!initialized&&status)status.textContent=ui('爱的节奏榜加载失败，请稍后重试。','Failed to load Love Rhythm Ranking. Please try again later.');
     }finally{loading=false}
+  }
+
+  function applyCounterCache(maxAge){
+    const cache=readCounterCache();
+    if(!cache)return false;
+    if(maxAge!=null&&Date.now()-cache.at>maxAge)return false;
+    const characters=resolveCharacters();
+    if(!characters.length)return false;
+    const all=[...characters,...specials];
+    const counters=new Map();
+    for(const x of all){
+      const c=cache.counters[x.id];
+      if(Array.isArray(c))counters.set(x.id,{likes:Math.max(0,num(c[0])),dislikes:Math.max(0,num(c[1]))});
+    }
+    if(counters.size<all.length)return false;
+    rows=rowsFromCounters(all,counters);
+    render();
+    initialized=true;
+    return true;
   }
 
   async function vote(id,nextVote){
@@ -260,6 +294,12 @@
   async function open(){
     injectStyle();ensureControls();bind();
     if(initialized){render();return}
+    // 有缓存先秒开，再按新鲜度决定要不要后台刷新
+    if(applyCounterCache(null)){
+      const cache=readCounterCache();
+      if(!cache||Date.now()-cache.at>CACHE_FRESH_MS)load();
+      return;
+    }
     await waitForData(30000);
     await load();
   }
@@ -277,4 +317,13 @@
   });
   window.addEventListener('morimens-love-ranking-open',open);
   if(location.hash==='#love')setTimeout(open,0);
+
+  // 首屏空闲后预取一次票数：工具页启动完成后由 morimens-tools.js 提前载入本模块，
+  // 数据就绪后自动拉一遍，用户点开「爱的节奏榜」时通常已经渲染好了。
+  (function schedulePrefetch(){
+    const run=()=>{if(!initialized&&!loading)load()};
+    const idle=()=>{if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:5000});else setTimeout(run,3000)};
+    if(window.MorimensData?.db?.records?.length)idle();
+    else window.addEventListener('morimens-data-ready',idle,{once:true});
+  })();
 })();

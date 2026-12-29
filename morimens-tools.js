@@ -91,7 +91,7 @@ function setupMorimensReplayShell(){
 /* 忘忘看报 · 标签懒加载：首页只显示标签卡片，点进标签后才按需加载该标签的模块与数据 */
 (()=>{
   'use strict';
-  const assetVersion="20261226.1";
+  const assetVersion="20261228.2";
   const $=id=>document.getElementById(id);
   const isEn=()=>{try{return localStorage.getItem('morimens.language')==='en'}catch{return false}};
   const ui=(zh,en)=>isEn()?en:zh;
@@ -272,10 +272,18 @@ function setupMorimensReplayShell(){
 
   function landingEl(){return $('morimensLanding')}
   function tabBarEl(){return $('morimensTabs')}
+  let loveWarmQueued=false;
+  function warmLoveTab(){
+    /* 用户进入标签视图后，空闲时预载「爱的节奏榜」并预取票数：落地页仍然什么都不预加载 */
+    if(loveWarmQueued)return;loveWarmQueued=true;
+    const run=()=>{ensureTab('love').catch(()=>{})};
+    if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:6000});else setTimeout(run,4000);
+  }
   function showTabView(){
     const landing=landingEl(),tabs=tabBarEl();
     if(landing)landing.hidden=true;
     if(tabs)tabs.hidden=false;
+    warmLoveTab();
   }
   function showLanding(){
     const landing=landingEl(),tabs=tabBarEl(),main=document.querySelector('main.wrap');

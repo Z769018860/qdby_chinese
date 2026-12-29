@@ -6,8 +6,8 @@
   <title>青灯不弈的个人站 · 汉化站</title>
   <link rel="stylesheet" href="styles.css?v=20261027.4" />
   <!-- Waline 样式不阻塞首屏：先打印态加载， onload 再切回 all -->
-  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" /></noscript>
+  <link rel="stylesheet" href="vendor/waline/waline.css?v=20261228.2" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="vendor/waline/waline.css?v=20261228.2" /></noscript>
   <link rel="preload" as="fetch" href="./data.json" crossorigin />
 </head>
 <body>
@@ -60,6 +60,10 @@
       <a class="siteNavItem" href="./videos.html">
         <span class="siteNavIcon" aria-hidden="true">🎬</span>
         <span class="siteNavText"><strong>视频站</strong><em>全站投稿 · 专栏归档</em></span>
+      </a>
+      <a class="siteNavItem" href="./guides.html">
+        <span class="siteNavIcon" aria-hidden="true">📖</span>
+        <span class="siteNavText"><strong>攻略站</strong><em>全结局 · 流程线路 · 收集</em></span>
       </a>
     </nav>
 
@@ -230,6 +234,7 @@
     <section class="panel updateLog" aria-labelledby="updateLogTitle">
       <h2 id="updateLogTitle">网站更新记录</h2>
       <ul class="updateList">
+        <li><time datetime="2026-12-28">2026-12-28</time>：新增「攻略站」标签页，与汉化站、视频站并列：游戏攻略从个人工具箱移入统一展示，并整合《Area-X》《X-note》《死刑前的心理咨询》《外星来信》《组长！怨念请查收！》《The Retrospection Of Tomorrow》《空盒子》《君王之塔》等攻略，支持按游戏名与类型搜索筛选。</li>
         <li><time datetime="2026-12-28">2026-12-28</time>：个人工具箱新增《太阳的葬礼》全中文攻略：7 个批次肖像推理、47 次合并 / 54 个姓名 / 90 条关系连线，含可交互的头像关系示意图（点头像看合并了哪些头像）。</li>
         <li><time datetime="2026-10-18">2026-10-18</time>：个人工具箱新增《囚笼之诗》全部 CG、成就与结局攻略。</li>
         <li><time datetime="2026-02-25">2026-02-25</time>：新增点赞与匿名留言功能。</li>
@@ -264,7 +269,7 @@
     <div class="muted">重要提示：本站为个人汉化汇总展示；请以原作者发布说明与授权范围为准。若链接失效或需要补档/更正信息，可通过友情链接联系我。</div>
   </footer>
 
-  <script type="module" src="app.js?v=20261227.1"></script>
+  <script type="module" src="app.js?v=20261228.2"></script>
 
   <script src="waline-anonymous-avatars.js?v=20260921.1" defer></script>
   <script src="waline-pagination.js?v=20260921.1" defer></script>
