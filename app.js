@@ -1,5 +1,5 @@
 import { mountToolbox } from "./toolbox.js";
-import { mountGuestbookWhenIdle } from "./guestbook.js?v=20261229.1";
+import { mountGuestbookWhenVisible } from "./guestbook.js?v=20261229.3";
 // app.js (ESM)
 // Data source: ./data.json
 
@@ -809,7 +809,7 @@ function rowHtml(r){
   let shot = `<div class="shotEmpty" title="无截图"></div>`;
   if(img){
     // 表格用小图（images/thumbs/*.webp），加载失败退回原图；点击放大仍取原图
-    const thumb = img.replace(/^images\/(.+?)\.(\w+)$/, "images/thumbs/$1.webp");
+    const thumb = img.replace(/^images\/(.+?)\.(\w+)$/, "images/thumbs/$1.webp") + "?v=20261229.3";
     shot = `
       <button class="shotBtn" data-img="${escapeHtml(img)}" title="点击放大">
         <img class="shot" src="${escapeHtml(thumb)}" alt="截图" width="92" height="58"
@@ -1026,7 +1026,6 @@ async function main(){
   state.messages = loadMessages();
   wireControls();
   mountToolbox();
-  mountGuestbookWhenIdle({ el: "#waline", fallbackEl: document.querySelector("#walineFallback") });
   initNdDialog();
   // 首屏优先：本地渲染表格不等任何远程接口
   await loadData();
@@ -1034,6 +1033,8 @@ async function main(){
   fillFilters();
   render();
   showBgArt();
+  // 等表格渲染完再观察留言板位置：提前挂观察器时页面还很短，会把留言客户端当首屏加载
+  mountGuestbookWhenVisible({ el: "#waline", fallbackEl: document.querySelector("#walineFallback") });
 
   // 远程留言状态与点赞数：后台补，回来再刷一遍
   tryLoadRemoteState().then(renderMessages).catch(()=>{});

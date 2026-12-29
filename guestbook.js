@@ -87,3 +87,13 @@ export function mountGuestbookWhenIdle(opts, timeout = 3000){
     setTimeout(() => { mountGuestbook(opts); }, 1500);
   }
 }
+
+/** 滚动到留言板附近再挂载：首屏表格不用替留言客户端（约 112KB JS + 16KB 接口）买单 */
+export function mountGuestbookWhenVisible(opts, rootMargin = '400px'){
+  const target = typeof opts?.el === 'string' ? document.querySelector(opts.el) : opts?.el;
+  if(!target || !('IntersectionObserver' in window)){ mountGuestbookWhenIdle(opts); return; }
+  let done = false;
+  const start = () => { if(done) return; done = true; io.disconnect(); mountGuestbook(opts); };
+  const io = new IntersectionObserver(entries => { if(entries.some(e => e.isIntersecting)) start(); }, { rootMargin });
+  io.observe(target);
+}
