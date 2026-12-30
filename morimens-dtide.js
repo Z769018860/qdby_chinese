@@ -28,7 +28,7 @@
   }
   const roleOrder=['Warden','Chorus','Assault'];
   const roleZh={Warden:'防御型',Chorus:'辅助型',Assault:'伤害型'};
-  const realmIconSrc=name=>'assets/morimens/realms-svg/'+(realmIcons[name]||'Icon_Career2_Hundun.webp').replace(/\.webp$/i,'.svg');
+  const realmIconSrc=name=>'assets/morimens/realms-icon/'+(realmIcons[name]||'Icon_Career2_Hundun.webp');
   function localAsset(src,kind){const raw=String(src||'');if(!raw)return '';const file=raw.split(/[\\/]/).pop().split('?')[0];if(kind==='wheel'&&/^Weapon_(Full|Mini)_/.test(file))return 'assets/morimens/wheels/'+(file.startsWith('Weapon_Mini_')?'Mini/':'')+file;if(kind==='creation'&&/^Icon_Creation_/.test(file))return 'assets/morimens/relics/'+file;if(kind==='covenant'&&/^Icon_Trinket_/.test(file))return 'assets/morimens/covenants/Icon/'+file;if(kind==='portrait'&&raw.startsWith('assets/'))return raw;return raw;}
   let manifest=null,season=null,stats=null,legacyStructured=null,aggregateMeta=null,activeSeasonEntry=null,awakenerMap=new Map(),rankByUid=new Map(),rankScoreByUid=new Map(),rankOverrideByUid=new Map(),rankOverrideScope=0,filtersReady=false,searchPerformed=false;
   let flatTeamsCache=null,analysisCache=null,seasonAssistHeatMax=0,seasonLoadToken=0,renderFrame=0;
@@ -314,9 +314,9 @@
     const status=$('morimensWalineStatus');
     try{
       if(!document.querySelector('link[data-morimens-waline]')){
-        const link=document.createElement('link');link.rel='stylesheet';link.href='vendor/waline/waline.css?v=20261228.2';link.dataset.morimensWaline='true';document.head.appendChild(link);
+        const link=document.createElement('link');link.rel='stylesheet';link.href='vendor/waline/waline.css?v=20261229.1';link.dataset.morimensWaline='true';document.head.appendChild(link);
       }
-      const [{init},{MORIMENS_EMOJI_PRESET},guestbookPath]=await Promise.all([import(new URL('./vendor/waline/waline.js?v=20261228.2',import.meta.url).href),import('./waline-morimens-emoji.js?v=20260920.2'),resolveGuestbookPath()]);
+      const [{init},{MORIMENS_EMOJI_PRESET},guestbookPath]=await Promise.all([import(new URL('./vendor/waline/waline.js?v=20261229.1',import.meta.url).href),import('./waline-morimens-emoji.js?v=20261229.1'),resolveGuestbookPath()]);
       commentsApp=init({el:'#morimensWaline',serverURL:'https://morimens.qingdengbuyi.top/api/waline',path:guestbookPath,lang:zh()?'zh-CN':'en-US',emoji:[MORIMENS_EMOJI_PRESET],meta:['nick','mail','link'],requiredMeta:[],login:'disable',wordLimit:300,pageSize:10,commentSorting:'latest'});
       commentsLoaded=true;
       if(status)status.remove();

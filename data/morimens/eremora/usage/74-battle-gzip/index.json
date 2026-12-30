@@ -7,8 +7,8 @@
   "revision": "51a3569975917f63e11854ddfee787063e3926a32930b40259684f166d9f362c",
   "generatedAt": "2026-12-08T01:31:00+08:00",
   "chunks": [
-    "data/morimens/eremora/usage/74-battle-gzip/chunk-000.b64",
-    "data/morimens/eremora/usage/74-battle-gzip/chunk-001.b64"
+    "data/morimens/eremora/usage/74-battle-gzip/chunk-000.txt",
+    "data/morimens/eremora/usage/74-battle-gzip/chunk-001.txt"
   ],
   "chunkSize": 600000,
   "compressedBytes": 799069,

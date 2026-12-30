@@ -165,13 +165,13 @@ def pack_battle(root: Path, battles: dict, generated_at: str, chunk_size: int = 
     """gzip + base64 chunks, same layout as the usage chunks (see morimens-dtide-loader.js)."""
     out_dir = root / DATA / "eremora/usage/69-postbug-battle-gzip"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("chunk-*.b64"):
+    for old in out_dir.glob("chunk-*.txt"):
         old.unlink()
     payload = json.dumps({"seasonId": SEASON, "battles": battles}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     comp = gzip.compress(payload, compresslevel=9, mtime=0)
     chunks = []
     for n, off in enumerate(range(0, len(comp), chunk_size)):
-        f = out_dir / f"chunk-{n:03d}.b64"
+        f = out_dir / f"chunk-{n:03d}.txt"
         f.write_text(base64.b64encode(comp[off:off + chunk_size]).decode("ascii") + "\n", encoding="ascii")
         chunks.append(f"{DATA}/eremora/usage/69-postbug-battle-gzip/{f.name}")
     dump_json(out_dir / "index.json", {
@@ -185,13 +185,13 @@ def pack_battle(root: Path, battles: dict, generated_at: str, chunk_size: int = 
 def pack_usage(root: Path, records: list, generated_at: str, chunk_size: int = 600_000):
     out_dir = root / DATA / "eremora/usage/69-postbug-gzip"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("chunk-*.b64"):
+    for old in out_dir.glob("chunk-*.txt"):
         old.unlink()
     payload = json.dumps({"seasonId": SEASON, "records": records}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     comp = gzip.compress(payload, compresslevel=9, mtime=0)
     chunks = []
     for n, off in enumerate(range(0, len(comp), chunk_size)):
-        f = out_dir / f"chunk-{n:03d}.b64"
+        f = out_dir / f"chunk-{n:03d}.txt"
         f.write_text(base64.b64encode(comp[off:off + chunk_size]).decode("ascii") + "\n", encoding="ascii")
         chunks.append(f"{DATA}/eremora/usage/69-postbug-gzip/{f.name}")
     index = {

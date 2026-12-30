@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-29 00:07",
+  "generated_at": "2026-12-30 00:06",
   "note": "重新分享得到的补档链接；平台的登录态来自本机客户端 cookie"
  },
  "games": {
@@ -18,7 +18,7 @@
      "bvid": "BV12uxqzwEY9",
      "bili_url": "https://www.bilibili.com/video/BV12uxqzwEY9",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜自恋囚笼 汉化补丁by青灯不弈.zip",
      "comment": {
       "aid": 115339853563059,
@@ -54,7 +54,7 @@
       "at": "2026-10-24 23:22"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜戏剧之爱 机翻汉化补丁by青灯不弈.zip"
     }
    }
@@ -62,27 +62,19 @@
   "COLOR☆COLLAR": {
    "links": {
     "quark": {
-     "url": "https://pan.quark.cn/s/11d0f1c49a21",
+     "url": "https://pan.quark.cn/s/e642cb295076",
      "pwd": "qdby",
-     "share_id": "f9a2cf17f1ea4f8b82261f16e318e7ca",
+     "share_id": "54b905c7931b4ee0a4572c3cc2222c57",
      "platform": "quark",
      "verified": true,
-     "check": "status=1 audit=0 viol=0",
+     "check": "status=1 audit=4 viol=0",
      "path": "/COLOR_COLLAR汉化补丁.zip",
-     "created_at": "2026-10-30 00:04",
+     "created_at": "2026-12-30 00:05",
      "bvid": "BV1bZUgBPEGz",
      "bili_url": "https://www.bilibili.com/video/BV1bZUgBPEGz",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
-     "checked_detail": "分享有效｜COLOR_COLLAR汉化补丁.zip",
-     "comment": {
-      "aid": 115601578133429,
-      "rpid": "322294215168",
-      "root": 283345963776,
-      "where": "reply",
-      "pinned": "UP主置顶",
-      "at": "2026-10-30 00:06"
-     }
+     "checked_at": "2026-12-30 00:00",
+     "checked_detail": "分享有效｜COLOR_COLLAR汉化补丁.zip"
     },
     "xunlei": {
      "url": "https://pan.xunlei.com/s/VP6kav9WfOOat5190yZobDlZA1?pwd=hmsd",
@@ -94,7 +86,7 @@
      "path": "/COLOR_COLLAR汉化补丁.zip",
      "created_at": "2026-11-19 05:41",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "note": "迅雷云盘补档（首次补链接）",
      "checked_detail": "分享有效（需提取码）｜永久有效｜COLOR_COLLAR汉化补丁.zip 52.8MB 2025-12-03 15:57 "
     }
@@ -116,35 +108,22 @@
      "bvid": "BV1u96wBxEak",
      "bili_url": "https://www.bilibili.com/video/BV1u96wBxEak",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）"
     },
     "quark": {
-     "url": "https://pan.quark.cn/s/3857bc04db6c",
+     "url": "https://pan.quark.cn/s/d64239e27944",
      "pwd": "qdby",
-     "share_id": "eee179ae217e459586c06d5ced358587",
+     "share_id": "f0137e3e388b4677ba067579041fc7e5",
      "platform": "quark",
      "verified": true,
      "check": "status=1 audit=4 viol=0",
      "path": "/不要抛下我 汉化补丁.zip",
-     "created_at": "2026-10-24 22:11",
+     "created_at": "2026-12-30 00:05",
      "bvid": "BV1u96wBxEak",
      "bili_url": "https://www.bilibili.com/video/BV1u96wBxEak",
-     "comment": {
-      "aid": 115978260186304,
-      "rpid": "327831173680",
-      "root": 290103459760,
-      "where": "reply",
-      "pinned": "UP主置顶",
-      "urls": [
-       "https://pan.baidu.com/s/1-BxNXthACrlqR8j5ZmHngw",
-       "https://pan.quark.cn/s/3857bc04db6c"
-      ],
-      "at": "2026-12-23 00:13",
-      "short": true
-     },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜不要抛下我 汉化补丁.zip"
     }
    }
@@ -172,7 +151,7 @@
       "at": "2026-10-24 23:23"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）"
     }
    }
@@ -200,7 +179,7 @@
       "at": "2026-10-24 23:23"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜meetherthere汉化补丁.zip"
     },
     "xunlei": {
@@ -213,7 +192,7 @@
      "path": "/汉化补丁补档/meet her there 汉化补丁.zip",
      "created_at": "2026-11-19 06:35",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 14894153,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -237,7 +216,7 @@
      "bvid": "BV1fz4y1K7zW",
      "bili_url": "https://www.bilibili.com/video/BV1fz4y1K7zW",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜灰姑娘现象 机翻汉化补丁.zip",
      "comment": {
       "aid": 575548092,
@@ -262,7 +241,7 @@
      "path": "/灰姑娘现象FD机翻润色补丁.zip",
      "created_at": "2026-11-19 05:41",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "note": "迅雷云盘补档（首次补链接）",
      "checked_detail": "分享有效（需提取码）｜永久有效｜灰姑娘现象FD机翻润色补丁.zip 704MB 2026-03-18 07:04 ",
      "comment": {
@@ -296,7 +275,7 @@
      "bvid": "BV1WH4y1D7U7",
      "bili_url": "https://www.bilibili.com/video/BV1WH4y1D7U7",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜灰姑娘现象FD机翻润色补丁.zip",
      "comment": {
       "aid": 960855184,
@@ -320,7 +299,7 @@
      "path": "/灰姑娘现象FD机翻润色补丁.zip",
      "created_at": "2026-12-28 18:49",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "note": "迅雷云盘补档（首次补链接）",
      "checked_detail": "分享有效（需提取码）｜永久有效｜灰姑娘现象FD机翻润色补丁.zip 704MB 2026-03-18 07:04 "
     }
@@ -351,7 +330,7 @@
       "at": "2026-10-24 23:24"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜人类保管库 汉化版.zip"
     }
    }
@@ -379,7 +358,7 @@
       "at": "2026-10-24 23:24"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜细思极恐的恐怖游戏 汉化版.zip"
     }
    }
@@ -407,7 +386,7 @@
       "at": "2026-10-24 23:24"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜并非兄妹的热病 汉化补丁.zip"
     }
    }
@@ -429,7 +408,7 @@
      "refit": "wrap",
      "size": 16645201,
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜舌头上的动物园 汉化补丁1.0.zip"
     },
     "baidu": {
@@ -460,7 +439,7 @@
       "at": "2026-10-24 23:25"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜深海的勿忘草 汉化补丁.zip"
     },
     "xunlei": {
@@ -473,7 +452,7 @@
      "path": "/汉化补丁补档/深海的勿忘草 汉化补丁.zip",
      "created_at": "2026-11-19 06:37",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 34623702,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -497,7 +476,7 @@
      "bvid": "BV1Gh4y1K75f",
      "bili_url": "https://www.bilibili.com/video/BV1Gh4y1K75f",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜水手服与命中注定之人 汉化补丁.zip",
      "comment": {
       "aid": 618063262,
@@ -522,7 +501,7 @@
      "path": "/汉化补丁补档/水手服与命中注定之人 汉化补丁.zip",
      "created_at": "2026-11-19 06:37",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 37923993,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -558,7 +537,7 @@
      "bvid": "BV1PgShBDEsc",
      "bili_url": "https://www.bilibili.com/video/BV1PgShBDEsc",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）",
      "comment": {
       "aid": 115652094330194,
@@ -589,7 +568,7 @@
       "at": "2026-10-24 23:25"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜惩罚之吻 汉化补丁"
     },
     "xunlei": {
@@ -602,7 +581,7 @@
      "path": "/惩罚之吻 汉化补丁.zip",
      "created_at": "2026-11-19 05:41",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "note": "迅雷云盘补档（首次补链接）",
      "checked_detail": "分享有效（需提取码）｜永久有效｜惩罚之吻 汉化补丁.zip 15.8MB 2025-12-03 15:58 "
     }
@@ -624,7 +603,7 @@
      "bvid": "BV1nqpLzXEe9",
      "bili_url": "https://www.bilibili.com/video/BV1nqpLzXEe9",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）",
      "comment": {
       "aid": 115194999145805,
@@ -656,7 +635,7 @@
       "at": "2026-10-24 23:26"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜HIKEBACK汉化完整版.zip"
     },
     "xunlei": {
@@ -669,7 +648,7 @@
      "path": "/汉化补丁补档/HIKEBACK 汉化补丁.zip",
      "created_at": "2026-11-19 07:27",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 75840203,
      "note": "从现存链接取回后上传迅雷（local）",
@@ -693,7 +672,7 @@
      "bvid": "BV1pN411k7sR",
      "bili_url": "https://www.bilibili.com/video/BV1pN411k7sR",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜ciel机翻补丁.zip",
      "comment": {
       "aid": 487194030,
@@ -718,7 +697,7 @@
      "path": "/汉化补丁补档/Magical Otoge Ciel 汉化补丁.zip",
      "created_at": "2026-11-19 06:41",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 125312912,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -754,7 +733,7 @@
      "bvid": "BV16C4y1271r",
      "bili_url": "https://www.bilibili.com/video/BV16C4y1271r",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜冬鸦何处去 机翻补丁.zip",
      "comment": {
       "aid": 790890367,
@@ -776,11 +755,11 @@
      "path": "/汉化补丁补档/冬鸦何处去 汉化补丁.zip",
      "created_at": "2026-11-19 06:43",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 412744261,
      "note": "从现存链接取回后上传迅雷（pool）",
-     "checked_detail": "分享有效（需提取码）",
+     "checked_detail": "分享有效（需提取码）｜永久有效｜冬鸦何处去 汉化补丁.zip 393.6MB 2026-11-19 06:43 ",
      "comment": {
       "aid": 790890367,
       "rpid": "324516099488",
@@ -802,7 +781,7 @@
      "bvid": "BV16C4y1271r",
      "bili_url": "https://www.bilibili.com/video/BV16C4y1271r",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）",
      "comment": {
       "aid": 790890367,
@@ -831,7 +810,7 @@
      "bvid": "BV1MH4y117qX",
      "bili_url": "https://www.bilibili.com/video/BV1MH4y117qX",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜MAMIYA 机翻润色补丁1.0.zip",
      "comment": {
       "aid": 964020944,
@@ -856,7 +835,7 @@
      "path": "/汉化补丁补档/MAMIYA 汉化补丁.zip",
      "created_at": "2026-11-19 06:52",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 962899256,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -892,7 +871,7 @@
      "bvid": "BV1j94czJEkt",
      "bili_url": "https://www.bilibili.com/video/BV1j94czJEkt",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜别吃收银员！ 汉化补丁.zip",
      "comment": {
       "aid": 115354332299302,
@@ -917,7 +896,7 @@
      "path": "/汉化补丁补档/别吃收银员！ 汉化补丁.zip",
      "created_at": "2026-11-19 07:27",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 219331274,
      "note": "从现存链接取回后上传迅雷（local）",
@@ -945,22 +924,19 @@
      "error": "errno=109 文件违规，无法分享"
     },
     "quark": {
-     "platform": "quark",
-     "url": "https://pan.quark.cn/s/e60d55414bfa",
+     "url": "https://pan.quark.cn/s/4b34567c83fc",
      "pwd": "qdby",
-     "bvid": "BV174wFzQEQy",
-     "bili_url": "https://www.bilibili.com/video/BV174wFzQEQy",
-     "share_id": "e60d55414bfa",
+     "share_id": "21e9e1a9c66e417db2d9f6bf8500e899",
+     "platform": "quark",
      "verified": true,
      "check": "status=1 audit=4 viol=0",
-     "path": "恶魔之心：被诅咒的试炼 汉化补丁（补档版）.zip",
-     "created_at": "2026-12-28 00:08",
-     "via": "salvage",
-     "refit": "wrap",
-     "size": 32006384,
+     "path": "/夸克上传文件/恶魔之心：被诅咒的试炼 汉化补丁（补档版）(1).zip",
+     "created_at": "2026-12-30 00:05",
+     "bvid": "BV174wFzQEQy",
+     "bili_url": "https://www.bilibili.com/video/BV174wFzQEQy",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
-     "checked_detail": "分享有效｜恶魔之心 被诅咒的试炼 汉化魔改补丁.zip"
+     "checked_at": "2026-12-30 00:00",
+     "checked_detail": "分享有效｜恶魔之心：被诅咒的试炼 汉化补丁（补档版）(1).zip"
     }
    }
   },
@@ -978,7 +954,7 @@
      "bvid": "BV1ziGw6zEsC",
      "bili_url": "https://www.bilibili.com/video/BV1ziGw6zEsC",
      "checked": "dead",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "来晚啦，该分享已被取消"
     },
     "quark": {
@@ -993,7 +969,7 @@
      "bvid": "BV1ziGw6zEsC",
      "bili_url": "https://www.bilibili.com/video/BV1ziGw6zEsC",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜替身谎言",
      "comment": {
       "aid": 117014152612105,
@@ -1022,7 +998,7 @@
      "bvid": "BV1ziGw6zEsC",
      "bili_url": "https://www.bilibili.com/video/BV1ziGw6zEsC",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）｜永久有效｜替身谎言 3项 2026-07-31 18:29 ",
      "comment": {
       "aid": 117014152612105,
@@ -1058,7 +1034,7 @@
      "refit": "wrap",
      "size": 10460600,
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜拍卖开始的五分钟后 汉化补丁by青灯不弈.zip"
     },
     "baidu": {
@@ -1089,7 +1065,7 @@
       "at": "2026-11-20 00:12"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜销魂罪人 机翻润色补丁.zip"
     },
     "xunlei": {
@@ -1102,7 +1078,7 @@
      "path": "/汉化补丁补档/销魂罪人 汉化补丁.zip",
      "created_at": "2026-11-19 06:48",
      "checked": "unknown",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 1443974405,
      "note": "从现存链接取回后上传迅雷（pool）",
@@ -1128,7 +1104,7 @@
      "bvid": "BV1yz421m7Dp",
      "bili_url": "https://www.bilibili.com/video/BV1yz421m7Dp",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）",
      "comment": {
       "aid": 1354464951,
@@ -1157,7 +1133,7 @@
      "bvid": "BV1S5411v7Hm",
      "bili_url": "https://www.bilibili.com/video/BV1S5411v7Hm",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜爱情寄生虫 汉化完整版.zip",
      "comment": {
       "aid": 453511227,
@@ -1185,7 +1161,7 @@
      "bvid": "BV1S5411v7Hm",
      "bili_url": "https://www.bilibili.com/video/BV1S5411v7Hm",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）",
      "comment": {
       "aid": 453511227,
@@ -1213,7 +1189,7 @@
      "bvid": "BV1S5411v7Hm",
      "bili_url": "https://www.bilibili.com/video/BV1S5411v7Hm",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）｜永久有效｜爱情寄生虫 汉化完整版.zip 304.2MB 2026-02-25 18:04 "
     }
    }
@@ -1231,9 +1207,9 @@
      "created_at": "2026-12-26 00:08",
      "bvid": null,
      "bili_url": null,
-     "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
-     "checked_detail": "分享有效｜与死神的约会 本体完整汉化版.zip",
+     "checked": "dead",
+     "checked_at": "2026-12-30 00:00",
+     "checked_detail": "分享已被封禁（文件涉及违规内容）",
      "site_direct": true
     },
     "xunlei": {
@@ -1246,7 +1222,7 @@
      "path": "/与死神的约会 本体完整汉化版.zip",
      "created_at": "2026-12-28 18:49",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "note": "迅雷云盘补档（首次补链接）",
      "checked_detail": "分享有效（需提取码）｜永久有效｜与死神的约会 本体完整汉化版.zip 929.3MB 2026-02-25 18:19 "
     }
@@ -1268,7 +1244,7 @@
      "bvid": "BV1Pz421971k",
      "bili_url": "https://www.bilibili.com/video/BV1Pz421971k",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）",
      "comment": {
       "aid": 1351303434,
@@ -1295,11 +1271,11 @@
      "path": "/汉化补丁补档/恶魔之心 汉化补丁.zip",
      "created_at": "2026-11-19 07:12",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 2766360,
      "note": "从现存链接取回后上传迅雷（pool）",
-     "checked_detail": "分享有效（需提取码）",
+     "checked_detail": "分享有效（需提取码）｜永久有效｜恶魔之心 汉化补丁.zip 2.6MB 2026-11-19 07:12 ",
      "comment": {
       "aid": 1351303434,
       "rpid": "327646876736",
@@ -1327,7 +1303,7 @@
      "bvid": "BV1Pz421971k",
      "bili_url": "https://www.bilibili.com/video/BV1Pz421971k",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜恶魔之心：被诅咒的试炼 汉化补丁（补档版）.zip",
      "comment": {
       "aid": 1351303434,
@@ -1370,7 +1346,7 @@
       "at": "2026-10-28 03:31"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜LF2汉化补丁.zip"
     },
     "xunlei": {
@@ -1383,7 +1359,7 @@
      "path": "/汉化补丁补档/Lost Friends 2 汉化补丁.zip",
      "created_at": "2026-11-19 06:36",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 26305845,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1407,7 +1383,7 @@
      "bvid": "BV1pTE66vEQ8",
      "bili_url": "https://www.bilibili.com/video/BV1pTE66vEQ8",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜情人节巧克力短篇 汉化补丁by青灯不弈.zip",
      "comment": {
       "aid": 116733520118898,
@@ -1437,7 +1413,7 @@
      "bvid": "BV1pTE66vEQ8",
      "bili_url": "https://www.bilibili.com/video/BV1pTE66vEQ8",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）",
      "comment": {
       "aid": 116733520118898,
@@ -1468,7 +1444,7 @@
      "bvid": "BV1SuS5BjEJN",
      "bili_url": "https://www.bilibili.com/video/BV1SuS5BjEJN",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜关于梦 汉化补丁.zip",
      "comment": {
       "aid": 115623891830968,
@@ -1493,9 +1469,9 @@
      "path": "/关于梦 汉化补丁.zip",
      "created_at": "2026-11-19 05:41",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "note": "迅雷云盘补档（首次补链接）",
-     "checked_detail": "分享有效（需提取码）",
+     "checked_detail": "分享有效（需提取码）｜永久有效｜关于梦 汉化补丁.zip 47.8MB 2025-12-03 15:57 ",
      "comment": {
       "aid": 115623891830968,
       "rpid": "326361369184",
@@ -1538,7 +1514,7 @@
       "at": "2026-10-28 03:32"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜暴走族夜怪 汉化补丁by青灯不弈.zip"
     }
    }
@@ -1569,7 +1545,7 @@
       "at": "2026-10-29 00:07"
      },
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜梦之门 汉化补丁v1.1by青灯不弈.zip"
     },
     "baidu": {
@@ -1584,7 +1560,7 @@
      "bvid": "BV1UW5E6zEfy",
      "bili_url": "https://www.bilibili.com/video/BV1UW5E6zEfy",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）",
      "comment": {
       "aid": 116549423726986,
@@ -1611,7 +1587,7 @@
      "bvid": "BV1LyJi6mEsh",
      "bili_url": "https://www.bilibili.com/video/BV1LyJi6mEsh",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜死刑前的心理咨询 汉化补丁by青灯不弈.zip",
      "comment": {
       "aid": 117456064547441,
@@ -1661,7 +1637,7 @@
      "bvid": "BV1BsPczfENe",
      "bili_url": "https://www.bilibili.com/video/BV1BsPczfENe",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜邻人 汉化补丁.zip",
      "comment": {
       "aid": 116166316003236,
@@ -1689,7 +1665,7 @@
      "path": "/汉化补丁补档/可怕的怪物 汉化补丁.zip",
      "created_at": "2026-11-19 06:12",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 66089904,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1711,11 +1687,11 @@
      "path": "/汉化补丁补档/缝缝补补的幸福 汉化补丁.zip",
      "created_at": "2026-11-19 06:01",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 57894347,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）"
+     "checked_detail": "分享有效（需提取码）｜永久有效｜缝缝补补的幸福 汉化补丁.zip 55.2MB 2026-11-19 07:09 "
     }
    }
   },
@@ -1733,7 +1709,7 @@
      "path": "/汉化补丁补档/Dear Virgin 汉化补丁.zip",
      "created_at": "2026-11-19 06:13",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 255434344,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1755,11 +1731,11 @@
      "path": "/汉化补丁补档/強伽羅学園 汉化补丁.zip",
      "created_at": "2026-11-19 06:16",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 1048936723,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）"
+     "checked_detail": "分享有效（需提取码）｜永久有效｜強伽羅学園 汉化补丁.zip 1000.3MB 2026-11-19 06:17 "
     }
    }
   },
@@ -1777,11 +1753,11 @@
      "path": "/汉化补丁补档/十二条船全抛 汉化补丁.zip",
      "created_at": "2026-11-19 06:17",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 194453046,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）"
+     "checked_detail": "分享有效（需提取码）｜永久有效｜十二条船全抛 汉化补丁.zip 185.4MB 2026-11-19 06:17 "
     }
    }
   },
@@ -1799,7 +1775,7 @@
      "path": "/汉化补丁补档/对鲸号的记录 汉化补丁.zip",
      "created_at": "2026-11-19 06:17",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 19624397,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1821,7 +1797,7 @@
      "path": "/汉化补丁补档/人格修理师 汉化补丁.zip",
      "created_at": "2026-11-19 06:18",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 56428029,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1843,7 +1819,7 @@
      "path": "/汉化补丁补档/对AI的审问 汉化补丁.zip",
      "created_at": "2026-11-19 06:18",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 29254272,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1865,7 +1841,7 @@
      "path": "/汉化补丁补档/NENE 汉化补丁.zip",
      "created_at": "2026-11-19 06:19",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 197940187,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1887,7 +1863,7 @@
      "path": "/汉化补丁补档/trapped with jester 汉化补丁.zip",
      "created_at": "2026-11-19 06:19",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 23528062,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1909,7 +1885,7 @@
      "path": "/汉化补丁补档/sweetest Valentine 汉化补丁.zip",
      "created_at": "2026-11-19 06:20",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 138750601,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1931,7 +1907,7 @@
      "path": "/汉化补丁补档/魔王是我的 汉化补丁.zip",
      "created_at": "2026-11-19 06:20",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 24866217,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1953,11 +1929,11 @@
      "path": "/汉化补丁补档/我此生已逝 汉化补丁.zip",
      "created_at": "2026-11-19 06:21",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 96734065,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）"
+     "checked_detail": "分享有效（需提取码）｜永久有效｜我此生已逝 汉化补丁.zip 92.3MB 2026-11-19 06:21 "
     }
    }
   },
@@ -1975,7 +1951,7 @@
      "path": "/汉化补丁补档/CLASSMATES 汉化补丁.zip",
      "created_at": "2026-11-19 06:22",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 225615422,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -1997,11 +1973,11 @@
      "path": "/汉化补丁补档/Dark Nights 汉化补丁.zip",
      "created_at": "2026-11-19 06:23",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 262418846,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）"
+     "checked_detail": "分享有效（需提取码）｜永久有效｜Dark Nights 汉化补丁.zip 250.3MB 2026-11-19 06:23 "
     }
    }
   },
@@ -2019,7 +1995,7 @@
      "path": "/汉化补丁补档/dead plate 汉化补丁.zip",
      "created_at": "2026-11-19 06:26",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 1012448136,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -2041,11 +2017,11 @@
      "path": "/汉化补丁补档/Elevator Hitch 汉化补丁.zip",
      "created_at": "2026-11-19 06:29",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 636969160,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）"
+     "checked_detail": "分享有效（需提取码）｜永久有效｜Elevator Hitch 汉化补丁.zip 607.5MB 2026-11-19 06:31 "
     }
    }
   },
@@ -2063,7 +2039,7 @@
      "path": "/汉化补丁补档/Cold Front 汉化补丁.zip",
      "created_at": "2026-11-19 06:31",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 611029160,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -2085,11 +2061,11 @@
      "path": "/汉化补丁补档/Eloquent Countenance 汉化补丁.zip",
      "created_at": "2026-11-19 06:35",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 981355221,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）"
+     "checked_detail": "分享有效（需提取码）｜永久有效｜Eloquent Countenance 汉化补丁.zip 935.9MB 2026-11-19 06:35 "
     }
    }
   },
@@ -2107,7 +2083,7 @@
      "path": "/汉化补丁补档/Line 88 汉化补丁.zip",
      "created_at": "2026-11-19 06:35",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 19432,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -2129,11 +2105,11 @@
      "path": "/汉化补丁补档/相反的理想主义 汉化补丁.zip",
      "created_at": "2026-11-19 06:37",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 181869332,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）"
+     "checked_detail": "分享有效（需提取码）｜永久有效｜相反的理想主义 汉化补丁.zip 173.4MB 2026-11-19 06:37 "
     }
    }
   },
@@ -2151,7 +2127,7 @@
      "path": "/汉化补丁补档/seekL 汉化补丁.zip",
      "created_at": "2026-11-19 06:38",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 25806819,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -2173,11 +2149,11 @@
      "path": "/汉化补丁补档/不速之死 汉化补丁.zip",
      "created_at": "2026-11-19 06:41",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 865656222,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）"
+     "checked_detail": "分享有效（需提取码）｜永久有效｜不速之死 汉化补丁.zip 825.6MB 2026-11-19 06:41 "
     }
    }
   },
@@ -2195,11 +2171,11 @@
      "path": "/汉化补丁补档/Birla_NNN 汉化补丁.zip",
      "created_at": "2026-11-19 06:41",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 318806,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）"
+     "checked_detail": "分享有效（需提取码）｜永久有效｜Birla_NNN 汉化补丁.zip 311.3KB 2026-11-19 06:41 "
     }
    }
   },
@@ -2217,7 +2193,7 @@
      "path": "/汉化补丁补档/杀死公主 汉化补丁.zip",
      "created_at": "2026-11-19 06:44",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 34813227,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -2239,7 +2215,7 @@
      "path": "/汉化补丁补档/BUSTAFELLOWS 汉化补丁.zip",
      "created_at": "2026-11-19 06:52",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 32757813,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -2261,7 +2237,7 @@
      "path": "/汉化补丁补档/Lost Friends1-DisappeardName- 汉化补丁.zip",
      "created_at": "2026-11-19 06:56",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 47740684,
      "note": "从现存链接取回后上传迅雷（baidu）",
@@ -2283,11 +2259,11 @@
      "path": "/汉化补丁补档/純正優男Sweet&Bitter 汉化补丁.zip",
      "created_at": "2026-11-19 07:10",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 193281506,
      "note": "从现存链接取回后上传迅雷（baidu）",
-     "checked_detail": "分享有效（需提取码）",
+     "checked_detail": "分享有效（需提取码）｜永久有效｜純正優男Sweet&Bitter 汉化补丁.zip 184.3MB 2026-11-19 07:11 ",
      "comment": {
       "aid": 268360195,
       "rpid": "326957894672",
@@ -2313,7 +2289,7 @@
      "bvid": "BV15Y411z7MY",
      "bili_url": "https://www.bilibili.com/video/BV15Y411z7MY",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）",
      "comment": {
       "aid": 268360195,
@@ -2344,7 +2320,7 @@
      "path": "/汉化补丁补档/恶魔之心：猎人 汉化补丁.zip",
      "created_at": "2026-11-19 07:12",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "via": "fetchfill",
      "size": 1150053,
      "note": "从现存链接取回后上传迅雷（pool）",
@@ -2370,7 +2346,7 @@
      "bvid": "BV1Sx4y1m7tp",
      "bili_url": "https://www.bilibili.com/video/BV1Sx4y1m7tp",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效（需提取码）",
      "comment": {
       "aid": 1001944783,
@@ -2397,7 +2373,7 @@
      "bvid": "BV1y1CJzxE9N",
      "bili_url": "https://www.bilibili.com/video/BV1y1CJzxE9N",
      "checked": "ok",
-     "checked_at": "2026-12-29 00:01",
+     "checked_at": "2026-12-30 00:00",
      "checked_detail": "分享有效｜三个愿望。汉化版by青灯不弈.zip"
     }
    }

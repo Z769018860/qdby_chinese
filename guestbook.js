@@ -10,8 +10,8 @@ export const GUESTBOOK_PATH = '/qdby_chinese';
 //   · 3.18.0 起客户端要求评论分页响应必须带 totalPages，兼容层没返回就会抛
 //     "Invalid comment response"，留言列表整块渲染不出来；3.17.0 不做这项校验。
 //   · unpkg 在国内又慢又不稳（330KB 实测 11 秒），本地文件走站点自身缓存快得多。
-const WALINE_CLIENT = new URL('./vendor/waline/waline.js?v=20261228.2', import.meta.url).href;
-const WALINE_CSS = new URL('./vendor/waline/waline.css?v=20261228.2', import.meta.url).href;
+const WALINE_CLIENT = new URL('./vendor/waline/waline.js?v=20261229.1', import.meta.url).href;
+const WALINE_CSS = new URL('./vendor/waline/waline.css?v=20261229.1', import.meta.url).href;
 
 export async function resolveGuestbookPath(){
   return GUESTBOOK_PATH;
@@ -54,7 +54,7 @@ export async function mountGuestbook({ el, fallbackEl } = {}){
   try{
     const [{ init }, { MORIMENS_EMOJI_PRESET }, guestbookPath] = await Promise.all([
       import(WALINE_CLIENT),
-      import('./waline-morimens-emoji.js?v=20260920.2'),
+      import('./waline-morimens-emoji.js?v=20261229.1'),
       resolveGuestbookPath(),
     ]);
     // 结构 IMG 也可能被 lazysizes 之类处理过，这里只做最基础初始化
@@ -86,4 +86,14 @@ export function mountGuestbookWhenIdle(opts, timeout = 3000){
   }else{
     setTimeout(() => { mountGuestbook(opts); }, 1500);
   }
+}
+
+/** 滚动到留言板附近再挂载：首屏表格不用替留言客户端（约 112KB JS + 16KB 接口）买单 */
+export function mountGuestbookWhenVisible(opts, rootMargin = '400px'){
+  const target = typeof opts?.el === 'string' ? document.querySelector(opts.el) : opts?.el;
+  if(!target || !('IntersectionObserver' in window)){ mountGuestbookWhenIdle(opts); return; }
+  let done = false;
+  const start = () => { if(done) return; done = true; io.disconnect(); mountGuestbook(opts); };
+  const io = new IntersectionObserver(entries => { if(entries.some(e => e.isIntersecting)) start(); }, { rootMargin });
+  io.observe(target);
 }

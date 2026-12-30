@@ -1,5 +1,5 @@
 (() => {
-  const VERSION = '20260921.1';
+  const VERSION = '20261229.1';
   const STORAGE_KEY = 'qdby.waline.avatar.v1';
   const script = document.currentScript;
   const scriptURL = script?.src || new URL('waline-anonymous-avatars.js', location.href).href;

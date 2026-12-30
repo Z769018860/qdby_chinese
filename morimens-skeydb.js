@@ -32,6 +32,7 @@
   const types={ASSAULT:'伤害型',WARDEN:'防御型',CHORUS:'辅助型'};
   // 2.7.0 起新增「本源」稀有度（SKeyDB 写作 Genesis），中文服叫本源
   const rarities={GENESIS:'本源'};
+  const ASSET_VERSION='20261229.1';
   const ART_SLUG_GUARD={'awakener-0014':'doresain','awakener-0053':'winkle'};
 
   function identityFor(rec){return identityDb?.bySkeydbId?.[rec?.id]||null}
@@ -42,7 +43,7 @@
     if(live)console.warn('Ignored mismatched Morimens zh mapping',rec.id,rec.name,live.name,live.englishName);
     return seed;
   }
-  function assetVersion(){return encodeURIComponent(db?.source?.syncedAt||db?.source?.commit||'current')}
+  function assetVersion(){return ASSET_VERSION}/* 图片内容稳定，固定版本号避免每日同步导致全量图片缓存失效；替换图片内容时手动更新 */
   function localSlugFor(rec){return String(ART_SLUG_GUARD[rec?.id]||rec?.assetSlug||'').split(/[\\/]/).pop().replace(/\.[^.]+$/,'').trim()}
   function assetFor(rec,kind){
     if(!rec)return '';
@@ -167,7 +168,7 @@
   function render(rec,random=false){
     if(!rec)return;current=rec;const loc=localizedProfile(rec),quotes=allQuotes(rec);quoteIndex=hash(`${todayKey()}-${rec.id}`)%Math.max(1,quotes.length);
     const portrait=$('fortunePortrait');if(portrait){const src=assetFor(rec,'card');portrait.src=src;portrait.hidden=!src;portrait.dataset.awakenerId=rec.id;portrait.dataset.assetSlug=localSlugFor(rec);portrait.alt=`${loc.name} ${isZh()?'完整角色立绘':'full character illustration'}`;portrait.onerror=()=>{portrait.hidden=true}}
-    const realmBadge=$('fortuneRealmBadge'),realmIcon=$('fortuneRealmIcon'),realmName=$('fortuneRealmName'),realmKey=Object.keys(realms).find(key=>String(rec.realm||'').toUpperCase()===key)||Object.keys(realms).find(key=>realms[key]===loc.realm);if(realmBadge&&realmIcon&&realmName&&realmKey){realmIcon.hidden=false;realmIcon.src=`assets/morimens/realms-svg/Icon_Career2_${realmIcons[realmKey]}.svg`;realmIcon.alt=isZh()?`${loc.realm}界域`:`${loc.realm} Realm`;realmName.textContent=loc.realm;realmBadge.hidden=false;realmIcon.onerror=()=>{realmIcon.hidden=true;let fallback=realmBadge.querySelector('.fortuneRealmFallback');if(!fallback){fallback=document.createElement('span');fallback.className='fortuneRealmFallback';realmBadge.insertBefore(fallback,realmName)}fallback.textContent=isZh()?(realmMarks[realmKey]||'域'):(String(realmKey||'R').slice(0,1));fallback.title=isZh()?`${loc.realm}界域`:`${loc.realm} Realm`}}else if(realmBadge)realmBadge.hidden=true;
+    const realmBadge=$('fortuneRealmBadge'),realmIcon=$('fortuneRealmIcon'),realmName=$('fortuneRealmName'),realmKey=Object.keys(realms).find(key=>String(rec.realm||'').toUpperCase()===key)||Object.keys(realms).find(key=>realms[key]===loc.realm);if(realmBadge&&realmIcon&&realmName&&realmKey){realmIcon.hidden=false;realmIcon.src=`assets/morimens/realms-icon/Icon_Career2_${realmIcons[realmKey]}.webp`;realmIcon.alt=isZh()?`${loc.realm}界域`:`${loc.realm} Realm`;realmName.textContent=loc.realm;realmBadge.hidden=false;realmIcon.onerror=()=>{realmIcon.hidden=true;let fallback=realmBadge.querySelector('.fortuneRealmFallback');if(!fallback){fallback=document.createElement('span');fallback.className='fortuneRealmFallback';realmBadge.insertBefore(fallback,realmName)}fallback.textContent=isZh()?(realmMarks[realmKey]||'域'):(String(realmKey||'R').slice(0,1));fallback.title=isZh()?`${loc.realm}界域`:`${loc.realm} Realm`}}else if(realmBadge)realmBadge.hidden=true;
     const wheel=canonicalWheel(wheelFor(rec,random)),wheelName=wheel?.displayName||(isZh()?'命轮数据校验失败':'Wheel data unavailable'),wheelArt=wheelArtFor(wheel);const wheelImage=$('fortuneWheelPortrait');if(wheelImage){wheelImage.src=wheelArt;wheelImage.hidden=!wheelArt;wheelImage.dataset.wheelId=wheel?.id||'';wheelImage.alt=`${wheelName} ${isZh()?'完整命轮立绘':'full wheel illustration'}`;wheelImage.onerror=()=>{wheelImage.hidden=true}}
     // 卡片改版后标题 id 是 fortuneTitle（旧 fortuneName 已不存在），两处都写，避免「今日唤醒体」不更新
     for(const tid of ['fortuneTitle','fortuneName']){const el=$(tid);if(el){el.textContent=loc.name;el.dataset.awakenerId=rec.id}}const mascot=$('morimensMascot');if(mascot){mascot.alt=loc.name;mascot.title=loc.name}
