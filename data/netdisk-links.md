@@ -4,9 +4,9 @@
 
 > 仅供维护使用，**不在汉化主页上展示**。
 
-- 生成时间：2026-12-30 00:08
+- 生成时间：2026-12-31 00:07
 - 收录游戏 67 个，网盘链接 207 条（去重 201 条）
-- 状态：有效 108 ／ 失效 98 ／ 待确认 1
+- 状态：有效 109 ／ 失效 98 ／ 待确认 0
 
 ## 平台分布
 
@@ -14,7 +14,7 @@
 | --- | ---: | ---: | ---: | ---: |
 | 百度网盘 | 57 | 21 | 0 | 78 |
 | 夸克网盘 | 14 | 55 | 0 | 69 |
-| 迅雷云盘 | 19 | 0 | 1 | 20 |
+| 迅雷云盘 | 20 | 0 | 0 | 20 |
 | 城通网盘 | 6 | 5 | 0 | 11 |
 | 123云盘 | 0 | 10 | 0 | 10 |
 | UC网盘 | 1 | 7 | 0 | 8 |
@@ -236,7 +236,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 城通网盘 | https://url08.ctfile.com/f/65517308-8448495775-8f3108?p=1528 | 1528 | 视频简介 | ✅ 有效 | 分享有效｜自恋囚笼 汉化补丁by青灯不弈.zip 227.05 MB2025-10-09 |
 | 2 | 百度网盘 | https://pan.baidu.com/s/1BZ7NmTX-N-qAtTWo9meH4w?pwd=iu8b | iu8b | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOfYSx__7tQXw3AlHpHCFpQBA1?pwd=6ans# | 6ans | 视频简介 | ⚠️ 待确认 | 页面状态无法判定 |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOfYSx__7tQXw3AlHpHCFpQBA1?pwd=6ans# | 6ans | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜自恋囚笼 汉化补丁by青灯不弈.zip 227MB 2025-12-03 17:07 |
 | 4 | 夸克网盘 | https://pan.quark.cn/s/fb7d7e01f866 | U44Z | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 5 | 夸克网盘 | https://pan.quark.cn/s/8364570fa481 | Uurz | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 6 | 腾讯微云 | https://share.weiyun.com/05WlFxr6 | 8x8jzi | 视频简介 | ✅ 有效 | 分享有效｜自恋囚笼 汉化补丁by青灯不弈.zip 2025年10月09日 227.05 MB |
@@ -423,7 +423,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 城通网盘 | https://url08.ctfile.com/f/65517308-8452140339-7cfe4e?p=1528 | 1528 | 视频简介 | ✅ 有效 | 分享有效｜人类保管库 汉化版.zip 137.26 MB2025-10-14 |
 | 2 | 123云盘 | https://www.123865.com/s/ootDVv-t8jov?pwd=nJnu# | nJnu | 视频简介 | ❌ 失效 | UP 主贴错：该 123 分享实为《细思极恐的恐怖游戏 汉化版.zip》，不是本作（本作的微云/城通链接正常） |
-| 3 | 腾讯微云 | https://share.weiyun.com/3sblmV9F | NjAj | 视频简介 | ✅ 有效 | 分享有效｜人类保管库 汉化版.zip 2025年10月14日 137.26 MB |
+| 3 | 腾讯微云 | https://share.weiyun.com/3sblmV9F | NjAj | 视频简介 | ✅ 有效 | 分享有效 |
 | 4 | 夸克网盘 | https://pan.quark.cn/s/00dffb67943b | NjAj | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 
 ### 细思极恐的恐怖游戏
@@ -767,7 +767,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/1KBjc7WT1ya1ptOmWS0l2SA?pwd=ur5j | ur5j | 视频简介 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/14e3bebe2f45 | jiyj | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP43aDVHIUFIXuga6fe-IRJoA1# | skdr | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜拍卖开始的五分钟后 汉化补丁by青灯不弈.zip 10MB 2026-10-16 20:03 |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP43aDVHIUFIXuga6fe-IRJoA1# | skdr | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 4 | UC网盘 | https://drive.uc.cn/s/d890c62374494 | aePj | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 5 | 蓝奏云 | https://wwanu.lanzoue.com/iJbaA4c89rde | ei6b | 视频简介 | ✅ 有效 | 分享有效｜10.0 M |
 | 6 | 百度网盘 | https://pan.baidu.com/s/1DXZw23vf3N-IG5iniB6AcQ | qdby | UP主评论区补充 | ❌ 失效 | 来晚啦，该分享已被取消 |
@@ -819,5 +819,5 @@ _未提取到网盘链接。_
 | # | 平台 | 链接 | 提取码 | 来源 | 状态 | 说明 |
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 夸克网盘 | https://pan.quark.cn/s/329c4928a556 | 3Np3 | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 2 | 迅雷云盘 | https://pan.xunlei.com/s/VP8XUWXlAFDikCLMefppPnGvA1?pwd=bpty | bpty | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜三个愿望。汉化版by青灯不弈(1).zip 141.7MB 2026-12-11 08:25 |
+| 2 | 迅雷云盘 | https://pan.xunlei.com/s/VP8XUWXlAFDikCLMefppPnGvA1?pwd=bpty | bpty | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 3 | 百度网盘 | https://pan.baidu.com/s/1oiru9Xx9_uOPnzRchXCN9A?pwd=4au4 | 4au4 | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
