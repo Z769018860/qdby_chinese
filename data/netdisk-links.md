@@ -4,7 +4,7 @@
 
 > 仅供维护使用，**不在汉化主页上展示**。
 
-- 生成时间：2027-01-01 00:10
+- 生成时间：2027-01-02 00:09
 - 收录游戏 67 个，网盘链接 207 条（去重 201 条）
 - 状态：有效 109 ／ 失效 98 ／ 待确认 0
 
@@ -546,7 +546,7 @@ _未提取到网盘链接。_
 | # | 平台 | 链接 | 提取码 | 来源 | 状态 | 说明 |
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/1jAimzdUD4aCQIRvsZZnXeQ?pwd=l5zo | l5zo | 视频简介 | ❌ 失效 | 来晚啦，该分享已被取消 |
-| 2 | 迅雷云盘 | https://pan.xunlei.com/s/VOmFlnMQuNyWGoD8c6c6jjzxA1# | cgpw | UP主评论区补充 | ✅ 有效 | 分享有效（需提取码） |
+| 2 | 迅雷云盘 | https://pan.xunlei.com/s/VOmFlnMQuNyWGoD8c6c6jjzxA1# | cgpw | UP主评论区补充 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜爱情寄生虫 汉化完整版.zip 304.2MB 2026-02-25 18:04 |
 
 ### 对，现在骂人是犯规……惩罚之吻……要来咯（笑）
 
@@ -726,7 +726,7 @@ _未提取到网盘链接。_
 | 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOwqPQU1hyfxAii1mCw0LVNTA1# | ypz5 | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜梦之门 汉化补丁v1.1by青灯不弈.zip 43.9MB 2026-07-06 15:50 |
 | 4 | 百度网盘 | https://pan.baidu.com/s/1viVsipJI6GcrsUR_kb6jvQ?pwd=vu7q | vu7q | 置顶评论 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 5 | 夸克网盘 | https://pan.quark.cn/s/d727e34ead20?pwd=RSW6 | RSW6 | 置顶评论 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 6 | 迅雷云盘 | https://pan.xunlei.com/s/VOsG4aIEXvegNNo9MQgXuNthA1# | pdu5 | 置顶评论 | ✅ 有效 | 分享有效（需提取码） |
+| 6 | 迅雷云盘 | https://pan.xunlei.com/s/VOsG4aIEXvegNNo9MQgXuNthA1# | pdu5 | 置顶评论 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜梦之门（冬弥雪） 汉化补丁by青灯不弈.zip 43.9MB 2026-05-10 16:50 |
 | 7 | UC网盘 | https://drive.uc.cn/s/874242a1ffa44 | CC5B | 置顶评论 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 8 | 百度网盘 | https://pan.baidu.com/s/1Sk67xbjZbziK63wRPFIMCQ?pwd=ry7r | ry7r | 置顶评论 | ✅ 有效 | 分享有效（需提取码） |
 | 9 | 迅雷云盘 | https://pan.xunlei.com/s/VOsG37JWLGwjOcLEBy26L1yHA1# | upat | 置顶评论 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜梦之门 汉化备份.zip 340.9MB 2026-05-10 16:45 |
@@ -767,7 +767,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/1KBjc7WT1ya1ptOmWS0l2SA?pwd=ur5j | ur5j | 视频简介 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/14e3bebe2f45 | jiyj | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP43aDVHIUFIXuga6fe-IRJoA1# | skdr | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜拍卖开始的五分钟后 汉化补丁by青灯不弈.zip 10MB 2026-10-16 20:03 |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP43aDVHIUFIXuga6fe-IRJoA1# | skdr | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
 | 4 | UC网盘 | https://drive.uc.cn/s/d890c62374494 | aePj | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 5 | 蓝奏云 | https://wwanu.lanzoue.com/iJbaA4c89rde | ei6b | 视频简介 | ✅ 有效 | 分享有效｜10.0 M |
 | 6 | 百度网盘 | https://pan.baidu.com/s/1DXZw23vf3N-IG5iniB6AcQ | qdby | UP主评论区补充 | ❌ 失效 | 来晚啦，该分享已被取消 |
