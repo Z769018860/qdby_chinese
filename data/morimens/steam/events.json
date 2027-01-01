@@ -1,7 +1,17 @@
 {
  "source": "Steam community announcements (ISteamNews GetNewsForApp, app 3052450); times are UTC+8 as stated in the announcements",
- "fetchedAt": "2026-12-30T10:57:49.744Z",
+ "fetchedAt": "2026-12-31T11:17:48.307Z",
  "posts": [
+  {
+   "title": "📜 V2.7.1 Version Outlook",
+   "date": "2026-12-31",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463781064"
+  },
+  {
+   "title": "🎧 V2.7.1 Radio Drama - A Billion Lonely Voices",
+   "date": "2026-12-31",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463780911"
+  },
   {
    "title": "🌃 V2.7.1 Encore",
    "date": "2026-12-29",
