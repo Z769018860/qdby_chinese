@@ -4,16 +4,16 @@
 
 > 仅供维护使用，**不在汉化主页上展示**。
 
-- 生成时间：2027-01-02 00:09
+- 生成时间：2027-01-03 00:08
 - 收录游戏 67 个，网盘链接 207 条（去重 201 条）
-- 状态：有效 109 ／ 失效 98 ／ 待确认 0
+- 状态：有效 105 ／ 失效 102 ／ 待确认 0
 
 ## 平台分布
 
 | 平台 | 有效 | 失效 | 待确认 | 合计 |
 | --- | ---: | ---: | ---: | ---: |
-| 百度网盘 | 57 | 21 | 0 | 78 |
-| 夸克网盘 | 14 | 55 | 0 | 69 |
+| 百度网盘 | 56 | 22 | 0 | 78 |
+| 夸克网盘 | 11 | 58 | 0 | 69 |
 | 迅雷云盘 | 20 | 0 | 0 | 20 |
 | 城通网盘 | 6 | 5 | 0 | 11 |
 | 123云盘 | 0 | 10 | 0 | 10 |
@@ -65,6 +65,9 @@
 | 舌头上的动物园 | 夸克网盘 | https://pan.quark.cn/s/246f4d295926?pwd=XiEz | 分享已被封禁（文件涉及违规内容） |
 | 舌头上的动物园 | UC网盘 | https://drive.uc.cn/s/d05786e3dbc84 | 分享已被封禁（文件涉及违规内容） |
 | 舌头上的动物园 | 百度网盘 | https://pan.baidu.com/s/1oDNRBPmxr_KjnppmdGX4Og?pwd=5mkx | 来晚啦，该分享已被取消 |
+| 舌头上的动物园 | 夸克网盘 | https://pan.quark.cn/s/eb883bd35774 | 分享已被封禁（文件涉及违规内容） |
+| 舌头上的动物园 | 夸克网盘 | https://pan.quark.cn/s/9017a1a34985 | 分享已被封禁（文件涉及违规内容） |
+| 舌头上的动物园 | 夸克网盘 | https://pan.quark.cn/s/fcfea3a0844a | 分享已被封禁（文件涉及违规内容） |
 | 暴走族怪谈大会 再归 | 夸克网盘 | https://pan.quark.cn/s/b1670df90436?pwd=aeTt | 分享已被封禁（文件涉及违规内容） |
 | 暴走族怪谈大会 再归 | 夸克网盘 | https://pan.quark.cn/s/980575fd2e8e | 分享已被封禁（文件涉及违规内容） |
 | Lost Friends 2 | 夸克网盘 | https://pan.quark.cn/s/0cc65915c309 | 分享已被封禁（文件涉及违规内容） |
@@ -79,6 +82,7 @@
 | 对，现在骂人是犯规……惩罚之吻……要来咯（笑） | 城通网盘 | https://drfs.ctcontents.com/file/65517308/8531361019/e55a70/%E6%83%A9%E7%BD%9A%E4%B9%8B%E5%90%BB%20%E6%B1%89%E5%8C%96%E8%A1%A5%E4%B8%81.zip | 文件不存在或已被删除 |
 | HIKEBACK | 百度网盘 | https://pan.baidu.com/s/1HYbELL2mt7A9AbfY8BYKtg?pwd=6ydw | 来晚啦，该分享已被取消 |
 | HIKEBACK | 夸克网盘 | https://pan.quark.cn/s/c3635ad46422 | 分享已被封禁（文件涉及违规内容） |
+| HIKEBACK | 百度网盘 | https://pan.baidu.com/s/1gn3U07hd5yLbuzf3RSkGgw | 来晚啦，该分享已被取消 |
 | 恶魔之心 | 百度网盘 | https://pan.baidu.com/s/1Bu3lcAQK7pdPbSMvhIWoqg?pwd=0nnn | 来晚啦，该分享已被取消 |
 | 恶魔之心：猎人 | 百度网盘 | https://pan.baidu.com/s/1A_tJhr1VxYqKGUdREKgr5g?pwd=gkln | 来晚啦，该分享已被取消 |
 | Magical Otoge Ciel | 夸克网盘 | https://pan.quark.cn/s/03c50cd0bb46 | 分享已被封禁（文件涉及违规内容） |
@@ -474,9 +478,9 @@ _未提取到网盘链接。_
 | 3 | 迅雷云盘 | https://pan.xunlei.com/s/VOiITcGJud8b9aFLSLFdI1nRA1# | cejm | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜舌头上的动物园 汉化补丁1.0.zip 15.9MB 2026-01-06 21:23 |
 | 4 | UC网盘 | https://drive.uc.cn/s/d05786e3dbc84 | 4xEq | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 5 | 百度网盘 | https://pan.baidu.com/s/1oDNRBPmxr_KjnppmdGX4Og?pwd=5mkx | 5mkx | 置顶评论 | ❌ 失效 | 来晚啦，该分享已被取消 |
-| 6 | 夸克网盘 | https://pan.quark.cn/s/eb883bd35774 | qdby | UP主评论区补充 | ✅ 有效 | 分享有效｜舌头上的动物园 汉化补丁1.0.zip |
-| 7 | 夸克网盘 | https://pan.quark.cn/s/9017a1a34985 | qdby | UP主评论区补充 | ✅ 有效 | 分享有效｜舌头上的动物园 汉化补丁1.0.zip |
-| 8 | 夸克网盘 | https://pan.quark.cn/s/fcfea3a0844a | qdby | UP主评论区补充 | ✅ 有效 | 分享有效｜舌头上的动物园 汉化补丁1.0.zip |
+| 6 | 夸克网盘 | https://pan.quark.cn/s/eb883bd35774 | qdby | UP主评论区补充 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
+| 7 | 夸克网盘 | https://pan.quark.cn/s/9017a1a34985 | qdby | UP主评论区补充 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
+| 8 | 夸克网盘 | https://pan.quark.cn/s/fcfea3a0844a | qdby | UP主评论区补充 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 
 ### 暴走族怪谈大会 再归
 
@@ -570,7 +574,7 @@ _未提取到网盘链接。_
 | 1 | 城通网盘 | https://url08.ctfile.com/f/65517308-8432179003-769a05?p=1528 | 1528 | 视频简介 | ✅ 有效 | 分享有效｜HIKEBACK汉化完整版.zip 72.33 MB2025-09-13 |
 | 2 | 百度网盘 | https://pan.baidu.com/s/1HYbELL2mt7A9AbfY8BYKtg?pwd=6ydw | 6ydw | 视频简介 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 3 | 夸克网盘 | https://pan.quark.cn/s/c3635ad46422 | 2nY6 | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 4 | 百度网盘 | https://pan.baidu.com/s/1gn3U07hd5yLbuzf3RSkGgw | qdby | UP主评论区补充 | ✅ 有效 | 分享有效（需提取码） |
+| 4 | 百度网盘 | https://pan.baidu.com/s/1gn3U07hd5yLbuzf3RSkGgw | qdby | UP主评论区补充 | ❌ 失效 | 来晚啦，该分享已被取消 |
 
 ### seekL
 
@@ -767,7 +771,7 @@ _未提取到网盘链接。_
 | ---: | --- | --- | --- | --- | --- | --- |
 | 1 | 百度网盘 | https://pan.baidu.com/s/1KBjc7WT1ya1ptOmWS0l2SA?pwd=ur5j | ur5j | 视频简介 | ❌ 失效 | 来晚啦，该分享已被取消 |
 | 2 | 夸克网盘 | https://pan.quark.cn/s/14e3bebe2f45 | jiyj | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
-| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP43aDVHIUFIXuga6fe-IRJoA1# | skdr | 视频简介 | ✅ 有效 | 分享有效（需提取码） |
+| 3 | 迅雷云盘 | https://pan.xunlei.com/s/VP43aDVHIUFIXuga6fe-IRJoA1# | skdr | 视频简介 | ✅ 有效 | 分享有效（需提取码）｜永久有效｜拍卖开始的五分钟后 汉化补丁by青灯不弈.zip 10MB 2026-10-16 20:03 |
 | 4 | UC网盘 | https://drive.uc.cn/s/d890c62374494 | aePj | 视频简介 | ❌ 失效 | 分享已被封禁（文件涉及违规内容） |
 | 5 | 蓝奏云 | https://wwanu.lanzoue.com/iJbaA4c89rde | ei6b | 视频简介 | ✅ 有效 | 分享有效｜10.0 M |
 | 6 | 百度网盘 | https://pan.baidu.com/s/1DXZw23vf3N-IG5iniB6AcQ | qdby | UP主评论区补充 | ❌ 失效 | 来晚啦，该分享已被取消 |
